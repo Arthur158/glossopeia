@@ -1,10 +1,10 @@
 # The Neyelic Language Family
 
-> **Proto-Language:** Neyeli `/neyeli/` · **Total Languages:** 5
+> **Proto-Language:** Neyeli `/ne.ˈje.li/` · **Total Languages:** 5
 
 ## 1. Phylogenetic Tree & Historical Branches
 
-### Year 0 — **Proto-Neyeli** `/neyeli/` (`n0`)
+### Year 0 — **Proto-Neyeli** `/ne.ˈje.li/` (`n0`)
 - **Profile:** SVO · Agglutinative · Nominative-Accusative · 8 Cases · 17C / 5V · Front/Back Harmony · Stem Replacing · Gradation + Quantity · Clusivity
 
 ### Year +600 — **Shonol** `/ˈʃo.nol/` (from *Neyeli*, +600 yrs · `leniting_romance`)
@@ -84,10 +84,10 @@
 
 | Language | Year | Form | IPA |
 |---|---|---|---|
-| **Neyeli** | Yr 0 | Lu neilnemel neilelis polan weyer lu anyam. | `/lu neil.ˈne.mel nei.ˈle.lis ˈpo.lan ˈwe.jer lu ˈa.ɲam/` |
-| **Shonol** | Yr 600 | Lu nyīlnyemöl nyīlelyis polan veyer lu yevelem. | `/lu ɲiːl.ˈɲe.møl ɲiː.ˈle.ʎis ˈpo.lan ˈve.jer lu je.ˈve.lem/` |
+| **Neyeli** | Yr 0 | Lu neilnemel neilelis polan weyer l'anyam. | `/lu neil.ˈne.mel nei.ˈle.lis ˈpo.lan ˈwe.jer lu ˈa.ɲam/` |
+| **Shonol** | Yr 600 | Lu nyīlnyemöl nyīlelyis polan veyer l'yevelem. | `/lu ɲiːl.ˈɲe.møl ɲiː.ˈle.ʎis ˈpo.lan ˈve.jer lu je.ˈve.lem/` |
 | **Lārol** | Yr 1100 | Lu maralyol zalulū polan veyer lu dhanyavom me. | `/lu ma.ˈra.ʎol za.ˈlu.luː ˈpo.lan ˈve.jer lu ða.ˈɲa.vom me/` |
-| **Lyauran** | Yr 600 | Lu nyeilnyemol nyeilelyis folan weyar lu anyam. | `/lu ɲeil.ˈɲe.mol ɲei.ˈle.ʎis ˈfo.lan ˈwe.jar lu ˈa.ɲam/` |
+| **Lyauran** | Yr 600 | Lu nyeilnyemol nyeilelyis folan weyar l'anyam. | `/lu ɲeil.ˈɲe.mol ɲei.ˈle.ʎis ˈfo.lan ˈwe.jar lu ˈa.ɲam/` |
 | **Pàról** | Yr 700 | Lù nyīlnyèmöl nyīlelyî lùmà wèyér lù pömèrèm. | `/lù ɲìːl.ɲè.mǿl ɲìː.le.ʎî lù.mà wè.jér lù pǿ.mè.rèm/` |
 
 ### Possession & Instrumental: “The king's warrior guards the gate with a sharp sword.”
@@ -104,10 +104,10 @@
 
 | Language | Year | Form | IPA |
 |---|---|---|---|
-| **Neyeli** | Yr 0 | Dony lamany lu unurolar. | `/doɲ ˈla.maɲ lu u.nu.ˈro.lar/` |
-| **Shonol** | Yr 600 | Dony lamany lu unurolar. | `/doɲ ˈla.maɲ lu u.nu.ˈro.lar/` |
-| **Lārol** | Yr 1100 | Dony lamany lu unurolar. | `/doɲ ˈla.maɲ lu u.nu.ˈro.lar/` |
-| **Lyauran** | Yr 600 | Tony lamany lu unurolar. | `/toɲ ˈla.maɲ lu u.nu.ˈro.lar/` |
+| **Neyeli** | Yr 0 | Dony lamany l'unurolar. | `/doɲ ˈla.maɲ lu u.nu.ˈro.lar/` |
+| **Shonol** | Yr 600 | Dony lamany l'unurolar. | `/doɲ ˈla.maɲ lu u.nu.ˈro.lar/` |
+| **Lārol** | Yr 1100 | Dony lamany l'unurolar. | `/doɲ ˈla.maɲ lu u.nu.ˈro.lar/` |
+| **Lyauran** | Yr 600 | Tony lamany l'unurolar. | `/toɲ ˈla.maɲ lu u.nu.ˈro.lar/` |
 | **Pàról** | Yr 700 | Tòny làmàny lù pùhúlólár. | `/tòɲ là.màɲ lù pù.hú.ló.lár/` |
 
 ### Proverb: “Wisdom brings peace to the heart.”
@@ -124,20 +124,20 @@
 
 | Language | Year | Form | IPA |
 |---|---|---|---|
-| **Neyeli** | Yr 0 | Mēbaul lu hīrse nēmil lu yasar. | `/ˈmeː.baul lu ˈhiːr.se ˈneː.mil lu ˈja.sar/` |
+| **Neyeli** | Yr 0 | Mēbaul lu hīrse nēmil l'yasar. | `/ˈmeː.baul lu ˈhiːr.se ˈneː.mil lu ˈja.sar/` |
 | **Shonol** | Yr 600 | Mēvōl lu hīrshe nyēmil lu mējēr. | `/ˈmeː.voːl lu ˈhiːr.ʃe ˈɲeː.mil lu ˈmeː.d͡ʒeːr/` |
 | **Lārol** | Yr 1100 | Mēvōl lu hīrshe hanyal lu mējēr. | `/ˈmeː.voːl lu ˈhiːr.ʃe ˈha.ɲal lu ˈmeː.d͡ʒeːr/` |
-| **Lyauran** | Yr 600 | Mēpaul lu hīrshe nyēmil lu yasar. | `/ˈmeː.paul lu ˈhiːr.ʃe ˈɲeː.mil lu ˈja.sar/` |
+| **Lyauran** | Yr 600 | Mēpaul lu hīrshe nyēmil l'yasar. | `/ˈmeː.paul lu ˈhiːr.ʃe ˈɲeː.mil lu ˈja.sar/` |
 | **Pàról** | Yr 700 | Mèpōl lù hírshé nyēmìl lù lyìrèmér. | `/mè.pòːl lù hír.ʃé ɲèː.mìl lù ʎì.rè.mér/` |
 
 ### Fable (5/5): North Wind & Sun: “The warm Sun won the contest.”
 
 | Language | Year | Form | IPA |
 |---|---|---|---|
-| **Neyeli** | Yr 0 | Nūm lu yas yeilyil lu begimēnyer. | `/nuːm lu jas ˈjei.ʎil lu be.ɡi.ˈmeː.ɲer/` |
-| **Shonol** | Yr 600 | Nyūla lu mējē zhīlyil lu ēvelyer. | `/ˈɲuː.la lu ˈmeː.d͡ʒeː ˈʒiː.ʎil lu eː.ˈve.ʎer/` |
-| **Lārol** | Yr 1100 | Nyūla lu mējē zhīlyil lu ēvelyer. | `/ˈɲuː.la lu ˈmeː.d͡ʒeː ˈʒiː.ʎil lu eː.ˈve.ʎer/` |
-| **Lyauran** | Yr 600 | Nūm lu yas yeilyil lu pechimēnyar. | `/nuːm lu jas ˈjei.ʎil lu pe.t͡ʃi.ˈmeː.ɲar/` |
+| **Neyeli** | Yr 0 | Nūm l'yas yeilyil lu begimēnyer. | `/nuːm lu jas ˈjei.ʎil lu be.ɡi.ˈmeː.ɲer/` |
+| **Shonol** | Yr 600 | Nyūla lu mējē zhīlyil l'ēvelyer. | `/ˈɲuː.la lu ˈmeː.d͡ʒeː ˈʒiː.ʎil lu eː.ˈve.ʎer/` |
+| **Lārol** | Yr 1100 | Nyūla lu mējē zhīlyil l'ēvelyer. | `/ˈɲuː.la lu ˈmeː.d͡ʒeː ˈʒiː.ʎil lu eː.ˈve.ʎer/` |
+| **Lyauran** | Yr 600 | Nūm l'yas yeilyil lu pechimēnyar. | `/nuːm lu jas ˈjei.ʎil lu pe.t͡ʃi.ˈmeː.ɲar/` |
 | **Pàról** | Yr 700 | Nàny lù lyìrèm yīlyìl lù pèchìmènyér. | `/nàɲ lù ʎì.rèm jìː.ʎìl lù pè.t͡ʃì.mè.ɲér/` |
 
 ## 3. Comparative Swadesh Cognate Table

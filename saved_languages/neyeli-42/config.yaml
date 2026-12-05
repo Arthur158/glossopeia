@@ -90,6 +90,11 @@ syntax:
   pro_drop: true
   adjective_agreement: number
   numeral_base: duodecimal
+  subordination_strategy: complementizer
+  topic_focus_marking: none
+  comparative_strategy: particle_standard
+  split_ergativity: none
+  external_sandhi: vowel_elision
 lexicon:
   vocab_size: 10000
   max_derivation_depth: 2

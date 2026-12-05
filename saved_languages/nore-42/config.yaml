@@ -80,6 +80,11 @@ syntax:
   pro_drop: false
   adjective_agreement: none
   numeral_base: decimal
+  subordination_strategy: paratactic_serial
+  topic_focus_marking: topic_particle
+  comparative_strategy: exceed_verb
+  split_ergativity: none
+  external_sandhi: none
 lexicon:
   vocab_size: 10000
   max_derivation_depth: 2

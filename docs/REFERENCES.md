@@ -74,14 +74,22 @@ Every layer of **Glossopoeia** is grounded in peer-reviewed linguistics research
 
 ---
 
-## Syntax, Word Order & Glossing (Layer 4)
+## Syntax, Word Order, Discourse & Glossing (Layer 4)
 
+- **Aikhenvald, A. Y. (2006).** Serial verb constructions in typological perspective. In A. Y. Aikhenvald & R. M. W. Dixon (Eds.), *Serial Verb Constructions: A Cross-Linguistic Typology* (pp. 1–68). Oxford University Press.
 - **Comrie, B., Haspelmath, M., & Bickel, B. (2008).** *The Leipzig Glossing Rules: Conventions for Interlinear Morpheme-by-Morpheme Glosses*. Max Planck Institute for Evolutionary Anthropology.
+- **Cristofaro, S. (2003).** *Subordination*. Oxford University Press.
 - **Dryer, M. S. (1992).** The Greenbergian word order correlations. *Language*, 68(1), 81–138.
-- **Dryer, M. S., & Haspelmath, M. (Eds.). (2013).** *The World Atlas of Language Structures Online*. Leipzig: Max Planck Institute for Evolutionary Anthropology. https://wals.info/ (Chapters 26A, 37A–39A, 81A–90A, 112A, 116A, 120A, 143A).
+- **Dryer, M. S., & Haspelmath, M. (Eds.). (2013).** *The World Atlas of Language Structures Online*. Leipzig: Max Planck Institute for Evolutionary Anthropology. https://wals.info/ (Chapters 26A, 37A–39A, 81A–90A, 112A, 116A, 120A–121A, 143A).
 - **Greenberg, J. H. (1963).** Some universals of grammar with particular reference to the order of meaningful elements. In J. H. Greenberg (Ed.), *Universals of Language* (pp. 73–113). MIT Press.
+- **Haspelmath, M. (1995).** The converb as a cross-linguistically valid category. In M. Haspelmath & E. König (Eds.), *Converbs in Cross-Linguistic Perspective* (pp. 1–55). Mouton de Gruyter.
 - **Hawkins, J. A. (1983).** *Word Order Universals*. Academic Press.
 - **Hawkins, J. A. (2004).** *Efficiency and Complexity in Grammars*. Oxford University Press.
+- **Kaisse, E. M. (1985).** *Connected Speech: The Interaction of Syntax and Phonology*. Academic Press.
+- **Lambrecht, K. (1994).** *Information Structure and Sentence Form*. Cambridge University Press.
+- **Li, C. N., & Thompson, S. A. (1976).** Subject and topic: A new typology of language. In C. N. Li (Ed.), *Subject and Topic* (pp. 457–489). Academic Press.
+- **Silverstein, M. (1976).** Hierarchy of features and ergativity. In R. M. W. Dixon (Ed.), *Grammatical Categories in Australian Languages* (pp. 112–171). AIAS.
+- **Stassen, L. (1985).** *Comparison and Universal Grammar*. Blackwell. (WALS Ch. 121A).
 
 ---
 

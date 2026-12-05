@@ -1180,6 +1180,7 @@ def evolve_language(
     cop_s = _apply_rule_chain(ps.copula_stem, rules)[0]
     adp_stems = {k: _apply_rule_chain(v, rules)[0] for k, v in ps.adposition_stems.items()}
     circ_post = {k: _apply_rule_chain(v, rules)[0] for k, v in ps.circumposition_post.items()}
+    discourse_m = {k: _evolve_affix(v, rules, daughter_pt) for k, v in ps.discourse_markers.items()}
 
     if ec.enable_morphosyntactic_drift:
         # Greenberg Universal 41: when case erodes in SOV/free languages, word order often fixes to SVO!
@@ -1223,6 +1224,7 @@ def evolve_language(
         circumposition_post=circ_post,
         wals_harmony_score=ps.wals_harmony_score,
         harmony_notes=list(ps.harmony_notes),
+        discourse_markers=discourse_m,
     )
 
     # -----------------------------------------------------------------------

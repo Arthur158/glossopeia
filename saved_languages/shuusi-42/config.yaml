@@ -87,6 +87,11 @@ syntax:
   pro_drop: true
   adjective_agreement: gender_number
   numeral_base: decimal
+  subordination_strategy: complementizer
+  topic_focus_marking: focus_particle
+  comparative_strategy: locational_ablative
+  split_ergativity: none
+  external_sandhi: none
 lexicon:
   vocab_size: 10000
   max_derivation_depth: 2

@@ -120,6 +120,11 @@ function readConfigFromForm() {
       polar_question: $("s_polar_question").value,
       possession_marking: $("s_possession_marking").value,
       numeral_base: $("s_numeral_base").value,
+      subordination_strategy: $("s_subordination_strategy").value,
+      comparative_strategy: $("s_comparative_strategy").value,
+      topic_focus_marking: $("s_topic_focus_marking").value,
+      split_ergativity: $("s_split_ergativity").value,
+      external_sandhi: $("s_external_sandhi").value,
     },
     lexicon: {
       vocab_size: Math.max(500, Math.min(10000, Number($("cfg_vocab_size").value) || 10000)),
@@ -236,6 +241,11 @@ function populateFormFromResolvedConfig(cfg) {
   setSel("s_polar_question", s.polar_question);
   setSel("s_possession_marking", s.possession_marking);
   setSel("s_numeral_base", s.numeral_base);
+  setSel("s_subordination_strategy", s.subordination_strategy);
+  setSel("s_comparative_strategy", s.comparative_strategy);
+  setSel("s_topic_focus_marking", s.topic_focus_marking);
+  setSel("s_split_ergativity", s.split_ergativity);
+  setSel("s_external_sandhi", s.external_sandhi);
 
   const l = cfg.lexicon || {};
   setSel("l_max_derivation_depth", l.max_derivation_depth);
@@ -409,6 +419,8 @@ function renderSummaryTab(d) {
       <tr><td><strong>Polar Question</strong></td><td>${esc(s.polar_question)} (<span class="word-em">${esc(s.question_form)}</span>)</td></tr>
       <tr><td><strong>Copula &amp; Poss.</strong></td><td>Copula: ${esc(s.copula_strategy)} · Poss: ${esc(s.possession_marking)} ${s.alienable_distinction ? "(±alienable)" : ""}</td></tr>
       <tr><td><strong>Agreement &amp; Pro-Drop</strong></td><td>Adj agr: ${esc(s.adjective_agreement)} · Pro-drop: ${s.pro_drop ? "yes" : "no"}</td></tr>
+      <tr><td><strong>Discourse &amp; Subord.</strong></td><td><strong>${esc(s.subordination_strategy || "complementizer")}</strong> · Comp: ${esc(s.comparative_strategy || "particle_standard")} · Info: ${esc(s.topic_focus_marking || "none")}</td></tr>
+      <tr><td><strong>Split Erg. &amp; Sandhi</strong></td><td>Split-ERG: ${esc(s.split_ergativity || "none")} · External Sandhi: <strong>${esc(s.external_sandhi || "none")}</strong></td></tr>
       <tr><td><strong>Numeral Base</strong></td><td><strong>${esc(s.numeral_base)}</strong></td></tr>
     </table>
     <ul class="diag-list">${(s.harmony_notes || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
@@ -534,6 +546,79 @@ function renderExampleCard(ex) {
 
 function renderPhrasesTab(d) {
   $("examplesList").innerHTML = (d.examples || []).map(renderExampleCard).join("");
+  if (state.langId && $("translatorInput")?.value?.trim()) {
+    translateCurrentPassage();
+  }
+}
+
+async function loadSamplePassages() {
+  try {
+    const res = await fetch("/api/sample-passages");
+    if (!res.ok) return;
+    const data = await res.json();
+    const wrap = $("samplePassageChips");
+    if (!wrap) return;
+    wrap.innerHTML = (data.passages || []).map((p, idx) =>
+      `<button class="chip" data-pidx="${idx}">📜 ${esc(p.title)}</button>`
+    ).join("");
+    wrap.querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = data.passages[Number(btn.dataset.pidx)];
+        if (p) {
+          $("translatorInput").value = p.text;
+          translateCurrentPassage();
+        }
+      });
+    });
+  } catch (_) {}
+}
+
+async function translateCurrentPassage() {
+  if (!state.langId) return;
+  const text = $("translatorInput")?.value?.trim();
+  if (!text) return;
+  const out = $("translatorOutput");
+  const meta = $("translatorMeta");
+  try {
+    const res = await fetch(`/api/lang/${encodeURIComponent(state.langId)}/translate`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text }),
+    });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      if (meta) meta.textContent = d.detail || "Translation error";
+      return;
+    }
+    const prof = d.discourse_profile || {};
+    if (meta) {
+      meta.innerHTML = `<strong>${esc(prof.word_order || "")}</strong> · Subord: <code>${esc(prof.subordination || "")}</code> · Comp: <code>${esc(prof.comparative || "")}</code>` +
+        (prof.split_ergativity && prof.split_ergativity !== "none" ? ` · Split-ERG: <code>${esc(prof.split_ergativity)}</code>` : "") +
+        (prof.external_sandhi && prof.external_sandhi !== "none" ? ` · Sandhi: <code>${esc(prof.external_sandhi)}</code>` : "");
+    }
+    const oovNote = (d.unknown_words || []).length
+      ? `<div style="margin-top:6px; font-size:11.5px; color:var(--muted);">Proper nouns / OOV preserved: ${d.unknown_words.map((w) => `<code>${esc(w)}</code>`).join(", ")}</div>`
+      : "";
+    const sentsHtml = (d.sentences || []).map((s) => renderExampleCard({
+      category: s.structure || s.category || "Clause",
+      ortho: s.ortho,
+      ipa: s.ipa,
+      segmented: s.segmented,
+      gloss: s.gloss,
+      english: s.english,
+    })).join("");
+    out.innerHTML = `
+      <div style="padding:12px 14px; border-radius:9px; border:1px solid rgba(224,176,92,.35); background:rgba(224,176,92,.06); margin-bottom:12px;">
+        <div style="font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); font-weight:700; margin-bottom:4px;">Full Translated Passage (${esc(state.summary?.name || "")})</div>
+        <div style="font-size:17px; font-weight:600; color:#f4f7ff; line-height:1.55;">${esc(d.full_ortho)}</div>
+        <div class="ipa" style="margin-top:4px; font-size:12px; opacity:.85;">${esc(d.full_ipa)}</div>
+        ${oovNote}
+      </div>
+      <div class="examples-grid">${sentsHtml}</div>
+    `;
+  } catch (err) {
+    if (meta) meta.textContent = "Error: " + err.message;
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -891,6 +976,12 @@ async function init() {
     generateFromPayload({ config: readConfigFromForm() }, false);
   });
 
+  $("btnRandomConfig").addEventListener("click", () => {
+    resetFormToAuto(false);
+    $("cfg_seed").value = String(Math.floor(Math.random() * 999999) + 1);
+    generateFromPayload({ config: readConfigFromForm() }, true);
+  });
+
   $("btnSaveLang").addEventListener("click", async () => {
     if (!state.langId) return;
     const res = await fetch(`/api/lang/${state.langId}/save`, { method: "POST" });
@@ -918,6 +1009,9 @@ async function init() {
   $("treeSearchInput").addEventListener("keydown", (e) => {
     if (e.key === "Enter") loadFamilyTree($("treeSearchInput").value);
   });
+
+  // Live English -> Conlang Passage Translator
+  $("btnTranslatePassage").addEventListener("click", () => translateCurrentPassage());
 
   // Live Sentence Composer
   $("btnCompose").addEventListener("click", async () => {
@@ -961,13 +1055,15 @@ async function init() {
   // Wire Family Tree controls
   wireFamilyControls();
 
-  // Initial generation + saved lists + sound laws
+  // Initial generation + saved lists + sound laws + sample passages
   await Promise.all([
     generateFromPayload({ config: readConfigFromForm() }, false),
     refreshSavedLibrary(),
     loadSoundLawsCatalog(),
     refreshSavedFamilies(),
+    loadSamplePassages(),
   ]);
+  await translateCurrentPassage();
   // If a pre-built showcase family exists, preload it; otherwise initialize from active language
   const famSel = $("savedFamilySelect");
   if (famSel.options.length > 1) {

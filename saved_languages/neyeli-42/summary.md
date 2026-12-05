@@ -107,6 +107,7 @@
 - **Noun Phrase Template:** `Dem + Num + Gen + Adj + NOUN + RelClause`
 - **Compound Order:** `Modifier + Head` | **Negation:** `negative_auxiliary` (`do`) | **Polar Question:** `particle_initial` (`ru`)
 - **Copula:** `overt` | **Possession:** `head` | **Pro-Drop:** `True` | **Adjective Agreement:** `number`
+- **Discourse & Complex Syntax:** Subordination `complementizer` | Comparative `particle_standard` (WALS 121A) | Topic/Focus `none` | Split Ergativity `none` | External Sandhi `vowel_elision`
 - **Numeral Base:** `duodecimal` | **WALS/Dryer Harmonicity:** `50.0/100`
 
 ### Numerals
@@ -130,7 +131,7 @@
 - **English:** “The white wolf sees the fast deer.”
 
 ### 3. Past Tense, Plural & Locative
-- **Orthography:** **Lu neilnemel neilelis polan weyer lu anyam.**
+- **Orthography:** **Lu neilnemel neilelis polan weyer l'anyam.**
 - **IPA:** `/lu neil.ˈne.mel nei.ˈle.lis ˈpo.lan ˈwe.jer lu ˈa.ɲam/`
 - **Morphemes:** `lu neilnem-el neil-el-is polan wey-er lu anya-m`
 - **Gloss:** `DEF builder-PL build-PST-3PL tall tower-ACC DEF mountain-LOC`
@@ -151,7 +152,7 @@
 - **English:** “I will give my old book to the teacher.”
 
 ### 6. Negation & Clusivity
-- **Orthography:** **Dony lamany lu unurolar.**
+- **Orthography:** **Dony lamany l'unurolar.**
 - **IPA:** `/doɲ ˈla.maɲ lu u.nu.ˈro.lar/`
 - **Morphemes:** `do-ny lama-ny lu unur-ol-ar`
 - **Gloss:** `NEG.AUX-1PL.INCL fear-1PL.INCL DEF shadow-PL-ACC`
@@ -179,7 +180,7 @@
 - **English:** “Three travelers walked silently through the dark forest.”
 
 ### 10. Narrative Past
-- **Orthography:** **Lu miliny zelēl naikal nemer lu erīnem.**
+- **Orthography:** **Lu miliny zelēl naikal nemer l'erīnem.**
 - **IPA:** `/lu ˈmi.liɲ ˈze.leːl ˈnai.kal ˈne.mer lu e.ˈriː.nem/`
 - **Morphemes:** `lu miliny zelē-l naikal nem-er lu erīn-em`
 - **Gloss:** `DEF hunter find-PST ancient gold-ACC DEF river-LOC`
@@ -200,7 +201,7 @@
 - **English:** “The new story was written by the writer.”
 
 ### 13. Relative Clause
-- **Orthography:** **Kuyāsno lu oiyar u weirē.**
+- **Orthography:** **Kuyāsno l'oiyar u weirē.**
 - **IPA:** `/ku.ˈjaːs.no lu ˈoi.jar u ˈwei.reː/`
 - **Morphemes:** `kuyās-no lu oiy-ar u weire~LEN`
 - **Gloss:** `love-1SG DEF star-ACC REL shine\IPFV`
@@ -214,7 +215,7 @@
 - **English:** “Wisdom brings peace to the heart.”
 
 ### 15. Fable (1/5): North Wind & Sun
-- **Orthography:** **Mēbaul lu hīrse nēmil lu yasar.**
+- **Orthography:** **Mēbaul lu hīrse nēmil l'yasar.**
 - **IPA:** `/ˈmeː.baul lu ˈhiːr.se ˈneː.mil lu ˈja.sar/`
 - **Morphemes:** `mēbaul lu hīrse nemi~LEN-l lu yas-ar`
 - **Gloss:** `north DEF wind fight\IPFV-PST DEF sun-ACC`
@@ -235,18 +236,53 @@
 - **English:** “The Wind blew with great strength.”
 
 ### 18. Fable (4/5): North Wind & Sun
-- **Orthography:** **Lu yas weirel lu ruhum.**
+- **Orthography:** **L'yas weirel lu ruhum.**
 - **IPA:** `/lu jas ˈwei.rel lu ˈru.hum/`
 - **Morphemes:** `lu yas weire-l lu ruh-um`
 - **Gloss:** `DEF sun shine-PST DEF sky-ABL`
 - **English:** “The Sun shone warmly from the sky.”
 
 ### 19. Fable (5/5): North Wind & Sun
-- **Orthography:** **Nūm lu yas yeilyil lu begimēnyer.**
+- **Orthography:** **Nūm l'yas yeilyil lu begimēnyer.**
 - **IPA:** `/nuːm lu jas ˈjei.ʎil lu be.ɡi.ˈmeː.ɲer/`
 - **Morphemes:** `nūm lu yas yeilyi-l lu begimēny-er`
 - **Gloss:** `warm DEF sun win-PST DEF victory-ACC`
 - **English:** “The warm Sun won the contest.”
+
+### 20. Comparative (Particle Standard)
+- **Orthography:** **L'yas ta nūmum we lu hīrse.**
+- **IPA:** `/lu jas ta ˈnuː.mum we lu ˈhiːr.se/`
+- **Morphemes:** `lu yas ta nūm-um we lu hīrse`
+- **Gloss:** `DEF sun be warm-COMP THAN DEF wind`
+- **English:** “The sun is warmer than the wind.”
+
+### 21. Complement Clause (Complementizer)
+- **Orthography:** **Bisilno si lu nyēde tel lu kerer.**
+- **IPA:** `/bi.ˈsil.no si lu ˈɲeː.de tel lu ˈke.rer/`
+- **Morphemes:** `bisil-no si lu nyēde te-l lu ker-er`
+- **Gloss:** `know-1SG COMP DEF wolf see-PST DEF king-ACC`
+- **English:** “I know that the wolf saw the king.”
+
+### 22. Conditional (Complementizer)
+- **Orthography:** **Te lu hīrse ner lu sauluny lāmal lu gesiyēmenyer.**
+- **IPA:** `/te lu ˈhiːr.se ner lu ˈsau.luɲ ˈlaː.mal lu ɡe.si.jeː.ˈme.ɲer/`
+- **Morphemes:** `te lu hīrse ner lu sauluny lama~LEN-al lu gesiyēmeny-er`
+- **Gloss:** `IF DEF wind blow DEF traveler fear\FUT-COND DEF storm-ACC`
+- **English:** “If the wind blows, the traveler will fear the storm.”
+
+### 23. Clause Chaining / Serial (Complementizer)
+- **Orthography:** **Lu miliny ripel lerer ne lu miliny eibel lu nyēder.**
+- **IPA:** `/lu ˈmi.liɲ ˈri.pel ˈle.rer ne lu ˈmi.liɲ ˈei.bel lu ˈɲeː.der/`
+- **Morphemes:** `lu miliny ripe-l ler-er ne lu miliny eibe-l lu nyēd-er`
+- **Gloss:** `DEF hunter take-PST sword-ACC AND DEF hunter strike-PST DEF wolf-ACC`
+- **English:** “The hunter took a sword and struck the wolf.”
+
+### 24. Contrastive Topic & Focus
+- **Orthography:** **Lu hīrse nerel reyelke, nu l'yas yeilyil.**
+- **IPA:** `/lu ˈhiːr.se ˈne.rel re.ˈjel.ke nu lu jas ˈjei.ʎil/`
+- **Morphemes:** `lu hīrse ner-el reyelke nu lu yas yeilyi-l`
+- **Gloss:** `DEF wind blow-PST strongly BUT DEF sun win-PST`
+- **English:** “As for the wind, it blew strongly, but the sun won.”
 
 ## 6. Lexicon Analytics & Semantic Word Families
 
@@ -489,6 +525,11 @@ syntax:
   pro_drop: true
   adjective_agreement: number
   numeral_base: duodecimal
+  subordination_strategy: complementizer
+  topic_focus_marking: none
+  comparative_strategy: particle_standard
+  split_ergativity: none
+  external_sandhi: vowel_elision
 lexicon:
   vocab_size: 10000
   max_derivation_depth: 2

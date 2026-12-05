@@ -17,7 +17,8 @@
       </div>
     </div>
     <div class="topbar-actions">
-      <button class="btn" id="btnRandomSeed" title="Roll a fresh seed and regenerate">🎲 Random Seed</button>
+      <button class="btn" id="btnRandomSeed" title="Roll a fresh seed keeping current settings">🎲 Random Seed</button>
+      <button class="btn" id="btnRandomConfig" title="Reset all settings to auto and roll a completely random coherent language">✨ Random Config</button>
       <button class="btn btn-teal" id="btnSaveLang">💾 Save Language</button>
       <a class="btn" id="btnExportZip" href="#" download>📦 Export ZIP</a>
       <a class="btn" id="btnExportMd" href="#" download>📄 Grammar .md</a>
@@ -636,6 +637,58 @@
                 </select>
               </div>
             </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Subordination / Chaining</label>
+                <select id="s_subordination_strategy">
+                  <option value="auto">auto</option>
+                  <option value="complementizer">complementizer (that/if)</option>
+                  <option value="converb_chaining">converb_chaining (CVB.SS/DS)</option>
+                  <option value="nominalized_clause">nominalized_clause (NMLZ)</option>
+                  <option value="paratactic_serial">paratactic_serial (Serial V)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Comparative (WALS 121A)</label>
+                <select id="s_comparative_strategy">
+                  <option value="auto">auto</option>
+                  <option value="particle_standard">particle_standard (-er than)</option>
+                  <option value="locational_ablative">locational_ablative (from-ABL)</option>
+                  <option value="exceed_verb">exceed_verb (surpasses)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Topic / Focus Particles</label>
+                <select id="s_topic_focus_marking">
+                  <option value="auto">auto</option>
+                  <option value="none">none</option>
+                  <option value="topic_particle">topic_particle (TOP)</option>
+                  <option value="focus_particle">focus_particle (FOC)</option>
+                  <option value="topic_and_focus">topic_and_focus (TOP+FOC)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Split Ergativity</label>
+                <select id="s_split_ergativity">
+                  <option value="auto">auto</option>
+                  <option value="none">none</option>
+                  <option value="pronoun_split">pronoun_split (1/2 vs 3)</option>
+                  <option value="tense_aspect_split">tense_aspect_split (PST vs PRS)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>External Sandhi (Cross-Word)</label>
+              <select id="s_external_sandhi">
+                <option value="auto">auto</option>
+                <option value="none">none</option>
+                <option value="initial_mutation">initial_mutation (Celtic/Sindarin)</option>
+                <option value="vowel_elision">vowel_elision (French/Greek l'…)</option>
+                <option value="voicing_assimilation">voicing_assimilation (Sanskrit/Slavic)</option>
+              </select>
+            </div>
           </div>
         </details>
 
@@ -756,8 +809,22 @@
         </div>
       </section>
 
-      <!-- TAB 2: PHRASES & INTERACTIVE COMPOSER -->
+      <!-- TAB 2: PHRASES, TRANSLATOR & INTERACTIVE COMPOSER -->
       <section class="tab-pane" id="tab-phrases">
+        <div class="card">
+          <h2>✨ English → Conlang Passage Translator <span class="badge badge-teal">Multi-Clause Discourse &amp; Leipzig Glosser</span></h2>
+          <p style="margin:0 0 8px; font-size:12.5px; color:var(--muted);">
+            Type English lore, oaths, dialogue, conditionals, comparatives, or multi-sentence stories. Translates using this language's exact word order, converb/serial/nominalized subordination, split ergativity, external sandhi, and 10,000-word lexicon.
+          </p>
+          <div id="samplePassageChips" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;"></div>
+          <textarea id="translatorInput" rows="3" style="width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:13.5px; font-family:inherit; resize:vertical;">I know that the white wolf saw the king in the forest. The hunter took a sharp sword and struck the wolf. If the cold wind blows, the sun is warmer than the night.</textarea>
+          <div style="display:flex; gap:10px; align-items:center; margin-top:8px;">
+            <button class="btn btn-primary" id="btnTranslatePassage">✨ Translate Passage</button>
+            <span id="translatorMeta" style="font-size:12px; color:var(--muted);"></span>
+          </div>
+          <div id="translatorOutput" style="margin-top:12px;"></div>
+        </div>
+
         <div class="card">
           <h2>Interactive Sentence Composer &amp; Leipzig Glosser</h2>
           <div class="composer-grid">

@@ -3,7 +3,7 @@
   "endonym_ipa": "/ne.ˈje.li/",
   "slug": "neyeli-42",
   "seed": 42,
-  "generation_ms": 479,
+  "generation_ms": 481,
   "badges": [
     "SVO",
     "Agglutinative",
@@ -15,7 +15,7 @@
     "Gradation + Quantity",
     "Clusivity"
   ],
-  "config_yaml": "name: Neyeli\nseed: 42\npreset: melodic_elvish\naesthetic_profile: melodic_elvish\nphonology:\n  consonant_size: medium_small\n  laryngeal_series: voiceless_voiced\n  extra_places:\n  - palatal\n  fricative_richness: moderate\n  affricates: none\n  liquids: rich\n  secondary_articulation: none\n  allow_natural_gaps: false\n  vowel_system: 5_classic\n  vowel_length: true\n  vowel_nasality: false\n  diphthongs: falling\nphonotactics:\n  syllable_complexity: moderate\n  onset_clusters: none\n  coda_restriction: sonorants_only\n  min_sonority_distance: 3\n  hiatus_strategy: vowel_elision\n  stress: penultimate\n  tone: none\n  vowel_harmony: front_back\n  nasal_assimilation: true\n  voicing_assimilation: false\n  palatalization: false\n  intervocalic_lenition: false\n  final_devoicing: false\n  unstressed_syncope: false\n  orthography: classic_diacritic\n  sound_symbolism: 0.35\nmorphology:\n  morph_type: agglutinative\n  inflection_strategy: stem_replacing\n  stem_modification_rate: 0.35\n  stem_mutations:\n  - thematic_replacement\n  - consonant_gradation\n  - vowel_length_shift\n  affix_position: strongly_suffixing\n  locus_of_marking: dependent\n  fusion_degree: concatenative\n  number_system: sg_du_pl\n  gender_system: none\n  case_count: 8\n  cases:\n  - NOM\n  - ACC\n  - GEN\n  - DAT\n  - LOC\n  - INS\n  - ABL\n  - ALL\n  definiteness: def_article\n  declension_classes: 1\n  alignment: nominative_accusative\n  verb_agreement: subject_only\n  clusivity: true\n  tense_system: past_pres_fut\n  aspect_system: pfv_ipfv\n  mood_system: ind_imp_opt_cond\n  evidentiality: none\n  voice_system: passive_causative\n  conjugation_classes: 1\n  irregular_core_verbs: true\n  derivation_rate: 0.56\n  compounding_rate: 0.2\n  colexification_rate: 0.12\n  reduplication_rate: 0.07\n  conversion_rate: 0.05\nsyntax:\n  word_order: SVO\n  adpositions: postpositions\n  genitive_order: GN\n  adjective_order: AN\n  demonstrative_order: DemN\n  numeral_order: NumN\n  relclause_order: NRel\n  auxiliary_order: AuxV\n  negation_strategy: negative_auxiliary\n  polar_question: particle_initial\n  copula_strategy: overt\n  possession_marking: head\n  alienable_distinction: false\n  pro_drop: true\n  adjective_agreement: number\n  numeral_base: duodecimal\nlexicon:\n  vocab_size: 10000\n  max_derivation_depth: 2\n  target_root_ratio: auto\n  use_semantic_graph: true\n",
+  "config_yaml": "name: Neyeli\nseed: 42\npreset: melodic_elvish\naesthetic_profile: melodic_elvish\nphonology:\n  consonant_size: medium_small\n  laryngeal_series: voiceless_voiced\n  extra_places:\n  - palatal\n  fricative_richness: moderate\n  affricates: none\n  liquids: rich\n  secondary_articulation: none\n  allow_natural_gaps: false\n  vowel_system: 5_classic\n  vowel_length: true\n  vowel_nasality: false\n  diphthongs: falling\nphonotactics:\n  syllable_complexity: moderate\n  onset_clusters: none\n  coda_restriction: sonorants_only\n  min_sonority_distance: 3\n  hiatus_strategy: vowel_elision\n  stress: penultimate\n  tone: none\n  vowel_harmony: front_back\n  nasal_assimilation: true\n  voicing_assimilation: false\n  palatalization: false\n  intervocalic_lenition: false\n  final_devoicing: false\n  unstressed_syncope: false\n  orthography: classic_diacritic\n  sound_symbolism: 0.35\nmorphology:\n  morph_type: agglutinative\n  inflection_strategy: stem_replacing\n  stem_modification_rate: 0.35\n  stem_mutations:\n  - thematic_replacement\n  - consonant_gradation\n  - vowel_length_shift\n  affix_position: strongly_suffixing\n  locus_of_marking: dependent\n  fusion_degree: concatenative\n  number_system: sg_du_pl\n  gender_system: none\n  case_count: 8\n  cases:\n  - NOM\n  - ACC\n  - GEN\n  - DAT\n  - LOC\n  - INS\n  - ABL\n  - ALL\n  definiteness: def_article\n  declension_classes: 1\n  alignment: nominative_accusative\n  verb_agreement: subject_only\n  clusivity: true\n  tense_system: past_pres_fut\n  aspect_system: pfv_ipfv\n  mood_system: ind_imp_opt_cond\n  evidentiality: none\n  voice_system: passive_causative\n  conjugation_classes: 1\n  irregular_core_verbs: true\n  derivation_rate: 0.56\n  compounding_rate: 0.2\n  colexification_rate: 0.12\n  reduplication_rate: 0.07\n  conversion_rate: 0.05\nsyntax:\n  word_order: SVO\n  adpositions: postpositions\n  genitive_order: GN\n  adjective_order: AN\n  demonstrative_order: DemN\n  numeral_order: NumN\n  relclause_order: NRel\n  auxiliary_order: AuxV\n  negation_strategy: negative_auxiliary\n  polar_question: particle_initial\n  copula_strategy: overt\n  possession_marking: head\n  alienable_distinction: false\n  pro_drop: true\n  adjective_agreement: number\n  numeral_base: duodecimal\n  subordination_strategy: complementizer\n  topic_focus_marking: none\n  comparative_strategy: particle_standard\n  split_ergativity: none\n  external_sandhi: vowel_elision\nlexicon:\n  vocab_size: 10000\n  max_derivation_depth: 2\n  target_root_ratio: auto\n  use_semantic_graph: true\n",
   "config": {
     "name": "Neyeli",
     "seed": 42,
@@ -114,7 +114,12 @@
       "alienable_distinction": false,
       "pro_drop": true,
       "adjective_agreement": "number",
-      "numeral_base": "duodecimal"
+      "numeral_base": "duodecimal",
+      "subordination_strategy": "complementizer",
+      "topic_focus_marking": "none",
+      "comparative_strategy": "particle_standard",
+      "split_ergativity": "none",
+      "external_sandhi": "vowel_elision"
     },
     "lexicon": {
       "vocab_size": 10000,
@@ -1000,6 +1005,29 @@
     "pro_drop": true,
     "adjective_agreement": "number",
     "numeral_base": "duodecimal",
+    "subordination_strategy": "complementizer",
+    "topic_focus_marking": "none",
+    "comparative_strategy": "particle_standard",
+    "split_ergativity": "none",
+    "external_sandhi": "vowel_elision",
+    "discourse_markers": {
+      "comp": "si",
+      "cond": "te",
+      "caus": "lya",
+      "temp": "i",
+      "and": "ne",
+      "but": "nu",
+      "or": "ya",
+      "cvb_ss": "n",
+      "cvb_ds": "ul",
+      "topic": "la",
+      "focus": "mi",
+      "comp_deg": "um",
+      "sup_deg": "s",
+      "than": "we",
+      "exceed": "le",
+      "refl": "li"
+    },
     "np_template": "Dem + Num + Gen + Adj + NOUN + RelClause",
     "clause_template": "Subject + Verb + Object  |  Adpositional Phrase: NP + Postp",
     "compound_order": "Modifier + Head",
@@ -2804,7 +2832,7 @@
     {
       "category": "Past Tense, Plural & Locative",
       "english": "The builders built a tall tower on the mountain.",
-      "ortho": "Lu neilnemel neilelis polan weyer lu anyam.",
+      "ortho": "Lu neilnemel neilelis polan weyer l'anyam.",
       "ipa": "/lu neil.ˈne.mel nei.ˈle.lis ˈpo.lan ˈwe.jer lu ˈa.ɲam/",
       "segmented": "lu neilnem-el neil-el-is polan wey-er lu anya-m",
       "gloss": "DEF builder-PL build-PST-3PL tall tower-ACC DEF mountain-LOC"
@@ -2828,7 +2856,7 @@
     {
       "category": "Negation & Clusivity",
       "english": "We (inclusive) do not fear the shadows.",
-      "ortho": "Dony lamany lu unurolar.",
+      "ortho": "Dony lamany l'unurolar.",
       "ipa": "/doɲ ˈla.maɲ lu u.nu.ˈro.lar/",
       "segmented": "do-ny lama-ny lu unur-ol-ar",
       "gloss": "NEG.AUX-1PL.INCL fear-1PL.INCL DEF shadow-PL-ACC"
@@ -2860,7 +2888,7 @@
     {
       "category": "Narrative Past",
       "english": "The hunter found ancient gold in the river.",
-      "ortho": "Lu miliny zelēl naikal nemer lu erīnem.",
+      "ortho": "Lu miliny zelēl naikal nemer l'erīnem.",
       "ipa": "/lu ˈmi.liɲ ˈze.leːl ˈnai.kal ˈne.mer lu e.ˈriː.nem/",
       "segmented": "lu miliny zelē-l naikal nem-er lu erīn-em",
       "gloss": "DEF hunter find-PST ancient gold-ACC DEF river-LOC"
@@ -2884,7 +2912,7 @@
     {
       "category": "Relative Clause",
       "english": "I love the star that shines.",
-      "ortho": "Kuyāsno lu oiyar u weirē.",
+      "ortho": "Kuyāsno l'oiyar u weirē.",
       "ipa": "/ku.ˈjaːs.no lu ˈoi.jar u ˈwei.reː/",
       "segmented": "kuyās-no lu oiy-ar u weire~LEN",
       "gloss": "love-1SG DEF star-ACC REL shine\\IPFV"
@@ -2900,7 +2928,7 @@
     {
       "category": "Fable (1/5): North Wind & Sun",
       "english": "The North Wind and the Sun disputed (fought) over strength.",
-      "ortho": "Mēbaul lu hīrse nēmil lu yasar.",
+      "ortho": "Mēbaul lu hīrse nēmil l'yasar.",
       "ipa": "/ˈmeː.baul lu ˈhiːr.se ˈneː.mil lu ˈja.sar/",
       "segmented": "mēbaul lu hīrse nemi~LEN-l lu yas-ar",
       "gloss": "north DEF wind fight\\IPFV-PST DEF sun-ACC"
@@ -2924,7 +2952,7 @@
     {
       "category": "Fable (4/5): North Wind & Sun",
       "english": "The Sun shone warmly from the sky.",
-      "ortho": "Lu yas weirel lu ruhum.",
+      "ortho": "L'yas weirel lu ruhum.",
       "ipa": "/lu jas ˈwei.rel lu ˈru.hum/",
       "segmented": "lu yas weire-l lu ruh-um",
       "gloss": "DEF sun shine-PST DEF sky-ABL"
@@ -2932,10 +2960,50 @@
     {
       "category": "Fable (5/5): North Wind & Sun",
       "english": "The warm Sun won the contest.",
-      "ortho": "Nūm lu yas yeilyil lu begimēnyer.",
+      "ortho": "Nūm l'yas yeilyil lu begimēnyer.",
       "ipa": "/nuːm lu jas ˈjei.ʎil lu be.ɡi.ˈmeː.ɲer/",
       "segmented": "nūm lu yas yeilyi-l lu begimēny-er",
       "gloss": "warm DEF sun win-PST DEF victory-ACC"
+    },
+    {
+      "category": "Comparative (Particle Standard)",
+      "english": "The sun is warmer than the wind.",
+      "ortho": "L'yas ta nūmum we lu hīrse.",
+      "ipa": "/lu jas ta ˈnuː.mum we lu ˈhiːr.se/",
+      "segmented": "lu yas ta nūm-um we lu hīrse",
+      "gloss": "DEF sun be warm-COMP THAN DEF wind"
+    },
+    {
+      "category": "Complement Clause (Complementizer)",
+      "english": "I know that the wolf saw the king.",
+      "ortho": "Bisilno si lu nyēde tel lu kerer.",
+      "ipa": "/bi.ˈsil.no si lu ˈɲeː.de tel lu ˈke.rer/",
+      "segmented": "bisil-no si lu nyēde te-l lu ker-er",
+      "gloss": "know-1SG COMP DEF wolf see-PST DEF king-ACC"
+    },
+    {
+      "category": "Conditional (Complementizer)",
+      "english": "If the wind blows, the traveler will fear the storm.",
+      "ortho": "Te lu hīrse ner lu sauluny lāmal lu gesiyēmenyer.",
+      "ipa": "/te lu ˈhiːr.se ner lu ˈsau.luɲ ˈlaː.mal lu ɡe.si.jeː.ˈme.ɲer/",
+      "segmented": "te lu hīrse ner lu sauluny lama~LEN-al lu gesiyēmeny-er",
+      "gloss": "IF DEF wind blow DEF traveler fear\\FUT-COND DEF storm-ACC"
+    },
+    {
+      "category": "Clause Chaining / Serial (Complementizer)",
+      "english": "The hunter took a sword and struck the wolf.",
+      "ortho": "Lu miliny ripel lerer ne lu miliny eibel lu nyēder.",
+      "ipa": "/lu ˈmi.liɲ ˈri.pel ˈle.rer ne lu ˈmi.liɲ ˈei.bel lu ˈɲeː.der/",
+      "segmented": "lu miliny ripe-l ler-er ne lu miliny eibe-l lu nyēd-er",
+      "gloss": "DEF hunter take-PST sword-ACC AND DEF hunter strike-PST DEF wolf-ACC"
+    },
+    {
+      "category": "Contrastive Topic & Focus",
+      "english": "As for the wind, it blew strongly, but the sun won.",
+      "ortho": "Lu hīrse nerel reyelke, nu l'yas yeilyil.",
+      "ipa": "/lu ˈhiːr.se ˈne.rel re.ˈjel.ke nu lu jas ˈjei.ʎil/",
+      "segmented": "lu hīrse ner-el reyelke nu lu yas yeilyi-l",
+      "gloss": "DEF wind blow-PST strongly BUT DEF sun win-PST"
     }
   ]
 }

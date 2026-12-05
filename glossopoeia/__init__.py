@@ -20,6 +20,7 @@ from .family_tree import (
     save_family,
 )
 from .generator import GeneratedLanguage, generate_language
+from .translator import SAMPLE_PASSAGES, PassageTranslator, translate_passage
 
 __all__ = [
     "LanguageConfig",
@@ -37,6 +38,9 @@ __all__ = [
     "render_cognates_csv",
     "GeneratedLanguage",
     "generate_language",
+    "PassageTranslator",
+    "translate_passage",
+    "SAMPLE_PASSAGES",
     "save_language",
     "load_saved_language",
     "list_saved_languages",

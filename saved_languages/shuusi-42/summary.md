@@ -100,6 +100,7 @@
 - **Noun Phrase Template:** `Dem + Num + NOUN + Gen + Adj + RelClause`
 - **Compound Order:** `Head + Modifier` | **Negation:** `preverbal_particle` (`ya`) | **Polar Question:** `particle_final` (`khu`)
 - **Copula:** `zero_present` | **Possession:** `head` | **Pro-Drop:** `True` | **Adjective Agreement:** `gender_number`
+- **Discourse & Complex Syntax:** Subordination `complementizer` | Comparative `locational_ablative` (WALS 121A) | Topic/Focus `focus_particle` | Split Ergativity `none` | External Sandhi `none`
 - **Numeral Base:** `decimal` | **WALS/Dryer Harmonicity:** `100.0/100`
 
 ### Numerals
@@ -240,6 +241,41 @@
 - **Morphemes:** `bakaḍa a-biky-i nakīk a-ṣukūr-a`
 - **Gloss:** `win DEF-sun-NOM warm DEF-victory-ACC`
 - **English:** “The warm Sun won the contest.”
+
+### 20. Comparative (Locational Ablative)
+- **Orthography:** **Abikyi nakīk a adirḥā.**
+- **IPA:** `/a.ˈbik.ji ˈna.kiːk a a.ˈdir.ħaː/`
+- **Morphemes:** `a-biky-i nakīk a a-dirḥ-ā`
+- **Gloss:** `DEF-sun-NOM warm FROM DEF-wind-ACC`
+- **English:** “The sun is warmer than the wind.”
+
+### 21. Complement Clause (Complementizer)
+- **Orthography:** **Kamaṭas mi ka amirki angilā.**
+- **IPA:** `/ˈka.ma.tˤas mi ka a.ˈmir.ki ˈa.ŋi.laː/`
+- **Morphemes:** `kamaṭ-as mi ka a-mirk-i a-ngil-ā`
+- **Gloss:** `know-1SG COMP see DEF-wolf-NOM DEF-king-ACC`
+- **English:** “I know that the wolf saw the king.”
+
+### 22. Conditional (Complementizer)
+- **Orthography:** **Ta harangalu adirḥi nadhal akidqi adaraḥa.**
+- **IPA:** `/ta ha.ˈra.ŋa.lu a.ˈdir.ħi ˈna.ðal a.ˈkid.qi a.ˈda.ra.ħa/`
+- **Morphemes:** `ta harang-lu a-dirḥ-i nadhal a-kidq-i a-daraḥ-a`
+- **Gloss:** `IF blow-SBJV DEF-wind-NOM fear DEF-traveler-NOM DEF-storm-ACC`
+- **English:** “If the wind blows, the traveler will fear the storm.”
+
+### 23. Clause Chaining / Serial (Complementizer)
+- **Orthography:** **Thafad adhāyimi qintā yu mafak adhāyimi amirkā.**
+- **IPA:** `/ˈθa.fad a.ˈðaː.ji.mi ˈqin.taː ju ˈma.fak a.ˈðaː.ji.mi a.ˈmir.kaː/`
+- **Morphemes:** `thafad a-dhāyim-i qint-ā yu mafak a-dhāyim-i a-mirk-ā`
+- **Gloss:** `take DEF-hunter-NOM sword-ACC AND strike DEF-hunter-NOM DEF-wolf-ACC`
+- **English:** “The hunter took a sword and struck the wolf.”
+
+### 24. Contrastive Topic & Focus
+- **Orthography:** **Harang kamaqan adirḥi, vi bakaḍa qu abikyi.**
+- **IPA:** `/ˈha.raŋ ˈka.ma.qan a.ˈdir.ħi vi ˈba.ka.dˤa qu a.ˈbik.ji/`
+- **Morphemes:** `harang kamaqan a-dirḥ-i vi bakaḍa qu a-biky-i`
+- **Gloss:** `blow strongly DEF-wind-NOM BUT win FOC DEF-sun-NOM`
+- **English:** “As for the wind, it blew strongly, but the sun won.”
 
 ## 6. Lexicon Analytics & Semantic Word Families
 
@@ -479,6 +515,11 @@ syntax:
   pro_drop: true
   adjective_agreement: gender_number
   numeral_base: decimal
+  subordination_strategy: complementizer
+  topic_focus_marking: focus_particle
+  comparative_strategy: locational_ablative
+  split_ergativity: none
+  external_sandhi: none
 lexicon:
   vocab_size: 10000
   max_derivation_depth: 2

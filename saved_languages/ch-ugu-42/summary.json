@@ -3,7 +3,7 @@
   "endonym_ipa": "/t͡ʃʼu.ˈɡu/",
   "slug": "ch-ugu-42",
   "seed": 42,
-  "generation_ms": 445,
+  "generation_ms": 418,
   "badges": [
     "SOV",
     "Agglutinative",
@@ -14,7 +14,7 @@
     "Evidential: direct indirect",
     "Clusivity"
   ],
-  "config_yaml": "name: Ch'ugu\nseed: 42\npreset: harsh_imperial\naesthetic_profile: harsh_obsidian\nphonology:\n  consonant_size: large\n  laryngeal_series: three_way_ejective\n  extra_places:\n  - postalveolar\n  - uvular\n  - glottal\n  fricative_richness: rich\n  affricates: sibilant\n  liquids: r_l_pair\n  secondary_articulation: palatalized\n  allow_natural_gaps: false\n  vowel_system: 4_asymmetric\n  vowel_length: true\n  vowel_nasality: false\n  diphthongs: none\nphonotactics:\n  syllable_complexity: complex\n  onset_clusters: obstruent_liquid\n  coda_restriction: clusters\n  min_sonority_distance: 2\n  hiatus_strategy: allow\n  stress: ultimate\n  tone: none\n  vowel_harmony: none\n  nasal_assimilation: true\n  voicing_assimilation: true\n  palatalization: false\n  intervocalic_lenition: false\n  final_devoicing: false\n  unstressed_syncope: false\n  orthography: digraph_practical\n  sound_symbolism: 0.35\nmorphology:\n  morph_type: agglutinative\n  inflection_strategy: compact_affixal\n  stem_modification_rate: 0.28\n  stem_mutations:\n  - consonant_gradation\n  - ablaut\n  - thematic_replacement\n  affix_position: strongly_suffixing\n  locus_of_marking: dependent\n  fusion_degree: concatenative\n  number_system: sg_pl\n  gender_system: anim_inanim\n  case_count: 7\n  cases:\n  - ABS\n  - ERG\n  - GEN\n  - DAT\n  - LOC\n  - INS\n  - ABL\n  definiteness: none\n  declension_classes: 1\n  alignment: ergative_absolutive\n  verb_agreement: polypersonal\n  clusivity: true\n  tense_system: past_nonpast\n  aspect_system: pfv_ipfv\n  mood_system: ind_imp\n  evidentiality: direct_indirect\n  voice_system: antipassive\n  conjugation_classes: 1\n  irregular_core_verbs: false\n  derivation_rate: 0.56\n  compounding_rate: 0.2\n  colexification_rate: 0.12\n  reduplication_rate: 0.07\n  conversion_rate: 0.05\nsyntax:\n  word_order: SOV\n  adpositions: postpositions\n  genitive_order: GN\n  adjective_order: NA\n  demonstrative_order: DemN\n  numeral_order: NumN\n  relclause_order: RelN\n  auxiliary_order: VAux\n  negation_strategy: verbal_affix\n  polar_question: particle_final\n  copula_strategy: overt\n  possession_marking: head\n  alienable_distinction: false\n  pro_drop: true\n  adjective_agreement: gender_number\n  numeral_base: vigesimal\nlexicon:\n  vocab_size: 10000\n  max_derivation_depth: 2\n  target_root_ratio: auto\n  use_semantic_graph: true\n",
+  "config_yaml": "name: Ch'ugu\nseed: 42\npreset: harsh_imperial\naesthetic_profile: harsh_obsidian\nphonology:\n  consonant_size: large\n  laryngeal_series: three_way_ejective\n  extra_places:\n  - postalveolar\n  - uvular\n  - glottal\n  fricative_richness: rich\n  affricates: sibilant\n  liquids: r_l_pair\n  secondary_articulation: palatalized\n  allow_natural_gaps: false\n  vowel_system: 4_asymmetric\n  vowel_length: true\n  vowel_nasality: false\n  diphthongs: none\nphonotactics:\n  syllable_complexity: complex\n  onset_clusters: obstruent_liquid\n  coda_restriction: clusters\n  min_sonority_distance: 2\n  hiatus_strategy: allow\n  stress: ultimate\n  tone: none\n  vowel_harmony: none\n  nasal_assimilation: true\n  voicing_assimilation: true\n  palatalization: false\n  intervocalic_lenition: false\n  final_devoicing: false\n  unstressed_syncope: false\n  orthography: digraph_practical\n  sound_symbolism: 0.35\nmorphology:\n  morph_type: agglutinative\n  inflection_strategy: compact_affixal\n  stem_modification_rate: 0.28\n  stem_mutations:\n  - consonant_gradation\n  - ablaut\n  - thematic_replacement\n  affix_position: strongly_suffixing\n  locus_of_marking: dependent\n  fusion_degree: concatenative\n  number_system: sg_pl\n  gender_system: anim_inanim\n  case_count: 7\n  cases:\n  - ABS\n  - ERG\n  - GEN\n  - DAT\n  - LOC\n  - INS\n  - ABL\n  definiteness: none\n  declension_classes: 1\n  alignment: ergative_absolutive\n  verb_agreement: polypersonal\n  clusivity: true\n  tense_system: past_nonpast\n  aspect_system: pfv_ipfv\n  mood_system: ind_imp\n  evidentiality: direct_indirect\n  voice_system: antipassive\n  conjugation_classes: 1\n  irregular_core_verbs: false\n  derivation_rate: 0.56\n  compounding_rate: 0.2\n  colexification_rate: 0.12\n  reduplication_rate: 0.07\n  conversion_rate: 0.05\nsyntax:\n  word_order: SOV\n  adpositions: postpositions\n  genitive_order: GN\n  adjective_order: NA\n  demonstrative_order: DemN\n  numeral_order: NumN\n  relclause_order: RelN\n  auxiliary_order: VAux\n  negation_strategy: verbal_affix\n  polar_question: particle_final\n  copula_strategy: overt\n  possession_marking: head\n  alienable_distinction: false\n  pro_drop: true\n  adjective_agreement: gender_number\n  numeral_base: vigesimal\n  subordination_strategy: converb_chaining\n  topic_focus_marking: topic_particle\n  comparative_strategy: locational_ablative\n  split_ergativity: tense_aspect_split\n  external_sandhi: voicing_assimilation\nlexicon:\n  vocab_size: 10000\n  max_derivation_depth: 2\n  target_root_ratio: auto\n  use_semantic_graph: true\n",
   "config": {
     "name": "Ch'ugu",
     "seed": 42,
@@ -114,7 +114,12 @@
       "alienable_distinction": false,
       "pro_drop": true,
       "adjective_agreement": "gender_number",
-      "numeral_base": "vigesimal"
+      "numeral_base": "vigesimal",
+      "subordination_strategy": "converb_chaining",
+      "topic_focus_marking": "topic_particle",
+      "comparative_strategy": "locational_ablative",
+      "split_ergativity": "tense_aspect_split",
+      "external_sandhi": "voicing_assimilation"
     },
     "lexicon": {
       "vocab_size": 10000,
@@ -1184,6 +1189,29 @@
     "pro_drop": true,
     "adjective_agreement": "gender_number",
     "numeral_base": "vigesimal",
+    "subordination_strategy": "converb_chaining",
+    "topic_focus_marking": "topic_particle",
+    "comparative_strategy": "locational_ablative",
+    "split_ergativity": "tense_aspect_split",
+    "external_sandhi": "voicing_assimilation",
+    "discourse_markers": {
+      "comp": "sha",
+      "cond": "shi",
+      "caus": "ghu",
+      "temp": "pi",
+      "and": "o",
+      "but": "zho",
+      "or": "gru",
+      "cvb_ss": "r",
+      "cvb_ds": "ug",
+      "topic": "go",
+      "focus": "di",
+      "comp_deg": "gu",
+      "sup_deg": "da",
+      "than": "t'a",
+      "exceed": "ghi",
+      "refl": "ga"
+    },
     "np_template": "RelClause + Dem + Num + Gen + NOUN + Adj",
     "clause_template": "Subject + Object + Verb  |  Adpositional Phrase: NP + Postp",
     "compound_order": "Modifier + Head",
@@ -2881,10 +2909,10 @@
     {
       "category": "Basic Transitive & Adjectives",
       "english": "The white wolf sees the fast deer.",
-      "ortho": "Shûkhagar nyorzh tugô hônsông kodara.",
-      "ipa": "/ʃuː.χa.ˈɡar nʲorʒ tu.ˈɡoː hoːn.ˈsoːŋ ko.da.ˈra/",
-      "segmented": "shûkhag-ar nyorzh tugô hônsông kod-ar-a",
-      "gloss": "wolf-ERG white deer swift see-IPFV-3SG"
+      "ortho": "Shûkhag nyorzh tugî hônsông kodara.",
+      "ipa": "/ʃuː.ˈχaɡ nʲorʒ tu.ˈɡiː hoːn.ˈsoːŋ ko.da.ˈra/",
+      "segmented": "shûkhag nyorzh tug-i hônsông kod-ar-a",
+      "gloss": "wolf white deer-DAT swift see-IPFV-3SG"
     },
     {
       "category": "Past Tense, Plural & Locative",
@@ -2897,26 +2925,26 @@
     {
       "category": "Possession & Instrumental",
       "english": "The king's warrior guards the gate with a sharp sword.",
-      "ortho": "Pûg la dhârngakar glitunzik gatîp dup'a zhâgara.",
-      "ipa": "/puːɡ la ðaːr.ŋa.ˈkar ɡli.tun.ˈzik ɡa.ˈtiːp du.ˈpʼa ʒaː.ɡa.ˈra/",
-      "segmented": "pûg la dhârngak-ar glitunz-ik gatîp dup'a zhâg-ar-a",
-      "gloss": "king GEN warrior-ERG sword-INS sharp gate guard-IPFV-3SG"
+      "ortho": "Pûg la dhârngag glitunzig gatîb dup'o zhâgara.",
+      "ipa": "/puːɡ la ðaːr.ˈŋak ɡli.tun.ˈzik ɡa.ˈtiːp du.ˈpʼo ʒaː.ɡa.ˈra/",
+      "segmented": "pûg la dhârngak glitunz-ik gatîp dup'-o zhâg-ar-a",
+      "gloss": "king GEN warrior sword-INS sharp gate-DAT guard-IPFV-3SG"
     },
     {
       "category": "Future Tense & Dative/Recipient",
       "english": "I will give my old book to the teacher.",
-      "ortho": "Probangako krâzal jongk glanudav.",
-      "ipa": "/pro.ba.ŋa.ˈko kraː.ˈzal d͡ʒoŋk ɡla.nu.ˈdav/",
-      "segmented": "probangak-o krâz-al jongk glanud-av",
-      "gloss": "teacher-DAT book-1SG.POSS old give-1SG"
+      "ortho": "Probangako krâzol jongg glanudav.",
+      "ipa": "/pro.ba.ŋa.ˈko kraː.ˈzol d͡ʒoŋk ɡla.nu.ˈdav/",
+      "segmented": "probangak-o krâz-o-l jongk glanud-av",
+      "gloss": "teacher-DAT book-DAT-1SG.POSS old give-1SG"
     },
     {
       "category": "Negation & Clusivity",
       "english": "We (inclusive) do not fear the shadows.",
-      "ortho": "Yûvong ch'arakiup'.",
-      "ipa": "/juː.ˈvoŋ t͡ʃʼa.ra.ki.ˈupʼ/",
-      "segmented": "yûv-ong ch'ar-ak-i-up'",
-      "gloss": "shadow-PL fear-3PL.OBJ-1PL.INCL-NEG"
+      "ortho": "Yûvongo ch'arakiup'.",
+      "ipa": "/juː.vo.ˈŋo t͡ʃʼa.ra.ki.ˈupʼ/",
+      "segmented": "yûv-ong-o ch'ar-ak-i-up'",
+      "gloss": "shadow-PL-DAT fear-3PL.OBJ-1PL.INCL-NEG"
     },
     {
       "category": "Polar Question",
@@ -2945,7 +2973,7 @@
     {
       "category": "Evidentiality",
       "english": "The hunter reportedly found ancient gold in the river.",
-      "ortho": "Sholzor karut kôthlon mûkuls gabogoa.",
+      "ortho": "Sholzor karut kôthlon mûkulz gabogoa.",
       "ipa": "/ʃol.ˈzor ka.ˈrut koː.ˈθlon muː.ˈkuls ɡa.bo.ɡo.ˈa/",
       "segmented": "sholzo-r kar-ut kôthlon mûkuls gabug~ABL-o-a",
       "gloss": "hunter-ERG river-LOC gold ancient find\\PST-IND.EV-3SG"
@@ -2953,10 +2981,10 @@
     {
       "category": "Imperative Mood",
       "english": "Speak the truth!",
-      "ortho": "Tûz talalum!",
-      "ipa": "/tuːz ta.la.ˈlum/",
-      "segmented": "tûz talm-lu-m",
-      "gloss": "truth speak-IMP-2SG"
+      "ortho": "Tûzo talalum!",
+      "ipa": "/tuː.ˈzo ta.la.ˈlum/",
+      "segmented": "tûz-o talm-lu-m",
+      "gloss": "truth-DAT speak-IMP-2SG"
     },
     {
       "category": "Voice (ANTIP)",
@@ -2969,18 +2997,18 @@
     {
       "category": "Relative Clause",
       "english": "I love the star that shines.",
-      "ortho": "Ba gurara dîf kushuv.",
-      "ipa": "/ba ɡu.ra.ˈra diːf ku.ˈʃuv/",
-      "segmented": "ba gur-ar-a dîf kushu-v",
-      "gloss": "REL shine-IPFV-3SG star love-1SG"
+      "ortho": "Ba gurara dîfo kushuv.",
+      "ipa": "/ba ɡu.ra.ˈra diː.ˈfo ku.ˈʃuv/",
+      "segmented": "ba gur-ar-a dîf-o kushu-v",
+      "gloss": "REL shine-IPFV-3SG star-DAT love-1SG"
     },
     {
       "category": "Proverb",
       "english": "Wisdom brings peace to the heart.",
-      "ortho": "Zînar gozo joldh glanudara.",
-      "ipa": "/ziː.ˈnar ɡo.ˈzo d͡ʒolð ɡla.nu.da.ˈra/",
-      "segmented": "zîn-ar goz-o joldh glanud-ar-a",
-      "gloss": "wisdom-ERG heart-DAT peace bring-IPFV-3SG"
+      "ortho": "Zîn gozo joldho glanudara.",
+      "ipa": "/ziːn ɡo.ˈzo d͡ʒol.ˈðo ɡla.nu.da.ˈra/",
+      "segmented": "zîn goz-o joldh-o glanud-ar-a",
+      "gloss": "wisdom heart-DAT peace-DAT bring-IPFV-3SG"
     },
     {
       "category": "Fable (1/5): North Wind & Sun",
@@ -3021,6 +3049,46 @@
       "ipa": "/ja.dan.ˈdar parɡ dra.ðaː.sa.ˈra tʼa.nʲu.ˈsa/",
       "segmented": "yadand-ar parg dradhâsara t'anyos~ABL-a",
       "gloss": "sun-ERG warm victory win\\PST-3SG"
+    },
+    {
+      "category": "Comparative (Locational Ablative)",
+      "english": "The sun is warmer than the wind.",
+      "ortho": "Yadand zhugrûgan parg glâ.",
+      "ipa": "/ja.ˈdand ʒu.ɡruː.ˈɡan parɡ ɡlaː/",
+      "segmented": "yadand zhugrûg-an parg gla-a",
+      "gloss": "sun wind-ABL warm be-3SG"
+    },
+    {
+      "category": "Complement Clause (Converb Chaining)",
+      "english": "I know that the wolf saw the king.",
+      "ortho": "Shûkhagar pûg kuda sha trufav.",
+      "ipa": "/ʃuː.χa.ˈɡar puːɡ ku.ˈda ʃa tru.ˈfav/",
+      "segmented": "shûkhag-ar pûg kod~ABL-a sha truf-av",
+      "gloss": "wolf-ERG king see\\PST-3SG COMP know-1SG"
+    },
+    {
+      "category": "Conditional (Converb Chaining)",
+      "english": "If the wind blows, the traveler will fear the storm.",
+      "ortho": "Zhugrûg dyârkug, kulzo zhînuingo ch'ara.",
+      "ipa": "/ʒu.ˈɡruːɡ dʲaːr.ˈkuɡ kul.ˈzo ʒiː.nu.i.ˈŋo t͡ʃʼa.ˈra/",
+      "segmented": "zhugrûg dyârk-ug kulzo zhînuing-o ch'ar-a",
+      "gloss": "wind blow-CVB.DS traveler storm-DAT fear-3SG"
+    },
+    {
+      "category": "Clause Chaining / Serial (Converb Chaining)",
+      "english": "The hunter took a sword and struck the wolf.",
+      "ortho": "Sholzor glitunz rirqar shûkhag olâ.",
+      "ipa": "/ʃol.ˈzor ɡli.ˈtunz rir.ˈqar ʃuː.ˈχaɡ o.ˈlaː/",
+      "segmented": "sholzo-r glitunz rirq-ar shûkhag ala~ABL-â",
+      "gloss": "hunter-ERG sword take-CVB.SS wolf strike\\PST-3SG"
+    },
+    {
+      "category": "Contrastive Topic & Focus",
+      "english": "As for the wind, it blew strongly, but the sun won.",
+      "ortho": "Zhugrûg go udimanga dyôrka, zho yadand t'anyusa.",
+      "ipa": "/ʒu.ˈɡruːɡ ɡo u.di.ma.ˈŋa dʲoːr.ˈka ʒo ja.ˈdand tʼa.nʲu.ˈsa/",
+      "segmented": "zhugrûg go udimanga dyârk~ABL-a zho yadand t'anyos~ABL-a",
+      "gloss": "wind TOP strongly blow\\PST-3SG BUT sun win\\PST-3SG"
     }
   ]
 }

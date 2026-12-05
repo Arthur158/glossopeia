@@ -107,6 +107,7 @@
 - **Noun Phrase Template:** `Num + NOUN + Dem + Gen + Adj + RelClause`
 - **Compound Order:** `Head + Modifier` | **Negation:** `preverbal_particle` (`we`) | **Polar Question:** `particle_initial` (`ye`)
 - **Copula:** `overt` | **Possession:** `head` | **Pro-Drop:** `True` | **Adjective Agreement:** `case_number_gender`
+- **Discourse & Complex Syntax:** Subordination `complementizer` | Comparative `particle_standard` (WALS 121A) | Topic/Focus `focus_particle` | Split Ergativity `none` | External Sandhi `initial_mutation`
 - **Numeral Base:** `vigesimal` | **WALS/Dryer Harmonicity:** `100.0/100`
 
 ### Numerals
@@ -130,14 +131,14 @@
 - **English:** “The white wolf sees the fast deer.”
 
 ### 3. Past Tense, Plural & Locative
-- **Orthography:** **Suvosen em sovøsnü líprin linaim o em lóbli.**
+- **Orthography:** **Suvosen em hovøsnü líprin linaim o em lóbli.**
 - **IPA:** `/su.ˈvo.sen em so.ˈvøs.ny ˈliː.prin ˈli.naim o em ˈloː.bli/`
 - **Morphemes:** `sovos~ABL-en em sovosnu~UML MUT~ríprin MUT~rinaim o em MUT~yóbli`
 - **Gloss:** `build\PST.3PL DEF builder\NOM.PL tower\ACC.SG tall\ACC.SG ON DEF mountain\ACC.SG`
 - **English:** “The builders built a tall tower on the mountain.”
 
 ### 4. Possession & Instrumental
-- **Orthography:** **Yerir em tinihi ma plufin em vedha a dhabrán vufan.**
+- **Orthography:** **Yerir em dinihi ma plufin em vedha a dhabrán vufan.**
 - **IPA:** `/ˈje.rir em ti.ˈni.hi ma ˈplu.fin em ˈve.ða a ˈða.braːn ˈvu.fan/`
 - **Morphemes:** `yeri-r em tinihi ma plufin em MUT~fedha a MUT~dabrán MUT~bufan`
 - **Gloss:** `guard-PRS.3SG DEF warrior GEN king DEF gate\ACC.SG WITH sword\ACC.SG sharp\ACC.SG`
@@ -172,7 +173,7 @@
 - **English:** “This water is cold.”
 
 ### 9. Numerals & Adverbs
-- **Orthography:** **Zamo sǘnuoth bu udhoinemøl i em blisai vonir.**
+- **Orthography:** **Zamo sǘnuoth bu udhoinemøl i em vlisai vonir.**
 - **IPA:** `/ˈza.mo syː.ˈnu.oθ bu u.ðoi.ˈne.møl i em ˈbli.sai ˈvo.nir/`
 - **Morphemes:** `zem~ABL-o sǘnuoth bu udhoinemol~UML i em MUT~plisai MUT~monir`
 - **Gloss:** `walk\PST.3PL silently three traveler\NOM.PL THROUGH DEF forest\ACC.SG dark\ACC.SG`
@@ -247,6 +248,41 @@
 - **Morphemes:** `wǘthan~ABL em rothois claná em MUT~dibrívi`
 - **Gloss:** `win\PST.3SG DEF sun warm DEF victory\ACC.SG`
 - **English:** “The warm Sun won the contest.”
+
+### 20. Comparative (Particle Standard)
+- **Orthography:** **Em rothois vo clanǘl tru em grér.**
+- **IPA:** `/em ˈro.θois vo ˈkla.nyːl tru em ɡreːr/`
+- **Morphemes:** `em rothois vo clan-ül tru em grér`
+- **Gloss:** `DEF sun be warm-COMP THAN DEF wind`
+- **English:** “The sun is warmer than the wind.”
+
+### 21. Complement Clause (Complementizer)
+- **Orthography:** **Nasø ca nu em dróhe em vlufin.**
+- **IPA:** `/ˈna.sø ka nu em ˈdroː.he em ˈblu.fin/`
+- **Morphemes:** `nas-ø ca no~ABL em dróhe em MUT~plufin`
+- **Gloss:** `know-PRS.1SG COMP see\PST.3SG DEF wolf DEF king\ACC.SG`
+- **English:** “I know that the wolf saw the king.”
+
+### 22. Conditional (Complementizer)
+- **Orthography:** **Da wésǿ em grér zíghir em udhoinemol em hezauprúyim.**
+- **IPA:** `/da ˈweː.søː em ɡreːr ˈziː.ɣir em u.ðoi.ˈne.mol em he.zau.ˈpruː.jim/`
+- **Morphemes:** `da wásó~UML em grér zéghi~ABL-r em udhoinemol em MUT~ezauprúyim`
+- **Gloss:** `IF blow\SBJV DEF wind fear\FUT.3SG DEF traveler DEF storm\ACC.SG`
+- **English:** “If the wind blows, the traveler will fear the storm.”
+
+### 23. Clause Chaining / Serial (Complementizer)
+- **Orthography:** **Nafá em díghulmol dhabrán e nonrer em díghulmol em dhróhe.**
+- **IPA:** `/ˈna.faː em diː.ˈɣul.mol ˈða.braːn e ˈnon.rer em diː.ˈɣul.mol em ˈðroː.he/`
+- **Morphemes:** `nifá~ABL em díghulmol MUT~dabrán e nanre~ABL-r em díghulmol em MUT~dróhe`
+- **Gloss:** `take\PST.3SG DEF hunter sword\ACC.SG AND strike\PST.3SG DEF hunter DEF wolf\ACC.SG`
+- **English:** “The hunter took a sword and struck the wolf.”
+
+### 24. Contrastive Topic & Focus
+- **Orthography:** **Wósó ainaoth em grér, de wúthan ra em rothois.**
+- **IPA:** `/ˈwoː.soː ai.ˈna.oθ em ɡreːr de ˈwuː.θan ra em ˈro.θois/`
+- **Morphemes:** `wásó~ABL ainaoth em grér de wǘthan~ABL ra em rothois`
+- **Gloss:** `blow\PST.3SG strongly DEF wind BUT win\PST.3SG FOC DEF sun`
+- **English:** “As for the wind, it blew strongly, but the sun won.”
 
 ## 6. Lexicon Analytics & Semantic Word Families
 
@@ -484,6 +520,11 @@ syntax:
   pro_drop: true
   adjective_agreement: case_number_gender
   numeral_base: vigesimal
+  subordination_strategy: complementizer
+  topic_focus_marking: focus_particle
+  comparative_strategy: particle_standard
+  split_ergativity: none
+  external_sandhi: initial_mutation
 lexicon:
   vocab_size: 10000
   max_derivation_depth: 2

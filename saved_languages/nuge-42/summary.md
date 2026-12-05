@@ -114,6 +114,7 @@
 - **Noun Phrase Template:** `Dem + Num + NOUN + Gen + Adj + RelClause`
 - **Compound Order:** `Modifier + Head` | **Negation:** `preverbal_particle` (`gre`) | **Polar Question:** `particle_initial` (`kle`)
 - **Copula:** `overt` | **Possession:** `head` | **Pro-Drop:** `True` | **Adjective Agreement:** `case_number_gender`
+- **Discourse & Complex Syntax:** Subordination `nominalized_clause` | Comparative `locational_ablative` (WALS 121A) | Topic/Focus `none` | Split Ergativity `none` | External Sandhi `vowel_elision`
 - **Numeral Base:** `decimal` | **WALS/Dryer Harmonicity:** `40.0/100`
 
 ### Numerals
@@ -207,7 +208,7 @@
 - **English:** “The new story was written by the writer.”
 
 ### 13. Relative Clause
-- **Orthography:** **Ishadek lu yomega yenyes.**
+- **Orthography:** **Ishadek l'yomega yenyes.**
 - **IPA:** `/ˈi.ʃa.dek lu ˈjo.me.ɡa ˈje.ɲes/`
 - **Morphemes:** `ishad-ek lu yom-ga yeny-es`
 - **Gloss:** `star-ACC.SG REL shine-IPFV love-PRS.1SG`
@@ -254,6 +255,41 @@
 - **Morphemes:** `saut snal loibūl-e plikh~ABL`
 - **Gloss:** `sun warm victory-ACC.SG win\PST.3SG`
 - **English:** “The warm Sun won the contest.”
+
+### 20. Comparative (Locational Ablative)
+- **Orthography:** **Saut so zonek snal zo.**
+- **IPA:** `/saut so ˈzo.nek snal zo/`
+- **Morphemes:** `saut so zon-ek snal zo`
+- **Gloss:** `sun FROM wind-ACC.SG warm be`
+- **English:** “The sun is warmer than the wind.”
+
+### 21. Complement Clause (Nominalized Clause)
+- **Orthography:** **Redēmen prekhe unaulerazul letes.**
+- **IPA:** `/re.ˈdeː.men ˈpre.xe u.nau.ˈle.ra.zul ˈle.tes/`
+- **Morphemes:** `redēm-en prekh-e unaul-raz-ul let-es`
+- **Gloss:** `wolf-GEN.SG king-ACC.SG see-NMLZ-ACC know-PRS.1SG`
+- **English:** “I know that the wolf saw the king.”
+
+### 22. Conditional (Nominalized Clause)
+- **Orthography:** **Zon uhaudet ne tukhedyich nūlenle blunsheir.**
+- **IPA:** `/zon u.ˈhau.det ne ˈtu.xe.dʲit͡ʃ nuː.ˈlen.le ˈblun.ʃeir/`
+- **Morphemes:** `zon uhaud-et ne tukhedyich nūlenl-e blinsheir~ABL`
+- **Gloss:** `wind blow-SBJV IF traveler storm-ACC.SG fear\FUT.3SG`
+- **English:** “If the wind blows, the traveler will fear the storm.”
+
+### 23. Clause Chaining / Serial (Nominalized Clause)
+- **Orthography:** **Nadyich slinepek mak ko nadyich redēmek dōno.**
+- **IPA:** `/ˈna.dʲit͡ʃ ˈsli.ne.pek mak ko ˈna.dʲit͡ʃ re.ˈdeː.mek ˈdoː.no/`
+- **Morphemes:** `nadyich slinep-ek mek~ABL ko nadyich redēm-ek dāno~ABL`
+- **Gloss:** `hunter sword-ACC.SG take\PST.3SG AND hunter wolf-ACC.SG strike\PST.3SG`
+- **English:** “The hunter took a sword and struck the wolf.”
+
+### 24. Contrastive Topic & Focus
+- **Orthography:** **Zon nokāpe ohaud, e saut plakh.**
+- **IPA:** `/zon no.ˈkaː.pe ˈo.haud e saut plax/`
+- **Morphemes:** `zon nokāpe uhaud~ABL e saut plikh~ABL`
+- **Gloss:** `wind strongly blow\PST.3SG BUT sun win\PST.3SG`
+- **English:** “As for the wind, it blew strongly, but the sun won.”
 
 ## 6. Lexicon Analytics & Semantic Word Families
 
@@ -495,6 +531,11 @@ syntax:
   pro_drop: true
   adjective_agreement: case_number_gender
   numeral_base: decimal
+  subordination_strategy: nominalized_clause
+  topic_focus_marking: none
+  comparative_strategy: locational_ablative
+  split_ergativity: none
+  external_sandhi: vowel_elision
 lexicon:
   vocab_size: 10000
   max_derivation_depth: 2

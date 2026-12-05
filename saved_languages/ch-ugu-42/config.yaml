@@ -91,6 +91,11 @@ syntax:
   pro_drop: true
   adjective_agreement: gender_number
   numeral_base: vigesimal
+  subordination_strategy: converb_chaining
+  topic_focus_marking: topic_particle
+  comparative_strategy: locational_ablative
+  split_ergativity: tense_aspect_split
+  external_sandhi: voicing_assimilation
 lexicon:
   vocab_size: 10000
   max_derivation_depth: 2

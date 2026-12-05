@@ -3,7 +3,7 @@
   "endonym_ipa": "/ɣu.ˈro.sa/",
   "slug": "ghurosa-42",
   "seed": 42,
-  "generation_ms": 435,
+  "generation_ms": 437,
   "badges": [
     "VSO",
     "Fusional",
@@ -13,7 +13,7 @@
     "Internal Mutation",
     "Umlaut + Lenition"
   ],
-  "config_yaml": "name: Ghurosa\nseed: 42\npreset: celtic_sindarin\naesthetic_profile: celtic_fluid\nphonology:\n  consonant_size: average\n  laryngeal_series: voiceless_voiced\n  extra_places: []\n  fricative_richness: rich\n  affricates: none\n  liquids: r_l_pair\n  secondary_articulation: none\n  allow_natural_gaps: false\n  vowel_system: 7_front_rounded\n  vowel_length: true\n  vowel_nasality: false\n  diphthongs: falling\nphonotactics:\n  syllable_complexity: moderate\n  onset_clusters: obstruent_liquid\n  coda_restriction: sonorants_only\n  min_sonority_distance: 3\n  hiatus_strategy: allow\n  stress: penultimate\n  tone: none\n  vowel_harmony: none\n  nasal_assimilation: true\n  voicing_assimilation: false\n  palatalization: false\n  intervocalic_lenition: true\n  final_devoicing: false\n  unstressed_syncope: false\n  orthography: nordic_celtic\n  sound_symbolism: 0.35\nmorphology:\n  morph_type: fusional\n  inflection_strategy: internal_mutation\n  stem_modification_rate: 0.72\n  stem_mutations:\n  - umlaut\n  - initial_mutation\n  - ablaut\n  - thematic_replacement\n  affix_position: weakly_suffixing\n  locus_of_marking: head\n  fusion_degree: fusional_portmanteau\n  number_system: sg_pl\n  gender_system: masc_fem\n  case_count: 3\n  cases:\n  - NOM\n  - ACC\n  - GEN\n  definiteness: def_article\n  declension_classes: 2\n  alignment: nominative_accusative\n  verb_agreement: subject_only\n  clusivity: false\n  tense_system: past_pres_fut\n  aspect_system: prog_perf\n  mood_system: ind_imp_sbjv\n  evidentiality: none\n  voice_system: passive\n  conjugation_classes: 2\n  irregular_core_verbs: true\n  derivation_rate: 0.54\n  compounding_rate: 0.18\n  colexification_rate: 0.14\n  reduplication_rate: 0.04\n  conversion_rate: 0.1\nsyntax:\n  word_order: VSO\n  adpositions: prepositions\n  genitive_order: NG\n  adjective_order: NA\n  demonstrative_order: NDem\n  numeral_order: NumN\n  relclause_order: NRel\n  auxiliary_order: AuxV\n  negation_strategy: preverbal_particle\n  polar_question: particle_initial\n  copula_strategy: overt\n  possession_marking: head\n  alienable_distinction: false\n  pro_drop: true\n  adjective_agreement: case_number_gender\n  numeral_base: vigesimal\nlexicon:\n  vocab_size: 10000\n  max_derivation_depth: 2\n  target_root_ratio: auto\n  use_semantic_graph: true\n",
+  "config_yaml": "name: Ghurosa\nseed: 42\npreset: celtic_sindarin\naesthetic_profile: celtic_fluid\nphonology:\n  consonant_size: average\n  laryngeal_series: voiceless_voiced\n  extra_places: []\n  fricative_richness: rich\n  affricates: none\n  liquids: r_l_pair\n  secondary_articulation: none\n  allow_natural_gaps: false\n  vowel_system: 7_front_rounded\n  vowel_length: true\n  vowel_nasality: false\n  diphthongs: falling\nphonotactics:\n  syllable_complexity: moderate\n  onset_clusters: obstruent_liquid\n  coda_restriction: sonorants_only\n  min_sonority_distance: 3\n  hiatus_strategy: allow\n  stress: penultimate\n  tone: none\n  vowel_harmony: none\n  nasal_assimilation: true\n  voicing_assimilation: false\n  palatalization: false\n  intervocalic_lenition: true\n  final_devoicing: false\n  unstressed_syncope: false\n  orthography: nordic_celtic\n  sound_symbolism: 0.35\nmorphology:\n  morph_type: fusional\n  inflection_strategy: internal_mutation\n  stem_modification_rate: 0.72\n  stem_mutations:\n  - umlaut\n  - initial_mutation\n  - ablaut\n  - thematic_replacement\n  affix_position: weakly_suffixing\n  locus_of_marking: head\n  fusion_degree: fusional_portmanteau\n  number_system: sg_pl\n  gender_system: masc_fem\n  case_count: 3\n  cases:\n  - NOM\n  - ACC\n  - GEN\n  definiteness: def_article\n  declension_classes: 2\n  alignment: nominative_accusative\n  verb_agreement: subject_only\n  clusivity: false\n  tense_system: past_pres_fut\n  aspect_system: prog_perf\n  mood_system: ind_imp_sbjv\n  evidentiality: none\n  voice_system: passive\n  conjugation_classes: 2\n  irregular_core_verbs: true\n  derivation_rate: 0.54\n  compounding_rate: 0.18\n  colexification_rate: 0.14\n  reduplication_rate: 0.04\n  conversion_rate: 0.1\nsyntax:\n  word_order: VSO\n  adpositions: prepositions\n  genitive_order: NG\n  adjective_order: NA\n  demonstrative_order: NDem\n  numeral_order: NumN\n  relclause_order: NRel\n  auxiliary_order: AuxV\n  negation_strategy: preverbal_particle\n  polar_question: particle_initial\n  copula_strategy: overt\n  possession_marking: head\n  alienable_distinction: false\n  pro_drop: true\n  adjective_agreement: case_number_gender\n  numeral_base: vigesimal\n  subordination_strategy: complementizer\n  topic_focus_marking: focus_particle\n  comparative_strategy: particle_standard\n  split_ergativity: none\n  external_sandhi: initial_mutation\nlexicon:\n  vocab_size: 10000\n  max_derivation_depth: 2\n  target_root_ratio: auto\n  use_semantic_graph: true\n",
   "config": {
     "name": "Ghurosa",
     "seed": 42,
@@ -106,7 +106,12 @@
       "alienable_distinction": false,
       "pro_drop": true,
       "adjective_agreement": "case_number_gender",
-      "numeral_base": "vigesimal"
+      "numeral_base": "vigesimal",
+      "subordination_strategy": "complementizer",
+      "topic_focus_marking": "focus_particle",
+      "comparative_strategy": "particle_standard",
+      "split_ergativity": "none",
+      "external_sandhi": "initial_mutation"
     },
     "lexicon": {
       "vocab_size": 10000,
@@ -1048,6 +1053,29 @@
     "pro_drop": true,
     "adjective_agreement": "case_number_gender",
     "numeral_base": "vigesimal",
+    "subordination_strategy": "complementizer",
+    "topic_focus_marking": "focus_particle",
+    "comparative_strategy": "particle_standard",
+    "split_ergativity": "none",
+    "external_sandhi": "initial_mutation",
+    "discourse_markers": {
+      "comp": "ca",
+      "cond": "da",
+      "caus": "le",
+      "temp": "co",
+      "and": "e",
+      "but": "de",
+      "or": "yu",
+      "cvb_ss": "n",
+      "cvb_ds": "um",
+      "topic": "re",
+      "focus": "ra",
+      "comp_deg": "ül",
+      "sup_deg": "en",
+      "than": "tru",
+      "exceed": "ne",
+      "refl": "lo"
+    },
     "np_template": "Num + NOUN + Dem + Gen + Adj + RelClause",
     "clause_template": "Verb + Subject + Object  |  Adpositional Phrase: Prep + NP",
     "compound_order": "Head + Modifier",
@@ -2712,7 +2740,7 @@
     {
       "category": "Past Tense, Plural & Locative",
       "english": "The builders built a tall tower on the mountain.",
-      "ortho": "Suvosen em sovøsnü líprin linaim o em lóbli.",
+      "ortho": "Suvosen em hovøsnü líprin linaim o em lóbli.",
       "ipa": "/su.ˈvo.sen em so.ˈvøs.ny ˈliː.prin ˈli.naim o em ˈloː.bli/",
       "segmented": "sovos~ABL-en em sovosnu~UML MUT~ríprin MUT~rinaim o em MUT~yóbli",
       "gloss": "build\\PST.3PL DEF builder\\NOM.PL tower\\ACC.SG tall\\ACC.SG ON DEF mountain\\ACC.SG"
@@ -2720,7 +2748,7 @@
     {
       "category": "Possession & Instrumental",
       "english": "The king's warrior guards the gate with a sharp sword.",
-      "ortho": "Yerir em tinihi ma plufin em vedha a dhabrán vufan.",
+      "ortho": "Yerir em dinihi ma plufin em vedha a dhabrán vufan.",
       "ipa": "/ˈje.rir em ti.ˈni.hi ma ˈplu.fin em ˈve.ða a ˈða.braːn ˈvu.fan/",
       "segmented": "yeri-r em tinihi ma plufin em MUT~fedha a MUT~dabrán MUT~bufan",
       "gloss": "guard-PRS.3SG DEF warrior GEN king DEF gate\\ACC.SG WITH sword\\ACC.SG sharp\\ACC.SG"
@@ -2760,7 +2788,7 @@
     {
       "category": "Numerals & Adverbs",
       "english": "Three travelers walked silently through the dark forest.",
-      "ortho": "Zamo sǘnuoth bu udhoinemøl i em blisai vonir.",
+      "ortho": "Zamo sǘnuoth bu udhoinemøl i em vlisai vonir.",
       "ipa": "/ˈza.mo syː.ˈnu.oθ bu u.ðoi.ˈne.møl i em ˈbli.sai ˈvo.nir/",
       "segmented": "zem~ABL-o sǘnuoth bu udhoinemol~UML i em MUT~plisai MUT~monir",
       "gloss": "walk\\PST.3PL silently three traveler\\NOM.PL THROUGH DEF forest\\ACC.SG dark\\ACC.SG"
@@ -2844,6 +2872,46 @@
       "ipa": "/ˈwuː.θan em ˈro.θois ˈkla.naː em ði.ˈbriː.vi/",
       "segmented": "wǘthan~ABL em rothois claná em MUT~dibrívi",
       "gloss": "win\\PST.3SG DEF sun warm DEF victory\\ACC.SG"
+    },
+    {
+      "category": "Comparative (Particle Standard)",
+      "english": "The sun is warmer than the wind.",
+      "ortho": "Em rothois vo clanǘl tru em grér.",
+      "ipa": "/em ˈro.θois vo ˈkla.nyːl tru em ɡreːr/",
+      "segmented": "em rothois vo clan-ül tru em grér",
+      "gloss": "DEF sun be warm-COMP THAN DEF wind"
+    },
+    {
+      "category": "Complement Clause (Complementizer)",
+      "english": "I know that the wolf saw the king.",
+      "ortho": "Nasø ca nu em dróhe em vlufin.",
+      "ipa": "/ˈna.sø ka nu em ˈdroː.he em ˈblu.fin/",
+      "segmented": "nas-ø ca no~ABL em dróhe em MUT~plufin",
+      "gloss": "know-PRS.1SG COMP see\\PST.3SG DEF wolf DEF king\\ACC.SG"
+    },
+    {
+      "category": "Conditional (Complementizer)",
+      "english": "If the wind blows, the traveler will fear the storm.",
+      "ortho": "Da wésǿ em grér zíghir em udhoinemol em hezauprúyim.",
+      "ipa": "/da ˈweː.søː em ɡreːr ˈziː.ɣir em u.ðoi.ˈne.mol em he.zau.ˈpruː.jim/",
+      "segmented": "da wásó~UML em grér zéghi~ABL-r em udhoinemol em MUT~ezauprúyim",
+      "gloss": "IF blow\\SBJV DEF wind fear\\FUT.3SG DEF traveler DEF storm\\ACC.SG"
+    },
+    {
+      "category": "Clause Chaining / Serial (Complementizer)",
+      "english": "The hunter took a sword and struck the wolf.",
+      "ortho": "Nafá em díghulmol dhabrán e nonrer em díghulmol em dhróhe.",
+      "ipa": "/ˈna.faː em diː.ˈɣul.mol ˈða.braːn e ˈnon.rer em diː.ˈɣul.mol em ˈðroː.he/",
+      "segmented": "nifá~ABL em díghulmol MUT~dabrán e nanre~ABL-r em díghulmol em MUT~dróhe",
+      "gloss": "take\\PST.3SG DEF hunter sword\\ACC.SG AND strike\\PST.3SG DEF hunter DEF wolf\\ACC.SG"
+    },
+    {
+      "category": "Contrastive Topic & Focus",
+      "english": "As for the wind, it blew strongly, but the sun won.",
+      "ortho": "Wósó ainaoth em grér, de wúthan ra em rothois.",
+      "ipa": "/ˈwoː.soː ai.ˈna.oθ em ɡreːr de ˈwuː.θan ra em ˈro.θois/",
+      "segmented": "wásó~ABL ainaoth em grér de wǘthan~ABL ra em rothois",
+      "gloss": "blow\\PST.3SG strongly DEF wind BUT win\\PST.3SG FOC DEF sun"
     }
   ]
 }

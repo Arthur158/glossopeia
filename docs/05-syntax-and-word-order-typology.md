@@ -57,11 +57,35 @@ Supports all six transitive permutations plus pragmatic `free` order (paired wit
 
 ---
 
-## 3. Clause Realizer & Leipzig Interlinear Glossing
+## 3. Complex Discourse Syntax, Split Ergativity & External Sandhi
 
-`ClauseRealizer` (in `glossopoeia/syntax.py`) renders structured semantic clauses — both the 19 built-in showcase sentences (greetings, transitives, ditransitives, negation, questions, possession, obliques, evidentials, passives/antipassives, relative clauses, proverbs, and a 5-sentence version of the classic IPA benchmark ***The North Wind and the Sun***) and arbitrary sentences from the Web UI's **Interactive Sentence Composer** — outputting four synchronized tiers adhering to the **Leipzig Glossing Rules** (Comrie, Haspelmath & Bickel 2008):
+Beyond single clauses, Layer 4 models five cross-linguistic discourse & morphosyntactic dimensions (all configurable in `config.yaml` and the Layer 4 sidebar, and auto-conditioned on OV/VO order and morphological typology):
 
-1. **Orthography:** Surface sentence with punctuation and capitalization,
+- **Subordination & Clause Chaining (`subordination_strategy`; Cristofaro 2003; Haspelmath 1995; Aikhenvald 2006):**
+  - `complementizer` (VO / European / Semitic): overt complementizers & subordinators (`COMP`, `IF`, `BECAUSE`, `WHEN`) with finite verbs.
+  - `converb_chaining` (SOV Turkic / Japanese / Quechua): chained non-final verbs take switch-reference converb affixes (`-CVB.SS` same-subject / `-CVB.DS` different-subject) without conjunctions (*"hunter-ERG sword sharp take-CVB.SS wolf strike-PST"*).
+  - `nominalized_clause` (Quechua / Turkish / Tibetan): embedded complement clauses nominalize the verb with genitive subject and accusative case (*"wolf-GEN king-ACC see-NMLZ-ACC know-1SG"*).
+  - `paratactic_serial` (Isolating / West African / SE Asian / Oceanic): serial verb constructions (*"hunter take sword strike wolf"*) and paratactic complements.
+- **Comparative Constructions (`comparative_strategy`; Stassen 1985, WALS Ch. 121A):**
+  - `particle_standard`: `Adj-COMP + THAN + Standard` (*"warm-COMP than the wind"*),
+  - `locational_ablative`: `Standard-ABL/FROM + Adj` (*"from the wind warm"* — Japanese/Turkish/Latin style),
+  - `exceed_verb`: `Subject + Adj + EXCEED + Standard` (*"sun warm surpasses wind"* — West African/SE Asian style).
+- **Information Structure (`topic_focus_marking`; Li & Thompson 1976; Lambrecht 1994):** `none`, `topic_particle` (`TOP`, Japanese *wa*-style), `focus_particle` (`FOC`), or `topic_and_focus`, positioned harmonically with OV/VO headedness.
+- **Split Ergativity (`split_ergativity`; Silverstein 1976; Dixon 1994):** In `ergative_absolutive` languages, supports **Animacy/Pronoun Split** (`pronoun_split`: 1st/2nd person pronouns align NOM–ACC while 3rd-person nouns align ERG–ABS, like Dyirbal) and **Tense/Aspect Split** (`tense_aspect_split`: Past/Perfective aligns ERG–ABS while Non-Past/Imperfective aligns NOM–ACC, like Hindi-Urdu and Georgian).
+- **External Sandhi (`external_sandhi`; Kaisse 1985):** Cross-word phonological alternations across tight phrase boundaries: `initial_mutation` (Celtic/Sindarin soft lenition after `DEF`/prepositions), `vowel_elision` (French/Greek *l'étoile* contraction), and `voicing_assimilation` (Sanskrit/Slavic obstruent voicing across word seams).
+
+---
+
+## 4. Clause Realizer, Passage Translator & Leipzig Interlinear Glossing
+
+`ClauseRealizer` (in `glossopoeia/syntax.py`) and `PassageTranslator` (in `glossopoeia/translator.py`) render:
+- **24 built-in showcase sentences** (greetings, transitives, ditransitives, negation, questions, possession, obliques, evidentials, passives/antipassives, relative clauses, proverbs, the 5-sentence IPA benchmark ***The North Wind and the Sun***, plus Comparatives, Complement Clauses, Conditionals, Clause Chaining/Serial Verbs, and Contrastive Topic/Focus),
+- Arbitrary single clauses from the **Interactive Sentence Composer**, and
+- Arbitrary multi-sentence English lore, oaths, and dialogue from the **English → Conlang Passage Translator** (`POST /api/lang/{id}/translate`),
+
+outputting four synchronized tiers adhering to the **Leipzig Glossing Rules** (Comrie, Haspelmath & Bickel 2008):
+
+1. **Orthography:** Surface sentence with external sandhi, punctuation, and capitalization,
 2. **IPA:** Broad/narrow phonemic transcription with stress (`ˈ`) and tone marks,
-3. **Morpheme Segmentation:** Underlying morphemes separated by `-` (affixes) and `+` (compounds),
-4. **Leipzig Gloss:** Grammatical category labels (`NOM`, `ACC`, `ERG`, `ABS`, `PL`, `PST`, `IPFV`, `1PL.INCL`, `REP`, `NEG`, `Q`…) aligned 1-to-1 with every word.
+3. **Morpheme Segmentation:** Underlying morphemes separated by `-` (affixes), `~` (stem mutations), and `+` (compounds),
+4. **Leipzig Gloss:** Grammatical category labels (`NOM`, `ACC`, `ERG`, `ABS`, `PL`, `PST`, `CVB.SS`, `CVB.DS`, `NMLZ`, `COMP`, `EXCEED`, `TOP`, `FOC`, `REP`, `NEG`, `Q`…) aligned 1-to-1 with every word.

@@ -89,6 +89,11 @@ syntax:
   pro_drop: true
   adjective_agreement: case_number_gender
   numeral_base: decimal
+  subordination_strategy: nominalized_clause
+  topic_focus_marking: none
+  comparative_strategy: locational_ablative
+  split_ergativity: none
+  external_sandhi: vowel_elision
 lexicon:
   vocab_size: 10000
   max_derivation_depth: 2

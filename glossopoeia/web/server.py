@@ -35,6 +35,7 @@ from ..family_tree import (
     save_family,
 )
 from ..generator import GeneratedLanguage, _slugify, generate_language
+from ..translator import SAMPLE_PASSAGES, translate_passage
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
@@ -286,6 +287,23 @@ def api_compose(lang_id: str, req: ComposeRequest) -> dict[str, Any]:
         category="Custom Sentence",
     )
     return res
+
+
+class TranslateRequest(BaseModel):
+    text: str
+
+
+@app.get("/api/sample-passages")
+def api_sample_passages() -> dict[str, Any]:
+    return {"passages": SAMPLE_PASSAGES}
+
+
+@app.post("/api/lang/{lang_id}/translate")
+def api_translate(lang_id: str, req: TranslateRequest) -> dict[str, Any]:
+    lang = _get_lang(lang_id)
+    if not req.text.strip():
+        raise HTTPException(status_code=400, detail="Please enter an English sentence or passage to translate.")
+    return translate_passage(lang, req.text)
 
 
 @app.post("/api/lang/{lang_id}/save")

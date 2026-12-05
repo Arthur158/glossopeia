@@ -73,6 +73,18 @@ class TestGlossopoeiaWebAPI(unittest.TestCase):
         self.assertIn("wolf", comp["gloss"])
         self.assertIn("NEG", comp["gloss"])
 
+        # 5b. Multi-sentence English -> Conlang Passage Translator API
+        rsp = self.client.get("/api/sample-passages")
+        self.assertEqual(rsp.status_code, 200)
+        self.assertGreaterEqual(len(rsp.json()["passages"]), 3)
+        rtr = self.client.post(f"/api/lang/{lid}/translate", json={
+            "text": "I know that the white wolf saw the king. If the cold wind blows, the sun is warmer than the wind."
+        })
+        self.assertEqual(rtr.status_code, 200)
+        tr_data = rtr.json()
+        self.assertEqual(len(tr_data["sentences"]), 2)
+        self.assertTrue(len(tr_data["full_ortho"]) > 10)
+
         # 6. YAML parse & re-generate
         ry = self.client.post("/api/parse-yaml", json={"yaml_text": gen["config_yaml"]})
         self.assertEqual(ry.status_code, 200)

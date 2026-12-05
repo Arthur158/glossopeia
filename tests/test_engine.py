@@ -245,6 +245,46 @@ class TestGlossopoeiaEngine(unittest.TestCase):
         self.assertEqual(blend.paradigms["noun_declensions"], reloaded.paradigms["noun_declensions"])
         self.assertEqual(blend.paradigms["verb_conjugation"], reloaded.paradigms["verb_conjugation"])
 
+    def test_discourse_syntax_split_ergativity_and_translator(self):
+        """Verify complex subordination, Stassen comparatives, split ergativity, external sandhi, and passage translation."""
+        from glossopoeia import translate_passage
+
+        # 1. Converb chaining + Locational-Ablative comparative + Tense/Aspect Split Ergativity + Voicing Sandhi
+        imp = generate_language(LanguageConfig(seed=42, preset="harsh_imperial", lexicon={"vocab_size": 2500}))
+        tr_imp = translate_passage(
+            imp,
+            "The hunter took a sharp sword and struck the wolf. The sun is warmer than the wind. Because the storm came, three travelers walked silently through the valley.",
+        )
+        self.assertEqual(len(tr_imp["sentences"]), 3)
+        self.assertIn("CVB.SS", tr_imp["sentences"][0]["gloss"])
+        self.assertIn("ABL", tr_imp["sentences"][1]["gloss"])
+        self.assertIn("CVB.DS", tr_imp["sentences"][2]["gloss"])
+
+        # 2. Nominalized complement clauses (SOV)
+        clas = generate_language(LanguageConfig(seed=42, preset="classical_fusional", lexicon={"vocab_size": 2500}))
+        tr_clas = translate_passage(clas, "I know that the white wolf saw the king.")
+        self.assertIn("NMLZ", tr_clas["sentences"][0]["gloss"])
+
+        # 3. Paratactic serial verbs + Exceed comparative (WALS 121A)
+        ton = generate_language(LanguageConfig(seed=42, preset="tonal_analytic", lexicon={"vocab_size": 2500}))
+        tr_ton = translate_passage(ton, "The hunter took a sword and struck the wolf. The sun is warmer than the wind.")
+        self.assertNotIn("AND", tr_ton["sentences"][0]["gloss"])
+        self.assertIn("EXCEED", tr_ton["sentences"][1]["gloss"])
+
+        # 4. Celtic/Sindarin external initial mutation sandhi + Contrastive focus + Complementizer
+        sind = generate_language(LanguageConfig(seed=42, preset="celtic_sindarin", lexicon={"vocab_size": 2500}))
+        tr_sind = translate_passage(sind, "I know that the white wolf saw the king. The cold wind blew, but the warm sun won.")
+        self.assertIn("COMP", tr_sind["sentences"][0]["gloss"])
+        self.assertIn("FOC", tr_sind["sentences"][1]["gloss"])
+
+        # 5. Silverstein Pronoun Split Ergativity (1SG transitive takes ABS/unmarked while 3SG noun takes ERG!)
+        poly = generate_language(LanguageConfig(seed=42, preset="polysynthetic_ergative", lexicon={"vocab_size": 2500}))
+        cl_1sg = poly.realizer.realize_clause(verb="see", subject="1SG", obj={"noun": "wolf", "definite": True}, tense="PST", topic=True)
+        cl_3sg = poly.realizer.realize_clause(verb="see", subject={"noun": "hunter", "definite": True}, obj={"noun": "wolf", "definite": True}, tense="PST")
+        self.assertIn("ERG", cl_3sg["gloss"])
+        self.assertIn("TOP", cl_1sg["gloss"])
+        self.assertNotIn("1SG-ERG", cl_1sg["gloss"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

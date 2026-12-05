@@ -3,7 +3,7 @@
   "endonym_ipa": "/nó.rə̌/",
   "slug": "nore-42",
   "seed": 42,
-  "generation_ms": 719,
+  "generation_ms": 722,
   "badges": [
     "SVO",
     "Isolating",
@@ -13,7 +13,7 @@
     "Tone: contour",
     "Clusivity"
   ],
-  "config_yaml": "name: Nórë\nseed: 42\npreset: tonal_analytic\naesthetic_profile: tonal_silk\nphonology:\n  consonant_size: average\n  laryngeal_series: voiceless_aspirated\n  extra_places:\n  - postalveolar\n  - palatal\n  fricative_richness: moderate\n  affricates: sibilant\n  liquids: single\n  secondary_articulation: palatalized\n  allow_natural_gaps: false\n  vowel_system: 6_central\n  vowel_length: false\n  vowel_nasality: false\n  diphthongs: falling\nphonotactics:\n  syllable_complexity: simple\n  onset_clusters: glide_only\n  coda_restriction: nasals_only\n  min_sonority_distance: 3\n  hiatus_strategy: allow\n  stress: none\n  tone: contour\n  vowel_harmony: none\n  nasal_assimilation: true\n  voicing_assimilation: false\n  palatalization: false\n  intervocalic_lenition: false\n  final_devoicing: false\n  unstressed_syncope: false\n  orthography: classic_diacritic\n  sound_symbolism: 0.35\nmorphology:\n  morph_type: isolating\n  inflection_strategy: analytic\n  stem_modification_rate: 0.0\n  stem_mutations: []\n  affix_position: mixed\n  locus_of_marking: zero\n  fusion_degree: analytic\n  number_system: none\n  gender_system: none\n  case_count: 0\n  cases: []\n  definiteness: none\n  declension_classes: 1\n  alignment: nominative_accusative\n  verb_agreement: none\n  clusivity: true\n  tense_system: none\n  aspect_system: rich_aspect\n  mood_system: ind_imp\n  evidentiality: none\n  voice_system: passive\n  conjugation_classes: 1\n  irregular_core_verbs: true\n  derivation_rate: 0.15\n  compounding_rate: 0.42\n  colexification_rate: 0.24\n  reduplication_rate: 0.1\n  conversion_rate: 0.09\nsyntax:\n  word_order: SVO\n  adpositions: prepositions\n  genitive_order: GN\n  adjective_order: AN\n  demonstrative_order: DemN\n  numeral_order: NumN\n  relclause_order: RelN\n  auxiliary_order: AuxV\n  negation_strategy: preverbal_particle\n  polar_question: particle_final\n  copula_strategy: overt\n  possession_marking: dependent\n  alienable_distinction: false\n  pro_drop: false\n  adjective_agreement: none\n  numeral_base: decimal\nlexicon:\n  vocab_size: 10000\n  max_derivation_depth: 2\n  target_root_ratio: auto\n  use_semantic_graph: true\n",
+  "config_yaml": "name: Nórë\nseed: 42\npreset: tonal_analytic\naesthetic_profile: tonal_silk\nphonology:\n  consonant_size: average\n  laryngeal_series: voiceless_aspirated\n  extra_places:\n  - postalveolar\n  - palatal\n  fricative_richness: moderate\n  affricates: sibilant\n  liquids: single\n  secondary_articulation: palatalized\n  allow_natural_gaps: false\n  vowel_system: 6_central\n  vowel_length: false\n  vowel_nasality: false\n  diphthongs: falling\nphonotactics:\n  syllable_complexity: simple\n  onset_clusters: glide_only\n  coda_restriction: nasals_only\n  min_sonority_distance: 3\n  hiatus_strategy: allow\n  stress: none\n  tone: contour\n  vowel_harmony: none\n  nasal_assimilation: true\n  voicing_assimilation: false\n  palatalization: false\n  intervocalic_lenition: false\n  final_devoicing: false\n  unstressed_syncope: false\n  orthography: classic_diacritic\n  sound_symbolism: 0.35\nmorphology:\n  morph_type: isolating\n  inflection_strategy: analytic\n  stem_modification_rate: 0.0\n  stem_mutations: []\n  affix_position: mixed\n  locus_of_marking: zero\n  fusion_degree: analytic\n  number_system: none\n  gender_system: none\n  case_count: 0\n  cases: []\n  definiteness: none\n  declension_classes: 1\n  alignment: nominative_accusative\n  verb_agreement: none\n  clusivity: true\n  tense_system: none\n  aspect_system: rich_aspect\n  mood_system: ind_imp\n  evidentiality: none\n  voice_system: passive\n  conjugation_classes: 1\n  irregular_core_verbs: true\n  derivation_rate: 0.15\n  compounding_rate: 0.42\n  colexification_rate: 0.24\n  reduplication_rate: 0.1\n  conversion_rate: 0.09\nsyntax:\n  word_order: SVO\n  adpositions: prepositions\n  genitive_order: GN\n  adjective_order: AN\n  demonstrative_order: DemN\n  numeral_order: NumN\n  relclause_order: RelN\n  auxiliary_order: AuxV\n  negation_strategy: preverbal_particle\n  polar_question: particle_final\n  copula_strategy: overt\n  possession_marking: dependent\n  alienable_distinction: false\n  pro_drop: false\n  adjective_agreement: none\n  numeral_base: decimal\n  subordination_strategy: paratactic_serial\n  topic_focus_marking: topic_particle\n  comparative_strategy: exceed_verb\n  split_ergativity: none\n  external_sandhi: none\nlexicon:\n  vocab_size: 10000\n  max_derivation_depth: 2\n  target_root_ratio: auto\n  use_semantic_graph: true\n",
   "config": {
     "name": "Nórë",
     "seed": 42,
@@ -100,7 +100,12 @@
       "alienable_distinction": false,
       "pro_drop": false,
       "adjective_agreement": "none",
-      "numeral_base": "decimal"
+      "numeral_base": "decimal",
+      "subordination_strategy": "paratactic_serial",
+      "topic_focus_marking": "topic_particle",
+      "comparative_strategy": "exceed_verb",
+      "split_ergativity": "none",
+      "external_sandhi": "none"
     },
     "lexicon": {
       "vocab_size": 10000,
@@ -926,6 +931,29 @@
     "pro_drop": false,
     "adjective_agreement": "none",
     "numeral_base": "decimal",
+    "subordination_strategy": "paratactic_serial",
+    "topic_focus_marking": "topic_particle",
+    "comparative_strategy": "exceed_verb",
+    "split_ergativity": "none",
+    "external_sandhi": "none",
+    "discourse_markers": {
+      "comp": "kô",
+      "cond": "mê",
+      "caus": "â",
+      "temp": "khwó",
+      "and": "ǐ",
+      "but": "thë",
+      "or": "tâ",
+      "cvb_ss": "mǔ",
+      "cvb_ds": "nǐ",
+      "topic": "kyà",
+      "focus": "cë",
+      "comp_deg": "nǎ",
+      "sup_deg": "wá",
+      "than": "sî",
+      "exceed": "sí",
+      "refl": "nyí"
+    },
     "np_template": "RelClause + Dem + Num + Gen + Adj + NOUN",
     "clause_template": "Subject + Verb + Object  |  Adpositional Phrase: Prep + NP",
     "compound_order": "Modifier + Head",
@@ -2503,6 +2531,46 @@
       "ipa": "/jě xèi nâ rû sə̂/",
       "segmented": "yě khèi nâ rû së",
       "gloss": "warm sun win PFV victory"
+    },
+    {
+      "category": "Comparative (Exceed Verb)",
+      "english": "The sun is warmer than the wind.",
+      "ortho": "Khèi yě sí rû nópânyè.",
+      "ipa": "/xèi jě sí rû nó.pâ.njè/",
+      "segmented": "khèi yě sí rû nópânyè",
+      "gloss": "sun warm EXCEED PFV wind"
+    },
+    {
+      "category": "Complement Clause (Paratactic Serial)",
+      "english": "I know that the wolf saw the king.",
+      "ortho": "Mǔ khûpé rû swàin î rû rǐnò.",
+      "ipa": "/mǔ kʰû.pé rû swàin î rû rǐ.nò/",
+      "segmented": "mǔ khûpé rû swàin î rû rǐnò",
+      "gloss": "1SG know PFV wolf see PFV king"
+    },
+    {
+      "category": "Conditional (Paratactic Serial)",
+      "english": "If the wind blows, the traveler will fear the storm.",
+      "ortho": "Mê nópânyè khën rû nèwǐ cényín rû nwënyě.",
+      "ipa": "/mê nó.pâ.njè xə́n rû nè.wǐ t͡ʃé.ɲín rû nwə̀.njě/",
+      "segmented": "mê nópânyè khën rû nèwǐ cényín rû nwënyě",
+      "gloss": "IF wind blow PFV traveler fear PFV storm"
+    },
+    {
+      "category": "Clause Chaining / Serial (Paratactic Serial)",
+      "english": "The hunter took a sword and struck the wolf.",
+      "ortho": "Sàshó tǐm rû pěm thwàumâi rû swàin.",
+      "ipa": "/sà.ʃó tǐm rû pěm tʰwàu.mâi rû swàin/",
+      "segmented": "sàshó tǐm rû pěm thwàumâi rû swàin",
+      "gloss": "hunter take PFV sword strike PFV wolf"
+    },
+    {
+      "category": "Contrastive Topic & Focus",
+      "english": "As for the wind, it blew strongly, but the sun won.",
+      "ortho": "Kyà nópânyè khën rû wǐtè, thë khèi nâ rû.",
+      "ipa": "/kjà nó.pâ.njè xə́n rû wǐ.tè tʰə̀ xèi nâ rû/",
+      "segmented": "kyà nópânyè khën rû wǐtè thë khèi nâ rû",
+      "gloss": "TOP wind blow PFV strongly BUT sun win PFV"
     }
   ]
 }

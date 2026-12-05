@@ -3,7 +3,7 @@
   "endonym_ipa": "/ˈʃu.ʕu.si/",
   "slug": "shuusi-42",
   "seed": 42,
-  "generation_ms": 357,
+  "generation_ms": 371,
   "badges": [
     "VSO",
     "Templatic",
@@ -13,7 +13,7 @@
     "Internal Mutation",
     "Broken-PL + Ablaut"
   ],
-  "config_yaml": "name: Shu‘usi\nseed: 42\npreset: carved_semitic\naesthetic_profile: carved_guttural\nphonology:\n  consonant_size: medium_large\n  laryngeal_series: voiceless_voiced\n  extra_places:\n  - uvular\n  - pharyngeal\n  - glottal\n  fricative_richness: rich\n  affricates: none\n  liquids: r_l_pair\n  secondary_articulation: emphatic\n  allow_natural_gaps: true\n  vowel_system: 3_triangular\n  vowel_length: true\n  vowel_nasality: false\n  diphthongs: falling\nphonotactics:\n  syllable_complexity: moderate\n  onset_clusters: none\n  coda_restriction: unrestricted\n  min_sonority_distance: 3\n  hiatus_strategy: allow\n  stress: weight_sensitive\n  tone: none\n  vowel_harmony: none\n  nasal_assimilation: true\n  voicing_assimilation: false\n  palatalization: false\n  intervocalic_lenition: false\n  final_devoicing: false\n  unstressed_syncope: false\n  orthography: classic_diacritic\n  sound_symbolism: 0.35\nmorphology:\n  morph_type: templatic\n  inflection_strategy: internal_mutation\n  stem_modification_rate: 0.75\n  stem_mutations:\n  - broken_plural\n  - ablaut\n  - thematic_replacement\n  affix_position: mixed\n  locus_of_marking: double\n  fusion_degree: nonlinear_templatic\n  number_system: sg_du_pl\n  gender_system: masc_fem\n  case_count: 3\n  cases:\n  - NOM\n  - ACC\n  - GEN\n  definiteness: affixal_def\n  declension_classes: 1\n  alignment: nominative_accusative\n  verb_agreement: subject_only\n  clusivity: false\n  tense_system: none\n  aspect_system: pfv_ipfv\n  mood_system: ind_imp_sbjv\n  evidentiality: none\n  voice_system: passive_causative\n  conjugation_classes: 1\n  irregular_core_verbs: true\n  derivation_rate: 0.64\n  compounding_rate: 0.12\n  colexification_rate: 0.14\n  reduplication_rate: 0.05\n  conversion_rate: 0.05\nsyntax:\n  word_order: VSO\n  adpositions: prepositions\n  genitive_order: NG\n  adjective_order: NA\n  demonstrative_order: DemN\n  numeral_order: NumN\n  relclause_order: NRel\n  auxiliary_order: AuxV\n  negation_strategy: preverbal_particle\n  polar_question: particle_final\n  copula_strategy: zero_present\n  possession_marking: head\n  alienable_distinction: false\n  pro_drop: true\n  adjective_agreement: gender_number\n  numeral_base: decimal\nlexicon:\n  vocab_size: 10000\n  max_derivation_depth: 2\n  target_root_ratio: auto\n  use_semantic_graph: true\n",
+  "config_yaml": "name: Shu‘usi\nseed: 42\npreset: carved_semitic\naesthetic_profile: carved_guttural\nphonology:\n  consonant_size: medium_large\n  laryngeal_series: voiceless_voiced\n  extra_places:\n  - uvular\n  - pharyngeal\n  - glottal\n  fricative_richness: rich\n  affricates: none\n  liquids: r_l_pair\n  secondary_articulation: emphatic\n  allow_natural_gaps: true\n  vowel_system: 3_triangular\n  vowel_length: true\n  vowel_nasality: false\n  diphthongs: falling\nphonotactics:\n  syllable_complexity: moderate\n  onset_clusters: none\n  coda_restriction: unrestricted\n  min_sonority_distance: 3\n  hiatus_strategy: allow\n  stress: weight_sensitive\n  tone: none\n  vowel_harmony: none\n  nasal_assimilation: true\n  voicing_assimilation: false\n  palatalization: false\n  intervocalic_lenition: false\n  final_devoicing: false\n  unstressed_syncope: false\n  orthography: classic_diacritic\n  sound_symbolism: 0.35\nmorphology:\n  morph_type: templatic\n  inflection_strategy: internal_mutation\n  stem_modification_rate: 0.75\n  stem_mutations:\n  - broken_plural\n  - ablaut\n  - thematic_replacement\n  affix_position: mixed\n  locus_of_marking: double\n  fusion_degree: nonlinear_templatic\n  number_system: sg_du_pl\n  gender_system: masc_fem\n  case_count: 3\n  cases:\n  - NOM\n  - ACC\n  - GEN\n  definiteness: affixal_def\n  declension_classes: 1\n  alignment: nominative_accusative\n  verb_agreement: subject_only\n  clusivity: false\n  tense_system: none\n  aspect_system: pfv_ipfv\n  mood_system: ind_imp_sbjv\n  evidentiality: none\n  voice_system: passive_causative\n  conjugation_classes: 1\n  irregular_core_verbs: true\n  derivation_rate: 0.64\n  compounding_rate: 0.12\n  colexification_rate: 0.14\n  reduplication_rate: 0.05\n  conversion_rate: 0.05\nsyntax:\n  word_order: VSO\n  adpositions: prepositions\n  genitive_order: NG\n  adjective_order: NA\n  demonstrative_order: DemN\n  numeral_order: NumN\n  relclause_order: NRel\n  auxiliary_order: AuxV\n  negation_strategy: preverbal_particle\n  polar_question: particle_final\n  copula_strategy: zero_present\n  possession_marking: head\n  alienable_distinction: false\n  pro_drop: true\n  adjective_agreement: gender_number\n  numeral_base: decimal\n  subordination_strategy: complementizer\n  topic_focus_marking: focus_particle\n  comparative_strategy: locational_ablative\n  split_ergativity: none\n  external_sandhi: none\nlexicon:\n  vocab_size: 10000\n  max_derivation_depth: 2\n  target_root_ratio: auto\n  use_semantic_graph: true\n",
   "config": {
     "name": "Shu‘usi",
     "seed": 42,
@@ -109,7 +109,12 @@
       "alienable_distinction": false,
       "pro_drop": true,
       "adjective_agreement": "gender_number",
-      "numeral_base": "decimal"
+      "numeral_base": "decimal",
+      "subordination_strategy": "complementizer",
+      "topic_focus_marking": "focus_particle",
+      "comparative_strategy": "locational_ablative",
+      "split_ergativity": "none",
+      "external_sandhi": "none"
     },
     "lexicon": {
       "vocab_size": 10000,
@@ -1073,6 +1078,29 @@
     "pro_drop": true,
     "adjective_agreement": "gender_number",
     "numeral_base": "decimal",
+    "subordination_strategy": "complementizer",
+    "topic_focus_marking": "focus_particle",
+    "comparative_strategy": "locational_ablative",
+    "split_ergativity": "none",
+    "external_sandhi": "none",
+    "discourse_markers": {
+      "comp": "mi",
+      "cond": "ta",
+      "caus": "la",
+      "temp": "da",
+      "and": "yu",
+      "but": "vi",
+      "or": "wi",
+      "cvb_ss": "gha",
+      "cvb_ds": "ng",
+      "topic": "ha",
+      "focus": "qu",
+      "comp_deg": "ak",
+      "sup_deg": "ul",
+      "than": "dha",
+      "exceed": "di",
+      "refl": "pu"
+    },
     "np_template": "Dem + Num + NOUN + Gen + Adj + RelClause",
     "clause_template": "Verb + Subject + Object  |  Adpositional Phrase: Prep + NP",
     "compound_order": "Head + Modifier",
@@ -2770,6 +2798,46 @@
       "ipa": "/ˈba.ka.dˤa a.ˈbik.ji ˈna.kiːk a.sˤu.ˈkuː.ra/",
       "segmented": "bakaḍa a-biky-i nakīk a-ṣukūr-a",
       "gloss": "win DEF-sun-NOM warm DEF-victory-ACC"
+    },
+    {
+      "category": "Comparative (Locational Ablative)",
+      "english": "The sun is warmer than the wind.",
+      "ortho": "Abikyi nakīk a adirḥā.",
+      "ipa": "/a.ˈbik.ji ˈna.kiːk a a.ˈdir.ħaː/",
+      "segmented": "a-biky-i nakīk a a-dirḥ-ā",
+      "gloss": "DEF-sun-NOM warm FROM DEF-wind-ACC"
+    },
+    {
+      "category": "Complement Clause (Complementizer)",
+      "english": "I know that the wolf saw the king.",
+      "ortho": "Kamaṭas mi ka amirki angilā.",
+      "ipa": "/ˈka.ma.tˤas mi ka a.ˈmir.ki ˈa.ŋi.laː/",
+      "segmented": "kamaṭ-as mi ka a-mirk-i a-ngil-ā",
+      "gloss": "know-1SG COMP see DEF-wolf-NOM DEF-king-ACC"
+    },
+    {
+      "category": "Conditional (Complementizer)",
+      "english": "If the wind blows, the traveler will fear the storm.",
+      "ortho": "Ta harangalu adirḥi nadhal akidqi adaraḥa.",
+      "ipa": "/ta ha.ˈra.ŋa.lu a.ˈdir.ħi ˈna.ðal a.ˈkid.qi a.ˈda.ra.ħa/",
+      "segmented": "ta harang-lu a-dirḥ-i nadhal a-kidq-i a-daraḥ-a",
+      "gloss": "IF blow-SBJV DEF-wind-NOM fear DEF-traveler-NOM DEF-storm-ACC"
+    },
+    {
+      "category": "Clause Chaining / Serial (Complementizer)",
+      "english": "The hunter took a sword and struck the wolf.",
+      "ortho": "Thafad adhāyimi qintā yu mafak adhāyimi amirkā.",
+      "ipa": "/ˈθa.fad a.ˈðaː.ji.mi ˈqin.taː ju ˈma.fak a.ˈðaː.ji.mi a.ˈmir.kaː/",
+      "segmented": "thafad a-dhāyim-i qint-ā yu mafak a-dhāyim-i a-mirk-ā",
+      "gloss": "take DEF-hunter-NOM sword-ACC AND strike DEF-hunter-NOM DEF-wolf-ACC"
+    },
+    {
+      "category": "Contrastive Topic & Focus",
+      "english": "As for the wind, it blew strongly, but the sun won.",
+      "ortho": "Harang kamaqan adirḥi, vi bakaḍa qu abikyi.",
+      "ipa": "/ˈha.raŋ ˈka.ma.qan a.ˈdir.ħi vi ˈba.ka.dˤa qu a.ˈbik.ji/",
+      "segmented": "harang kamaqan a-dirḥ-i vi bakaḍa qu a-biky-i",
+      "gloss": "blow strongly DEF-wind-NOM BUT win FOC DEF-sun-NOM"
     }
   ]
 }

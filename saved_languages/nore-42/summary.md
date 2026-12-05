@@ -99,6 +99,7 @@
 - **Noun Phrase Template:** `RelClause + Dem + Num + Gen + Adj + NOUN`
 - **Compound Order:** `Modifier + Head` | **Negation:** `preverbal_particle` (`kyé`) | **Polar Question:** `particle_final` (`nǒ`)
 - **Copula:** `overt` | **Possession:** `dependent` | **Pro-Drop:** `False` | **Adjective Agreement:** `none`
+- **Discourse & Complex Syntax:** Subordination `paratactic_serial` | Comparative `exceed_verb` (WALS 121A) | Topic/Focus `topic_particle` | Split Ergativity `none` | External Sandhi `none`
 - **Numeral Base:** `decimal` | **WALS/Dryer Harmonicity:** `50.0/100`
 
 ### Numerals
@@ -239,6 +240,41 @@
 - **Morphemes:** `yě khèi nâ rû së`
 - **Gloss:** `warm sun win PFV victory`
 - **English:** “The warm Sun won the contest.”
+
+### 20. Comparative (Exceed Verb)
+- **Orthography:** **Khèi yě sí rû nópânyè.**
+- **IPA:** `/xèi jě sí rû nó.pâ.njè/`
+- **Morphemes:** `khèi yě sí rû nópânyè`
+- **Gloss:** `sun warm EXCEED PFV wind`
+- **English:** “The sun is warmer than the wind.”
+
+### 21. Complement Clause (Paratactic Serial)
+- **Orthography:** **Mǔ khûpé rû swàin î rû rǐnò.**
+- **IPA:** `/mǔ kʰû.pé rû swàin î rû rǐ.nò/`
+- **Morphemes:** `mǔ khûpé rû swàin î rû rǐnò`
+- **Gloss:** `1SG know PFV wolf see PFV king`
+- **English:** “I know that the wolf saw the king.”
+
+### 22. Conditional (Paratactic Serial)
+- **Orthography:** **Mê nópânyè khën rû nèwǐ cényín rû nwënyě.**
+- **IPA:** `/mê nó.pâ.njè xə́n rû nè.wǐ t͡ʃé.ɲín rû nwə̀.njě/`
+- **Morphemes:** `mê nópânyè khën rû nèwǐ cényín rû nwënyě`
+- **Gloss:** `IF wind blow PFV traveler fear PFV storm`
+- **English:** “If the wind blows, the traveler will fear the storm.”
+
+### 23. Clause Chaining / Serial (Paratactic Serial)
+- **Orthography:** **Sàshó tǐm rû pěm thwàumâi rû swàin.**
+- **IPA:** `/sà.ʃó tǐm rû pěm tʰwàu.mâi rû swàin/`
+- **Morphemes:** `sàshó tǐm rû pěm thwàumâi rû swàin`
+- **Gloss:** `hunter take PFV sword strike PFV wolf`
+- **English:** “The hunter took a sword and struck the wolf.”
+
+### 24. Contrastive Topic & Focus
+- **Orthography:** **Kyà nópânyè khën rû wǐtè, thë khèi nâ rû.**
+- **IPA:** `/kjà nó.pâ.njè xə́n rû wǐ.tè tʰə̀ xèi nâ rû/`
+- **Morphemes:** `kyà nópânyè khën rû wǐtè thë khèi nâ rû`
+- **Gloss:** `TOP wind blow PFV strongly BUT sun win PFV`
+- **English:** “As for the wind, it blew strongly, but the sun won.”
 
 ## 6. Lexicon Analytics & Semantic Word Families
 
@@ -471,6 +507,11 @@ syntax:
   pro_drop: false
   adjective_agreement: none
   numeral_base: decimal
+  subordination_strategy: paratactic_serial
+  topic_focus_marking: topic_particle
+  comparative_strategy: exceed_verb
+  split_ergativity: none
+  external_sandhi: none
 lexicon:
   vocab_size: 10000
   max_derivation_depth: 2

@@ -177,6 +177,13 @@ class SyntaxConfig(BaseModel):
     pro_drop: bool | Literal["auto"] = "auto"
     adjective_agreement: Literal["auto", "none", "number", "gender_number", "case_number_gender"] = "auto"
     numeral_base: Literal["auto", "decimal", "vigesimal", "duodecimal", "quinary_decimal", "senary"] = "auto"
+    # Discourse, Complex Clauses, Information Structure, Split Alignment & External Sandhi
+    # (Cristofaro 2003; Haspelmath 1995; Stassen 1985 / WALS 121A; Silverstein 1976; Kaisse 1985)
+    subordination_strategy: Literal["auto", "complementizer", "converb_chaining", "nominalized_clause", "paratactic_serial"] = "auto"
+    topic_focus_marking: Literal["auto", "none", "topic_particle", "focus_particle", "topic_and_focus"] = "auto"
+    comparative_strategy: Literal["auto", "particle_standard", "locational_ablative", "exceed_verb"] = "auto"
+    split_ergativity: Literal["auto", "none", "pronoun_split", "tense_aspect_split"] = "auto"
+    external_sandhi: Literal["auto", "none", "initial_mutation", "vowel_elision", "voicing_assimilation"] = "auto"
 
 
 class LexiconConfig(BaseModel):
@@ -302,6 +309,10 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "negation_strategy": "negative_auxiliary",
                 "polar_question": "particle_initial",
                 "numeral_base": "duodecimal",
+                "subordination_strategy": "complementizer",
+                "topic_focus_marking": "none",
+                "comparative_strategy": "particle_standard",
+                "external_sandhi": "vowel_elision",
             },
         },
     },
@@ -365,6 +376,10 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "negation_strategy": "preverbal_particle",
                 "polar_question": "particle_initial",
                 "numeral_base": "vigesimal",
+                "subordination_strategy": "complementizer",
+                "topic_focus_marking": "focus_particle",
+                "comparative_strategy": "particle_standard",
+                "external_sandhi": "initial_mutation",
             },
         },
     },
@@ -429,6 +444,10 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "possession_marking": "head",
                 "negation_strategy": "preverbal_particle",
                 "numeral_base": "decimal",
+                "subordination_strategy": "complementizer",
+                "topic_focus_marking": "focus_particle",
+                "comparative_strategy": "locational_ablative",
+                "external_sandhi": "none",
             },
         },
     },
@@ -488,6 +507,11 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "negation_strategy": "verbal_affix",
                 "polar_question": "particle_final",
                 "numeral_base": "vigesimal",
+                "subordination_strategy": "converb_chaining",
+                "topic_focus_marking": "topic_particle",
+                "comparative_strategy": "locational_ablative",
+                "split_ergativity": "tense_aspect_split",
+                "external_sandhi": "voicing_assimilation",
             },
         },
     },
@@ -546,6 +570,10 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "negation_strategy": "preverbal_particle",
                 "polar_question": "particle_final",
                 "numeral_base": "decimal",
+                "subordination_strategy": "paratactic_serial",
+                "topic_focus_marking": "topic_particle",
+                "comparative_strategy": "exceed_verb",
+                "external_sandhi": "none",
             },
         },
     },
@@ -613,6 +641,10 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "negation_strategy": "preverbal_particle",
                 "polar_question": "particle_initial",
                 "numeral_base": "decimal",
+                "subordination_strategy": "nominalized_clause",
+                "topic_focus_marking": "none",
+                "comparative_strategy": "locational_ablative",
+                "external_sandhi": "vowel_elision",
             },
         },
     },
@@ -674,6 +706,11 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "negation_strategy": "preverbal_particle",
                 "polar_question": "intonation",
                 "numeral_base": "decimal",
+                "subordination_strategy": "paratactic_serial",
+                "topic_focus_marking": "focus_particle",
+                "comparative_strategy": "exceed_verb",
+                "split_ergativity": "pronoun_split",
+                "external_sandhi": "none",
             },
         },
     },
@@ -737,6 +774,11 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "negation_strategy": "verbal_affix",
                 "polar_question": "verbal_affix",
                 "numeral_base": "quinary_decimal",
+                "subordination_strategy": "converb_chaining",
+                "topic_focus_marking": "topic_and_focus",
+                "comparative_strategy": "locational_ablative",
+                "split_ergativity": "pronoun_split",
+                "external_sandhi": "none",
             },
         },
     },

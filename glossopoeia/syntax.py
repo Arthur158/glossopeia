@@ -1,10 +1,15 @@
-"""Layer 4: Syntax, WALS-Conditioned Word Order Typology, Clause Linearizer & Leipzig Glosser.
+"""Layer 4: Syntax, WALS-Conditioned Word Order Typology, Discourse Clauses, Split Ergativity & Leipzig Glosser.
 
 Grounded in:
   - Greenberg (1963) *Some Universals of Grammar with Particular Reference to the Order of Meaningful Elements*
   - Dryer (1992) *The Greenbergian Word Order Correlations* (625-language empirical study & Branching Direction Theory)
-  - Dryer & Haspelmath (2013) *WALS Online* Ch. 81-90, 112-116, 143
+  - Dryer & Haspelmath (2013) *WALS Online* Ch. 81-90, 112-116, 121A, 143
   - Nichols (1986) Head-Marking vs. Dependent-Marking Grammar
+  - Silverstein (1976) Hierarchy of Features and Ergativity; Dixon (1994)
+  - Cristofaro (2003) *Subordination*; Haspelmath (1995) *Converbs*; Aikhenvald (2006) *Serial Verb Constructions*
+  - Stassen (1985) *Comparison and Universal Grammar* (WALS 121A)
+  - Li & Thompson (1976) Subject & Topic; Lambrecht (1994) Information Structure
+  - Kaisse (1985) *Connected Speech* (External Sandhi)
   - Hawkins (1983, 2004) Efficiency and Complexity in Grammars
   - Leipzig Glossing Rules (Comrie, Haspelmath & Bickel 2008)
 """
@@ -37,6 +42,8 @@ class SyntaxSystem:
     circumposition_post: dict[str, list[Syllable]]  # 2nd half when adpositions == "circumpositions"
     wals_harmony_score: float                # Quantifies Greenberg/Dryer cross-linguistic harmonicity
     harmony_notes: list[str]
+    # Discourse, Subordination, Comparatives, Information Structure & Reflexives
+    discourse_markers: dict[str, AffixForm] = field(default_factory=dict)
 
     @property
     def is_ov(self) -> bool:
@@ -74,6 +81,12 @@ class SyntaxSystem:
             "pro_drop": cfg.pro_drop,
             "adjective_agreement": cfg.adjective_agreement,
             "numeral_base": cfg.numeral_base,
+            "subordination_strategy": cfg.subordination_strategy,
+            "topic_focus_marking": cfg.topic_focus_marking,
+            "comparative_strategy": cfg.comparative_strategy,
+            "split_ergativity": cfg.split_ergativity,
+            "external_sandhi": cfg.external_sandhi,
+            "discourse_markers": {k: af.ortho for k, af in self.discourse_markers.items()},
             "np_template": np_template,
             "clause_template": clause_template,
             "compound_order": "Modifier + Head" if self.compound_head_final else "Head + Modifier",
@@ -315,6 +328,49 @@ def generate_syntax(
             "senary": 0.03,
         })
 
+    # 11. Discourse, Complex Clauses, Information Structure, Split Ergativity & External Sandhi
+    if s.subordination_strategy == "auto":
+        if morph.resolved_config.morph_type == "isolating":
+            s.subordination_strategy = rng.weighted_choice({"paratactic_serial": 0.56, "complementizer": 0.44})
+        elif ov_vo == "OV":
+            # Cristofaro (2003) & Haspelmath (1995): SOV languages strongly favor converbs & nominalized clauses!
+            s.subordination_strategy = rng.weighted_choice({"converb_chaining": 0.48, "nominalized_clause": 0.30, "complementizer": 0.22})
+        else:
+            s.subordination_strategy = rng.weighted_choice({"complementizer": 0.65, "paratactic_serial": 0.22, "nominalized_clause": 0.13})
+
+    if s.topic_focus_marking == "auto":
+        if ov_vo == "OV" or morph.resolved_config.morph_type == "isolating":
+            s.topic_focus_marking = rng.weighted_choice({"topic_particle": 0.38, "topic_and_focus": 0.22, "focus_particle": 0.14, "none": 0.26})
+        else:
+            s.topic_focus_marking = rng.weighted_choice({"none": 0.44, "focus_particle": 0.26, "topic_particle": 0.20, "topic_and_focus": 0.10})
+
+    if s.comparative_strategy == "auto":
+        # Stassen (1985; WALS Ch. 121A)
+        if morph.resolved_config.morph_type == "isolating":
+            s.comparative_strategy = rng.weighted_choice({"exceed_verb": 0.58, "particle_standard": 0.24, "locational_ablative": 0.18})
+        elif ov_vo == "OV" or "ABL" in morph.cases or "ELAT" in morph.cases:
+            s.comparative_strategy = rng.weighted_choice({"locational_ablative": 0.62, "particle_standard": 0.28, "exceed_verb": 0.10})
+        else:
+            s.comparative_strategy = rng.weighted_choice({"particle_standard": 0.58, "locational_ablative": 0.24, "exceed_verb": 0.18})
+
+    if s.split_ergativity == "auto":
+        # Silverstein (1976) & Dixon (1994): only active in ergative-absolutive systems
+        if morph.resolved_config.alignment == "ergative_absolutive":
+            s.split_ergativity = rng.weighted_choice({"pronoun_split": 0.36, "tense_aspect_split": 0.30, "none": 0.34})
+        else:
+            s.split_ergativity = "none"
+    elif morph.resolved_config.alignment != "ergative_absolutive":
+        s.split_ergativity = "none"
+
+    if s.external_sandhi == "auto":
+        muts_list = morph.resolved_config.stem_mutations if isinstance(morph.resolved_config.stem_mutations, list) else []
+        if "initial_mutation" in muts_list or pt.resolved_config.intervocalic_lenition:
+            s.external_sandhi = rng.weighted_choice({"initial_mutation": 0.46, "vowel_elision": 0.24, "none": 0.30})
+        elif pt.resolved_config.voicing_assimilation:
+            s.external_sandhi = rng.weighted_choice({"voicing_assimilation": 0.36, "vowel_elision": 0.24, "none": 0.40})
+        else:
+            s.external_sandhi = rng.weighted_choice({"none": 0.50, "vowel_elision": 0.30, "voicing_assimilation": 0.12, "initial_mutation": 0.08})
+
     # -----------------------------------------------------------------------
     # Generate Crisp Syntactic Function Words & Particles
     # -----------------------------------------------------------------------
@@ -379,6 +435,45 @@ def generate_syntax(
         if s.adpositions == "circumpositions":
             circ_post[k] = pt.generate_root(rng, target_syllables=1, is_function_word=True, pos="ADP")
 
+    # Discourse, Subordination, Converb, Topic/Focus, Comparative & Reflexive markers
+    def make_affix_marker(gloss: str, pos: str = "suffix") -> AffixForm:
+        for _ in range(25):
+            syls, mode, param = pt.generate_compact_affix(rng, position=pos, allow_coda_c=True, prefer_thematic=False)
+            if mode == "coda_c":
+                o = pt.phonology.romanize_segment(param)
+                ipa = f"/{param}/"
+            else:
+                o, ipa = pt.render_word(syls)
+            if o and o not in used_syn:
+                used_syn.add(o)
+                return AffixForm(syls, pos, gloss, o, ipa, mode=mode, mutation_param=param)
+        syls = pt.generate_affix(rng, short=True)
+        o, ipa = pt.render_word(syls)
+        return AffixForm(syls, pos, gloss, o, ipa)
+
+    is_iso = morph.resolved_config.morph_type == "isolating"
+    aff_dir = "suffix" if morph.resolved_config.affix_position in ("strongly_suffixing", "weakly_suffixing", "mixed") else "prefix"
+    top_pos = "particle_post" if ov_vo == "OV" else "particle_pre"
+
+    discourse_markers: dict[str, AffixForm] = {
+        "comp": make_particle("COMP", "particle_pre"),
+        "cond": make_particle("IF", "particle_pre"),
+        "caus": make_particle("BECAUSE", "particle_pre"),
+        "temp": make_particle("WHEN", "particle_pre"),
+        "and": make_particle("AND", "particle_pre"),
+        "but": make_particle("BUT", "particle_pre"),
+        "or": make_particle("OR", "particle_pre"),
+        "cvb_ss": make_particle("CVB.SS", "particle_post") if is_iso else make_affix_marker("CVB.SS", aff_dir),
+        "cvb_ds": make_particle("CVB.DS", "particle_post") if is_iso else make_affix_marker("CVB.DS", aff_dir),
+        "topic": make_particle("TOP", top_pos),
+        "focus": make_particle("FOC", top_pos),
+        "comp_deg": make_particle("COMP", "particle_pre") if is_iso else make_affix_marker("COMP", aff_dir),
+        "sup_deg": make_particle("SUP", "particle_pre") if is_iso else make_affix_marker("SUP", aff_dir),
+        "than": make_particle("THAN", "particle_pre"),
+        "exceed": make_particle("EXCEED", "particle_pre"),
+        "refl": make_particle("REFL", "particle_pre"),
+    }
+
     # -----------------------------------------------------------------------
     # Compute Greenberg / Dryer Word Order Harmony Score (0..100)
     # -----------------------------------------------------------------------
@@ -420,6 +515,7 @@ def generate_syntax(
         circumposition_post=circ_post,
         wals_harmony_score=harmony_score,
         harmony_notes=harmony_notes,
+        discourse_markers=discourse_markers,
     )
 
 
@@ -648,14 +744,30 @@ class ClauseRealizer:
             "gloss": " ".join(p["gloss"] for p in parts),
         }
 
-    def _core_cases(self, transitive: bool, active_subject: bool = True) -> tuple[str, str]:
-        """Return (subject_case, object_case) according to Morphosyntactic Alignment (Comrie WALS 98A)."""
+    def _core_cases(
+        self,
+        transitive: bool,
+        active_subject: bool = True,
+        subj_is_local: bool = False,
+        tense: str = "PRS",
+        aspect: str = "PFV",
+    ) -> tuple[str, str]:
+        """Return (subject_case, object_case) honoring Alignment (WALS 98A) & Silverstein (1976) Split Ergativity."""
         al = self.morph.resolved_config.alignment
         if not self.morph.cases:
             return ("NOM", "ACC")
         if al == "nominative_accusative":
             return ("NOM", "ACC")
         if al == "ergative_absolutive":
+            split = self.syn.resolved_config.split_ergativity
+            # Silverstein (1976) Animacy-Hierarchy Split: 1st/2nd person pronouns align NOM-ACC!
+            if split == "pronoun_split" and subj_is_local and transitive:
+                obj_c = "DAT" if "DAT" in self.morph.cases else ("ERG" if "ERG" in self.morph.cases else self.morph.cases[0])
+                return ("ABS", obj_c)
+            # Dixon (1994) Tense/Aspect Split (Hindi/Georgian): Past/Perfective = ERG-ABS, Non-Past/Imperfective = NOM-ACC!
+            if split == "tense_aspect_split" and transitive and tense not in ("PST", "REC.PST", "REM.PST") and aspect != "PERF":
+                obj_c = "DAT" if "DAT" in self.morph.cases else (self.morph.cases[1] if len(self.morph.cases) > 1 else self.morph.cases[0])
+                return ("ABS", obj_c)
             return ("ERG", "ABS") if transitive else ("ABS", "ABS")
         if al == "tripartite":
             return ("ERG", "ACC") if transitive else ("INT", "ACC")
@@ -664,6 +776,111 @@ class ClauseRealizer:
         if al == "direct_inverse":
             return ("DIR", "OBV")
         return (self.morph.cases[0], self.morph.cases[-1])
+
+    def _apply_external_sandhi(self, ortho: str, ipa: str, seg: str, gloss: str) -> tuple[str, str]:
+        """
+        Cross-word External Sandhi (Kaisse 1985; Celtic/Sanskrit/French):
+          - initial_mutation: DEF / prepositions / genitive linker soften initial consonant of next word
+          - vowel_elision: short vowel-final function word elides before vowel-initial word (lu aron -> l'aron)
+          - voicing_assimilation: word-final voiceless obstruent voices before voiced obstruent
+        """
+        mode = self.syn.resolved_config.external_sandhi
+        if mode == "none" or not ortho:
+            return ortho, ipa
+        words = ortho.split()
+        glosses = gloss.split()
+        if len(words) < 2:
+            return ortho, ipa
+
+        vowels_orth = set("aeiouyäëïöüâêîôûáéíóúàèìòùāēīōūæøœ")
+        func_triggers = {"DEF", "INDF", "OF", "IN", "ON", "AT", "TO", "FROM", "WITH", "UNDER", "FOR", "NEAR", "THROUGH", "ABOUT", "WITHOUT", "COMP", "IF", "TOP", "FOC", "REL"}
+
+        if mode == "vowel_elision":
+            out_w: list[str] = []
+            i = 0
+            while i < len(words):
+                if i + 1 < len(words):
+                    w1, w2 = words[i], words[i + 1]
+                    g1 = glosses[i].split("-")[0] if i < len(glosses) else ""
+                    if (
+                        len(w1) <= 3
+                        and len(w1) >= 2
+                        and w1[-1].lower() in vowels_orth
+                        and w2[0].lower() in vowels_orth
+                        and (g1 in func_triggers or len(w1) == 2)
+                    ):
+                        out_w.append(w1[:-1] + "'" + w2)
+                        i += 2
+                        continue
+                out_w.append(words[i])
+                i += 1
+            return " ".join(out_w), ipa
+
+        if mode == "initial_mutation":
+            # Celtic/Sindarin soft mutation after DEF / prepositions / OF (restricted to letters present in language!)
+            valid_orth = set("".join(self.pt.phonology.ortho_map.values()).lower())
+            soft_map = {"p": "b", "t": "d", "k": "g", "c": "g", "b": "v", "m": "v", "s": "h", "f": "v"}
+            out_w = list(words)
+            for i in range(len(out_w) - 1):
+                g1 = glosses[i].split("-")[0] if i < len(glosses) else ""
+                if g1 in func_triggers and len(out_w[i + 1]) >= 3:
+                    w2 = out_w[i + 1]
+                    ch = w2[0].lower()
+                    if ch in soft_map and soft_map[ch] in valid_orth and not w2.lower().startswith(("th", "sh", "ch", "ph", "kh", "gh", "dh")):
+                        rep = soft_map[ch]
+                        out_w[i + 1] = (rep.upper() if w2[0].isupper() else rep) + w2[1:]
+            return " ".join(out_w), ipa
+
+        if mode == "voicing_assimilation":
+            valid_orth = set("".join(self.pt.phonology.ortho_map.values()).lower())
+            voi_map = {"p": "b", "t": "d", "k": "g", "f": "v", "s": "z"}
+            voiced_inits = set("bdgvz")
+            out_w = list(words)
+            for i in range(len(out_w) - 1):
+                w1, w2 = out_w[i], out_w[i + 1]
+                if len(w1) >= 2 and w1[-1].lower() in voi_map and w2[0].lower() in voiced_inits:
+                    rep = voi_map[w1[-1].lower()]
+                    if rep in valid_orth:
+                        out_w[i] = w1[:-1] + rep
+            return " ".join(out_w), ipa
+
+        return ortho, ipa
+
+    def _wrap_info_structure(self, chunk: dict[str, str], kind: str) -> dict[str, str]:
+        """Attach Topic (`TOP`) or Focus (`FOC`) particle harmonically to an NP."""
+        dm = self.syn.discourse_markers
+        if kind not in dm:
+            return chunk
+        af = dm[kind]
+        lbl = "TOP" if kind == "topic" else "FOC"
+        mc = {"ortho": af.ortho, "ipa": af.ipa.strip("/"), "seg": af.ortho, "gloss": lbl}
+        if af.position == "particle_post" or self.syn.is_ov:
+            return self._join_chunks([chunk, mc])
+        return self._join_chunks([mc, chunk])
+
+    def _inflect_adjectival_degree(self, adj: str, degree: str = "comp") -> dict[str, str]:
+        """Inflect an adjective for Comparative (`COMP`) or Superlative (`SUP`)."""
+        key = "comp_deg" if degree == "comp" else "sup_deg"
+        lbl = "COMP" if degree == "comp" else "SUP"
+        af = self.syn.discourse_markers.get(key)
+        a_stem = self._stem(adj)
+        if not af:
+            return self._word_chunk(adj)
+        if af.position in ("particle_pre", "particle_post"):
+            ac = self._word_chunk(adj)
+            mc = {"ortho": af.ortho, "ipa": af.ipa.strip("/"), "seg": af.ortho, "gloss": lbl}
+            return self._join_chunks([mc, ac] if af.position == "particle_pre" else [ac, mc])
+        # Affixal degree marker (-er / -est)
+        cur = [s.copy() for s in a_stem]
+        stem_o, _ = self.pt.render_word(a_stem)
+        st = {
+            "seg_stem": stem_o, "pre_particles": [], "post_particles": [],
+            "seg_pre": [], "seg_post": [], "seg_pre_mut": [], "seg_muts": [],
+            "gloss_pre": [], "gloss_post": [], "gloss_muts": [],
+        }
+        cur = self.morph._apply_inflection_marker(cur, af, lbl, st)
+        res = self.morph._finalize_inflection(cur, adj, st)
+        return {"ortho": res["ortho"], "ipa": res["ipa"].strip("/"), "seg": res["segmented"], "gloss": res["gloss"]}
 
     def realize_clause(
         self,
@@ -680,21 +897,31 @@ class ClauseRealizer:
         question: bool = False,
         adverb: str | None = None,
         predicate_adj: str | None = None,
+        superlative_adj: bool = False,
+        topic: bool = False,
+        focus: bool = False,
+        converb_mode: str = "",       # "", "ss" (same-subj), "ds" (diff-subj), "nmlz" (nominalized complement)
+        strip_punct: bool = False,
         english: str = "",
         category: str = "clause",
     ) -> dict[str, Any]:
-        """Realize a complete grammatical sentence with Orthography, IPA, Segmentation & Leipzig Gloss."""
+        """Realize a complete grammatical clause with Orthography, IPA, Segmentation & Leipzig Gloss."""
         cfg = self.syn.resolved_config
         transitive = obj is not None and voice == "ACT"
-        subj_case, obj_case = self._core_cases(transitive=transitive)
+        subj_is_local = isinstance(subject, str) and (subject.startswith("1") or subject.startswith("2"))
+        subj_case, obj_case = self._core_cases(
+            transitive=transitive, subj_is_local=subj_is_local, tense=tense, aspect=aspect
+        )
+        # In nominalized complement clauses, the embedded subject often takes Genitive (Quechua/Turkish style!)
+        if converb_mode == "nmlz" and "GEN" in self.morph.cases:
+            subj_case = "GEN"
 
         # Resolve Subject chunk & grammatical person
         subj_person = "3SG"
         subj_chunk: dict[str, str] | None = None
         if isinstance(subject, str):
-            # Personal pronoun e.g. "1SG", "2SG", "1PL.INCL"
             subj_person = subject
-            if not (cfg.pro_drop and self.morph.resolved_config.verb_agreement != "none" and not question):
+            if not (cfg.pro_drop and self.morph.resolved_config.verb_agreement != "none" and not question and not topic and not focus):
                 subj_chunk = self._pronoun_chunk(subject, case=subj_case)
         elif isinstance(subject, dict):
             subj_person = "3PL" if subject.get("number") == "PL" else "3SG"
@@ -702,12 +929,22 @@ class ClauseRealizer:
             spec["case"] = subj_case
             subj_chunk = self.realize_np(**spec)
 
+        if subj_chunk:
+            if topic and cfg.topic_focus_marking in ("topic_particle", "topic_and_focus"):
+                subj_chunk = self._wrap_info_structure(subj_chunk, "topic")
+            elif focus and cfg.topic_focus_marking in ("focus_particle", "topic_and_focus"):
+                subj_chunk = self._wrap_info_structure(subj_chunk, "focus")
+
         # Resolve Object chunk & object person
         obj_person = ""
         obj_chunk: dict[str, str] | None = None
         if isinstance(obj, str):
-            obj_person = obj
-            obj_chunk = self._pronoun_chunk(obj, case=obj_case)
+            if obj == "REFL" and "refl" in self.syn.discourse_markers:
+                rf = self.syn.discourse_markers["refl"]
+                obj_chunk = {"ortho": rf.ortho, "ipa": rf.ipa.strip("/"), "seg": rf.ortho, "gloss": "REFL"}
+            else:
+                obj_person = obj
+                obj_chunk = self._pronoun_chunk(obj, case=obj_case)
         elif isinstance(obj, dict):
             obj_person = "3PL" if obj.get("number") == "PL" else "3SG"
             spec = dict(obj)
@@ -719,7 +956,7 @@ class ClauseRealizer:
         if oblique:
             obl_chunk = self.realize_pp(oblique[0], oblique[1])
 
-        # Resolve Verb (or Copula + Predicate Adjective!)
+        # Resolve Verb (or Copula + Predicate Adjective / Converb / Nominalized Verb!)
         v_ent = self._entry(verb)
         v_stem = self._stem(verb)
         c_cls = v_ent.get("conj_class", 1) if v_ent else 1
@@ -727,10 +964,46 @@ class ClauseRealizer:
         neg_aff = self.syn.neg_marker if (negated and cfg.negation_strategy == "verbal_affix") else None
         q_aff = self.syn.question_marker if (question and cfg.polar_question == "verbal_affix") else None
 
-        if predicate_adj is not None:
+        if converb_mode in ("ss", "ds") and f"cvb_{converb_mode}" in self.syn.discourse_markers:
+            cvb_af = self.syn.discourse_markers[f"cvb_{converb_mode}"]
+            cvb_lbl = "CVB.SS" if converb_mode == "ss" else "CVB.DS"
+            if cvb_af.position in ("particle_pre", "particle_post"):
+                vc = self._word_chunk(verb)
+                mc = {"ortho": cvb_af.ortho, "ipa": cvb_af.ipa.strip("/"), "seg": cvb_af.ortho, "gloss": cvb_lbl}
+                v_chunk = self._join_chunks([vc, mc] if cvb_af.position == "particle_post" else [mc, vc])
+            else:
+                cur_v = [s.copy() for s in v_stem]
+                vo, _ = self.pt.render_word(v_stem)
+                st_v = {
+                    "seg_stem": vo, "pre_particles": [], "post_particles": [],
+                    "seg_pre": [], "seg_post": [], "seg_pre_mut": [], "seg_muts": [],
+                    "gloss_pre": [], "gloss_post": [], "gloss_muts": [],
+                }
+                cur_v = self.morph._apply_inflection_marker(cur_v, cvb_af, cvb_lbl, st_v, is_verb=True)
+                v_res = self.morph._finalize_inflection(cur_v, verb, st_v)
+                v_chunk = {"ortho": v_res["ortho"], "ipa": v_res["ipa"].strip("/"), "seg": v_res["segmented"], "gloss": v_res["gloss"]}
+        elif converb_mode == "nmlz":
+            # Nominalized complement verb: verb + NMLZ derivational affix (+ ACC case if case-marked!)
+            nmlz_afs = self.morph.derivational_affixes.get("action", [])
+            cur_v = [s.copy() for s in v_stem]
+            vo, _ = self.pt.render_word(v_stem)
+            st_v = {
+                "seg_stem": vo, "pre_particles": [], "post_particles": [],
+                "seg_pre": [], "seg_post": [], "seg_pre_mut": [], "seg_muts": [],
+                "gloss_pre": [], "gloss_post": [], "gloss_muts": [],
+            }
+            if nmlz_afs:
+                cur_v = self.morph._apply_inflection_marker(cur_v, nmlz_afs[0], "NMLZ", st_v, is_verb=True)
+            acc_c = "ACC" if "ACC" in self.morph.cases else ("ABS" if "ABS" in self.morph.cases else "")
+            if acc_c and acc_c in self.morph.case_affixes:
+                cur_v = self.morph._apply_inflection_marker(cur_v, self.morph.case_affixes[acc_c], acc_c, st_v)
+            v_res = self.morph._finalize_inflection(cur_v, verb, st_v)
+            v_chunk = {"ortho": v_res["ortho"], "ipa": v_res["ipa"].strip("/"), "seg": v_res["segmented"], "gloss": v_res["gloss"]}
+        elif predicate_adj is not None:
+            adj_c = self._inflect_adjectival_degree(predicate_adj, "sup") if superlative_adj else self._word_chunk(predicate_adj)
             if cfg.copula_strategy == "zero_present" and tense == "PRS" and not negated:
-                v_chunk = self._word_chunk(predicate_adj)
-            elif cfg.copula_strategy == "verbalized_adj":
+                v_chunk = adj_c
+            elif cfg.copula_strategy == "verbalized_adj" and not superlative_adj:
                 a_inf = self.morph.inflect_verb(
                     self._stem(predicate_adj), predicate_adj, subject=subj_person,
                     tense=tense, aspect=aspect, mood=mood, evidential=evidential,
@@ -743,21 +1016,8 @@ class ClauseRealizer:
                     tense=tense, aspect="", mood=mood, evidential=evidential,
                     negated_affix=neg_aff, question_affix=q_aff,
                 )
-                adj_c = self._word_chunk(predicate_adj)
-                if self.syn.is_ov:
-                    v_chunk = {
-                        "ortho": f"{adj_c['ortho']} {cop_inf['ortho']}",
-                        "ipa": f"{adj_c['ipa']} {cop_inf['ipa'].strip('/')}",
-                        "seg": f"{adj_c['seg']} {cop_inf['segmented']}",
-                        "gloss": f"{adj_c['gloss']} {cop_inf['gloss']}",
-                    }
-                else:
-                    v_chunk = {
-                        "ortho": f"{cop_inf['ortho']} {adj_c['ortho']}",
-                        "ipa": f"{cop_inf['ipa'].strip('/')} {adj_c['ipa']}",
-                        "seg": f"{cop_inf['segmented']} {adj_c['seg']}",
-                        "gloss": f"{cop_inf['gloss']} {adj_c['gloss']}",
-                    }
+                cop_c = {"ortho": cop_inf["ortho"], "ipa": cop_inf["ipa"].strip("/"), "seg": cop_inf["segmented"], "gloss": cop_inf["gloss"]}
+                v_chunk = self._join_chunks([adj_c, cop_c] if self.syn.is_ov else [cop_c, adj_c])
         else:
             v_inf = self.morph.inflect_verb(
                 v_stem, verb, subject=subj_person, obj=obj_person,
@@ -777,7 +1037,6 @@ class ClauseRealizer:
             elif cfg.negation_strategy == "postverbal_particle":
                 v_chunk = self._join_chunks([v_chunk, nc])
             elif cfg.negation_strategy == "negative_auxiliary":
-                # Finnish-style inflected negative auxiliary!
                 neg_aux = self.morph.inflect_verb(nm.syllables, "NEG.AUX", subject=subj_person, tense=tense)
                 aux_c = {"ortho": neg_aux["ortho"], "ipa": neg_aux["ipa"].strip("/"), "seg": neg_aux["segmented"], "gloss": neg_aux["gloss"]}
                 v_chunk = self._join_chunks([v_chunk, aux_c] if cfg.auxiliary_order == "VAux" else [aux_c, v_chunk])
@@ -829,15 +1088,255 @@ class ClauseRealizer:
                 slots.append(qc)
 
         joined = self._join_chunks(slots)
+        s_ortho, s_ipa = self._apply_external_sandhi(joined["ortho"], joined["ipa"], joined["seg"], joined["gloss"])
+        if strip_punct:
+            return {
+                "category": category,
+                "english": english,
+                "ortho": s_ortho,
+                "ipa": s_ipa,
+                "segmented": joined["seg"],
+                "gloss": joined["gloss"],
+            }
         punct = "?" if question else ("!" if mood == "IMP" else ".")
-        ortho_sent = joined["ortho"][:1].upper() + joined["ortho"][1:] + punct if joined["ortho"] else ""
+        ortho_sent = s_ortho[:1].upper() + s_ortho[1:] + punct if s_ortho else ""
         return {
             "category": category,
             "english": english,
             "ortho": ortho_sent,
-            "ipa": "/" + joined["ipa"] + "/",
+            "ipa": "/" + s_ipa + "/",
             "segmented": joined["seg"],
             "gloss": joined["gloss"],
+        }
+
+    def realize_comparative(
+        self,
+        subject: dict[str, Any] | str,
+        standard: dict[str, Any] | str,
+        adjective: str,
+        tense: str = "PRS",
+        negated: bool = False,
+        english: str = "",
+        category: str = "Comparative (WALS 121A)",
+    ) -> dict[str, Any]:
+        """
+        Realize a Comparative Construction per Stassen (1985; WALS Ch. 121A):
+          - `particle_standard`: Subject + [Copula] + Adj-COMP + THAN + Standard
+          - `locational_ablative`: Subject + Standard-ABL/FROM + Adj + [Copula] (Japanese/Turkic/Latin style!)
+          - `exceed_verb`: Subject + Adj + EXCEED + Standard (West African/SE Asian/Oceanic style!)
+        """
+        cfg = self.syn.resolved_config
+        dm = self.syn.discourse_markers
+        subj_case, obj_case = self._core_cases(transitive=(cfg.comparative_strategy == "exceed_verb"), tense=tense)
+
+        if isinstance(subject, str):
+            subj_person = subject
+            subj_c = self._pronoun_chunk(subject, case=subj_case)
+        else:
+            subj_person = "3PL" if subject.get("number") == "PL" else "3SG"
+            sp = dict(subject)
+            sp["case"] = subj_case
+            subj_c = self.realize_np(**sp)
+
+        if cfg.comparative_strategy == "locational_ablative":
+            # Standard marked with Ablative case or "from" adposition!
+            if isinstance(standard, str):
+                std_c = self._pronoun_chunk(standard, case=("ABL" if "ABL" in self.morph.cases else obj_case))
+            else:
+                std_c = self.realize_pp("from", standard)
+            adj_c = self._word_chunk(adjective)
+            parts = [subj_c, std_c, adj_c] if self.syn.is_ov else [subj_c, adj_c, std_c]
+            if cfg.copula_strategy == "overt" or tense != "PRS":
+                cop_inf = self.morph.inflect_verb(self.syn.copula_stem, "be", subject=subj_person, tense=tense)
+                cop_c = {"ortho": cop_inf["ortho"], "ipa": cop_inf["ipa"].strip("/"), "seg": cop_inf["segmented"], "gloss": cop_inf["gloss"]}
+                if self.syn.is_ov:
+                    parts.append(cop_c)
+                else:
+                    parts.insert(1, cop_c)
+        elif cfg.comparative_strategy == "exceed_verb":
+            # Stassen Exceed Comparative: Subject + Adj + EXCEED + Standard
+            if isinstance(standard, str):
+                std_c = self._pronoun_chunk(standard, case=obj_case)
+            else:
+                st_p = dict(standard)
+                st_p["case"] = obj_case
+                std_c = self.realize_np(**st_p)
+            adj_c = self._word_chunk(adjective)
+            ex_af = dm.get("exceed")
+            if ex_af:
+                ex_inf = self.morph.inflect_verb(ex_af.syllables, "EXCEED", subject=subj_person, tense=tense)
+                ex_c = {"ortho": ex_inf["ortho"], "ipa": ex_inf["ipa"].strip("/"), "seg": ex_inf["segmented"], "gloss": ex_inf["gloss"]}
+            else:
+                ex_c = {"ortho": "surpass", "ipa": "surpass", "seg": "surpass", "gloss": "EXCEED"}
+            parts = [subj_c, adj_c, std_c, ex_c] if self.syn.is_ov else [subj_c, adj_c, ex_c, std_c]
+        else:
+            # Particle comparative: Subject + [Copula] + Adj-COMP + THAN + Standard
+            if isinstance(standard, str):
+                std_c = self._pronoun_chunk(standard, case=subj_case)
+            else:
+                st_p = dict(standard)
+                st_p["case"] = subj_case
+                std_c = self.realize_np(**st_p)
+            adj_c = self._inflect_adjectival_degree(adjective, "comp")
+            than_af = dm.get("than")
+            than_c = {"ortho": than_af.ortho, "ipa": than_af.ipa.strip("/"), "seg": than_af.ortho, "gloss": "THAN"} if than_af else {"ortho": "than", "ipa": "than", "seg": "than", "gloss": "THAN"}
+            parts = [subj_c, adj_c, than_c, std_c]
+            if cfg.copula_strategy == "overt" or tense != "PRS":
+                cop_inf = self.morph.inflect_verb(self.syn.copula_stem, "be", subject=subj_person, tense=tense)
+                cop_c = {"ortho": cop_inf["ortho"], "ipa": cop_inf["ipa"].strip("/"), "seg": cop_inf["segmented"], "gloss": cop_inf["gloss"]}
+                if self.syn.is_ov:
+                    parts.append(cop_c)
+                else:
+                    parts.insert(1, cop_c)
+
+        if negated:
+            nm = self.syn.neg_marker
+            parts.insert(1, {"ortho": nm.ortho, "ipa": nm.ipa.strip("/"), "seg": nm.ortho, "gloss": "NEG"})
+
+        joined = self._join_chunks(parts)
+        s_ortho, s_ipa = self._apply_external_sandhi(joined["ortho"], joined["ipa"], joined["seg"], joined["gloss"])
+        return {
+            "category": category,
+            "english": english,
+            "ortho": s_ortho[:1].upper() + s_ortho[1:] + "." if s_ortho else "",
+            "ipa": "/" + s_ipa + "/",
+            "segmented": joined["seg"],
+            "gloss": joined["gloss"],
+        }
+
+    def realize_complex_sentence(
+        self,
+        relation: str,                # "complement", "conditional", "causal", "temporal", "sequential", "contrast", "disjunctive"
+        clause_a: dict[str, Any],
+        clause_b: dict[str, Any],
+        same_subject: bool = False,
+        english: str = "",
+        category: str = "Complex Clause",
+    ) -> dict[str, Any]:
+        """
+        Realize multi-clause discourse sentences honoring Cristofaro (2003), Haspelmath (1995), & Aikhenvald (2006):
+          - `complementizer` (VO / European / Semitic): Matrix + COMP + Embedded
+          - `converb_chaining` (SOV Turkic/Japanese/Quechua): ClauseA[CVB.SS/DS], ClauseB
+          - `nominalized_clause` (Quechua/Turkish/Latin): Embedded[NMLZ-ACC] embedded before/after Matrix!
+          - `paratactic_serial` (Isolating/West African/Oceanic): Serial Verb / Paratactic juxtaposition!
+        """
+        cfg = self.syn.resolved_config
+        sub_strat = cfg.subordination_strategy
+        dm = self.syn.discourse_markers
+
+        def mk_part(key: str, gloss_lbl: str) -> dict[str, str]:
+            af = dm.get(key)
+            if not af:
+                return {"ortho": "", "ipa": "", "seg": "", "gloss": ""}
+            return {"ortho": af.ortho, "ipa": af.ipa.strip("/"), "seg": af.ortho, "gloss": gloss_lbl}
+
+        a_spec = dict(clause_a, strip_punct=True)
+        b_spec = dict(clause_b, strip_punct=True)
+
+        if relation == "complement":
+            if sub_strat == "nominalized_clause":
+                b_spec["converb_mode"] = "nmlz"
+                ra = self.realize_clause(**a_spec)
+                rb = self.realize_clause(**b_spec)
+                # In OV languages, nominalized complement precedes matrix verb; in VO it follows!
+                parts = [rb, ra] if self.syn.is_ov else [ra, rb]
+            elif sub_strat == "paratactic_serial":
+                ra = self.realize_clause(**a_spec)
+                rb = self.realize_clause(**b_spec)
+                parts = [ra, rb]
+            else:
+                ra = self.realize_clause(**a_spec)
+                rb = self.realize_clause(**b_spec)
+                comp_c = mk_part("comp", "COMP")
+                parts = [rb, comp_c, ra] if self.syn.is_ov else [ra, comp_c, rb]
+
+        elif relation == "conditional":
+            if sub_strat == "converb_chaining":
+                a_spec["converb_mode"] = "ss" if same_subject else "ds"
+                if "COND" in self.morph.moods:
+                    b_spec.setdefault("mood", "COND")
+                ra = self.realize_clause(**a_spec)
+                rb = self.realize_clause(**b_spec)
+                parts = [ra, rb]
+            else:
+                if "SBJV" in self.morph.moods:
+                    a_spec.setdefault("mood", "SBJV")
+                elif "COND" in self.morph.moods:
+                    b_spec.setdefault("mood", "COND")
+                ra = self.realize_clause(**a_spec)
+                rb = self.realize_clause(**b_spec)
+                cond_c = mk_part("cond", "IF")
+                parts = [ra, cond_c, rb] if self.syn.is_ov else [cond_c, ra, rb]
+
+        elif relation in ("causal", "temporal"):
+            key = "caus" if relation == "causal" else "temp"
+            lbl = "BECAUSE" if relation == "causal" else "WHEN"
+            if sub_strat == "converb_chaining":
+                a_spec["converb_mode"] = "ss" if same_subject else "ds"
+                ra = self.realize_clause(**a_spec)
+                rb = self.realize_clause(**b_spec)
+                parts = [ra, rb]
+            else:
+                ra = self.realize_clause(**a_spec)
+                rb = self.realize_clause(**b_spec)
+                mk_c = mk_part(key, lbl)
+                parts = [ra, mk_c, rb] if self.syn.is_ov else [mk_c, ra, rb]
+
+        elif relation == "sequential":
+            # Same-subject sequential actions -> Converb Chaining (SOV) vs Serial Verb (Isolating) vs "and"!
+            if sub_strat == "converb_chaining":
+                a_spec["converb_mode"] = "ss" if same_subject else "ds"
+                if same_subject:
+                    b_spec["subject"] = None  # Shared subject omitted in chained main clause!
+                ra = self.realize_clause(**a_spec)
+                rb = self.realize_clause(**b_spec)
+                parts = [ra, rb]
+            elif sub_strat == "paratactic_serial" and same_subject:
+                # True Serial Verb Construction: Subject + V1 Obj1 + V2 Obj2 (no coordinator!)
+                b_spec["subject"] = None
+                ra = self.realize_clause(**a_spec)
+                rb = self.realize_clause(**b_spec)
+                parts = [ra, rb]
+            else:
+                ra = self.realize_clause(**a_spec)
+                rb = self.realize_clause(**b_spec)
+                parts = [ra, mk_part("and", "AND"), rb]
+
+        elif relation == "contrast":
+            if not a_spec.get("topic"):
+                a_spec["topic"] = True
+            if not b_spec.get("focus"):
+                b_spec["focus"] = True
+            ra = self.realize_clause(**a_spec)
+            rb = self.realize_clause(**b_spec)
+            parts = [ra, mk_part("but", "BUT"), rb]
+
+        else:  # disjunctive ("or")
+            ra = self.realize_clause(**a_spec)
+            rb = self.realize_clause(**b_spec)
+            parts = [ra, mk_part("or", "OR"), rb]
+
+        # Build clean multi-clause output (inserting comma between chained/conditional clauses when natural!)
+        o_list = [p["ortho"] for p in parts if p["ortho"]]
+        i_list = [p["ipa"] for p in parts if p["ipa"]]
+        s_list = [p["seg"] if "seg" in p else p["segmented"] for p in parts if (p.get("seg") or p.get("segmented"))]
+        g_list = [p["gloss"] for p in parts if p["gloss"]]
+
+        if relation in ("conditional", "temporal", "causal") and len(o_list) == 2:
+            raw_o = f"{o_list[0]}, {o_list[1]}"
+        elif relation == "contrast" and len(o_list) == 3:
+            raw_o = f"{o_list[0]}, {o_list[1]} {o_list[2]}"
+        else:
+            raw_o = " ".join(o_list)
+
+        ortho_sent = raw_o[:1].upper() + raw_o[1:] + "." if raw_o else ""
+        return {
+            "category": category,
+            "english": english,
+            "ortho": ortho_sent,
+            "ipa": "/" + " ".join(i_list) + "/",
+            "segmented": " ".join(s_list),
+            "gloss": " ".join(g_list),
         }
 
     def _join_chunks(self, chunks: list[dict[str, str]]) -> dict[str, str]:
@@ -1050,5 +1549,51 @@ class ClauseRealizer:
                 tense=tn, aspect=asp, english=eng,
                 category=f"Fable ({idx}/5): North Wind & Sun",
             ))
+
+        # 20–24. Complex Discourse Syntax Showcase (Comparatives, Complement, Conditional, Chaining/Serial, Topic/Focus)
+        comp_strat = self.syn.resolved_config.comparative_strategy.replace("_", " ").title()
+        examples.append(self.realize_comparative(
+            subject={"noun": "sun", "definite": True},
+            standard={"noun": "wind", "definite": True},
+            adjective="warm",
+            tense="PRS",
+            english="The sun is warmer than the wind.",
+            category=f"Comparative ({comp_strat})",
+        ))
+
+        sub_strat = self.syn.resolved_config.subordination_strategy.replace("_", " ").title()
+        examples.append(self.realize_complex_sentence(
+            relation="complement",
+            clause_a={"verb": "know", "subject": "1SG", "tense": "PRS"},
+            clause_b={"verb": "see", "subject": {"noun": "wolf", "definite": True}, "obj": {"noun": "king", "definite": True}, "tense": "PST"},
+            english="I know that the wolf saw the king.",
+            category=f"Complement Clause ({sub_strat})",
+        ))
+
+        examples.append(self.realize_complex_sentence(
+            relation="conditional",
+            clause_a={"verb": "blow", "subject": {"noun": "wind", "definite": True}, "tense": "PRS"},
+            clause_b={"verb": "fear", "subject": {"noun": "traveler", "definite": True}, "obj": {"noun": "storm", "definite": True}, "tense": "FUT"},
+            same_subject=False,
+            english="If the wind blows, the traveler will fear the storm.",
+            category=f"Conditional ({sub_strat})",
+        ))
+
+        examples.append(self.realize_complex_sentence(
+            relation="sequential",
+            clause_a={"verb": "take", "subject": {"noun": "hunter", "definite": True}, "obj": {"noun": "sword", "definite": False}, "tense": "PST"},
+            clause_b={"verb": "strike", "subject": {"noun": "hunter", "definite": True}, "obj": {"noun": "wolf", "definite": True}, "tense": "PST"},
+            same_subject=True,
+            english="The hunter took a sword and struck the wolf.",
+            category=f"Clause Chaining / Serial ({sub_strat})",
+        ))
+
+        examples.append(self.realize_complex_sentence(
+            relation="contrast",
+            clause_a={"verb": "blow", "subject": {"noun": "wind", "definite": True}, "adverb": "strongly" if "strongly" in self.lex else "fast", "tense": "PST", "topic": True},
+            clause_b={"verb": "win", "subject": {"noun": "sun", "definite": True}, "tense": "PST", "focus": True},
+            english="As for the wind, it blew strongly, but the sun won.",
+            category="Contrastive Topic & Focus",
+        ))
 
         return examples

@@ -3,7 +3,7 @@
   "endonym_ipa": "/ˈnu.ɡeː/",
   "slug": "nuge-42",
   "seed": 42,
-  "generation_ms": 415,
+  "generation_ms": 425,
   "badges": [
     "SOV",
     "Fusional",
@@ -13,7 +13,7 @@
     "Mixed Fusional",
     "Ablaut + Subtractive"
   ],
-  "config_yaml": "name: Nugē\nseed: 42\npreset: classical_fusional\naesthetic_profile: classical_marble\nphonology:\n  consonant_size: average\n  laryngeal_series: voiceless_voiced\n  extra_places:\n  - postalveolar\n  - palatal\n  fricative_richness: moderate\n  affricates: sibilant\n  liquids: r_l_pair\n  secondary_articulation: palatalized\n  allow_natural_gaps: false\n  vowel_system: 5_classic\n  vowel_length: true\n  vowel_nasality: false\n  diphthongs: falling\nphonotactics:\n  syllable_complexity: complex\n  onset_clusters: sibilant_plus\n  coda_restriction: unrestricted\n  min_sonority_distance: 2\n  hiatus_strategy: allow\n  stress: weight_sensitive\n  tone: none\n  vowel_harmony: none\n  nasal_assimilation: true\n  voicing_assimilation: true\n  palatalization: true\n  intervocalic_lenition: false\n  final_devoicing: false\n  unstressed_syncope: false\n  orthography: classic_diacritic\n  sound_symbolism: 0.35\nmorphology:\n  morph_type: fusional\n  inflection_strategy: mixed_fusional\n  stem_modification_rate: 0.55\n  stem_mutations:\n  - thematic_replacement\n  - ablaut\n  - subtractive\n  affix_position: strongly_suffixing\n  locus_of_marking: dependent\n  fusion_degree: fusional_portmanteau\n  number_system: sg_pl\n  gender_system: masc_fem_neut\n  case_count: 6\n  cases:\n  - NOM\n  - ACC\n  - GEN\n  - DAT\n  - LOC\n  - INS\n  definiteness: none\n  declension_classes: 3\n  alignment: nominative_accusative\n  verb_agreement: subject_only\n  clusivity: false\n  tense_system: past_pres_fut\n  aspect_system: pfv_ipfv\n  mood_system: ind_imp_sbjv\n  evidentiality: none\n  voice_system: passive\n  conjugation_classes: 3\n  irregular_core_verbs: true\n  derivation_rate: 0.54\n  compounding_rate: 0.18\n  colexification_rate: 0.14\n  reduplication_rate: 0.04\n  conversion_rate: 0.1\nsyntax:\n  word_order: SOV\n  adpositions: prepositions\n  genitive_order: NG\n  adjective_order: NA\n  demonstrative_order: DemN\n  numeral_order: NumN\n  relclause_order: NRel\n  auxiliary_order: VAux\n  negation_strategy: preverbal_particle\n  polar_question: particle_initial\n  copula_strategy: overt\n  possession_marking: head\n  alienable_distinction: false\n  pro_drop: true\n  adjective_agreement: case_number_gender\n  numeral_base: decimal\nlexicon:\n  vocab_size: 10000\n  max_derivation_depth: 2\n  target_root_ratio: auto\n  use_semantic_graph: true\n",
+  "config_yaml": "name: Nugē\nseed: 42\npreset: classical_fusional\naesthetic_profile: classical_marble\nphonology:\n  consonant_size: average\n  laryngeal_series: voiceless_voiced\n  extra_places:\n  - postalveolar\n  - palatal\n  fricative_richness: moderate\n  affricates: sibilant\n  liquids: r_l_pair\n  secondary_articulation: palatalized\n  allow_natural_gaps: false\n  vowel_system: 5_classic\n  vowel_length: true\n  vowel_nasality: false\n  diphthongs: falling\nphonotactics:\n  syllable_complexity: complex\n  onset_clusters: sibilant_plus\n  coda_restriction: unrestricted\n  min_sonority_distance: 2\n  hiatus_strategy: allow\n  stress: weight_sensitive\n  tone: none\n  vowel_harmony: none\n  nasal_assimilation: true\n  voicing_assimilation: true\n  palatalization: true\n  intervocalic_lenition: false\n  final_devoicing: false\n  unstressed_syncope: false\n  orthography: classic_diacritic\n  sound_symbolism: 0.35\nmorphology:\n  morph_type: fusional\n  inflection_strategy: mixed_fusional\n  stem_modification_rate: 0.55\n  stem_mutations:\n  - thematic_replacement\n  - ablaut\n  - subtractive\n  affix_position: strongly_suffixing\n  locus_of_marking: dependent\n  fusion_degree: fusional_portmanteau\n  number_system: sg_pl\n  gender_system: masc_fem_neut\n  case_count: 6\n  cases:\n  - NOM\n  - ACC\n  - GEN\n  - DAT\n  - LOC\n  - INS\n  definiteness: none\n  declension_classes: 3\n  alignment: nominative_accusative\n  verb_agreement: subject_only\n  clusivity: false\n  tense_system: past_pres_fut\n  aspect_system: pfv_ipfv\n  mood_system: ind_imp_sbjv\n  evidentiality: none\n  voice_system: passive\n  conjugation_classes: 3\n  irregular_core_verbs: true\n  derivation_rate: 0.54\n  compounding_rate: 0.18\n  colexification_rate: 0.14\n  reduplication_rate: 0.04\n  conversion_rate: 0.1\nsyntax:\n  word_order: SOV\n  adpositions: prepositions\n  genitive_order: NG\n  adjective_order: NA\n  demonstrative_order: DemN\n  numeral_order: NumN\n  relclause_order: NRel\n  auxiliary_order: VAux\n  negation_strategy: preverbal_particle\n  polar_question: particle_initial\n  copula_strategy: overt\n  possession_marking: head\n  alienable_distinction: false\n  pro_drop: true\n  adjective_agreement: case_number_gender\n  numeral_base: decimal\n  subordination_strategy: nominalized_clause\n  topic_focus_marking: none\n  comparative_strategy: locational_ablative\n  split_ergativity: none\n  external_sandhi: vowel_elision\nlexicon:\n  vocab_size: 10000\n  max_derivation_depth: 2\n  target_root_ratio: auto\n  use_semantic_graph: true\n",
   "config": {
     "name": "Nugē",
     "seed": 42,
@@ -111,7 +111,12 @@
       "alienable_distinction": false,
       "pro_drop": true,
       "adjective_agreement": "case_number_gender",
-      "numeral_base": "decimal"
+      "numeral_base": "decimal",
+      "subordination_strategy": "nominalized_clause",
+      "topic_focus_marking": "none",
+      "comparative_strategy": "locational_ablative",
+      "split_ergativity": "none",
+      "external_sandhi": "vowel_elision"
     },
     "lexicon": {
       "vocab_size": 10000,
@@ -1083,6 +1088,29 @@
     "pro_drop": true,
     "adjective_agreement": "case_number_gender",
     "numeral_base": "decimal",
+    "subordination_strategy": "nominalized_clause",
+    "topic_focus_marking": "none",
+    "comparative_strategy": "locational_ablative",
+    "split_ergativity": "none",
+    "external_sandhi": "vowel_elision",
+    "discourse_markers": {
+      "comp": "ka",
+      "cond": "ne",
+      "caus": "ta",
+      "temp": "ple",
+      "and": "ko",
+      "but": "e",
+      "or": "klu",
+      "cvb_ss": "k",
+      "cvb_ds": "uk",
+      "topic": "ni",
+      "focus": "wa",
+      "comp_deg": "un",
+      "sup_deg": "s",
+      "than": "gla",
+      "exceed": "sne",
+      "refl": "pla"
+    },
     "np_template": "Dem + Num + NOUN + Gen + Adj + RelClause",
     "clause_template": "Subject + Object + Verb  |  Adpositional Phrase: Prep + NP",
     "compound_order": "Modifier + Head",
@@ -3057,7 +3085,7 @@
     {
       "category": "Relative Clause",
       "english": "I love the star that shines.",
-      "ortho": "Ishadek lu yomega yenyes.",
+      "ortho": "Ishadek l'yomega yenyes.",
       "ipa": "/ˈi.ʃa.dek lu ˈjo.me.ɡa ˈje.ɲes/",
       "segmented": "ishad-ek lu yom-ga yeny-es",
       "gloss": "star-ACC.SG REL shine-IPFV love-PRS.1SG"
@@ -3109,6 +3137,46 @@
       "ipa": "/saut snal loi.ˈbuː.le plax/",
       "segmented": "saut snal loibūl-e plikh~ABL",
       "gloss": "sun warm victory-ACC.SG win\\PST.3SG"
+    },
+    {
+      "category": "Comparative (Locational Ablative)",
+      "english": "The sun is warmer than the wind.",
+      "ortho": "Saut so zonek snal zo.",
+      "ipa": "/saut so ˈzo.nek snal zo/",
+      "segmented": "saut so zon-ek snal zo",
+      "gloss": "sun FROM wind-ACC.SG warm be"
+    },
+    {
+      "category": "Complement Clause (Nominalized Clause)",
+      "english": "I know that the wolf saw the king.",
+      "ortho": "Redēmen prekhe unaulerazul letes.",
+      "ipa": "/re.ˈdeː.men ˈpre.xe u.nau.ˈle.ra.zul ˈle.tes/",
+      "segmented": "redēm-en prekh-e unaul-raz-ul let-es",
+      "gloss": "wolf-GEN.SG king-ACC.SG see-NMLZ-ACC know-PRS.1SG"
+    },
+    {
+      "category": "Conditional (Nominalized Clause)",
+      "english": "If the wind blows, the traveler will fear the storm.",
+      "ortho": "Zon uhaudet ne tukhedyich nūlenle blunsheir.",
+      "ipa": "/zon u.ˈhau.det ne ˈtu.xe.dʲit͡ʃ nuː.ˈlen.le ˈblun.ʃeir/",
+      "segmented": "zon uhaud-et ne tukhedyich nūlenl-e blinsheir~ABL",
+      "gloss": "wind blow-SBJV IF traveler storm-ACC.SG fear\\FUT.3SG"
+    },
+    {
+      "category": "Clause Chaining / Serial (Nominalized Clause)",
+      "english": "The hunter took a sword and struck the wolf.",
+      "ortho": "Nadyich slinepek mak ko nadyich redēmek dōno.",
+      "ipa": "/ˈna.dʲit͡ʃ ˈsli.ne.pek mak ko ˈna.dʲit͡ʃ re.ˈdeː.mek ˈdoː.no/",
+      "segmented": "nadyich slinep-ek mek~ABL ko nadyich redēm-ek dāno~ABL",
+      "gloss": "hunter sword-ACC.SG take\\PST.3SG AND hunter wolf-ACC.SG strike\\PST.3SG"
+    },
+    {
+      "category": "Contrastive Topic & Focus",
+      "english": "As for the wind, it blew strongly, but the sun won.",
+      "ortho": "Zon nokāpe ohaud, e saut plakh.",
+      "ipa": "/zon no.ˈkaː.pe ˈo.haud e saut plax/",
+      "segmented": "zon nokāpe uhaud~ABL e saut plikh~ABL",
+      "gloss": "wind strongly blow\\PST.3SG BUT sun win\\PST.3SG"
     }
   ]
 }

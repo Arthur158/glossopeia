@@ -159,6 +159,13 @@ def render_markdown_summary(lang: GeneratedLanguage) -> str:
     lines.append(f"- **Noun Phrase Template:** `{s['np_template']}`")
     lines.append(f"- **Compound Order:** `{s['compound_order']}` | **Negation:** `{s['negation_strategy']}` (`{s['negation_form']}`) | **Polar Question:** `{s['polar_question']}` (`{s['question_form']}`)")
     lines.append(f"- **Copula:** `{s['copula_strategy']}` | **Possession:** `{s['possession_marking']}` | **Pro-Drop:** `{s['pro_drop']}` | **Adjective Agreement:** `{s['adjective_agreement']}`")
+    lines.append(
+        f"- **Discourse & Complex Syntax:** Subordination `{s.get('subordination_strategy', 'complementizer')}` | "
+        f"Comparative `{s.get('comparative_strategy', 'particle_standard')}` (WALS 121A) | "
+        f"Topic/Focus `{s.get('topic_focus_marking', 'none')}` | "
+        f"Split Ergativity `{s.get('split_ergativity', 'none')}` | "
+        f"External Sandhi `{s.get('external_sandhi', 'none')}`"
+    )
     lines.append(f"- **Numeral Base:** `{s['numeral_base']}` | **WALS/Dryer Harmonicity:** `{s['wals_harmony_score']}/100`")
     lines.append("")
 

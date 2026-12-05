@@ -105,6 +105,7 @@
 - **Noun Phrase Template:** `RelClause + Dem + Num + Gen + NOUN + Adj`
 - **Compound Order:** `Modifier + Head` | **Negation:** `verbal_affix` (`up'`) | **Polar Question:** `particle_final` (`u`)
 - **Copula:** `overt` | **Possession:** `head` | **Pro-Drop:** `True` | **Adjective Agreement:** `gender_number`
+- **Discourse & Complex Syntax:** Subordination `converb_chaining` | Comparative `locational_ablative` (WALS 121A) | Topic/Focus `topic_particle` | Split Ergativity `tense_aspect_split` | External Sandhi `voicing_assimilation`
 - **Numeral Base:** `vigesimal` | **WALS/Dryer Harmonicity:** `100.0/100`
 
 ### Numerals
@@ -121,10 +122,10 @@
 - **English:** “Hello, friend! Peace!”
 
 ### 2. Basic Transitive & Adjectives
-- **Orthography:** **Shûkhagar nyorzh tugô hônsông kodara.**
-- **IPA:** `/ʃuː.χa.ˈɡar nʲorʒ tu.ˈɡoː hoːn.ˈsoːŋ ko.da.ˈra/`
-- **Morphemes:** `shûkhag-ar nyorzh tugô hônsông kod-ar-a`
-- **Gloss:** `wolf-ERG white deer swift see-IPFV-3SG`
+- **Orthography:** **Shûkhag nyorzh tugî hônsông kodara.**
+- **IPA:** `/ʃuː.ˈχaɡ nʲorʒ tu.ˈɡiː hoːn.ˈsoːŋ ko.da.ˈra/`
+- **Morphemes:** `shûkhag nyorzh tug-i hônsông kod-ar-a`
+- **Gloss:** `wolf white deer-DAT swift see-IPFV-3SG`
 - **English:** “The white wolf sees the fast deer.”
 
 ### 3. Past Tense, Plural & Locative
@@ -135,24 +136,24 @@
 - **English:** “The builders built a tall tower on the mountain.”
 
 ### 4. Possession & Instrumental
-- **Orthography:** **Pûg la dhârngakar glitunzik gatîp dup'a zhâgara.**
-- **IPA:** `/puːɡ la ðaːr.ŋa.ˈkar ɡli.tun.ˈzik ɡa.ˈtiːp du.ˈpʼa ʒaː.ɡa.ˈra/`
-- **Morphemes:** `pûg la dhârngak-ar glitunz-ik gatîp dup'a zhâg-ar-a`
-- **Gloss:** `king GEN warrior-ERG sword-INS sharp gate guard-IPFV-3SG`
+- **Orthography:** **Pûg la dhârngag glitunzig gatîb dup'o zhâgara.**
+- **IPA:** `/puːɡ la ðaːr.ˈŋak ɡli.tun.ˈzik ɡa.ˈtiːp du.ˈpʼo ʒaː.ɡa.ˈra/`
+- **Morphemes:** `pûg la dhârngak glitunz-ik gatîp dup'-o zhâg-ar-a`
+- **Gloss:** `king GEN warrior sword-INS sharp gate-DAT guard-IPFV-3SG`
 - **English:** “The king's warrior guards the gate with a sharp sword.”
 
 ### 5. Future Tense & Dative/Recipient
-- **Orthography:** **Probangako krâzal jongk glanudav.**
-- **IPA:** `/pro.ba.ŋa.ˈko kraː.ˈzal d͡ʒoŋk ɡla.nu.ˈdav/`
-- **Morphemes:** `probangak-o krâz-al jongk glanud-av`
-- **Gloss:** `teacher-DAT book-1SG.POSS old give-1SG`
+- **Orthography:** **Probangako krâzol jongg glanudav.**
+- **IPA:** `/pro.ba.ŋa.ˈko kraː.ˈzol d͡ʒoŋk ɡla.nu.ˈdav/`
+- **Morphemes:** `probangak-o krâz-o-l jongk glanud-av`
+- **Gloss:** `teacher-DAT book-DAT-1SG.POSS old give-1SG`
 - **English:** “I will give my old book to the teacher.”
 
 ### 6. Negation & Clusivity
-- **Orthography:** **Yûvong ch'arakiup'.**
-- **IPA:** `/juː.ˈvoŋ t͡ʃʼa.ra.ki.ˈupʼ/`
-- **Morphemes:** `yûv-ong ch'ar-ak-i-up'`
-- **Gloss:** `shadow-PL fear-3PL.OBJ-1PL.INCL-NEG`
+- **Orthography:** **Yûvongo ch'arakiup'.**
+- **IPA:** `/juː.vo.ˈŋo t͡ʃʼa.ra.ki.ˈupʼ/`
+- **Morphemes:** `yûv-ong-o ch'ar-ak-i-up'`
+- **Gloss:** `shadow-PL-DAT fear-3PL.OBJ-1PL.INCL-NEG`
 - **English:** “We (inclusive) do not fear the shadows.”
 
 ### 7. Polar Question
@@ -177,17 +178,17 @@
 - **English:** “Three travelers walked silently through the dark forest.”
 
 ### 10. Evidentiality
-- **Orthography:** **Sholzor karut kôthlon mûkuls gabogoa.**
+- **Orthography:** **Sholzor karut kôthlon mûkulz gabogoa.**
 - **IPA:** `/ʃol.ˈzor ka.ˈrut koː.ˈθlon muː.ˈkuls ɡa.bo.ɡo.ˈa/`
 - **Morphemes:** `sholzo-r kar-ut kôthlon mûkuls gabug~ABL-o-a`
 - **Gloss:** `hunter-ERG river-LOC gold ancient find\PST-IND.EV-3SG`
 - **English:** “The hunter reportedly found ancient gold in the river.”
 
 ### 11. Imperative Mood
-- **Orthography:** **Tûz talalum!**
-- **IPA:** `/tuːz ta.la.ˈlum/`
-- **Morphemes:** `tûz talm-lu-m`
-- **Gloss:** `truth speak-IMP-2SG`
+- **Orthography:** **Tûzo talalum!**
+- **IPA:** `/tuː.ˈzo ta.la.ˈlum/`
+- **Morphemes:** `tûz-o talm-lu-m`
+- **Gloss:** `truth-DAT speak-IMP-2SG`
 - **English:** “Speak the truth!”
 
 ### 12. Voice (ANTIP)
@@ -198,17 +199,17 @@
 - **English:** “The new story is told with the writer.”
 
 ### 13. Relative Clause
-- **Orthography:** **Ba gurara dîf kushuv.**
-- **IPA:** `/ba ɡu.ra.ˈra diːf ku.ˈʃuv/`
-- **Morphemes:** `ba gur-ar-a dîf kushu-v`
-- **Gloss:** `REL shine-IPFV-3SG star love-1SG`
+- **Orthography:** **Ba gurara dîfo kushuv.**
+- **IPA:** `/ba ɡu.ra.ˈra diː.ˈfo ku.ˈʃuv/`
+- **Morphemes:** `ba gur-ar-a dîf-o kushu-v`
+- **Gloss:** `REL shine-IPFV-3SG star-DAT love-1SG`
 - **English:** “I love the star that shines.”
 
 ### 14. Proverb
-- **Orthography:** **Zînar gozo joldh glanudara.**
-- **IPA:** `/ziː.ˈnar ɡo.ˈzo d͡ʒolð ɡla.nu.da.ˈra/`
-- **Morphemes:** `zîn-ar goz-o joldh glanud-ar-a`
-- **Gloss:** `wisdom-ERG heart-DAT peace bring-IPFV-3SG`
+- **Orthography:** **Zîn gozo joldho glanudara.**
+- **IPA:** `/ziːn ɡo.ˈzo d͡ʒol.ˈðo ɡla.nu.da.ˈra/`
+- **Morphemes:** `zîn goz-o joldh-o glanud-ar-a`
+- **Gloss:** `wisdom heart-DAT peace-DAT bring-IPFV-3SG`
 - **English:** “Wisdom brings peace to the heart.”
 
 ### 15. Fable (1/5): North Wind & Sun
@@ -245,6 +246,41 @@
 - **Morphemes:** `yadand-ar parg dradhâsara t'anyos~ABL-a`
 - **Gloss:** `sun-ERG warm victory win\PST-3SG`
 - **English:** “The warm Sun won the contest.”
+
+### 20. Comparative (Locational Ablative)
+- **Orthography:** **Yadand zhugrûgan parg glâ.**
+- **IPA:** `/ja.ˈdand ʒu.ɡruː.ˈɡan parɡ ɡlaː/`
+- **Morphemes:** `yadand zhugrûg-an parg gla-a`
+- **Gloss:** `sun wind-ABL warm be-3SG`
+- **English:** “The sun is warmer than the wind.”
+
+### 21. Complement Clause (Converb Chaining)
+- **Orthography:** **Shûkhagar pûg kuda sha trufav.**
+- **IPA:** `/ʃuː.χa.ˈɡar puːɡ ku.ˈda ʃa tru.ˈfav/`
+- **Morphemes:** `shûkhag-ar pûg kod~ABL-a sha truf-av`
+- **Gloss:** `wolf-ERG king see\PST-3SG COMP know-1SG`
+- **English:** “I know that the wolf saw the king.”
+
+### 22. Conditional (Converb Chaining)
+- **Orthography:** **Zhugrûg dyârkug, kulzo zhînuingo ch'ara.**
+- **IPA:** `/ʒu.ˈɡruːɡ dʲaːr.ˈkuɡ kul.ˈzo ʒiː.nu.i.ˈŋo t͡ʃʼa.ˈra/`
+- **Morphemes:** `zhugrûg dyârk-ug kulzo zhînuing-o ch'ar-a`
+- **Gloss:** `wind blow-CVB.DS traveler storm-DAT fear-3SG`
+- **English:** “If the wind blows, the traveler will fear the storm.”
+
+### 23. Clause Chaining / Serial (Converb Chaining)
+- **Orthography:** **Sholzor glitunz rirqar shûkhag olâ.**
+- **IPA:** `/ʃol.ˈzor ɡli.ˈtunz rir.ˈqar ʃuː.ˈχaɡ o.ˈlaː/`
+- **Morphemes:** `sholzo-r glitunz rirq-ar shûkhag ala~ABL-â`
+- **Gloss:** `hunter-ERG sword take-CVB.SS wolf strike\PST-3SG`
+- **English:** “The hunter took a sword and struck the wolf.”
+
+### 24. Contrastive Topic & Focus
+- **Orthography:** **Zhugrûg go udimanga dyôrka, zho yadand t'anyusa.**
+- **IPA:** `/ʒu.ˈɡruːɡ ɡo u.di.ma.ˈŋa dʲoːr.ˈka ʒo ja.ˈdand tʼa.nʲu.ˈsa/`
+- **Morphemes:** `zhugrûg go udimanga dyârk~ABL-a zho yadand t'anyos~ABL-a`
+- **Gloss:** `wind TOP strongly blow\PST-3SG BUT sun win\PST-3SG`
+- **English:** “As for the wind, it blew strongly, but the sun won.”
 
 ## 6. Lexicon Analytics & Semantic Word Families
 
@@ -488,6 +524,11 @@ syntax:
   pro_drop: true
   adjective_agreement: gender_number
   numeral_base: vigesimal
+  subordination_strategy: converb_chaining
+  topic_focus_marking: topic_particle
+  comparative_strategy: locational_ablative
+  split_ergativity: tense_aspect_split
+  external_sandhi: voicing_assimilation
 lexicon:
   vocab_size: 10000
   max_derivation_depth: 2
