@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glossopoeia"
+version = "1.0.0"
+description = "Research-backed multi-layer natural language generator grounded in PHOIBLE, WALS, CLICS3, and Open English WordNet."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+glossopoeia = "glossopoeia.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["glossopoeia*"]

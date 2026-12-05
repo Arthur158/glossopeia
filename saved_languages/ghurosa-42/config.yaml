@@ -1,0 +1,92 @@
+name: Ghurosa
+seed: 42
+preset: celtic_sindarin
+aesthetic_profile: celtic_fluid
+phonology:
+  consonant_size: average
+  laryngeal_series: voiceless_voiced
+  extra_places: []
+  fricative_richness: rich
+  affricates: none
+  liquids: r_l_pair
+  secondary_articulation: none
+  allow_natural_gaps: false
+  vowel_system: 7_front_rounded
+  vowel_length: true
+  vowel_nasality: false
+  diphthongs: falling
+phonotactics:
+  syllable_complexity: moderate
+  onset_clusters: obstruent_liquid
+  coda_restriction: sonorants_only
+  min_sonority_distance: 3
+  hiatus_strategy: allow
+  stress: penultimate
+  tone: none
+  vowel_harmony: none
+  nasal_assimilation: true
+  voicing_assimilation: false
+  palatalization: false
+  intervocalic_lenition: true
+  final_devoicing: false
+  unstressed_syncope: false
+  orthography: nordic_celtic
+  sound_symbolism: 0.35
+morphology:
+  morph_type: fusional
+  inflection_strategy: internal_mutation
+  stem_modification_rate: 0.72
+  stem_mutations:
+  - umlaut
+  - initial_mutation
+  - ablaut
+  - thematic_replacement
+  affix_position: weakly_suffixing
+  locus_of_marking: head
+  fusion_degree: fusional_portmanteau
+  number_system: sg_pl
+  gender_system: masc_fem
+  case_count: 3
+  cases:
+  - NOM
+  - ACC
+  - GEN
+  definiteness: def_article
+  declension_classes: 2
+  alignment: nominative_accusative
+  verb_agreement: subject_only
+  clusivity: false
+  tense_system: past_pres_fut
+  aspect_system: prog_perf
+  mood_system: ind_imp_sbjv
+  evidentiality: none
+  voice_system: passive
+  conjugation_classes: 2
+  irregular_core_verbs: true
+  derivation_rate: 0.54
+  compounding_rate: 0.18
+  colexification_rate: 0.14
+  reduplication_rate: 0.04
+  conversion_rate: 0.1
+syntax:
+  word_order: VSO
+  adpositions: prepositions
+  genitive_order: NG
+  adjective_order: NA
+  demonstrative_order: NDem
+  numeral_order: NumN
+  relclause_order: NRel
+  auxiliary_order: AuxV
+  negation_strategy: preverbal_particle
+  polar_question: particle_initial
+  copula_strategy: overt
+  possession_marking: head
+  alienable_distinction: false
+  pro_drop: true
+  adjective_agreement: case_number_gender
+  numeral_base: vigesimal
+lexicon:
+  vocab_size: 10000
+  max_derivation_depth: 2
+  target_root_ratio: auto
+  use_semantic_graph: true

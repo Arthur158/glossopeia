@@ -1,0 +1,210 @@
+{
+  "family_id": "neyelic-42",
+  "family_name": "Neyelic",
+  "nodes": [
+    {
+      "node_id": "n0",
+      "parent_id": null,
+      "config": {
+        "name": "Neyeli",
+        "seed": 42,
+        "preset": "melodic_elvish",
+        "aesthetic_profile": "melodic_elvish",
+        "phonology": {
+          "consonant_size": "medium_small",
+          "laryngeal_series": "voiceless_voiced",
+          "extra_places": [
+            "palatal"
+          ],
+          "fricative_richness": "moderate",
+          "affricates": "none",
+          "liquids": "rich",
+          "secondary_articulation": "none",
+          "allow_natural_gaps": false,
+          "vowel_system": "5_classic",
+          "vowel_length": true,
+          "vowel_nasality": false,
+          "diphthongs": "falling"
+        },
+        "phonotactics": {
+          "syllable_complexity": "moderate",
+          "onset_clusters": "none",
+          "coda_restriction": "sonorants_only",
+          "min_sonority_distance": 3,
+          "hiatus_strategy": "vowel_elision",
+          "stress": "penultimate",
+          "tone": "none",
+          "vowel_harmony": "front_back",
+          "nasal_assimilation": true,
+          "voicing_assimilation": false,
+          "palatalization": false,
+          "intervocalic_lenition": false,
+          "final_devoicing": false,
+          "unstressed_syncope": false,
+          "orthography": "classic_diacritic",
+          "sound_symbolism": 0.35
+        },
+        "morphology": {
+          "morph_type": "agglutinative",
+          "inflection_strategy": "stem_replacing",
+          "stem_modification_rate": 0.35,
+          "stem_mutations": [
+            "thematic_replacement",
+            "consonant_gradation",
+            "vowel_length_shift"
+          ],
+          "affix_position": "strongly_suffixing",
+          "locus_of_marking": "dependent",
+          "fusion_degree": "concatenative",
+          "number_system": "sg_du_pl",
+          "gender_system": "none",
+          "case_count": 8,
+          "cases": [
+            "NOM",
+            "ACC",
+            "GEN",
+            "DAT",
+            "LOC",
+            "INS",
+            "ABL",
+            "ALL"
+          ],
+          "definiteness": "def_article",
+          "declension_classes": 1,
+          "alignment": "nominative_accusative",
+          "verb_agreement": "subject_only",
+          "clusivity": true,
+          "tense_system": "past_pres_fut",
+          "aspect_system": "pfv_ipfv",
+          "mood_system": "ind_imp_opt_cond",
+          "evidentiality": "none",
+          "voice_system": "passive_causative",
+          "conjugation_classes": 1,
+          "irregular_core_verbs": true,
+          "derivation_rate": 0.56,
+          "compounding_rate": 0.2,
+          "colexification_rate": 0.12,
+          "reduplication_rate": 0.07,
+          "conversion_rate": 0.05
+        },
+        "syntax": {
+          "word_order": "SVO",
+          "adpositions": "postpositions",
+          "genitive_order": "GN",
+          "adjective_order": "AN",
+          "demonstrative_order": "DemN",
+          "numeral_order": "NumN",
+          "relclause_order": "NRel",
+          "auxiliary_order": "AuxV",
+          "negation_strategy": "negative_auxiliary",
+          "polar_question": "particle_initial",
+          "copula_strategy": "overt",
+          "possession_marking": "head",
+          "alienable_distinction": false,
+          "pro_drop": true,
+          "adjective_agreement": "number",
+          "numeral_base": "duodecimal"
+        },
+        "lexicon": {
+          "vocab_size": 10000,
+          "max_derivation_depth": 2,
+          "target_root_ratio": "auto",
+          "use_semantic_graph": true
+        }
+      }
+    },
+    {
+      "node_id": "n1",
+      "parent_id": "n0",
+      "evolution_config": {
+        "name": "auto",
+        "seed": 101,
+        "centuries": 6,
+        "evolution_profile": "leniting_romance",
+        "branch_label": "Western Leniting",
+        "sound_changes": [
+          "palatalization",
+          "intervocalic_voicing",
+          "intervocalic_spirantization",
+          "monophthongization",
+          "glide_fortition"
+        ],
+        "enable_tonogenesis": false,
+        "enable_grammaticalization": true,
+        "enable_morphosyntactic_drift": true,
+        "semantic_drift_rate": 0.09,
+        "lexical_replacement_rate": 0.132
+      }
+    },
+    {
+      "node_id": "n4",
+      "parent_id": "n1",
+      "evolution_config": {
+        "name": "auto",
+        "seed": 404,
+        "centuries": 5,
+        "evolution_profile": "innovative_analytic",
+        "branch_label": "Coastal Analytic",
+        "sound_changes": [
+          "intervocalic_voicing",
+          "debuccalization",
+          "coda_loss_compensatory",
+          "apocope",
+          "monophthongization"
+        ],
+        "enable_tonogenesis": false,
+        "enable_grammaticalization": true,
+        "enable_morphosyntactic_drift": true,
+        "semantic_drift_rate": 0.075,
+        "lexical_replacement_rate": 0.16
+      }
+    },
+    {
+      "node_id": "n2",
+      "parent_id": "n0",
+      "evolution_config": {
+        "name": "auto",
+        "seed": 202,
+        "centuries": 6,
+        "evolution_profile": "chain_shift_germanic",
+        "branch_label": "Northern Umlaut-Shift",
+        "sound_changes": [
+          "grimms_shift",
+          "i_umlaut",
+          "rhotacism",
+          "syncope",
+          "palatalization"
+        ],
+        "enable_tonogenesis": false,
+        "enable_grammaticalization": true,
+        "enable_morphosyntactic_drift": true,
+        "semantic_drift_rate": 0.09,
+        "lexical_replacement_rate": 0.132
+      }
+    },
+    {
+      "node_id": "n3",
+      "parent_id": "n0",
+      "evolution_config": {
+        "name": "auto",
+        "seed": 303,
+        "centuries": 7,
+        "evolution_profile": "tonogenetic_asian",
+        "branch_label": "Eastern Tonal",
+        "sound_changes": [
+          "palatalization",
+          "tonogenesis_voicing_split",
+          "tonogenesis_coda_contours",
+          "apocope",
+          "monophthongization",
+          "uvular_velar_shift"
+        ],
+        "enable_tonogenesis": true,
+        "enable_grammaticalization": true,
+        "enable_morphosyntactic_drift": true,
+        "semantic_drift_rate": 0.105,
+        "lexical_replacement_rate": 0.154
+      }
+    }
+  ]
+}

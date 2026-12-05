@@ -1,0 +1,1574 @@
+{
+  "source": "WALS Online CLDF (Dryer & Haspelmath 2013)",
+  "n_languages_indexed": 2149,
+  "marginals": {
+    "1A": {
+      "name": "Consonant Inventories",
+      "n_languages": 563,
+      "counts": {
+        "Average": 201,
+        "Moderately small": 122,
+        "Moderately large": 94,
+        "Small": 89,
+        "Large": 57
+      },
+      "probs": {
+        "Average": 0.357,
+        "Moderately small": 0.2167,
+        "Moderately large": 0.167,
+        "Small": 0.1581,
+        "Large": 0.1012
+      }
+    },
+    "2A": {
+      "name": "Vowel Quality Inventories",
+      "n_languages": 564,
+      "counts": {
+        "Average (5-6)": 287,
+        "Large (7-14)": 184,
+        "Small (2-4)": 93
+      },
+      "probs": {
+        "Average (5-6)": 0.5089,
+        "Large (7-14)": 0.3262,
+        "Small (2-4)": 0.1649
+      }
+    },
+    "3A": {
+      "name": "Consonant-Vowel Ratio",
+      "n_languages": 564,
+      "counts": {
+        "Average": 234,
+        "Moderately high": 102,
+        "Moderately low": 101,
+        "High": 69,
+        "Low": 58
+      },
+      "probs": {
+        "Average": 0.4149,
+        "Moderately high": 0.1809,
+        "Moderately low": 0.1791,
+        "High": 0.1223,
+        "Low": 0.1028
+      }
+    },
+    "4A": {
+      "name": "Voicing in Plosives and Fricatives",
+      "n_languages": 567,
+      "counts": {
+        "In plosives alone": 189,
+        "No voicing contrast": 182,
+        "In both plosives and fricatives": 158,
+        "In fricatives alone": 38
+      },
+      "probs": {
+        "In plosives alone": 0.3333,
+        "No voicing contrast": 0.321,
+        "In both plosives and fricatives": 0.2787,
+        "In fricatives alone": 0.067
+      }
+    },
+    "5A": {
+      "name": "Voicing and Gaps in Plosive Systems",
+      "n_languages": 567,
+      "counts": {
+        "None missing in /p t k b d g/": 255,
+        "Other": 242,
+        "Missing /g/": 34,
+        "Missing /p/": 33,
+        "Both missing": 3
+      },
+      "probs": {
+        "None missing in /p t k b d g/": 0.4497,
+        "Other": 0.4268,
+        "Missing /g/": 0.06,
+        "Missing /p/": 0.0582,
+        "Both missing": 0.0053
+      }
+    },
+    "6A": {
+      "name": "Uvular Consonants",
+      "n_languages": 567,
+      "counts": {
+        "None": 470,
+        "Uvular stops and continuants": 48,
+        "Uvular stops only": 38,
+        "Uvular continuants only": 11
+      },
+      "probs": {
+        "None": 0.8289,
+        "Uvular stops and continuants": 0.0847,
+        "Uvular stops only": 0.067,
+        "Uvular continuants only": 0.0194
+      }
+    },
+    "7A": {
+      "name": "Glottalized Consonants",
+      "n_languages": 567,
+      "counts": {
+        "No glottalized consonants": 409,
+        "Ejectives only": 58,
+        "Implosives only": 55,
+        "Ejectives and glottalized resonants": 20,
+        "Ejectives and implosives": 14,
+        "Glottalized resonants only": 4,
+        "Implosives and glottalized resonants": 4,
+        "Ejectives, implosives, and glottalized resonants": 3
+      },
+      "probs": {
+        "No glottalized consonants": 0.7213,
+        "Ejectives only": 0.1023,
+        "Implosives only": 0.097,
+        "Ejectives and glottalized resonants": 0.0353,
+        "Ejectives and implosives": 0.0247,
+        "Glottalized resonants only": 0.0071,
+        "Implosives and glottalized resonants": 0.0071,
+        "Ejectives, implosives, and glottalized resonants": 0.0053
+      }
+    },
+    "8A": {
+      "name": "Lateral Consonants",
+      "n_languages": 567,
+      "counts": {
+        "/l/, no obstruent laterals": 388,
+        "No laterals": 95,
+        "/l/ and lateral obstruent": 47,
+        "Laterals, but no /l/, no obstruent laterals": 29,
+        "No /l/, but lateral obstruents": 8
+      },
+      "probs": {
+        "/l/, no obstruent laterals": 0.6843,
+        "No laterals": 0.1675,
+        "/l/ and lateral obstruent": 0.0829,
+        "Laterals, but no /l/, no obstruent laterals": 0.0511,
+        "No /l/, but lateral obstruents": 0.0141
+      }
+    },
+    "9A": {
+      "name": "The Velar Nasal",
+      "n_languages": 469,
+      "counts": {
+        "No velar nasal": 235,
+        "Initial velar nasal": 147,
+        "No initial velar nasal": 87
+      },
+      "probs": {
+        "No velar nasal": 0.5011,
+        "Initial velar nasal": 0.3134,
+        "No initial velar nasal": 0.1855
+      }
+    },
+    "12A": {
+      "name": "Syllable Structure",
+      "n_languages": 486,
+      "counts": {
+        "Moderately complex": 274,
+        "Complex": 151,
+        "Simple": 61
+      },
+      "probs": {
+        "Moderately complex": 0.5638,
+        "Complex": 0.3107,
+        "Simple": 0.1255
+      }
+    },
+    "13A": {
+      "name": "Tone",
+      "n_languages": 527,
+      "counts": {
+        "No tones": 307,
+        "Simple tone system": 132,
+        "Complex tone system": 88
+      },
+      "probs": {
+        "No tones": 0.5825,
+        "Simple tone system": 0.2505,
+        "Complex tone system": 0.167
+      }
+    },
+    "14A": {
+      "name": "Fixed Stress Locations",
+      "n_languages": 502,
+      "counts": {
+        "No fixed stress": 220,
+        "Penultimate": 110,
+        "Initial": 92,
+        "Ultimate": 51,
+        "Second": 16,
+        "Antepenultimate": 12,
+        "Third": 1
+      },
+      "probs": {
+        "No fixed stress": 0.4382,
+        "Penultimate": 0.2191,
+        "Initial": 0.1833,
+        "Ultimate": 0.1016,
+        "Second": 0.0319,
+        "Antepenultimate": 0.0239,
+        "Third": 0.002
+      }
+    },
+    "15A": {
+      "name": "Weight-Sensitive Stress",
+      "n_languages": 500,
+      "counts": {
+        "Fixed stress (no weight-sensitivity)": 281,
+        "Right-edge: Ultimate or penultimate": 65,
+        "Unbounded: Stress can be anywhere": 54,
+        "Left-edge: First or second": 37,
+        "Right-oriented: One of the last three": 27,
+        "Not predictable": 26,
+        "Combined: Right-edge and unbounded": 8,
+        "Left-oriented: One of the first three": 2
+      },
+      "probs": {
+        "Fixed stress (no weight-sensitivity)": 0.562,
+        "Right-edge: Ultimate or penultimate": 0.13,
+        "Unbounded: Stress can be anywhere": 0.108,
+        "Left-edge: First or second": 0.074,
+        "Right-oriented: One of the last three": 0.054,
+        "Not predictable": 0.052,
+        "Combined: Right-edge and unbounded": 0.016,
+        "Left-oriented: One of the first three": 0.004
+      }
+    },
+    "16A": {
+      "name": "Weight Factors in Weight-Sensitive Stress Systems",
+      "n_languages": 500,
+      "counts": {
+        "No weight": 261,
+        "Long vowel": 65,
+        "Combined": 42,
+        "Prominence": 41,
+        "Lexical stress": 38,
+        "Long vowel or coda consonant": 35,
+        "Coda consonant": 18
+      },
+      "probs": {
+        "No weight": 0.522,
+        "Long vowel": 0.13,
+        "Combined": 0.084,
+        "Prominence": 0.082,
+        "Lexical stress": 0.076,
+        "Long vowel or coda consonant": 0.07,
+        "Coda consonant": 0.036
+      }
+    },
+    "20A": {
+      "name": "Fusion of Selected Inflectional Formatives",
+      "n_languages": 165,
+      "counts": {
+        "Exclusively concatenative": 125,
+        "Exclusively isolating": 16,
+        "Isolating/concatenative": 13,
+        "Ablaut/concatenative": 5,
+        "Exclusively tonal": 3,
+        "Tonal/concatenative": 2,
+        "Tonal/isolating": 1
+      },
+      "probs": {
+        "Exclusively concatenative": 0.7576,
+        "Exclusively isolating": 0.097,
+        "Isolating/concatenative": 0.0788,
+        "Ablaut/concatenative": 0.0303,
+        "Exclusively tonal": 0.0182,
+        "Tonal/concatenative": 0.0121,
+        "Tonal/isolating": 0.0061
+      }
+    },
+    "21A": {
+      "name": "Exponence of Selected Inflectional Formatives",
+      "n_languages": 162,
+      "counts": {
+        "No case": 75,
+        "Monoexponential case": 71,
+        "Case + number": 8,
+        "Case + referentiality": 6,
+        "Case + TAM": 2
+      },
+      "probs": {
+        "No case": 0.463,
+        "Monoexponential case": 0.4383,
+        "Case + number": 0.0494,
+        "Case + referentiality": 0.037,
+        "Case + TAM": 0.0123
+      }
+    },
+    "22A": {
+      "name": "Inflectional Synthesis of the Verb",
+      "n_languages": 145,
+      "counts": {
+        "4-5 categories per word": 52,
+        "6-7 categories per word": 31,
+        "2-3 categories per word": 24,
+        "8-9 categories per word": 24,
+        "10-11 categories per word": 7,
+        "0-1 category per word": 5,
+        "12-13 categories per word": 2
+      },
+      "probs": {
+        "4-5 categories per word": 0.3586,
+        "6-7 categories per word": 0.2138,
+        "2-3 categories per word": 0.1655,
+        "8-9 categories per word": 0.1655,
+        "10-11 categories per word": 0.0483,
+        "0-1 category per word": 0.0345,
+        "12-13 categories per word": 0.0138
+      }
+    },
+    "23A": {
+      "name": "Locus of Marking in the Clause",
+      "n_languages": 236,
+      "counts": {
+        "Head marking": 71,
+        "Dependent marking": 63,
+        "Double marking": 58,
+        "No marking": 42,
+        "Other": 2
+      },
+      "probs": {
+        "Head marking": 0.3008,
+        "Dependent marking": 0.2669,
+        "Double marking": 0.2458,
+        "No marking": 0.178,
+        "Other": 0.0085
+      }
+    },
+    "24A": {
+      "name": "Locus of Marking in Possessive Noun Phrases",
+      "n_languages": 236,
+      "counts": {
+        "Dependent marking": 98,
+        "Head marking": 78,
+        "No marking": 32,
+        "Double marking": 22,
+        "Other": 6
+      },
+      "probs": {
+        "Dependent marking": 0.4153,
+        "Head marking": 0.3305,
+        "No marking": 0.1356,
+        "Double marking": 0.0932,
+        "Other": 0.0254
+      }
+    },
+    "25A": {
+      "name": "Locus of Marking: Whole-language Typology",
+      "n_languages": 236,
+      "counts": {
+        "Inconsistent or other": 121,
+        "Head-marking": 47,
+        "Dependent-marking": 46,
+        "Double-marking": 16,
+        "Zero-marking": 6
+      },
+      "probs": {
+        "Inconsistent or other": 0.5127,
+        "Head-marking": 0.1992,
+        "Dependent-marking": 0.1949,
+        "Double-marking": 0.0678,
+        "Zero-marking": 0.0254
+      }
+    },
+    "26A": {
+      "name": "Prefixing vs. Suffixing in Inflectional Morphology",
+      "n_languages": 969,
+      "counts": {
+        "Strongly suffixing": 406,
+        "Equal prefixing and suffixing": 147,
+        "Little affixation": 141,
+        "Weakly suffixing": 123,
+        "Weakly prefixing": 94,
+        "Strong prefixing": 58
+      },
+      "probs": {
+        "Strongly suffixing": 0.419,
+        "Equal prefixing and suffixing": 0.1517,
+        "Little affixation": 0.1455,
+        "Weakly suffixing": 0.1269,
+        "Weakly prefixing": 0.097,
+        "Strong prefixing": 0.0599
+      }
+    },
+    "27A": {
+      "name": "Reduplication",
+      "n_languages": 368,
+      "counts": {
+        "Productive full and partial reduplication": 278,
+        "No productive reduplication": 55,
+        "Full reduplication only": 35
+      },
+      "probs": {
+        "Productive full and partial reduplication": 0.7554,
+        "No productive reduplication": 0.1495,
+        "Full reduplication only": 0.0951
+      }
+    },
+    "30A": {
+      "name": "Number of Genders",
+      "n_languages": 257,
+      "counts": {
+        "None": 145,
+        "Two": 50,
+        "Three": 26,
+        "Five or more": 24,
+        "Four": 12
+      },
+      "probs": {
+        "None": 0.5642,
+        "Two": 0.1946,
+        "Three": 0.1012,
+        "Five or more": 0.0934,
+        "Four": 0.0467
+      }
+    },
+    "31A": {
+      "name": "Sex-based and Non-sex-based Gender Systems",
+      "n_languages": 257,
+      "counts": {
+        "No gender": 145,
+        "Sex-based": 84,
+        "Non-sex-based": 28
+      },
+      "probs": {
+        "No gender": 0.5642,
+        "Sex-based": 0.3268,
+        "Non-sex-based": 0.1089
+      }
+    },
+    "32A": {
+      "name": "Systems of Gender Assignment",
+      "n_languages": 257,
+      "counts": {
+        "No gender": 145,
+        "Semantic and formal": 59,
+        "Semantic": 53
+      },
+      "probs": {
+        "No gender": 0.5642,
+        "Semantic and formal": 0.2296,
+        "Semantic": 0.2062
+      }
+    },
+    "33A": {
+      "name": "Coding of Nominal Plurality",
+      "n_languages": 1066,
+      "counts": {
+        "Plural suffix": 513,
+        "Plural word": 170,
+        "Plural prefix": 126,
+        "No plural": 98,
+        "Plural clitic": 81,
+        "Mixed morphological plural": 60,
+        "Plural complete reduplication": 8,
+        "Plural stem change": 6,
+        "Plural tone": 4
+      },
+      "probs": {
+        "Plural suffix": 0.4812,
+        "Plural word": 0.1595,
+        "Plural prefix": 0.1182,
+        "No plural": 0.0919,
+        "Plural clitic": 0.076,
+        "Mixed morphological plural": 0.0563,
+        "Plural complete reduplication": 0.0075,
+        "Plural stem change": 0.0056,
+        "Plural tone": 0.0038
+      }
+    },
+    "34A": {
+      "name": "Occurrence of Nominal Plurality",
+      "n_languages": 291,
+      "counts": {
+        "All nouns, always obligatory": 133,
+        "All nouns, always optional": 55,
+        "Only human nouns, obligatory": 40,
+        "No nominal plural": 28,
+        "Only human nouns, optional": 20,
+        "All nouns, optional in inanimates": 15
+      },
+      "probs": {
+        "All nouns, always obligatory": 0.457,
+        "All nouns, always optional": 0.189,
+        "Only human nouns, obligatory": 0.1375,
+        "No nominal plural": 0.0962,
+        "Only human nouns, optional": 0.0687,
+        "All nouns, optional in inanimates": 0.0515
+      }
+    },
+    "37A": {
+      "name": "Definite Articles",
+      "n_languages": 620,
+      "counts": {
+        "Definite word distinct from demonstrative": 216,
+        "No definite or indefinite article": 198,
+        "Definite affix": 92,
+        "Demonstrative word used as definite article": 69,
+        "No definite, but indefinite article": 45
+      },
+      "probs": {
+        "Definite word distinct from demonstrative": 0.3484,
+        "No definite or indefinite article": 0.3194,
+        "Definite affix": 0.1484,
+        "Demonstrative word used as definite article": 0.1113,
+        "No definite, but indefinite article": 0.0726
+      }
+    },
+    "38A": {
+      "name": "Indefinite Articles",
+      "n_languages": 534,
+      "counts": {
+        "No definite or indefinite article": 198,
+        "Indefinite word same as 'one'": 112,
+        "Indefinite word distinct from 'one'": 102,
+        "No indefinite, but definite article": 98,
+        "Indefinite affix": 24
+      },
+      "probs": {
+        "No definite or indefinite article": 0.3708,
+        "Indefinite word same as 'one'": 0.2097,
+        "Indefinite word distinct from 'one'": 0.191,
+        "No indefinite, but definite article": 0.1835,
+        "Indefinite affix": 0.0449
+      }
+    },
+    "39A": {
+      "name": "Inclusive/Exclusive Distinction in Independent Pronouns",
+      "n_languages": 200,
+      "counts": {
+        "No inclusive/exclusive": 120,
+        "Inclusive/exclusive": 63,
+        "'We' the same as 'I'": 10,
+        "Only inclusive": 5,
+        "No 'we'": 2
+      },
+      "probs": {
+        "No inclusive/exclusive": 0.6,
+        "Inclusive/exclusive": 0.315,
+        "'We' the same as 'I'": 0.05,
+        "Only inclusive": 0.025,
+        "No 'we'": 0.01
+      }
+    },
+    "49A": {
+      "name": "Number of Cases",
+      "n_languages": 261,
+      "counts": {
+        "No morphological case-marking": 100,
+        "6-7 cases": 37,
+        "Exclusively borderline case-marking": 24,
+        "10 or more cases": 24,
+        "2 cases": 23,
+        "8-9 cases": 23,
+        "5 cases": 12,
+        "4 cases": 9,
+        "3 cases": 9
+      },
+      "probs": {
+        "No morphological case-marking": 0.3831,
+        "6-7 cases": 0.1418,
+        "Exclusively borderline case-marking": 0.092,
+        "10 or more cases": 0.092,
+        "2 cases": 0.0881,
+        "8-9 cases": 0.0881,
+        "5 cases": 0.046,
+        "4 cases": 0.0345,
+        "3 cases": 0.0345
+      }
+    },
+    "65A": {
+      "name": "Perfective/Imperfective Aspect",
+      "n_languages": 222,
+      "counts": {
+        "No grammatical marking": 121,
+        "Grammatical marking": 101
+      },
+      "probs": {
+        "No grammatical marking": 0.545,
+        "Grammatical marking": 0.455
+      }
+    },
+    "66A": {
+      "name": "The Past Tense",
+      "n_languages": 222,
+      "counts": {
+        "Present, no remoteness distinctions": 94,
+        "No past tense": 88,
+        "Present, 2-3 remoteness distinctions": 38,
+        "Present, 4 or more remoteness distinctions": 2
+      },
+      "probs": {
+        "Present, no remoteness distinctions": 0.4234,
+        "No past tense": 0.3964,
+        "Present, 2-3 remoteness distinctions": 0.1712,
+        "Present, 4 or more remoteness distinctions": 0.009
+      }
+    },
+    "67A": {
+      "name": "The Future Tense",
+      "n_languages": 222,
+      "counts": {
+        "No inflectional future": 112,
+        "Inflectional future exists": 110
+      },
+      "probs": {
+        "No inflectional future": 0.5045,
+        "Inflectional future exists": 0.4955
+      }
+    },
+    "77A": {
+      "name": "Semantic Distinctions of Evidentiality",
+      "n_languages": 418,
+      "counts": {
+        "No grammatical evidentials": 181,
+        "Indirect only": 166,
+        "Direct and indirect": 71
+      },
+      "probs": {
+        "No grammatical evidentials": 0.433,
+        "Indirect only": 0.3971,
+        "Direct and indirect": 0.1699
+      }
+    },
+    "78A": {
+      "name": "Coding of Evidentiality",
+      "n_languages": 418,
+      "counts": {
+        "No grammatical evidentials": 181,
+        "Verbal affix or clitic": 131,
+        "Separate particle": 65,
+        "Part of the tense system": 24,
+        "Mixed": 10,
+        "Modal morpheme": 7
+      },
+      "probs": {
+        "No grammatical evidentials": 0.433,
+        "Verbal affix or clitic": 0.3134,
+        "Separate particle": 0.1555,
+        "Part of the tense system": 0.0574,
+        "Mixed": 0.0239,
+        "Modal morpheme": 0.0167
+      }
+    },
+    "81A": {
+      "name": "Order of Subject, Object and Verb",
+      "n_languages": 1376,
+      "counts": {
+        "SOV": 564,
+        "SVO": 488,
+        "No dominant order": 189,
+        "VSO": 95,
+        "VOS": 25,
+        "OVS": 11,
+        "OSV": 4
+      },
+      "probs": {
+        "SOV": 0.4099,
+        "SVO": 0.3547,
+        "No dominant order": 0.1374,
+        "VSO": 0.069,
+        "VOS": 0.0182,
+        "OVS": 0.008,
+        "OSV": 0.0029
+      }
+    },
+    "83A": {
+      "name": "Order of Object and Verb",
+      "n_languages": 1518,
+      "counts": {
+        "OV": 712,
+        "VO": 705,
+        "No dominant order": 101
+      },
+      "probs": {
+        "OV": 0.469,
+        "VO": 0.4644,
+        "No dominant order": 0.0665
+      }
+    },
+    "85A": {
+      "name": "Order of Adposition and Noun Phrase",
+      "n_languages": 1184,
+      "counts": {
+        "Postpositions": 577,
+        "Prepositions": 511,
+        "No dominant order": 58,
+        "No adpositions": 30,
+        "Inpositions": 8
+      },
+      "probs": {
+        "Postpositions": 0.4873,
+        "Prepositions": 0.4316,
+        "No dominant order": 0.049,
+        "No adpositions": 0.0253,
+        "Inpositions": 0.0068
+      }
+    },
+    "86A": {
+      "name": "Order of Genitive and Noun",
+      "n_languages": 1249,
+      "counts": {
+        "Genitive-Noun": 685,
+        "Noun-Genitive": 468,
+        "No dominant order": 96
+      },
+      "probs": {
+        "Genitive-Noun": 0.5484,
+        "Noun-Genitive": 0.3747,
+        "No dominant order": 0.0769
+      }
+    },
+    "87A": {
+      "name": "Order of Adjective and Noun",
+      "n_languages": 1367,
+      "counts": {
+        "Noun-Adjective": 879,
+        "Adjective-Noun": 373,
+        "No dominant order": 110,
+        "Only internally-headed relative clauses": 5
+      },
+      "probs": {
+        "Noun-Adjective": 0.643,
+        "Adjective-Noun": 0.2729,
+        "No dominant order": 0.0805,
+        "Only internally-headed relative clauses": 0.0037
+      }
+    },
+    "88A": {
+      "name": "Order of Demonstrative and Noun",
+      "n_languages": 1225,
+      "counts": {
+        "Noun-Demonstrative": 562,
+        "Demonstrative-Noun": 542,
+        "Mixed": 67,
+        "Demonstrative suffix": 28,
+        "Demonstrative before and after Noun": 17,
+        "Demonstrative prefix": 9
+      },
+      "probs": {
+        "Noun-Demonstrative": 0.4588,
+        "Demonstrative-Noun": 0.4424,
+        "Mixed": 0.0547,
+        "Demonstrative suffix": 0.0229,
+        "Demonstrative before and after Noun": 0.0139,
+        "Demonstrative prefix": 0.0073
+      }
+    },
+    "89A": {
+      "name": "Order of Numeral and Noun",
+      "n_languages": 1154,
+      "counts": {
+        "Noun-Numeral": 608,
+        "Numeral-Noun": 479,
+        "No dominant order": 65,
+        "Numeral only modifies verb": 2
+      },
+      "probs": {
+        "Noun-Numeral": 0.5269,
+        "Numeral-Noun": 0.4151,
+        "No dominant order": 0.0563,
+        "Numeral only modifies verb": 0.0017
+      }
+    },
+    "90A": {
+      "name": "Order of Relative Clause and Noun",
+      "n_languages": 824,
+      "counts": {
+        "Noun-Relative clause": 579,
+        "Relative clause-Noun": 141,
+        "Mixed": 64,
+        "Internally headed": 24,
+        "Adjoined": 8,
+        "Correlative": 7,
+        "Doubly headed": 1
+      },
+      "probs": {
+        "Noun-Relative clause": 0.7027,
+        "Relative clause-Noun": 0.1711,
+        "Mixed": 0.0777,
+        "Internally headed": 0.0291,
+        "Adjoined": 0.0097,
+        "Correlative": 0.0085,
+        "Doubly headed": 0.0012
+      }
+    },
+    "98A": {
+      "name": "Alignment of Case Marking of Full Noun Phrases",
+      "n_languages": 190,
+      "counts": {
+        "Neutral": 98,
+        "Nominative - accusative (standard)": 46,
+        "Ergative - absolutive": 32,
+        "Nominative - accusative (marked nominative)": 6,
+        "Active-inactive": 4,
+        "Tripartite": 4
+      },
+      "probs": {
+        "Neutral": 0.5158,
+        "Nominative - accusative (standard)": 0.2421,
+        "Ergative - absolutive": 0.1684,
+        "Nominative - accusative (marked nominative)": 0.0316,
+        "Active-inactive": 0.0211,
+        "Tripartite": 0.0211
+      }
+    },
+    "112A": {
+      "name": "Negative Morphemes",
+      "n_languages": 1157,
+      "counts": {
+        "Negative particle": 502,
+        "Negative affix": 395,
+        "Double negation": 119,
+        "Negative word, unclear if verb or particle": 73,
+        "Negative auxiliary verb": 47,
+        "Variation between negative word and affix": 21
+      },
+      "probs": {
+        "Negative particle": 0.4339,
+        "Negative affix": 0.3414,
+        "Double negation": 0.1029,
+        "Negative word, unclear if verb or particle": 0.0631,
+        "Negative auxiliary verb": 0.0406,
+        "Variation between negative word and affix": 0.0182
+      }
+    },
+    "116A": {
+      "name": "Polar Questions",
+      "n_languages": 955,
+      "counts": {
+        "Question particle": 585,
+        "Interrogative intonation only": 173,
+        "Interrogative verb morphology": 164,
+        "Mixture of previous two types": 15,
+        "Interrogative word order": 13,
+        "Absence of declarative morphemes": 4,
+        "No interrogative-declarative distinction": 1
+      },
+      "probs": {
+        "Question particle": 0.6126,
+        "Interrogative intonation only": 0.1812,
+        "Interrogative verb morphology": 0.1717,
+        "Mixture of previous two types": 0.0157,
+        "Interrogative word order": 0.0136,
+        "Absence of declarative morphemes": 0.0042,
+        "No interrogative-declarative distinction": 0.001
+      }
+    },
+    "143A": {
+      "name": "Order of Negative Morpheme and Verb",
+      "n_languages": 1325,
+      "counts": {
+        "NegV": 525,
+        "[V-Neg]": 202,
+        "VNeg": 171,
+        "[Neg-V]": 162,
+        "ObligDoubleNeg": 114,
+        "OptDoubleNeg": 80,
+        "Type 1 / Type 2": 22,
+        "Type 1 / Type 4": 12,
+        "Type 1 / Type 3": 9,
+        "Type 2 / Type 4": 9,
+        "Type 3 / Type 4": 8,
+        "OptTripleNeg&ObligDoubleNeg": 5,
+        "Type 2 / Type 3": 2,
+        "Negative Tone": 1,
+        "OptTripleNeg&OptDoubleNeg": 1,
+        "Type 3 / Negative Infix": 1,
+        "OptSingleNeg": 1
+      },
+      "probs": {
+        "NegV": 0.3962,
+        "[V-Neg]": 0.1525,
+        "VNeg": 0.1291,
+        "[Neg-V]": 0.1223,
+        "ObligDoubleNeg": 0.086,
+        "OptDoubleNeg": 0.0604,
+        "Type 1 / Type 2": 0.0166,
+        "Type 1 / Type 4": 0.0091,
+        "Type 1 / Type 3": 0.0068,
+        "Type 2 / Type 4": 0.0068,
+        "Type 3 / Type 4": 0.006,
+        "OptTripleNeg&ObligDoubleNeg": 0.0038,
+        "Type 2 / Type 3": 0.0015,
+        "Negative Tone": 0.0008,
+        "OptTripleNeg&OptDoubleNeg": 0.0008,
+        "Type 3 / Negative Infix": 0.0008,
+        "OptSingleNeg": 0.0008
+      }
+    }
+  },
+  "conditionals": {
+    "85A|83A": {
+      "condition": "83A (Order of Object and Verb)",
+      "target": "85A (Order of Adposition and Noun Phrase)",
+      "table": {
+        "OV": {
+          "n": 516,
+          "probs": {
+            "Postpositions": 0.9147,
+            "No dominant order": 0.031,
+            "Prepositions": 0.0271,
+            "No adpositions": 0.0213,
+            "Inpositions": 0.0058
+          }
+        },
+        "VO": {
+          "n": 543,
+          "probs": {
+            "Prepositions": 0.8361,
+            "Postpositions": 0.0755,
+            "No dominant order": 0.0608,
+            "No adpositions": 0.0258,
+            "Inpositions": 0.0018
+          }
+        },
+        "No dominant order": {
+          "n": 61,
+          "probs": {
+            "Postpositions": 0.5574,
+            "Prepositions": 0.2131,
+            "No dominant order": 0.0984,
+            "No adpositions": 0.082,
+            "Inpositions": 0.0492
+          }
+        }
+      }
+    },
+    "86A|83A": {
+      "condition": "83A (Order of Object and Verb)",
+      "target": "86A (Order of Genitive and Noun)",
+      "table": {
+        "OV": {
+          "n": 548,
+          "probs": {
+            "Genitive-Noun": 0.8996,
+            "Noun-Genitive": 0.0584,
+            "No dominant order": 0.042
+          }
+        },
+        "VO": {
+          "n": 573,
+          "probs": {
+            "Noun-Genitive": 0.6946,
+            "Genitive-Noun": 0.2129,
+            "No dominant order": 0.0925
+          }
+        },
+        "No dominant order": {
+          "n": 72,
+          "probs": {
+            "Genitive-Noun": 0.5417,
+            "No dominant order": 0.2361,
+            "Noun-Genitive": 0.2222
+          }
+        }
+      }
+    },
+    "87A|83A": {
+      "condition": "83A (Order of Object and Verb)",
+      "target": "87A (Order of Adjective and Noun)",
+      "table": {
+        "VO": {
+          "n": 612,
+          "probs": {
+            "Noun-Adjective": 0.7451,
+            "Adjective-Noun": 0.1863,
+            "No dominant order": 0.067,
+            "Only internally-headed relative clauses": 0.0016
+          }
+        },
+        "OV": {
+          "n": 597,
+          "probs": {
+            "Noun-Adjective": 0.5561,
+            "Adjective-Noun": 0.3618,
+            "No dominant order": 0.0754,
+            "Only internally-headed relative clauses": 0.0067
+          }
+        },
+        "No dominant order": {
+          "n": 84,
+          "probs": {
+            "Noun-Adjective": 0.5,
+            "Adjective-Noun": 0.2857,
+            "No dominant order": 0.2143
+          }
+        }
+      }
+    },
+    "88A|83A": {
+      "condition": "83A (Order of Object and Verb)",
+      "target": "88A (Order of Demonstrative and Noun)",
+      "table": {
+        "VO": {
+          "n": 585,
+          "probs": {
+            "Noun-Demonstrative": 0.6393,
+            "Demonstrative-Noun": 0.265,
+            "Mixed": 0.0496,
+            "Demonstrative suffix": 0.0325,
+            "Demonstrative before and after Noun": 0.0103,
+            "Demonstrative prefix": 0.0034
+          }
+        },
+        "OV": {
+          "n": 505,
+          "probs": {
+            "Demonstrative-Noun": 0.6277,
+            "Noun-Demonstrative": 0.2792,
+            "Mixed": 0.0495,
+            "Demonstrative before and after Noun": 0.0178,
+            "Demonstrative suffix": 0.0139,
+            "Demonstrative prefix": 0.0119
+          }
+        },
+        "No dominant order": {
+          "n": 78,
+          "probs": {
+            "Demonstrative-Noun": 0.5769,
+            "Noun-Demonstrative": 0.2821,
+            "Mixed": 0.1026,
+            "Demonstrative suffix": 0.0256,
+            "Demonstrative before and after Noun": 0.0128
+          }
+        }
+      }
+    },
+    "89A|83A": {
+      "condition": "83A (Order of Object and Verb)",
+      "target": "89A (Order of Numeral and Noun)",
+      "table": {
+        "VO": {
+          "n": 538,
+          "probs": {
+            "Noun-Numeral": 0.5297,
+            "Numeral-Noun": 0.4219,
+            "No dominant order": 0.0465,
+            "Numeral only modifies verb": 0.0019
+          }
+        },
+        "OV": {
+          "n": 508,
+          "probs": {
+            "Noun-Numeral": 0.5335,
+            "Numeral-Noun": 0.3996,
+            "No dominant order": 0.065,
+            "Numeral only modifies verb": 0.002
+          }
+        },
+        "No dominant order": {
+          "n": 58,
+          "probs": {
+            "Numeral-Noun": 0.5345,
+            "Noun-Numeral": 0.4138,
+            "No dominant order": 0.0517
+          }
+        }
+      }
+    },
+    "90A|83A": {
+      "condition": "83A (Order of Object and Verb)",
+      "target": "90A (Order of Relative Clause and Noun)",
+      "table": {
+        "OV": {
+          "n": 330,
+          "probs": {
+            "Relative clause-Noun": 0.4,
+            "Noun-Relative clause": 0.3424,
+            "Mixed": 0.1515,
+            "Internally headed": 0.0667,
+            "Correlative": 0.0212,
+            "Adjoined": 0.0152,
+            "Doubly headed": 0.003
+          }
+        },
+        "VO": {
+          "n": 433,
+          "probs": {
+            "Noun-Relative clause": 0.9584,
+            "Mixed": 0.0231,
+            "Relative clause-Noun": 0.0115,
+            "Internally headed": 0.0046,
+            "Adjoined": 0.0023
+          }
+        },
+        "No dominant order": {
+          "n": 43,
+          "probs": {
+            "Noun-Relative clause": 0.8605,
+            "Mixed": 0.093,
+            "Adjoined": 0.0465
+          }
+        }
+      }
+    },
+    "26A|83A": {
+      "condition": "83A (Order of Object and Verb)",
+      "target": "26A (Prefixing vs. Suffixing in Inflectional Morphology)",
+      "table": {
+        "OV": {
+          "n": 452,
+          "probs": {
+            "Strongly suffixing": 0.5951,
+            "Weakly suffixing": 0.1549,
+            "Equal prefixing and suffixing": 0.1084,
+            "Little affixation": 0.0774,
+            "Weakly prefixing": 0.0509,
+            "Strong prefixing": 0.0133
+          }
+        },
+        "VO": {
+          "n": 426,
+          "probs": {
+            "Little affixation": 0.2347,
+            "Strongly suffixing": 0.2183,
+            "Equal prefixing and suffixing": 0.1831,
+            "Weakly prefixing": 0.1432,
+            "Strong prefixing": 0.1197,
+            "Weakly suffixing": 0.1009
+          }
+        },
+        "No dominant order": {
+          "n": 65,
+          "probs": {
+            "Strongly suffixing": 0.4615,
+            "Equal prefixing and suffixing": 0.2308,
+            "Weakly prefixing": 0.1231,
+            "Weakly suffixing": 0.1077,
+            "Little affixation": 0.0769
+          }
+        }
+      }
+    },
+    "116A|83A": {
+      "condition": "83A (Order of Object and Verb)",
+      "target": "116A (Polar Questions)",
+      "table": {
+        "VO": {
+          "n": 437,
+          "probs": {
+            "Question particle": 0.7002,
+            "Interrogative intonation only": 0.2357,
+            "Interrogative verb morphology": 0.0343,
+            "Interrogative word order": 0.0206,
+            "Mixture of previous two types": 0.0069,
+            "No interrogative-declarative distinction": 0.0023
+          }
+        },
+        "OV": {
+          "n": 433,
+          "probs": {
+            "Question particle": 0.5127,
+            "Interrogative verb morphology": 0.3233,
+            "Interrogative intonation only": 0.1293,
+            "Mixture of previous two types": 0.0277,
+            "Absence of declarative morphemes": 0.0046,
+            "Interrogative word order": 0.0023
+          }
+        },
+        "No dominant order": {
+          "n": 55,
+          "probs": {
+            "Question particle": 0.6182,
+            "Interrogative intonation only": 0.2545,
+            "Interrogative word order": 0.0545,
+            "Interrogative verb morphology": 0.0545,
+            "Absence of declarative morphemes": 0.0182
+          }
+        }
+      }
+    },
+    "143A|83A": {
+      "condition": "83A (Order of Object and Verb)",
+      "target": "143A (Order of Negative Morpheme and Verb)",
+      "table": {
+        "VO": {
+          "n": 609,
+          "probs": {
+            "NegV": 0.4647,
+            "VNeg": 0.1626,
+            "[Neg-V]": 0.1314,
+            "ObligDoubleNeg": 0.1002,
+            "OptDoubleNeg": 0.0722,
+            "[V-Neg]": 0.0279,
+            "Type 1 / Type 2": 0.0148,
+            "OptTripleNeg&ObligDoubleNeg": 0.0066,
+            "Type 1 / Type 3": 0.0066,
+            "Type 1 / Type 4": 0.0066,
+            "Type 2 / Type 3": 0.0033,
+            "Negative Tone": 0.0016,
+            "OptSingleNeg": 0.0016
+          }
+        },
+        "OV": {
+          "n": 578,
+          "probs": {
+            "NegV": 0.3114,
+            "[V-Neg]": 0.2872,
+            "[Neg-V]": 0.1107,
+            "VNeg": 0.1038,
+            "ObligDoubleNeg": 0.0744,
+            "OptDoubleNeg": 0.0519,
+            "Type 2 / Type 4": 0.0156,
+            "Type 1 / Type 2": 0.0138,
+            "Type 3 / Type 4": 0.0121,
+            "Type 1 / Type 4": 0.0087,
+            "Type 1 / Type 3": 0.0052,
+            "OptTripleNeg&OptDoubleNeg": 0.0017,
+            "Type 3 / Negative Infix": 0.0017,
+            "OptTripleNeg&ObligDoubleNeg": 0.0017
+          }
+        },
+        "No dominant order": {
+          "n": 71,
+          "probs": {
+            "NegV": 0.4789,
+            "VNeg": 0.0986,
+            "OptDoubleNeg": 0.0845,
+            "ObligDoubleNeg": 0.0845,
+            "[V-Neg]": 0.0845,
+            "Type 1 / Type 2": 0.0704,
+            "[Neg-V]": 0.0423,
+            "Type 1 / Type 4": 0.0282,
+            "Type 1 / Type 3": 0.0282
+          }
+        }
+      }
+    },
+    "49A|81A": {
+      "condition": "81A (Order of Subject, Object and Verb)",
+      "target": "49A (Number of Cases)",
+      "table": {
+        "SVO": {
+          "n": 71,
+          "probs": {
+            "No morphological case-marking": 0.7042,
+            "2 cases": 0.0704,
+            "10 or more cases": 0.0563,
+            "6-7 cases": 0.0563,
+            "4 cases": 0.0423,
+            "Exclusively borderline case-marking": 0.0282,
+            "5 cases": 0.0282,
+            "3 cases": 0.0141
+          }
+        },
+        "SOV": {
+          "n": 101,
+          "probs": {
+            "6-7 cases": 0.2178,
+            "No morphological case-marking": 0.1782,
+            "8-9 cases": 0.1584,
+            "Exclusively borderline case-marking": 0.1287,
+            "2 cases": 0.1089,
+            "10 or more cases": 0.0891,
+            "3 cases": 0.0495,
+            "5 cases": 0.0396,
+            "4 cases": 0.0297
+          }
+        },
+        "No dominant order": {
+          "n": 37,
+          "probs": {
+            "No morphological case-marking": 0.2973,
+            "10 or more cases": 0.1622,
+            "Exclusively borderline case-marking": 0.1351,
+            "6-7 cases": 0.1081,
+            "8-9 cases": 0.0811,
+            "3 cases": 0.0811,
+            "5 cases": 0.0541,
+            "4 cases": 0.0541,
+            "2 cases": 0.027
+          }
+        },
+        "VSO": {
+          "n": 17,
+          "probs": {
+            "No morphological case-marking": 0.5882,
+            "2 cases": 0.1765,
+            "6-7 cases": 0.1765,
+            "4 cases": 0.0588
+          }
+        },
+        "VOS": {
+          "n": 8,
+          "probs": {
+            "No morphological case-marking": 0.75,
+            "Exclusively borderline case-marking": 0.125,
+            "2 cases": 0.125
+          }
+        },
+        "OVS": {
+          "n": 5,
+          "probs": {
+            "No morphological case-marking": 0.4,
+            "8-9 cases": 0.4,
+            "Exclusively borderline case-marking": 0.2
+          }
+        }
+      }
+    },
+    "98A|81A": {
+      "condition": "81A (Order of Subject, Object and Verb)",
+      "target": "98A (Alignment of Case Marking of Full Noun Phrases)",
+      "table": {
+        "SVO": {
+          "n": 49,
+          "probs": {
+            "Neutral": 0.7959,
+            "Nominative - accusative (standard)": 0.1633,
+            "Nominative - accusative (marked nominative)": 0.0204,
+            "Ergative - absolutive": 0.0204
+          }
+        },
+        "SOV": {
+          "n": 78,
+          "probs": {
+            "Neutral": 0.3718,
+            "Nominative - accusative (standard)": 0.3333,
+            "Ergative - absolutive": 0.2051,
+            "Nominative - accusative (marked nominative)": 0.0385,
+            "Active-inactive": 0.0256,
+            "Tripartite": 0.0256
+          }
+        },
+        "No dominant order": {
+          "n": 30,
+          "probs": {
+            "Neutral": 0.4333,
+            "Nominative - accusative (standard)": 0.2333,
+            "Ergative - absolutive": 0.2333,
+            "Tripartite": 0.0667,
+            "Active-inactive": 0.0333
+          }
+        },
+        "VSO": {
+          "n": 12,
+          "probs": {
+            "Neutral": 0.6667,
+            "Nominative - accusative (marked nominative)": 0.1667,
+            "Nominative - accusative (standard)": 0.0833,
+            "Ergative - absolutive": 0.0833
+          }
+        },
+        "VOS": {
+          "n": 8,
+          "probs": {
+            "Neutral": 0.625,
+            "Ergative - absolutive": 0.25,
+            "Nominative - accusative (standard)": 0.125
+          }
+        },
+        "OVS": {
+          "n": 3,
+          "probs": {
+            "Neutral": 0.6667,
+            "Nominative - accusative (standard)": 0.3333
+          }
+        }
+      }
+    },
+    "13A|12A": {
+      "condition": "12A (Syllable Structure)",
+      "target": "13A (Tone)",
+      "table": {
+        "Complex": {
+          "n": 144,
+          "probs": {
+            "No tones": 0.7847,
+            "Simple tone system": 0.1597,
+            "Complex tone system": 0.0556
+          }
+        },
+        "Moderately complex": {
+          "n": 268,
+          "probs": {
+            "No tones": 0.5037,
+            "Simple tone system": 0.2799,
+            "Complex tone system": 0.2164
+          }
+        },
+        "Simple": {
+          "n": 60,
+          "probs": {
+            "No tones": 0.4667,
+            "Simple tone system": 0.35,
+            "Complex tone system": 0.1833
+          }
+        }
+      }
+    },
+    "49A|20A": {
+      "condition": "20A (Fusion of Selected Inflectional Formatives)",
+      "target": "49A (Number of Cases)",
+      "table": {
+        "Exclusively concatenative": {
+          "n": 103,
+          "probs": {
+            "No morphological case-marking": 0.2816,
+            "6-7 cases": 0.1748,
+            "8-9 cases": 0.1553,
+            "10 or more cases": 0.1359,
+            "2 cases": 0.0971,
+            "Exclusively borderline case-marking": 0.0874,
+            "5 cases": 0.0388,
+            "3 cases": 0.0194,
+            "4 cases": 0.0097
+          }
+        },
+        "Ablaut/concatenative": {
+          "n": 4,
+          "probs": {
+            "No morphological case-marking": 0.5,
+            "2 cases": 0.5
+          }
+        },
+        "Isolating/concatenative": {
+          "n": 13,
+          "probs": {
+            "No morphological case-marking": 0.5385,
+            "5 cases": 0.1538,
+            "Exclusively borderline case-marking": 0.0769,
+            "10 or more cases": 0.0769,
+            "2 cases": 0.0769,
+            "6-7 cases": 0.0769
+          }
+        },
+        "Exclusively isolating": {
+          "n": 10,
+          "probs": {
+            "No morphological case-marking": 0.9,
+            "Exclusively borderline case-marking": 0.1
+          }
+        }
+      }
+    },
+    "49A|23A": {
+      "condition": "23A (Locus of Marking in the Clause)",
+      "target": "49A (Number of Cases)",
+      "table": {
+        "Head marking": {
+          "n": 44,
+          "probs": {
+            "No morphological case-marking": 0.5,
+            "Exclusively borderline case-marking": 0.2727,
+            "8-9 cases": 0.1136,
+            "2 cases": 0.0455,
+            "6-7 cases": 0.0227,
+            "10 or more cases": 0.0227,
+            "3 cases": 0.0227
+          }
+        },
+        "No marking": {
+          "n": 24,
+          "probs": {
+            "No morphological case-marking": 0.5833,
+            "Exclusively borderline case-marking": 0.2083,
+            "6-7 cases": 0.125,
+            "2 cases": 0.0417,
+            "4 cases": 0.0417
+          }
+        },
+        "Double marking": {
+          "n": 39,
+          "probs": {
+            "No morphological case-marking": 0.2308,
+            "6-7 cases": 0.2051,
+            "10 or more cases": 0.1538,
+            "2 cases": 0.1538,
+            "8-9 cases": 0.1538,
+            "3 cases": 0.0513,
+            "5 cases": 0.0256,
+            "4 cases": 0.0256
+          }
+        },
+        "Dependent marking": {
+          "n": 41,
+          "probs": {
+            "6-7 cases": 0.2683,
+            "10 or more cases": 0.1951,
+            "No morphological case-marking": 0.1463,
+            "8-9 cases": 0.122,
+            "2 cases": 0.0976,
+            "4 cases": 0.0732,
+            "5 cases": 0.0732,
+            "3 cases": 0.0244
+          }
+        }
+      }
+    },
+    "49A|26A": {
+      "condition": "26A (Prefixing vs. Suffixing in Inflectional Morphology)",
+      "target": "49A (Number of Cases)",
+      "table": {
+        "Strongly suffixing": {
+          "n": 104,
+          "probs": {
+            "6-7 cases": 0.2308,
+            "No morphological case-marking": 0.1827,
+            "10 or more cases": 0.1346,
+            "2 cases": 0.1154,
+            "8-9 cases": 0.1058,
+            "5 cases": 0.0673,
+            "Exclusively borderline case-marking": 0.0673,
+            "4 cases": 0.0481,
+            "3 cases": 0.0481
+          }
+        },
+        "Equal prefixing and suffixing": {
+          "n": 36,
+          "probs": {
+            "No morphological case-marking": 0.3611,
+            "Exclusively borderline case-marking": 0.1667,
+            "2 cases": 0.1111,
+            "10 or more cases": 0.1111,
+            "8-9 cases": 0.1111,
+            "6-7 cases": 0.0556,
+            "3 cases": 0.0556,
+            "5 cases": 0.0278
+          }
+        },
+        "Weakly suffixing": {
+          "n": 29,
+          "probs": {
+            "No morphological case-marking": 0.3103,
+            "8-9 cases": 0.1379,
+            "6-7 cases": 0.1379,
+            "2 cases": 0.1034,
+            "Exclusively borderline case-marking": 0.1034,
+            "4 cases": 0.069,
+            "5 cases": 0.069,
+            "10 or more cases": 0.0345,
+            "3 cases": 0.0345
+          }
+        },
+        "Weakly prefixing": {
+          "n": 16,
+          "probs": {
+            "No morphological case-marking": 0.625,
+            "Exclusively borderline case-marking": 0.125,
+            "10 or more cases": 0.125,
+            "6-7 cases": 0.125
+          }
+        },
+        "Little affixation": {
+          "n": 32,
+          "probs": {
+            "No morphological case-marking": 0.8438,
+            "2 cases": 0.0625,
+            "4 cases": 0.0312,
+            "Exclusively borderline case-marking": 0.0312,
+            "8-9 cases": 0.0312
+          }
+        },
+        "Strong prefixing": {
+          "n": 13,
+          "probs": {
+            "No morphological case-marking": 0.8462,
+            "2 cases": 0.0769,
+            "6-7 cases": 0.0769
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+name: Nórë
+seed: 42
+preset: tonal_analytic
+aesthetic_profile: tonal_silk
+phonology:
+  consonant_size: average
+  laryngeal_series: voiceless_aspirated
+  extra_places:
+  - postalveolar
+  - palatal
+  fricative_richness: moderate
+  affricates: sibilant
+  liquids: single
+  secondary_articulation: palatalized
+  allow_natural_gaps: false
+  vowel_system: 6_central
+  vowel_length: false
+  vowel_nasality: false
+  diphthongs: falling
+phonotactics:
+  syllable_complexity: simple
+  onset_clusters: glide_only
+  coda_restriction: nasals_only
+  min_sonority_distance: 3
+  hiatus_strategy: allow
+  stress: none
+  tone: contour
+  vowel_harmony: none
+  nasal_assimilation: true
+  voicing_assimilation: false
+  palatalization: false
+  intervocalic_lenition: false
+  final_devoicing: false
+  unstressed_syncope: false
+  orthography: classic_diacritic
+  sound_symbolism: 0.35
+morphology:
+  morph_type: isolating
+  inflection_strategy: analytic
+  stem_modification_rate: 0.0
+  stem_mutations: []
+  affix_position: mixed
+  locus_of_marking: zero
+  fusion_degree: analytic
+  number_system: none
+  gender_system: none
+  case_count: 0
+  cases: []
+  definiteness: none
+  declension_classes: 1
+  alignment: nominative_accusative
+  verb_agreement: none
+  clusivity: true
+  tense_system: none
+  aspect_system: rich_aspect
+  mood_system: ind_imp
+  evidentiality: none
+  voice_system: passive
+  conjugation_classes: 1
+  irregular_core_verbs: true
+  derivation_rate: 0.15
+  compounding_rate: 0.42
+  colexification_rate: 0.24
+  reduplication_rate: 0.1
+  conversion_rate: 0.09
+syntax:
+  word_order: SVO
+  adpositions: prepositions
+  genitive_order: GN
+  adjective_order: AN
+  demonstrative_order: DemN
+  numeral_order: NumN
+  relclause_order: RelN
+  auxiliary_order: AuxV
+  negation_strategy: preverbal_particle
+  polar_question: particle_final
+  copula_strategy: overt
+  possession_marking: dependent
+  alienable_distinction: false
+  pro_drop: false
+  adjective_agreement: none
+  numeral_base: decimal
+lexicon:
+  vocab_size: 10000
+  max_derivation_depth: 2
+  target_root_ratio: auto
+  use_semantic_graph: true

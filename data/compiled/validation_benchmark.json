@@ -1,0 +1,60 @@
+{
+  "n_languages": 60,
+  "phonology": {
+    "generated_mean_consonants": 20.72,
+    "phoible_mean_consonants": 23.925,
+    "phoible_median_consonants": 22.0,
+    "generated_mean_vowels": 4.75,
+    "phoible_mean_vowels": 10.283,
+    "phoible_median_vowels": 9.0,
+    "generated_mean_cv_ratio": 4.85,
+    "phoible_median_cv_ratio": 2.571,
+    "mean_phoible_coherence": 85.26,
+    "mean_feature_economy_E": 1.23,
+    "mean_vowel_dispersion": 95.52,
+    "generated_tonal_pct": 28.3,
+    "phoible_tonal_pct": 21.1,
+    "generated_vowel_harmony_pct": 26.7
+  },
+  "syntax_and_wals_correlations": {
+    "word_order_pct": {
+      "SOV": 46.7,
+      "SVO": 30.0,
+      "free": 13.3,
+      "VSO": 5.0,
+      "VOS": 3.3,
+      "OSV": 1.7
+    },
+    "wals_81A_pct": {
+      "SOV": 41.0,
+      "SVO": 35.5,
+      "No dominant order": 13.7,
+      "VSO": 6.9,
+      "VOS": 1.8,
+      "OVS": 0.8,
+      "OSV": 0.3
+    },
+    "ov_postpositions_or_case_pct": 96.6,
+    "vo_prepositions_pct": 100.0,
+    "ov_genitive_noun_pct": 100.0,
+    "vo_noun_genitive_pct": 78.3,
+    "mean_wals_harmony_score": 83.92
+  },
+  "morphology": {
+    "morph_type_pct": {
+      "agglutinative": 45.0,
+      "fusional": 25.0,
+      "polysynthetic": 15.0,
+      "isolating": 13.3,
+      "templatic": 1.7
+    },
+    "alignment_pct": {
+      "nominative_accusative": 70.0,
+      "ergative_absolutive": 13.3,
+      "direct_inverse": 6.7,
+      "active_stative": 6.7,
+      "tripartite": 3.3
+    }
+  },
+  "zipf_law_of_abbreviation_pass_pct": 100.0
+}

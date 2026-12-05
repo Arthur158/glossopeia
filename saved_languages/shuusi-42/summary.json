@@ -1,0 +1,2775 @@
+{
+  "name": "Shu‘usi",
+  "endonym_ipa": "/ˈʃu.ʕu.si/",
+  "slug": "shuusi-42",
+  "seed": 42,
+  "generation_ms": 357,
+  "badges": [
+    "VSO",
+    "Templatic",
+    "Nominative-Accusative",
+    "3 Cases",
+    "30C / 3V",
+    "Internal Mutation",
+    "Broken-PL + Ablaut"
+  ],
+  "config_yaml": "name: Shu‘usi\nseed: 42\npreset: carved_semitic\naesthetic_profile: carved_guttural\nphonology:\n  consonant_size: medium_large\n  laryngeal_series: voiceless_voiced\n  extra_places:\n  - uvular\n  - pharyngeal\n  - glottal\n  fricative_richness: rich\n  affricates: none\n  liquids: r_l_pair\n  secondary_articulation: emphatic\n  allow_natural_gaps: true\n  vowel_system: 3_triangular\n  vowel_length: true\n  vowel_nasality: false\n  diphthongs: falling\nphonotactics:\n  syllable_complexity: moderate\n  onset_clusters: none\n  coda_restriction: unrestricted\n  min_sonority_distance: 3\n  hiatus_strategy: allow\n  stress: weight_sensitive\n  tone: none\n  vowel_harmony: none\n  nasal_assimilation: true\n  voicing_assimilation: false\n  palatalization: false\n  intervocalic_lenition: false\n  final_devoicing: false\n  unstressed_syncope: false\n  orthography: classic_diacritic\n  sound_symbolism: 0.35\nmorphology:\n  morph_type: templatic\n  inflection_strategy: internal_mutation\n  stem_modification_rate: 0.75\n  stem_mutations:\n  - broken_plural\n  - ablaut\n  - thematic_replacement\n  affix_position: mixed\n  locus_of_marking: double\n  fusion_degree: nonlinear_templatic\n  number_system: sg_du_pl\n  gender_system: masc_fem\n  case_count: 3\n  cases:\n  - NOM\n  - ACC\n  - GEN\n  definiteness: affixal_def\n  declension_classes: 1\n  alignment: nominative_accusative\n  verb_agreement: subject_only\n  clusivity: false\n  tense_system: none\n  aspect_system: pfv_ipfv\n  mood_system: ind_imp_sbjv\n  evidentiality: none\n  voice_system: passive_causative\n  conjugation_classes: 1\n  irregular_core_verbs: true\n  derivation_rate: 0.64\n  compounding_rate: 0.12\n  colexification_rate: 0.14\n  reduplication_rate: 0.05\n  conversion_rate: 0.05\nsyntax:\n  word_order: VSO\n  adpositions: prepositions\n  genitive_order: NG\n  adjective_order: NA\n  demonstrative_order: DemN\n  numeral_order: NumN\n  relclause_order: NRel\n  auxiliary_order: AuxV\n  negation_strategy: preverbal_particle\n  polar_question: particle_final\n  copula_strategy: zero_present\n  possession_marking: head\n  alienable_distinction: false\n  pro_drop: true\n  adjective_agreement: gender_number\n  numeral_base: decimal\nlexicon:\n  vocab_size: 10000\n  max_derivation_depth: 2\n  target_root_ratio: auto\n  use_semantic_graph: true\n",
+  "config": {
+    "name": "Shu‘usi",
+    "seed": 42,
+    "preset": "carved_semitic",
+    "aesthetic_profile": "carved_guttural",
+    "phonology": {
+      "consonant_size": "medium_large",
+      "laryngeal_series": "voiceless_voiced",
+      "extra_places": [
+        "uvular",
+        "pharyngeal",
+        "glottal"
+      ],
+      "fricative_richness": "rich",
+      "affricates": "none",
+      "liquids": "r_l_pair",
+      "secondary_articulation": "emphatic",
+      "allow_natural_gaps": true,
+      "vowel_system": "3_triangular",
+      "vowel_length": true,
+      "vowel_nasality": false,
+      "diphthongs": "falling"
+    },
+    "phonotactics": {
+      "syllable_complexity": "moderate",
+      "onset_clusters": "none",
+      "coda_restriction": "unrestricted",
+      "min_sonority_distance": 3,
+      "hiatus_strategy": "allow",
+      "stress": "weight_sensitive",
+      "tone": "none",
+      "vowel_harmony": "none",
+      "nasal_assimilation": true,
+      "voicing_assimilation": false,
+      "palatalization": false,
+      "intervocalic_lenition": false,
+      "final_devoicing": false,
+      "unstressed_syncope": false,
+      "orthography": "classic_diacritic",
+      "sound_symbolism": 0.35
+    },
+    "morphology": {
+      "morph_type": "templatic",
+      "inflection_strategy": "internal_mutation",
+      "stem_modification_rate": 0.75,
+      "stem_mutations": [
+        "broken_plural",
+        "ablaut",
+        "thematic_replacement"
+      ],
+      "affix_position": "mixed",
+      "locus_of_marking": "double",
+      "fusion_degree": "nonlinear_templatic",
+      "number_system": "sg_du_pl",
+      "gender_system": "masc_fem",
+      "case_count": 3,
+      "cases": [
+        "NOM",
+        "ACC",
+        "GEN"
+      ],
+      "definiteness": "affixal_def",
+      "declension_classes": 1,
+      "alignment": "nominative_accusative",
+      "verb_agreement": "subject_only",
+      "clusivity": false,
+      "tense_system": "none",
+      "aspect_system": "pfv_ipfv",
+      "mood_system": "ind_imp_sbjv",
+      "evidentiality": "none",
+      "voice_system": "passive_causative",
+      "conjugation_classes": 1,
+      "irregular_core_verbs": true,
+      "derivation_rate": 0.64,
+      "compounding_rate": 0.12,
+      "colexification_rate": 0.14,
+      "reduplication_rate": 0.05,
+      "conversion_rate": 0.05
+    },
+    "syntax": {
+      "word_order": "VSO",
+      "adpositions": "prepositions",
+      "genitive_order": "NG",
+      "adjective_order": "NA",
+      "demonstrative_order": "DemN",
+      "numeral_order": "NumN",
+      "relclause_order": "NRel",
+      "auxiliary_order": "AuxV",
+      "negation_strategy": "preverbal_particle",
+      "polar_question": "particle_final",
+      "copula_strategy": "zero_present",
+      "possession_marking": "head",
+      "alienable_distinction": false,
+      "pro_drop": true,
+      "adjective_agreement": "gender_number",
+      "numeral_base": "decimal"
+    },
+    "lexicon": {
+      "vocab_size": 10000,
+      "max_derivation_depth": 2,
+      "target_root_ratio": "auto",
+      "use_semantic_graph": true
+    }
+  },
+  "phonology": {
+    "aesthetic_profile": "carved_guttural",
+    "orthography_style": "classic_diacritic",
+    "consonant_count": 30,
+    "vowel_quality_count": 3,
+    "total_vowel_phonemes": 6,
+    "consonants": [
+      {
+        "ipa": "p",
+        "ortho": "p",
+        "place": "bilabial",
+        "manner": "plosive",
+        "voiced": false,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 1.031
+      },
+      {
+        "ipa": "b",
+        "ortho": "b",
+        "place": "bilabial",
+        "manner": "plosive",
+        "voiced": true,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 1.316
+      },
+      {
+        "ipa": "t",
+        "ortho": "t",
+        "place": "alveolar",
+        "manner": "plosive",
+        "voiced": false,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 1.178
+      },
+      {
+        "ipa": "d",
+        "ortho": "d",
+        "place": "alveolar",
+        "manner": "plosive",
+        "voiced": true,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 1.347
+      },
+      {
+        "ipa": "k",
+        "ortho": "k",
+        "place": "velar",
+        "manner": "plosive",
+        "voiced": false,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 2.619
+      },
+      {
+        "ipa": "q",
+        "ortho": "q",
+        "place": "uvular",
+        "manner": "plosive",
+        "voiced": false,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 0.669
+      },
+      {
+        "ipa": "ɢ",
+        "ortho": "ġ",
+        "place": "uvular",
+        "manner": "plosive",
+        "voiced": true,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 0.33
+      },
+      {
+        "ipa": "ʔ",
+        "ortho": "’",
+        "place": "glottal",
+        "manner": "plosive",
+        "voiced": false,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 0.793
+      },
+      {
+        "ipa": "m",
+        "ortho": "m",
+        "place": "bilabial",
+        "manner": "nasal",
+        "voiced": true,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 1.868
+      },
+      {
+        "ipa": "n",
+        "ortho": "n",
+        "place": "alveolar",
+        "manner": "nasal",
+        "voiced": true,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 2.43
+      },
+      {
+        "ipa": "ŋ",
+        "ortho": "ng",
+        "place": "velar",
+        "manner": "nasal",
+        "voiced": true,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 2.299
+      },
+      {
+        "ipa": "f",
+        "ortho": "f",
+        "place": "labiodental",
+        "manner": "fricative",
+        "voiced": false,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 0.649
+      },
+      {
+        "ipa": "v",
+        "ortho": "v",
+        "place": "labiodental",
+        "manner": "fricative",
+        "voiced": true,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 0.548
+      },
+      {
+        "ipa": "θ",
+        "ortho": "th",
+        "place": "dental",
+        "manner": "fricative",
+        "voiced": false,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 0.521
+      },
+      {
+        "ipa": "ð",
+        "ortho": "dh",
+        "place": "dental",
+        "manner": "fricative",
+        "voiced": true,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 0.326
+      },
+      {
+        "ipa": "s",
+        "ortho": "s",
+        "place": "alveolar",
+        "manner": "fricative",
+        "voiced": false,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 1.523
+      },
+      {
+        "ipa": "z",
+        "ortho": "z",
+        "place": "alveolar",
+        "manner": "fricative",
+        "voiced": true,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 0.871
+      },
+      {
+        "ipa": "ʃ",
+        "ortho": "sh",
+        "place": "postalveolar",
+        "manner": "fricative",
+        "voiced": false,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 1.233
+      },
+      {
+        "ipa": "χ",
+        "ortho": "kh",
+        "place": "uvular",
+        "manner": "fricative",
+        "voiced": false,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 0.404
+      },
+      {
+        "ipa": "ʁ",
+        "ortho": "gh",
+        "place": "uvular",
+        "manner": "fricative",
+        "voiced": true,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 0.289
+      },
+      {
+        "ipa": "ħ",
+        "ortho": "ḥ",
+        "place": "pharyngeal",
+        "manner": "fricative",
+        "voiced": false,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 0.425
+      },
+      {
+        "ipa": "ʕ",
+        "ortho": "‘",
+        "place": "pharyngeal",
+        "manner": "fricative",
+        "voiced": true,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 0.308
+      },
+      {
+        "ipa": "h",
+        "ortho": "h",
+        "place": "glottal",
+        "manner": "fricative",
+        "voiced": false,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 0.712
+      },
+      {
+        "ipa": "r",
+        "ortho": "r",
+        "place": "alveolar",
+        "manner": "trill",
+        "voiced": true,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 1.457
+      },
+      {
+        "ipa": "l",
+        "ortho": "l",
+        "place": "alveolar",
+        "manner": "lateral",
+        "voiced": true,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 1.389
+      },
+      {
+        "ipa": "j",
+        "ortho": "y",
+        "place": "palatal",
+        "manner": "approximant",
+        "voiced": true,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 0.928
+      },
+      {
+        "ipa": "w",
+        "ortho": "w",
+        "place": "labial_velar",
+        "manner": "approximant",
+        "voiced": true,
+        "laryngeal": "plain",
+        "secondary": "none",
+        "weight": 0.508
+      },
+      {
+        "ipa": "tˤ",
+        "ortho": "ṭ",
+        "place": "alveolar",
+        "manner": "plosive",
+        "voiced": false,
+        "laryngeal": "plain",
+        "secondary": "emphatic",
+        "weight": 0.801
+      },
+      {
+        "ipa": "dˤ",
+        "ortho": "ḍ",
+        "place": "alveolar",
+        "manner": "plosive",
+        "voiced": true,
+        "laryngeal": "plain",
+        "secondary": "emphatic",
+        "weight": 0.742
+      },
+      {
+        "ipa": "sˤ",
+        "ortho": "ṣ",
+        "place": "alveolar",
+        "manner": "fricative",
+        "voiced": false,
+        "laryngeal": "plain",
+        "secondary": "emphatic",
+        "weight": 0.486
+      }
+    ],
+    "vowels": [
+      {
+        "ipa": "i",
+        "ortho": "i",
+        "height": "close",
+        "backness": "front",
+        "rounded": false,
+        "atr": true,
+        "weight": 0.908
+      },
+      {
+        "ipa": "a",
+        "ortho": "a",
+        "height": "open",
+        "backness": "central",
+        "rounded": false,
+        "atr": false,
+        "weight": 1.183
+      },
+      {
+        "ipa": "u",
+        "ortho": "u",
+        "height": "close",
+        "backness": "back",
+        "rounded": true,
+        "atr": true,
+        "weight": 0.909
+      }
+    ],
+    "long_vowels": [
+      {
+        "ipa": "iː",
+        "ortho": "ī"
+      },
+      {
+        "ipa": "aː",
+        "ortho": "ā"
+      },
+      {
+        "ipa": "uː",
+        "ortho": "ū"
+      }
+    ],
+    "nasal_vowels": [],
+    "diphthongs": [
+      {
+        "ipa": "ai",
+        "ortho": "ai"
+      },
+      {
+        "ipa": "au",
+        "ortho": "au"
+      }
+    ],
+    "metrics": {
+      "feature_economy_consonants": 1.5,
+      "feature_economy_vowels": 0.33,
+      "vowel_dispersion_score": 98.4,
+      "min_vowel_bark_distance": 5.16,
+      "phoible_mean_c_prevalence": 0.405,
+      "phoible_mean_v_prevalence": 0.886,
+      "phoible_mean_pmi": 0.353,
+      "cv_ratio": 10.0,
+      "coherence_score": 92.5,
+      "phoible_size_z": 0.78,
+      "diagnostics": [
+        "High consonant feature economy (E=1.50; Clements 2003), indicating symmetric place×manner series.",
+        "Well-dispersed vowel triangle/quadrilateral (dispersion 98.4/100; Liljencrants & Lindblom 1972).",
+        "Positive PHOIBLE co-occurrence synergy (mean PMI=+0.35 bits across 262 segment pairs).",
+        "High consonant-heavy C/V ratio (10.00; WALS 3A High, like Caucasian/Salishan languages)."
+      ]
+    }
+  },
+  "phonotactics": {
+    "syllable_complexity": "moderate",
+    "onset_clusters": "none",
+    "coda_restriction": "unrestricted",
+    "min_sonority_distance": 3,
+    "hiatus_strategy": "allow",
+    "stress": "weight_sensitive",
+    "tone": "none",
+    "tones": [],
+    "vowel_harmony": "none",
+    "neutral_vowels": [],
+    "rules": {
+      "nasal_assimilation": true,
+      "voicing_assimilation": false,
+      "palatalization": false,
+      "intervocalic_lenition": false,
+      "final_devoicing": false,
+      "unstressed_syncope": false
+    },
+    "orthography": "classic_diacritic",
+    "sound_symbolism": 0.35,
+    "bits_per_syllable": 10.17,
+    "num_valid_onsets": 29,
+    "num_valid_codas": 23,
+    "sample_onset_clusters": [],
+    "sample_codas": [
+      "p",
+      "b",
+      "t",
+      "d",
+      "k",
+      "q",
+      "ɢ",
+      "m",
+      "n",
+      "ŋ",
+      "f",
+      "v",
+      "θ",
+      "ð",
+      "s",
+      "z",
+      "ʃ",
+      "χ"
+    ]
+  },
+  "morphology": {
+    "morph_type": "templatic",
+    "inflection_strategy": "internal_mutation",
+    "stem_modification_rate": 0.75,
+    "stem_mutations": [
+      "broken_plural",
+      "ablaut",
+      "thematic_replacement"
+    ],
+    "stem_mutation_rules": [
+      {
+        "key": "broken_plural",
+        "name": "Broken Plurals & Vocalic Transfixes",
+        "desc": "Consonant roots re-interleave into new internal vowel patterns for plural, imperfective, or passive (Arabic, Khuzdul).",
+        "citation": "McCarthy & Prince (1990)"
+      },
+      {
+        "key": "ablaut",
+        "name": "Vocalic Ablaut (Apophony)",
+        "desc": "Internal root-vowel grade shifts mark tense, aspect, or voice without adding syllables (PIE, English sing/sang/sung, Greek).",
+        "citation": "Haspelmath & Sims (2010); Bickel & Nichols (2007)"
+      },
+      {
+        "key": "thematic_replacement",
+        "name": "Thematic Vowel Replacement",
+        "desc": "Inflectional endings replace stem-final vowels or tuck into open codas (Latin, Spanish, Russian, Quenya).",
+        "citation": "Aronoff (1994); Stump (2001)"
+      }
+    ],
+    "affix_position": "mixed",
+    "locus_of_marking": "double",
+    "fusion_degree": "nonlinear_templatic",
+    "alignment": "nominative_accusative",
+    "number_system": "sg_du_pl",
+    "numbers": [
+      "SG",
+      "DU",
+      "PL"
+    ],
+    "gender_system": "masc_fem",
+    "genders": [
+      "M",
+      "F"
+    ],
+    "case_count": 3,
+    "cases": [
+      {
+        "code": "NOM",
+        "name": "Nominative",
+        "marker": "i"
+      },
+      {
+        "code": "ACC",
+        "name": "Accusative",
+        "marker": "a"
+      },
+      {
+        "code": "GEN",
+        "name": "Genitive",
+        "marker": "u"
+      }
+    ],
+    "definiteness": "affixal_def",
+    "definite_marker": "a",
+    "indefinite_marker": null,
+    "declension_classes": 1,
+    "verb_agreement": "subject_only",
+    "clusivity": false,
+    "tense_system": "none",
+    "tenses": [],
+    "aspect_system": "pfv_ipfv",
+    "aspects": [
+      "PFV",
+      "IPFV"
+    ],
+    "mood_system": "ind_imp_sbjv",
+    "moods": [
+      "IND",
+      "IMP",
+      "SBJV"
+    ],
+    "evidentiality": "none",
+    "evidentials": [],
+    "voice_system": "passive_causative",
+    "voices": [
+      "ACT",
+      "PASS",
+      "CAUS"
+    ],
+    "conjugation_classes": 1,
+    "irregular_core_verbs": [
+      "be",
+      "come",
+      "do",
+      "give",
+      "go",
+      "see"
+    ],
+    "word_formation_weights": {
+      "derivation": 0.64,
+      "compounding": 0.12,
+      "colexification": 0.14,
+      "reduplication": 0.05,
+      "conversion": 0.05
+    },
+    "derivational_operators": [
+      {
+        "key": "agent",
+        "gloss": "AGT",
+        "description": "One who performs the verb (like -er / -or)",
+        "pos_out": "N",
+        "forms": [
+          {
+            "ortho": "ngu-",
+            "ipa": "/ŋu/",
+            "position": "prefix"
+          },
+          {
+            "ortho": "pu-",
+            "ipa": "/pu/",
+            "position": "prefix"
+          }
+        ]
+      },
+      {
+        "key": "undergoer",
+        "gloss": "PAT",
+        "description": "One who undergoes or receives the verb (like -ee)",
+        "pos_out": "N",
+        "forms": [
+          {
+            "ortho": "na-",
+            "ipa": "/na/",
+            "position": "prefix"
+          }
+        ]
+      },
+      {
+        "key": "instrument",
+        "gloss": "INS.N",
+        "description": "Tool or means for performing the verb",
+        "pos_out": "N",
+        "forms": [
+          {
+            "ortho": "-nukh",
+            "ipa": "/nuχ/",
+            "position": "suffix"
+          },
+          {
+            "ortho": "-li",
+            "ipa": "/li/",
+            "position": "suffix"
+          }
+        ]
+      },
+      {
+        "key": "location",
+        "gloss": "LOC.N",
+        "description": "Place associated with action or entity (like -ery / -dom)",
+        "pos_out": "N",
+        "forms": [
+          {
+            "ortho": "-bal",
+            "ipa": "/bal/",
+            "position": "suffix"
+          }
+        ]
+      },
+      {
+        "key": "result",
+        "gloss": "RES",
+        "description": "Result or product of an action",
+        "pos_out": "N",
+        "forms": [
+          {
+            "ortho": "nath-",
+            "ipa": "/naθ/",
+            "position": "prefix"
+          }
+        ]
+      },
+      {
+        "key": "action",
+        "gloss": "NMLZ",
+        "description": "Action or event nominalization (like -tion / -ment)",
+        "pos_out": "N",
+        "forms": [
+          {
+            "ortho": "-suf",
+            "ipa": "/suf/",
+            "position": "suffix"
+          },
+          {
+            "ortho": "-u",
+            "ipa": "/u/",
+            "position": "suffix"
+          }
+        ]
+      },
+      {
+        "key": "quality",
+        "gloss": "QUAL",
+        "description": "Abstract quality from adjective (like -ness / -ity)",
+        "pos_out": "N",
+        "forms": [
+          {
+            "ortho": "-ḥu",
+            "ipa": "/ħu/",
+            "position": "suffix"
+          },
+          {
+            "ortho": "-ma",
+            "ipa": "/ma/",
+            "position": "suffix"
+          }
+        ]
+      },
+      {
+        "key": "state",
+        "gloss": "STAT",
+        "description": "State, office, or condition (like -hood / -ship)",
+        "pos_out": "N",
+        "forms": [
+          {
+            "ortho": "ta-",
+            "ipa": "/ta/",
+            "position": "prefix"
+          }
+        ]
+      },
+      {
+        "key": "pertainym",
+        "gloss": "REL",
+        "description": "Relational adjective (like -al / -ic: sun -> solar)",
+        "pos_out": "ADJ",
+        "forms": [
+          {
+            "ortho": "-ku",
+            "ipa": "/ku/",
+            "position": "suffix"
+          },
+          {
+            "ortho": "-fu",
+            "ipa": "/fu/",
+            "position": "suffix"
+          }
+        ]
+      },
+      {
+        "key": "characterized_by",
+        "gloss": "PROP",
+        "description": "Characterized by / full of (like -ful / -y)",
+        "pos_out": "ADJ",
+        "forms": [
+          {
+            "ortho": "kif-",
+            "ipa": "/kif/",
+            "position": "prefix"
+          },
+          {
+            "ortho": "bi-",
+            "ipa": "/bi/",
+            "position": "prefix"
+          }
+        ]
+      },
+      {
+        "key": "privative",
+        "gloss": "PRIV",
+        "description": "Absence or negation (like un- / -less)",
+        "pos_out": "ADJ",
+        "forms": [
+          {
+            "ortho": "ak-",
+            "ipa": "/ak/",
+            "position": "prefix"
+          }
+        ]
+      },
+      {
+        "key": "causative",
+        "gloss": "CAUS",
+        "description": "Cause to become / verbalizer (like -ize / -en)",
+        "pos_out": "V",
+        "forms": [
+          {
+            "ortho": "zid-",
+            "ipa": "/zid/",
+            "position": "prefix"
+          }
+        ]
+      },
+      {
+        "key": "verbalize",
+        "gloss": "VBLZ",
+        "description": "Derive verb from noun",
+        "pos_out": "V",
+        "forms": [
+          {
+            "ortho": "shi-",
+            "ipa": "/ʃi/",
+            "position": "prefix"
+          }
+        ]
+      },
+      {
+        "key": "potential",
+        "gloss": "POT",
+        "description": "Capable of being verbed (like -able)",
+        "pos_out": "ADJ",
+        "forms": [
+          {
+            "ortho": "-suḥ",
+            "ipa": "/suħ/",
+            "position": "suffix"
+          }
+        ]
+      },
+      {
+        "key": "result_adj",
+        "gloss": "RES.ADJ",
+        "description": "Participial / resultative adjective",
+        "pos_out": "ADJ",
+        "forms": [
+          {
+            "ortho": "-da",
+            "ipa": "/da/",
+            "position": "suffix"
+          }
+        ]
+      },
+      {
+        "key": "diminutive",
+        "gloss": "DIM",
+        "description": "Small, young, or endearing (like -let / -ling)",
+        "pos_out": "N",
+        "forms": [
+          {
+            "ortho": "-agh",
+            "ipa": "/aʁ/",
+            "position": "suffix"
+          }
+        ]
+      },
+      {
+        "key": "collective",
+        "gloss": "COLL",
+        "description": "Group, set, or grove of entities",
+        "pos_out": "N",
+        "forms": [
+          {
+            "ortho": "ngi-",
+            "ipa": "/ŋi/",
+            "position": "prefix"
+          }
+        ]
+      },
+      {
+        "key": "adverbial",
+        "gloss": "ADVZ",
+        "description": "Manner adverb from adjective (like -ly)",
+        "pos_out": "ADV",
+        "forms": [
+          {
+            "ortho": "in-",
+            "ipa": "/in/",
+            "position": "prefix"
+          }
+        ]
+      },
+      {
+        "key": "iterative",
+        "gloss": "ITER",
+        "description": "Repeated or renewed action (like re-)",
+        "pos_out": "V",
+        "forms": [
+          {
+            "ortho": "num-",
+            "ipa": "/num/",
+            "position": "prefix"
+          }
+        ]
+      },
+      {
+        "key": "part_of",
+        "gloss": "PART",
+        "description": "Component or part derived from whole",
+        "pos_out": "N",
+        "forms": [
+          {
+            "ortho": "shi‘-",
+            "ipa": "/ʃiʕ/",
+            "position": "prefix"
+          }
+        ]
+      },
+      {
+        "key": "material",
+        "gloss": "MAT",
+        "description": "Substance or material relation",
+        "pos_out": "N",
+        "forms": [
+          {
+            "ortho": "ni-",
+            "ipa": "/ni/",
+            "position": "prefix"
+          }
+        ]
+      }
+    ],
+    "templatic_patterns": {
+      "verb": {
+        "notation": "C1aC2aC3",
+        "gloss": "V"
+      },
+      "noun": {
+        "notation": "C1iC2C3a",
+        "gloss": "N"
+      },
+      "adj": {
+        "notation": "C1aC2īC3",
+        "gloss": "ADJ"
+      },
+      "broken_plural": {
+        "notation": "C1uC2ūC3",
+        "gloss": "PL"
+      },
+      "broken_dual": {
+        "notation": "C1aC2āC3",
+        "gloss": "DU"
+      },
+      "verb_ipfv": {
+        "notation": "C1aC2uC3",
+        "gloss": "IPFV"
+      },
+      "verb_pass": {
+        "notation": "C1uC2iC3",
+        "gloss": "PASS"
+      },
+      "agent": {
+        "notation": "C1āC2iC3",
+        "gloss": "AGT"
+      },
+      "undergoer": {
+        "notation": "maC1C2ūC3",
+        "gloss": "PAT"
+      },
+      "instrument": {
+        "notation": "miC1C2āC3",
+        "gloss": "INS.N"
+      },
+      "location": {
+        "notation": "maC1C2aC3",
+        "gloss": "LOC.N"
+      },
+      "action": {
+        "notation": "taC1C2īC3",
+        "gloss": "NMLZ"
+      },
+      "result": {
+        "notation": "C1iC2āC3",
+        "gloss": "RES"
+      },
+      "quality": {
+        "notation": "C1uC2ūC3",
+        "gloss": "QUAL"
+      },
+      "state": {
+        "notation": "C1uC2āC3an",
+        "gloss": "STAT"
+      },
+      "pertainym": {
+        "notation": "C1aC2C3ī",
+        "gloss": "REL"
+      },
+      "characterized_by": {
+        "notation": "C1aC2ūC3",
+        "gloss": "PROP"
+      },
+      "causative": {
+        "notation": "aC1C2aC3",
+        "gloss": "CAUS"
+      },
+      "iterative": {
+        "notation": "C1aC2C2aC3",
+        "gloss": "ITER"
+      },
+      "diminutive": {
+        "notation": "C1uC2aC3i",
+        "gloss": "DIM"
+      },
+      "collective": {
+        "notation": "aC1C2āC3",
+        "gloss": "COLL"
+      },
+      "privative": {
+        "notation": "muC1C2iC3",
+        "gloss": "PRIV"
+      },
+      "adverbial": {
+        "notation": "C1aC2aC3an",
+        "gloss": "ADVZ"
+      },
+      "potential": {
+        "notation": "maC1C2īC3",
+        "gloss": "POT"
+      }
+    }
+  },
+  "syntax": {
+    "word_order": "VSO",
+    "adpositions": "prepositions",
+    "genitive_order": "NG",
+    "adjective_order": "NA",
+    "demonstrative_order": "DemN",
+    "numeral_order": "NumN",
+    "relclause_order": "NRel",
+    "auxiliary_order": "AuxV",
+    "negation_strategy": "preverbal_particle",
+    "negation_form": "ya",
+    "polar_question": "particle_final",
+    "question_form": "khu",
+    "copula_strategy": "zero_present",
+    "possession_marking": "head",
+    "alienable_distinction": false,
+    "pro_drop": true,
+    "adjective_agreement": "gender_number",
+    "numeral_base": "decimal",
+    "np_template": "Dem + Num + NOUN + Gen + Adj + RelClause",
+    "clause_template": "Verb + Subject + Object  |  Adpositional Phrase: Prep + NP",
+    "compound_order": "Head + Modifier",
+    "wals_harmony_score": 100.0,
+    "harmony_notes": [
+      "Harmonic: VO + Prepositions (Greenberg Universal 3; Dryer 1992)",
+      "Harmonic: VO + Noun-Genitive (Dryer 1992)",
+      "Harmonic: VO + Auxiliary-Verb (Greenberg Universal 16)",
+      "Harmonic: VO + Noun-Relative (Dryer 1992)",
+      "Harmonic: VSO + Noun-Adjective (Greenberg Universal 17)"
+    ]
+  },
+  "lexicon_analytics": {
+    "total_words": 10000,
+    "unique_forms": 9869,
+    "num_families": 6513,
+    "num_multiword_families": 782,
+    "root_ratio": 0.649,
+    "mean_chars": 6.05,
+    "mean_syllables": 2.29,
+    "origin_counts": {
+      "root": 6492,
+      "templatic": 2277,
+      "compound": 582,
+      "derived": 473,
+      "colexified": 92,
+      "converted": 34,
+      "reduplicated": 29,
+      "grammatical": 21
+    },
+    "top_relations": {
+      "templatic_root": 6453,
+      "action": 546,
+      "hyponym": 365,
+      "taxonomic_compound": 333,
+      "quality": 331,
+      "compound": 246,
+      "semantic_near": 224,
+      "agent": 213,
+      "adverbial": 198,
+      "antonym": 145,
+      "colex_templatic": 130,
+      "part_of": 130,
+      "pertainym": 118,
+      "colexification": 92,
+      "instrument": 87
+    },
+    "zipf_length_curve": [
+      {
+        "bucket": "1-100",
+        "count": 100,
+        "mean_chars": 3.42,
+        "mean_syllables": 1.45
+      },
+      {
+        "bucket": "101-500",
+        "count": 400,
+        "mean_chars": 5.74,
+        "mean_syllables": 2.15
+      },
+      {
+        "bucket": "501-2000",
+        "count": 1500,
+        "mean_chars": 5.99,
+        "mean_syllables": 2.26
+      },
+      {
+        "bucket": "2001-5000",
+        "count": 3000,
+        "mean_chars": 6.06,
+        "mean_syllables": 2.31
+      },
+      {
+        "bucket": "5001-10000",
+        "count": 5000,
+        "mean_chars": 6.14,
+        "mean_syllables": 2.32
+      }
+    ],
+    "top_phonemes": [
+      {
+        "ipa": "a",
+        "ortho": "a",
+        "pct": 24.44
+      },
+      {
+        "ipa": "i",
+        "ortho": "i",
+        "pct": 14.9
+      },
+      {
+        "ipa": "n",
+        "ortho": "n",
+        "pct": 4.45
+      },
+      {
+        "ipa": "k",
+        "ortho": "k",
+        "pct": 4.14
+      },
+      {
+        "ipa": "m",
+        "ortho": "m",
+        "pct": 3.88
+      },
+      {
+        "ipa": "ŋ",
+        "ortho": "ng",
+        "pct": 3.2
+      },
+      {
+        "ipa": "t",
+        "ortho": "t",
+        "pct": 3.1
+      },
+      {
+        "ipa": "r",
+        "ortho": "r",
+        "pct": 2.93
+      },
+      {
+        "ipa": "l",
+        "ortho": "l",
+        "pct": 2.85
+      },
+      {
+        "ipa": "s",
+        "ortho": "s",
+        "pct": 2.7
+      },
+      {
+        "ipa": "d",
+        "ortho": "d",
+        "pct": 2.61
+      },
+      {
+        "ipa": "b",
+        "ortho": "b",
+        "pct": 2.56
+      },
+      {
+        "ipa": "ʃ",
+        "ortho": "sh",
+        "pct": 2.46
+      },
+      {
+        "ipa": "u",
+        "ortho": "u",
+        "pct": 2.17
+      },
+      {
+        "ipa": "p",
+        "ortho": "p",
+        "pct": 2.15
+      },
+      {
+        "ipa": "f",
+        "ortho": "f",
+        "pct": 1.9
+      },
+      {
+        "ipa": "z",
+        "ortho": "z",
+        "pct": 1.87
+      },
+      {
+        "ipa": "q",
+        "ortho": "q",
+        "pct": 1.67
+      }
+    ],
+    "showcase_families": [
+      {
+        "root_id": "place",
+        "root_ortho": "qadan",
+        "root_gloss": "place",
+        "size": 23
+      },
+      {
+        "root_id": "timely",
+        "root_ortho": "sakīb",
+        "root_gloss": "timely",
+        "size": 18
+      },
+      {
+        "root_id": "keep",
+        "root_ortho": "yanawa",
+        "root_gloss": "keep",
+        "size": 17
+      },
+      {
+        "root_id": "light",
+        "root_ortho": "ravīṭa",
+        "root_gloss": "light",
+        "size": 16
+      },
+      {
+        "root_id": "work",
+        "root_ortho": "kaban",
+        "root_gloss": "work",
+        "size": 15
+      },
+      {
+        "root_id": "line",
+        "root_ortho": "‘iqka",
+        "root_gloss": "line",
+        "size": 15
+      },
+      {
+        "root_id": "go",
+        "root_ortho": "vatham",
+        "root_gloss": "go",
+        "size": 14
+      },
+      {
+        "root_id": "head",
+        "root_ortho": "wirma",
+        "root_gloss": "head",
+        "size": 14
+      },
+      {
+        "root_id": "hold",
+        "root_ortho": "mapar",
+        "root_gloss": "hold",
+        "size": 14
+      },
+      {
+        "root_id": "top",
+        "root_ortho": "mazang",
+        "root_gloss": "top",
+        "size": 13
+      },
+      {
+        "root_id": "long",
+        "root_ortho": "zamīr",
+        "root_gloss": "long",
+        "size": 12
+      },
+      {
+        "root_id": "bad",
+        "root_ortho": "ṣathīk",
+        "root_gloss": "bad",
+        "size": 12
+      },
+      {
+        "root_id": "quiet",
+        "root_ortho": "faqīq",
+        "root_gloss": "quiet",
+        "size": 12
+      },
+      {
+        "root_id": "bird",
+        "root_ortho": "shighwa",
+        "root_gloss": "bird",
+        "size": 12
+      },
+      {
+        "root_id": "house",
+        "root_ortho": "ḍinda",
+        "root_gloss": "house",
+        "size": 11
+      },
+      {
+        "root_id": "room",
+        "root_ortho": "nishkha",
+        "root_gloss": "room",
+        "size": 11
+      },
+      {
+        "root_id": "hand",
+        "root_ortho": "dingka",
+        "root_gloss": "hand",
+        "size": 11
+      },
+      {
+        "root_id": "drink",
+        "root_ortho": "kakhang",
+        "root_gloss": "drink",
+        "size": 11
+      },
+      {
+        "root_id": "clothes",
+        "root_ortho": "kilwa",
+        "root_gloss": "clothes",
+        "size": 11
+      },
+      {
+        "root_id": "good",
+        "root_ortho": "satīng",
+        "root_gloss": "good",
+        "size": 10
+      },
+      {
+        "root_id": "man",
+        "root_ortho": "rifpa",
+        "root_gloss": "man",
+        "size": 10
+      },
+      {
+        "root_id": "door",
+        "root_ortho": "mingnga",
+        "root_gloss": "door",
+        "size": 10
+      },
+      {
+        "root_id": "walk",
+        "root_ortho": "ngadhal",
+        "root_gloss": "walk",
+        "size": 10
+      },
+      {
+        "root_id": "learn",
+        "root_ortho": "ḍabat",
+        "root_gloss": "learn",
+        "size": 10
+      }
+    ]
+  },
+  "paradigms": {
+    "noun_declensions": [
+      {
+        "decl_class": 1,
+        "gloss": "star",
+        "stem_ortho": "tiġnga",
+        "stem_ipa": "/ˈtiɢ.ŋa/",
+        "gender": "F",
+        "numbers": [
+          "SG",
+          "DU",
+          "PL"
+        ],
+        "rows": [
+          {
+            "case": "NOM",
+            "case_name": "Nominative",
+            "forms": {
+              "SG": {
+                "ortho": "tiġngi",
+                "ipa": "/ˈtiɢ.ŋi/",
+                "seg": "tiġng-i"
+              },
+              "DU": {
+                "ortho": "taġāngi",
+                "ipa": "/ta.ˈɢaː.ŋi/",
+                "seg": "tiġnga~BRK-i"
+              },
+              "PL": {
+                "ortho": "tuġūngi",
+                "ipa": "/tu.ˈɢuː.ŋi/",
+                "seg": "tiġnga~BRK-i"
+              }
+            }
+          },
+          {
+            "case": "ACC",
+            "case_name": "Accusative",
+            "forms": {
+              "SG": {
+                "ortho": "tiġngā",
+                "ipa": "/ˈtiɢ.ŋaː/",
+                "seg": "tiġng-ā"
+              },
+              "DU": {
+                "ortho": "taġānga",
+                "ipa": "/ta.ˈɢaː.ŋa/",
+                "seg": "tiġnga~BRK-a"
+              },
+              "PL": {
+                "ortho": "tuġūnga",
+                "ipa": "/tu.ˈɢuː.ŋa/",
+                "seg": "tiġnga~BRK-a"
+              }
+            }
+          },
+          {
+            "case": "GEN",
+            "case_name": "Genitive",
+            "forms": {
+              "SG": {
+                "ortho": "tiġngu",
+                "ipa": "/ˈtiɢ.ŋu/",
+                "seg": "tiġng-u"
+              },
+              "DU": {
+                "ortho": "taġāngu",
+                "ipa": "/ta.ˈɢaː.ŋu/",
+                "seg": "tiġnga~BRK-u"
+              },
+              "PL": {
+                "ortho": "tuġūngu",
+                "ipa": "/tu.ˈɢuː.ŋu/",
+                "seg": "tiġnga~BRK-u"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "verb_conjugation": {
+      "gloss": "speak",
+      "stem_ortho": "lasas",
+      "stem_ipa": "/ˈla.sas/",
+      "conj_class": 1,
+      "tenses": [
+        "BASE"
+      ],
+      "rows": [
+        {
+          "person": "1SG",
+          "forms": {
+            "BASE": {
+              "ortho": "lasasas",
+              "ipa": "/ˈla.sa.sas/",
+              "seg": "lasas-as"
+            }
+          }
+        },
+        {
+          "person": "2SG",
+          "forms": {
+            "BASE": {
+              "ortho": "lasasaf",
+              "ipa": "/ˈla.sa.saf/",
+              "seg": "lasas-af"
+            }
+          }
+        },
+        {
+          "person": "3SG",
+          "forms": {
+            "BASE": {
+              "ortho": "lasas",
+              "ipa": "/ˈla.sas/",
+              "seg": "lasas"
+            }
+          }
+        },
+        {
+          "person": "1PL",
+          "forms": {
+            "BASE": {
+              "ortho": "lasasu",
+              "ipa": "/ˈla.sa.su/",
+              "seg": "lasas-u"
+            }
+          }
+        },
+        {
+          "person": "2PL",
+          "forms": {
+            "BASE": {
+              "ortho": "lasasaḥ",
+              "ipa": "/ˈla.sa.saħ/",
+              "seg": "lasas-aḥ"
+            }
+          }
+        },
+        {
+          "person": "3PL",
+          "forms": {
+            "BASE": {
+              "ortho": "lasasa",
+              "ipa": "/ˈla.sa.sa/",
+              "seg": "lasas-a"
+            }
+          }
+        }
+      ],
+      "tame_showcase": [
+        {
+          "category": "Aspect",
+          "label": "PFV",
+          "ortho": "lasas",
+          "ipa": "/ˈla.sas/",
+          "gloss": "speak"
+        },
+        {
+          "category": "Aspect",
+          "label": "IPFV",
+          "ortho": "lasus",
+          "ipa": "/ˈla.sus/",
+          "gloss": "speak\\IPFV"
+        },
+        {
+          "category": "Mood",
+          "label": "IMP",
+          "ortho": "lasasangaf",
+          "ipa": "/la.ˈsa.sa.ŋaf/",
+          "gloss": "speak-IMP-2SG"
+        },
+        {
+          "category": "Mood",
+          "label": "SBJV",
+          "ortho": "lasaslu",
+          "ipa": "/la.ˈsas.lu/",
+          "gloss": "speak-SBJV"
+        },
+        {
+          "category": "Voice",
+          "label": "PASS",
+          "ortho": "lusis",
+          "ipa": "/ˈlu.sis/",
+          "gloss": "speak\\PASS"
+        },
+        {
+          "category": "Voice",
+          "label": "CAUS",
+          "ortho": "lasasikh",
+          "ipa": "/ˈla.sa.siχ/",
+          "gloss": "speak-CAUS"
+        }
+      ]
+    },
+    "pronouns": {
+      "cases": [
+        "NOM",
+        "ACC",
+        "GEN"
+      ],
+      "rows": [
+        {
+          "person": "1SG",
+          "cases": {
+            "NOM": {
+              "ortho": "mī",
+              "ipa": "/miː/"
+            },
+            "ACC": {
+              "ortho": "mia",
+              "ipa": "/ˈmi.a/"
+            },
+            "GEN": {
+              "ortho": "miu",
+              "ipa": "/ˈmi.u/"
+            }
+          },
+          "possessive_affix": "-il"
+        },
+        {
+          "person": "2SG",
+          "cases": {
+            "NOM": {
+              "ortho": "ai",
+              "ipa": "/ˈa.i/"
+            },
+            "ACC": {
+              "ortho": "ā",
+              "ipa": "/aː/"
+            },
+            "GEN": {
+              "ortho": "au",
+              "ipa": "/ˈa.u/"
+            }
+          },
+          "possessive_affix": "-ul"
+        },
+        {
+          "person": "3SG",
+          "cases": {
+            "NOM": {
+              "ortho": "ī",
+              "ipa": "/iː/"
+            },
+            "ACC": {
+              "ortho": "ia",
+              "ipa": "/ˈi.a/"
+            },
+            "GEN": {
+              "ortho": "iu",
+              "ipa": "/ˈi.u/"
+            }
+          },
+          "possessive_affix": "-n"
+        },
+        {
+          "person": "1PL",
+          "cases": {
+            "NOM": {
+              "ortho": "nī",
+              "ipa": "/niː/"
+            },
+            "ACC": {
+              "ortho": "nia",
+              "ipa": "/ˈni.a/"
+            },
+            "GEN": {
+              "ortho": "niu",
+              "ipa": "/ˈni.u/"
+            }
+          },
+          "possessive_affix": "-sha"
+        },
+        {
+          "person": "2PL",
+          "cases": {
+            "NOM": {
+              "ortho": "ui",
+              "ipa": "/ˈu.i/"
+            },
+            "ACC": {
+              "ortho": "ua",
+              "ipa": "/ˈu.a/"
+            },
+            "GEN": {
+              "ortho": "ū",
+              "ipa": "/uː/"
+            }
+          },
+          "possessive_affix": "-an"
+        },
+        {
+          "person": "3PL",
+          "cases": {
+            "NOM": {
+              "ortho": "tī",
+              "ipa": "/tiː/"
+            },
+            "ACC": {
+              "ortho": "tia",
+              "ipa": "/ˈti.a/"
+            },
+            "GEN": {
+              "ortho": "tiu",
+              "ipa": "/ˈti.u/"
+            }
+          },
+          "possessive_affix": "-i"
+        }
+      ]
+    },
+    "derivations": [
+      {
+        "operator": "agent",
+        "gloss": "AGT",
+        "description": "One who performs the verb (like -er / -or)",
+        "affixes": [
+          "ngu-",
+          "pu-"
+        ],
+        "samples": [
+          {
+            "base_gloss": "dine",
+            "base_ortho": "shazath",
+            "derived_gloss": "dinner",
+            "derived_ortho": "shāzith",
+            "derived_ipa": "/ˈʃaː.ziθ/",
+            "segmented": "√sh-z-th [C1āC2iC3]",
+            "morpheme_gloss": "dine.AGT"
+          },
+          {
+            "base_gloss": "let",
+            "base_ortho": "ta‘ang",
+            "derived_gloss": "letter",
+            "derived_ortho": "tā‘ing",
+            "derived_ipa": "/ˈtaː.ʕiŋ/",
+            "segmented": "√t-‘-ng [C1āC2iC3]",
+            "morpheme_gloss": "let.AGT"
+          },
+          {
+            "base_gloss": "teach",
+            "base_ortho": "bakar",
+            "derived_gloss": "teacher",
+            "derived_ortho": "bākir",
+            "derived_ipa": "/ˈbaː.kir/",
+            "segmented": "√b-k-r [C1āC2iC3]",
+            "morpheme_gloss": "teach.AGT"
+          }
+        ]
+      },
+      {
+        "operator": "undergoer",
+        "gloss": "PAT",
+        "description": "One who undergoes or receives the verb (like -ee)",
+        "affixes": [
+          "na-"
+        ],
+        "samples": [
+          {
+            "base_gloss": "state",
+            "base_ortho": "fuġūng",
+            "derived_gloss": "statement",
+            "derived_ortho": "mafġūng",
+            "derived_ipa": "/ˈmaf.ɢuːŋ/",
+            "segmented": "√f-ġ-ng [maC1C2ūC3]",
+            "morpheme_gloss": "state.PAT"
+          },
+          {
+            "base_gloss": "employ",
+            "base_ortho": "langaq",
+            "derived_gloss": "employee",
+            "derived_ortho": "malngūq",
+            "derived_ipa": "/ˈmal.ŋuːq/",
+            "segmented": "√l-ng-q [maC1C2ūC3]",
+            "morpheme_gloss": "employ.PAT"
+          },
+          {
+            "base_gloss": "invite",
+            "base_ortho": "ġanat",
+            "derived_gloss": "invitee",
+            "derived_ortho": "maġnūt",
+            "derived_ipa": "/ˈmaɢ.nuːt/",
+            "segmented": "√ġ-n-t [maC1C2ūC3]",
+            "morpheme_gloss": "invite.PAT"
+          }
+        ]
+      },
+      {
+        "operator": "instrument",
+        "gloss": "INS.N",
+        "description": "Tool or means for performing the verb",
+        "affixes": [
+          "-nukh",
+          "-li"
+        ],
+        "samples": [
+          {
+            "base_gloss": "inform",
+            "base_ortho": "qangav",
+            "derived_gloss": "information",
+            "derived_ortho": "miqngāv",
+            "derived_ipa": "/ˈmiq.ŋaːv/",
+            "segmented": "√q-ng-v [miC1C2āC3]",
+            "morpheme_gloss": "inform.INS.N"
+          },
+          {
+            "base_gloss": "govern",
+            "base_ortho": "ngashad",
+            "derived_gloss": "government",
+            "derived_ortho": "mingshād",
+            "derived_ipa": "/ˈmiŋ.ʃaːd/",
+            "segmented": "√ng-sh-d [miC1C2āC3]",
+            "morpheme_gloss": "govern.INS.N"
+          },
+          {
+            "base_gloss": "kill",
+            "base_ortho": "wadha‘",
+            "derived_gloss": "killer",
+            "derived_ortho": "miwdhā‘",
+            "derived_ipa": "/ˈmi.w.ðaːʕ/",
+            "segmented": "√w-dh-‘ [miC1C2āC3]",
+            "morpheme_gloss": "kill.INS.N"
+          }
+        ]
+      },
+      {
+        "operator": "location",
+        "gloss": "LOC.N",
+        "description": "Place associated with action or entity (like -ery / -dom)",
+        "affixes": [
+          "-bal"
+        ],
+        "samples": [
+          {
+            "base_gloss": "locate",
+            "base_ortho": "ḍayath",
+            "derived_gloss": "location",
+            "derived_ortho": "maḍyath",
+            "derived_ipa": "/ˈma.dˤ.jaθ/",
+            "segmented": "√ḍ-y-th [maC1C2aC3]",
+            "morpheme_gloss": "locate.LOC.N"
+          },
+          {
+            "base_gloss": "deliver",
+            "base_ortho": "varat",
+            "derived_gloss": "delivery",
+            "derived_ortho": "mavrat",
+            "derived_ipa": "/ˈmav.rat/",
+            "segmented": "√v-r-t [maC1C2aC3]",
+            "morpheme_gloss": "deliver.LOC.N"
+          },
+          {
+            "base_gloss": "rob",
+            "base_ortho": "saṭaṣa",
+            "derived_gloss": "robbery",
+            "derived_ortho": "masṭa",
+            "derived_ipa": "/ˈmas.tˤa/",
+            "segmented": "√s-ṭ-ṣ [maC1C2aC3]",
+            "morpheme_gloss": "rob.LOC.N"
+          }
+        ]
+      },
+      {
+        "operator": "result",
+        "gloss": "RES",
+        "description": "Result or product of an action",
+        "affixes": [
+          "nath-"
+        ],
+        "samples": [
+          {
+            "base_gloss": "translate",
+            "base_ortho": "khanadahīng",
+            "derived_gloss": "translation",
+            "derived_ortho": "khināp",
+            "derived_ipa": "/ˈχi.naːp/",
+            "segmented": "√ [C1iC2āC3]",
+            "morpheme_gloss": "translate.RES"
+          },
+          {
+            "base_gloss": "accept",
+            "base_ortho": "qamar",
+            "derived_gloss": "acceptance",
+            "derived_ortho": "qimār",
+            "derived_ipa": "/ˈqi.maːr/",
+            "segmented": "√q-m-r [C1iC2āC3]",
+            "morpheme_gloss": "accept.RES"
+          },
+          {
+            "base_gloss": "determine",
+            "base_ortho": "tamak",
+            "derived_gloss": "determination",
+            "derived_ortho": "timāk",
+            "derived_ipa": "/ˈti.maːk/",
+            "segmented": "√t-m-k [C1iC2āC3]",
+            "morpheme_gloss": "determine.RES"
+          }
+        ]
+      },
+      {
+        "operator": "action",
+        "gloss": "NMLZ",
+        "description": "Action or event nominalization (like -tion / -ment)",
+        "affixes": [
+          "-suf",
+          "-u"
+        ],
+        "samples": [
+          {
+            "base_gloss": "go",
+            "base_ortho": "vatham",
+            "derived_gloss": "going",
+            "derived_ortho": "tavthīm",
+            "derived_ipa": "/ˈtav.θiːm/",
+            "segmented": "√v-th-m [taC1C2īC3]",
+            "morpheme_gloss": "go.NMLZ"
+          },
+          {
+            "base_gloss": "think",
+            "base_ortho": "zavat",
+            "derived_gloss": "thought",
+            "derived_ortho": "tazvīt",
+            "derived_ipa": "/ˈtaz.viːt/",
+            "segmented": "√z-v-t [taC1C2īC3]",
+            "morpheme_gloss": "think.NMLZ"
+          },
+          {
+            "base_gloss": "talk",
+            "base_ortho": "kakhav",
+            "derived_gloss": "talking",
+            "derived_ortho": "takkhīv",
+            "derived_ipa": "/ˈtak.χiːv/",
+            "segmented": "√k-kh-v [taC1C2īC3]",
+            "morpheme_gloss": "talk.NMLZ"
+          }
+        ]
+      },
+      {
+        "operator": "quality",
+        "gloss": "QUAL",
+        "description": "Abstract quality from adjective (like -ness / -ity)",
+        "affixes": [
+          "-ḥu",
+          "-ma"
+        ],
+        "samples": [
+          {
+            "base_gloss": "timely",
+            "base_ortho": "sakīb",
+            "derived_gloss": "time",
+            "derived_ortho": "sukūb",
+            "derived_ipa": "/ˈsu.kuːb/",
+            "segmented": "√s-k-b [C1uC2ūC3]",
+            "morpheme_gloss": "timely.QUAL"
+          },
+          {
+            "base_gloss": "homey",
+            "base_ortho": "ḥakhīwa",
+            "derived_gloss": "home",
+            "derived_ortho": "ḥukhūwa",
+            "derived_ipa": "/ħu.ˈχuː.wa/",
+            "segmented": "√ḥ-kh-w [C1uC2ūC3]",
+            "morpheme_gloss": "homey.QUAL"
+          },
+          {
+            "base_gloss": "needy",
+            "base_ortho": "kifakahīq",
+            "derived_gloss": "need",
+            "derived_ortho": "kuhūq",
+            "derived_ipa": "/ˈku.huːq/",
+            "segmented": "√ [C1uC2ūC3]",
+            "morpheme_gloss": "needy.QUAL"
+          }
+        ]
+      },
+      {
+        "operator": "state",
+        "gloss": "STAT",
+        "description": "State, office, or condition (like -hood / -ship)",
+        "affixes": [
+          "ta-"
+        ],
+        "samples": [
+          {
+            "base_gloss": "friend",
+            "base_ortho": "sivta",
+            "derived_gloss": "friendship",
+            "derived_ortho": "suvātan",
+            "derived_ipa": "/su.ˈvaː.tan/",
+            "segmented": "√s-v-t [C1uC2āC3an]",
+            "morpheme_gloss": "friend.STAT"
+          },
+          {
+            "base_gloss": "exist",
+            "base_ortho": "ġangas",
+            "derived_gloss": "existence",
+            "derived_ortho": "ġungāsan",
+            "derived_ipa": "/ɢu.ˈŋaː.san/",
+            "segmented": "√ġ-ng-s [C1uC2āC3an]",
+            "morpheme_gloss": "exist.STAT"
+          },
+          {
+            "base_gloss": "survive",
+            "base_ortho": "yanazathīm",
+            "derived_gloss": "survival",
+            "derived_ortho": "yunāwān",
+            "derived_ipa": "/ju.ˈnaː.waːn/",
+            "segmented": "√ [C1uC2āC3an]",
+            "morpheme_gloss": "survive.STAT"
+          }
+        ]
+      },
+      {
+        "operator": "pertainym",
+        "gloss": "REL",
+        "description": "Relational adjective (like -al / -ic: sun -> solar)",
+        "affixes": [
+          "-ku",
+          "-fu"
+        ],
+        "samples": [
+          {
+            "base_gloss": "person",
+            "base_ortho": "ngiṭa",
+            "derived_gloss": "personal",
+            "derived_ortho": "ngayī",
+            "derived_ipa": "/ˈŋa.jiː/",
+            "segmented": "√ng-ḍ-ṭ [C1aC2C3ī]",
+            "morpheme_gloss": "person.REL"
+          },
+          {
+            "base_gloss": "law",
+            "base_ortho": "ngikḥa",
+            "derived_gloss": "legal",
+            "derived_ortho": "ngakī",
+            "derived_ipa": "/ˈŋa.kiː/",
+            "segmented": "√ng-k-ḥ [C1aC2C3ī]",
+            "morpheme_gloss": "law.REL"
+          },
+          {
+            "base_gloss": "profession",
+            "base_ortho": "kira",
+            "derived_gloss": "professional",
+            "derived_ortho": "kayī",
+            "derived_ipa": "/ˈka.jiː/",
+            "segmented": "√k-ḍ-r [C1aC2C3ī]",
+            "morpheme_gloss": "profession.REL"
+          }
+        ]
+      },
+      {
+        "operator": "characterized_by",
+        "gloss": "PROP",
+        "description": "Characterized by / full of (like -ful / -y)",
+        "affixes": [
+          "kif-",
+          "bi-"
+        ],
+        "samples": [
+          {
+            "base_gloss": "care",
+            "base_ortho": "yakang",
+            "derived_gloss": "careful",
+            "derived_ortho": "yakūng",
+            "derived_ipa": "/ˈja.kuːŋ/",
+            "segmented": "√y-k-ng [C1aC2ūC3]",
+            "morpheme_gloss": "care.PROP"
+          },
+          {
+            "base_gloss": "wonder",
+            "base_ortho": "didhqa",
+            "derived_gloss": "wonderful",
+            "derived_ortho": "dadhūq",
+            "derived_ipa": "/ˈda.ðuːq/",
+            "segmented": "√d-dh-q [C1aC2ūC3]",
+            "morpheme_gloss": "wonder.PROP"
+          },
+          {
+            "base_gloss": "hope",
+            "base_ortho": "ngapaz",
+            "derived_gloss": "hopeful",
+            "derived_ortho": "ngapūz",
+            "derived_ipa": "/ˈŋa.puːz/",
+            "segmented": "√ng-p-z [C1aC2ūC3]",
+            "morpheme_gloss": "hope.PROP"
+          }
+        ]
+      },
+      {
+        "operator": "privative",
+        "gloss": "PRIV",
+        "description": "Absence or negation (like un- / -less)",
+        "affixes": [
+          "ak-"
+        ],
+        "samples": [
+          {
+            "base_gloss": "possible",
+            "base_ortho": "dasīṣa",
+            "derived_gloss": "impossible",
+            "derived_ortho": "mudsi",
+            "derived_ipa": "/ˈmud.si/",
+            "segmented": "√d-s-ṣ [muC1C2iC3]",
+            "morpheme_gloss": "possible.PRIV"
+          },
+          {
+            "base_gloss": "fear",
+            "base_ortho": "nadhal",
+            "derived_gloss": "fearless",
+            "derived_ortho": "akanadhal",
+            "derived_ipa": "/a.ˈka.na.ðal/",
+            "segmented": "ak-nadhal",
+            "morpheme_gloss": "PRIV-fear"
+          },
+          {
+            "base_gloss": "happy",
+            "base_ortho": "paqīs",
+            "derived_gloss": "unhappy",
+            "derived_ortho": "akapaqīs",
+            "derived_ipa": "/a.ˈka.pa.qiːs/",
+            "segmented": "ak-paqīs",
+            "morpheme_gloss": "PRIV-happy"
+          }
+        ]
+      },
+      {
+        "operator": "causative",
+        "gloss": "CAUS",
+        "description": "Cause to become / verbalizer (like -ize / -en)",
+        "affixes": [
+          "zid-"
+        ],
+        "samples": [
+          {
+            "base_gloss": "hold",
+            "base_ortho": "mapar",
+            "derived_gloss": "use",
+            "derived_ortho": "ampar",
+            "derived_ipa": "/ˈam.par/",
+            "segmented": "√m-p-r [aC1C2aC3]",
+            "morpheme_gloss": "hold.CAUS"
+          },
+          {
+            "base_gloss": "shut",
+            "base_ortho": "mushnil",
+            "derived_gloss": "close",
+            "derived_ortho": "ashnal",
+            "derived_ipa": "/ˈaʃ.nal/",
+            "segmented": "√sh-n-l [aC1C2aC3]",
+            "morpheme_gloss": "shut.CAUS"
+          },
+          {
+            "base_gloss": "move",
+            "base_ortho": "taman",
+            "derived_gloss": "force",
+            "derived_ortho": "atman",
+            "derived_ipa": "/ˈat.man/",
+            "segmented": "√t-m-n [aC1C2aC3]",
+            "morpheme_gloss": "move.CAUS"
+          }
+        ]
+      },
+      {
+        "operator": "verbalize",
+        "gloss": "VBLZ",
+        "description": "Derive verb from noun",
+        "affixes": [
+          "shi-"
+        ],
+        "samples": [
+          {
+            "base_gloss": "tale",
+            "base_ortho": "tila",
+            "derived_gloss": "tell",
+            "derived_ortho": "tawal",
+            "derived_ipa": "/ˈta.wal/",
+            "segmented": "√t-w-l [C1aC2aC3]",
+            "morpheme_gloss": "tale.V"
+          },
+          {
+            "base_gloss": "belief",
+            "base_ortho": "khirya",
+            "derived_gloss": "believe",
+            "derived_ortho": "kharaya",
+            "derived_ipa": "/ˈχa.ra.ja/",
+            "segmented": "√kh-r-y [C1aC2aC3]",
+            "morpheme_gloss": "belief.V"
+          },
+          {
+            "base_gloss": "entry",
+            "base_ortho": "yinza",
+            "derived_gloss": "enter",
+            "derived_ortho": "yanaz",
+            "derived_ipa": "/ˈja.naz/",
+            "segmented": "√y-n-z [C1aC2aC3]",
+            "morpheme_gloss": "entry.V"
+          }
+        ]
+      },
+      {
+        "operator": "collective",
+        "gloss": "COLL",
+        "description": "Group, set, or grove of entities",
+        "affixes": [
+          "ngi-"
+        ],
+        "samples": [
+          {
+            "base_gloss": "mankind",
+            "base_ortho": "dibka",
+            "derived_gloss": "people",
+            "derived_ortho": "adbāk",
+            "derived_ipa": "/ˈad.baːk/",
+            "segmented": "√d-b-k [aC1C2āC3]",
+            "morpheme_gloss": "mankind.COLL"
+          },
+          {
+            "base_gloss": "people",
+            "base_ortho": "adbāk",
+            "derived_gloss": "someone",
+            "derived_ortho": "ngiadbāk",
+            "derived_ipa": "/ŋi.ˈad.baːk/",
+            "segmented": "ngi-adbāk",
+            "morpheme_gloss": "COLL-people"
+          },
+          {
+            "base_gloss": "species",
+            "base_ortho": "nisra",
+            "derived_gloss": "form",
+            "derived_ortho": "ansār",
+            "derived_ipa": "/ˈan.saːr/",
+            "segmented": "√n-s-r [aC1C2āC3]",
+            "morpheme_gloss": "species.COLL"
+          }
+        ]
+      },
+      {
+        "operator": "adverbial",
+        "gloss": "ADVZ",
+        "description": "Manner adverb from adjective (like -ly)",
+        "affixes": [
+          "in-"
+        ],
+        "samples": [
+          {
+            "base_gloss": "real",
+            "base_ortho": "banīsh",
+            "derived_gloss": "really",
+            "derived_ortho": "banashan",
+            "derived_ipa": "/ˈba.na.ʃan/",
+            "segmented": "√b-n-sh [C1aC2aC3an]",
+            "morpheme_gloss": "real.ADVZ"
+          },
+          {
+            "base_gloss": "actual",
+            "base_ortho": "muṭġish",
+            "derived_gloss": "actually",
+            "derived_ortho": "ṭaġashan",
+            "derived_ipa": "/ˈtˤa.ɢa.ʃan/",
+            "segmented": "√ṭ-ġ-sh [C1aC2aC3an]",
+            "morpheme_gloss": "actual.ADVZ"
+          },
+          {
+            "base_gloss": "probable",
+            "base_ortho": "narīv",
+            "derived_gloss": "probably",
+            "derived_ortho": "naravan",
+            "derived_ipa": "/ˈna.ra.van/",
+            "segmented": "√n-r-v [C1aC2aC3an]",
+            "morpheme_gloss": "probable.ADVZ"
+          }
+        ]
+      },
+      {
+        "operator": "part_of",
+        "gloss": "PART",
+        "description": "Component or part derived from whole",
+        "affixes": [
+          "shi‘-"
+        ],
+        "samples": [
+          {
+            "base_gloss": "tent",
+            "base_ortho": "kiġsa",
+            "derived_gloss": "guy",
+            "derived_ortho": "kaġas",
+            "derived_ipa": "/ˈka.ɢas/",
+            "segmented": "√k-ġ-s [C1aC2aC3]",
+            "morpheme_gloss": "tent.V"
+          },
+          {
+            "base_gloss": "key",
+            "base_ortho": "sitka",
+            "derived_gloss": "bit",
+            "derived_ortho": "sitāk",
+            "derived_ipa": "/ˈsi.taːk/",
+            "segmented": "√s-t-k [C1iC2āC3]",
+            "morpheme_gloss": "key.RES"
+          },
+          {
+            "base_gloss": "beast",
+            "base_ortho": "siqla",
+            "derived_gloss": "face",
+            "derived_ortho": "siqāl",
+            "derived_ipa": "/ˈsi.qaːl/",
+            "segmented": "√s-q-l [C1iC2āC3]",
+            "morpheme_gloss": "beast.RES"
+          }
+        ]
+      },
+      {
+        "operator": "material",
+        "gloss": "MAT",
+        "description": "Substance or material relation",
+        "affixes": [
+          "ni-"
+        ],
+        "samples": [
+          {
+            "base_gloss": "cloth",
+            "base_ortho": "kilāwa",
+            "derived_gloss": "pick",
+            "derived_ortho": "nikilāwa",
+            "derived_ipa": "/ni.ki.ˈlaː.wa/",
+            "segmented": "ni-kilāwa",
+            "morpheme_gloss": "MAT-cloth"
+          },
+          {
+            "base_gloss": "apply",
+            "base_ortho": "zidamapar",
+            "derived_gloss": "application",
+            "derived_ortho": "mipār",
+            "derived_ipa": "/ˈmi.paːr/",
+            "segmented": "√ [C1iC2āC3]",
+            "morpheme_gloss": "apply.RES"
+          },
+          {
+            "base_gloss": "eggs",
+            "base_ortho": "mibta",
+            "derived_gloss": "protein",
+            "derived_ortho": "mibāt",
+            "derived_ipa": "/ˈmi.baːt/",
+            "segmented": "√m-b-t [C1iC2āC3]",
+            "morpheme_gloss": "eggs.RES"
+          }
+        ]
+      }
+    ],
+    "compounds": [
+      {
+        "gloss": "police",
+        "ortho": "ṭaṣaldahīng",
+        "ipa": "/tˤa.ˈsˤal.da.hiːŋ/",
+        "segmented": "ṭaṣal+dahīng",
+        "morpheme_gloss": "guard+deep"
+      },
+      {
+        "gloss": "excuse",
+        "ortho": "razaqinra",
+        "ipa": "/ra.za.ˈqin.ra/",
+        "segmented": "razad+qinra",
+        "morpheme_gloss": "forgive+sea"
+      },
+      {
+        "gloss": "inside",
+        "ortho": "munzingu",
+        "ipa": "/ˈmun.zi.ŋu/",
+        "segmented": "munzing+u",
+        "morpheme_gloss": "side+in"
+      },
+      {
+        "gloss": "moment",
+        "ortho": "qimānathīl",
+        "ipa": "/qi.ˈmaː.na.θiːl/",
+        "segmented": "qimāt+nathīl",
+        "morpheme_gloss": "point+red"
+      },
+      {
+        "gloss": "outside",
+        "ortho": "munzingawīm",
+        "ipa": "/mun.ˈzi.ŋa.wiːm/",
+        "segmented": "munzing+ngawīm",
+        "morpheme_gloss": "side+out"
+      },
+      {
+        "gloss": "bet",
+        "ortho": "‘abazathīm",
+        "ipa": "/ʕa.ˈba.za.θiːm/",
+        "segmented": "‘abaf+zathīm",
+        "morpheme_gloss": "call+cold"
+      },
+      {
+        "gloss": "card",
+        "ortho": "thilnazathīm",
+        "ipa": "/θil.ˈna.za.θiːm/",
+        "segmented": "thilna+zathīm",
+        "morpheme_gloss": "paper+cold"
+      },
+      {
+        "gloss": "pass",
+        "ortho": "vathadapīp",
+        "ipa": "/va.ˈθa.da.piːp/",
+        "segmented": "vatham+dapīp",
+        "morpheme_gloss": "go+wild"
+      },
+      {
+        "gloss": "birthday",
+        "ortho": "milṭatimār",
+        "ipa": "/mil.ˈtˤa.ti.maːr/",
+        "segmented": "milṭa+timār",
+        "morpheme_gloss": "day+birth"
+      },
+      {
+        "gloss": "train",
+        "ortho": "ḍabanathīl",
+        "ipa": "/dˤa.ˈba.na.θiːl/",
+        "segmented": "ḍabat+nathīl",
+        "morpheme_gloss": "learn+red"
+      },
+      {
+        "gloss": "handle",
+        "ortho": "ladashangīd",
+        "ipa": "/la.ˈda.ʃa.ŋiːd/",
+        "segmented": "lada+shangīd",
+        "morpheme_gloss": "control+black"
+      },
+      {
+        "gloss": "detective",
+        "ortho": "ḥifaṣīwa",
+        "ipa": "/ħi.fa.ˈsˤiː.wa/",
+        "segmented": "ḥip+faṣīwa",
+        "morpheme_gloss": "officer+small"
+      }
+    ],
+    "colexifications": [
+      {
+        "word_ortho": "rilka",
+        "ipa": "/ˈril.ka/",
+        "concept_a": "where",
+        "concept_b": "how"
+      },
+      {
+        "word_ortho": "pu",
+        "ipa": "/pu/",
+        "concept_a": "this",
+        "concept_b": "now"
+      },
+      {
+        "word_ortho": "si",
+        "ipa": "/si/",
+        "concept_a": "and",
+        "concept_b": "again"
+      },
+      {
+        "word_ortho": "ṣu",
+        "ipa": "/sˤu/",
+        "concept_a": "one",
+        "concept_b": "only"
+      },
+      {
+        "word_ortho": "shi",
+        "ipa": "/ʃi/",
+        "concept_a": "some",
+        "concept_b": "thing"
+      },
+      {
+        "word_ortho": "vatham",
+        "ipa": "/ˈva.θam/",
+        "concept_a": "go",
+        "concept_b": "leave"
+      },
+      {
+        "word_ortho": "kiqsha",
+        "ipa": "/ˈkiq.ʃa/",
+        "concept_a": "silver",
+        "concept_b": "money"
+      },
+      {
+        "word_ortho": "‘abaf",
+        "ipa": "/ˈʕa.baf/",
+        "concept_a": "call",
+        "concept_b": "ask"
+      },
+      {
+        "word_ortho": "dasam",
+        "ipa": "/ˈda.sam/",
+        "concept_a": "have",
+        "concept_b": "own"
+      },
+      {
+        "word_ortho": "mipnga",
+        "ipa": "/ˈmip.ŋa/",
+        "concept_a": "boy",
+        "concept_b": "baby"
+      },
+      {
+        "word_ortho": "kamaṭa",
+        "ipa": "/ˈka.ma.tˤa/",
+        "concept_a": "know",
+        "concept_b": "guess"
+      },
+      {
+        "word_ortho": "ṣapang",
+        "ipa": "/ˈsˤa.paŋ/",
+        "concept_a": "get",
+        "concept_b": "buy"
+      }
+    ],
+    "numerals": {
+      "base": "decimal",
+      "rows": [
+        {
+          "gloss": "zero",
+          "ortho": "ḍa",
+          "ipa": "/dˤa/",
+          "segmented": "ḍa",
+          "morpheme_gloss": "zero"
+        },
+        {
+          "gloss": "one",
+          "ortho": "ṣu",
+          "ipa": "/sˤu/",
+          "segmented": "ṣu",
+          "morpheme_gloss": "one"
+        },
+        {
+          "gloss": "two",
+          "ortho": "fi",
+          "ipa": "/fi/",
+          "segmented": "fi",
+          "morpheme_gloss": "two"
+        },
+        {
+          "gloss": "three",
+          "ortho": "bu",
+          "ipa": "/bu/",
+          "segmented": "bu",
+          "morpheme_gloss": "three"
+        },
+        {
+          "gloss": "four",
+          "ortho": "fa",
+          "ipa": "/fa/",
+          "segmented": "fa",
+          "morpheme_gloss": "four"
+        },
+        {
+          "gloss": "five",
+          "ortho": "nu",
+          "ipa": "/nu/",
+          "segmented": "nu",
+          "morpheme_gloss": "five"
+        },
+        {
+          "gloss": "six",
+          "ortho": "li",
+          "ipa": "/li/",
+          "segmented": "li",
+          "morpheme_gloss": "six"
+        },
+        {
+          "gloss": "seven",
+          "ortho": "da",
+          "ipa": "/da/",
+          "segmented": "da",
+          "morpheme_gloss": "seven"
+        },
+        {
+          "gloss": "eight",
+          "ortho": "ġu",
+          "ipa": "/ɢu/",
+          "segmented": "ġu",
+          "morpheme_gloss": "eight"
+        },
+        {
+          "gloss": "nine",
+          "ortho": "wa",
+          "ipa": "/wa/",
+          "segmented": "wa",
+          "morpheme_gloss": "nine"
+        },
+        {
+          "gloss": "ten",
+          "ortho": "ha",
+          "ipa": "/ha/",
+          "segmented": "ha",
+          "morpheme_gloss": "ten"
+        },
+        {
+          "gloss": "eleven",
+          "ortho": "haṣu",
+          "ipa": "/ˈha.sˤu/",
+          "segmented": "ha+ṣu",
+          "morpheme_gloss": "ten+one"
+        },
+        {
+          "gloss": "twelve",
+          "ortho": "hafi",
+          "ipa": "/ˈha.fi/",
+          "segmented": "ha+fi",
+          "morpheme_gloss": "ten+two"
+        },
+        {
+          "gloss": "twenty",
+          "ortho": "fiha",
+          "ipa": "/ˈfi.ha/",
+          "segmented": "fi+ha",
+          "morpheme_gloss": "two+ten"
+        },
+        {
+          "gloss": "hundred",
+          "ortho": "nula",
+          "ipa": "/ˈnu.la/",
+          "segmented": "nula",
+          "morpheme_gloss": "hundred"
+        },
+        {
+          "gloss": "thousand",
+          "ortho": "sima",
+          "ipa": "/ˈsi.ma/",
+          "segmented": "sima",
+          "morpheme_gloss": "thousand"
+        }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "category": "Greeting",
+      "english": "Hello, friend! Peace!",
+      "ortho": "Ku, sivta! Finya!",
+      "ipa": "/ku ˈsiv.ta | ˈfin.ja/",
+      "segmented": "ku sivta finya",
+      "gloss": "hello friend peace"
+    },
+    {
+      "category": "Basic Transitive & Adjectives",
+      "english": "The white wolf sees the fast deer.",
+      "ortho": "Basun amirki hasīn a‘ivvā bi‘sha.",
+      "ipa": "/ˈba.sun a.ˈmir.ki ˈha.siːn a.ˈʕiv.vaː ˈbiʕ.ʃa/",
+      "segmented": "basan~BRK a-mirk-i hasīn a-‘ivv-ā bi‘sha",
+      "gloss": "see\\IPFV DEF-wolf-NOM white DEF-deer-ACC swift"
+    },
+    {
+      "category": "Past Tense, Plural & Locative",
+      "english": "The builders built a tall tower on the mountain.",
+      "ortho": "Na‘aṭā anu‘ūṭi rivnā natīr kha animā.",
+      "ipa": "/ˈna.ʕa.tˤaː a.nu.ˈʕuː.tˤi ˈriv.naː ˈna.tiːr χa ˈa.ni.maː/",
+      "segmented": "na‘aṭ-ā a-nā‘iṭa~BRK-i rivn-ā natīr kha a-nim-ā",
+      "gloss": "build-3PL DEF-builder\\PL-NOM tower-ACC tall ON DEF-mountain-ACC"
+    },
+    {
+      "category": "Possession & Instrumental",
+      "english": "The king's warrior guards the gate with a sharp sword.",
+      "ortho": "Ṭaṣul afādiri nu ngila alipdhā shu qintā tazīgh.",
+      "ipa": "/ˈtˤa.sˤul a.ˈfaː.di.ri nu ˈŋi.la a.ˈlip.ðaː ʃu ˈqin.taː ˈta.ziːʁ/",
+      "segmented": "ṭaṣal~BRK a-fādir-i nu ngila a-lipdh-ā shu qint-ā tazīgh",
+      "gloss": "guard\\IPFV DEF-warrior-NOM GEN king DEF-gate-ACC WITH sword-ACC sharp"
+    },
+    {
+      "category": "Future Tense & Dative/Recipient",
+      "english": "I will give my old book to the teacher.",
+      "ortho": "Bās kiġāyil ngamīt qa abākira.",
+      "ipa": "/baːs ki.ˈɢaː.jil ˈŋa.miːt qa a.ˈbaː.ki.ra/",
+      "segmented": "ba-as kiġ-ā-il ngamīt qa a-bākir-a",
+      "gloss": "give-1SG book-ACC-1SG.POSS old TO DEF-teacher-ACC"
+    },
+    {
+      "category": "Negation & Clusivity",
+      "english": "We do not fear the shadows.",
+      "ortho": "Ya nadhalu adulūfa.",
+      "ipa": "/ja ˈna.ða.lu a.du.ˈluː.fa/",
+      "segmented": "ya nadhal-u a-dilfa~BRK-a",
+      "gloss": "NEG fear-1PL DEF-shadow\\PL-ACC"
+    },
+    {
+      "category": "Polar Question",
+      "english": "Did you hear the bird's song?",
+      "ortho": "Ġanashaf ai aġisṭā nu shighwa khu?",
+      "ipa": "/ˈɢa.na.ʃaf ˈa.i a.ˈɢis.tˤaː nu ˈʃiʁ.wa χu/",
+      "segmented": "ġanash-af a-i a-ġisṭ-ā nu shighwa khu",
+      "gloss": "hear-2SG 2SG-NOM DEF-song-ACC GEN bird Q"
+    },
+    {
+      "category": "Copula & Demonstrative",
+      "english": "This water is cold.",
+      "ortho": "Zathīm pu angitdi.",
+      "ipa": "/ˈza.θiːm pu a.ˈŋit.di/",
+      "segmented": "zathīm pu a-ngitd-i",
+      "gloss": "cold THIS DEF-water-NOM"
+    },
+    {
+      "category": "Numerals & Adverbs",
+      "english": "Three travelers walked silently through the dark forest.",
+      "ortho": "Ngadhula ḥakangan bu kudūqi i akitḍā ṭavīd.",
+      "ipa": "/ˈŋa.ðu.la ˈħa.ka.ŋan bu ku.ˈduː.qi i a.ˈkit.dˤaː ˈtˤa.viːd/",
+      "segmented": "ngadhal~BRK-a ḥakangan bu kidqa~BRK-i i a-kitḍ-ā ṭavīd",
+      "gloss": "walk\\IPFV-3PL silently three traveler\\PL-NOM THROUGH DEF-forest-ACC dark"
+    },
+    {
+      "category": "Narrative Past",
+      "english": "The hunter found ancient gold in the river.",
+      "ortho": "Ngakak adhāyimi nishyā satīn u angirhā.",
+      "ipa": "/ˈŋa.kak a.ˈðaː.ji.mi ˈniʃ.jaː ˈsa.tiːn u a.ˈŋir.haː/",
+      "segmented": "ngakak a-dhāyim-i nishy-ā satīn u a-ngirh-ā",
+      "gloss": "find DEF-hunter-NOM gold-ACC ancient IN DEF-river-ACC"
+    },
+    {
+      "category": "Imperative Mood",
+      "english": "Speak the truth!",
+      "ortho": "Lasasangaf aṭiḥdā!",
+      "ipa": "/la.ˈsa.sa.ŋaf a.ˈtˤiħ.daː/",
+      "segmented": "lasas-ang-af a-ṭiḥd-ā",
+      "gloss": "speak-IMP-2SG DEF-truth-ACC"
+    },
+    {
+      "category": "Voice (PASS)",
+      "english": "The new story was written by the writer.",
+      "ortho": "Hurish akilkhi lakīz lirwa ahārisha.",
+      "ipa": "/ˈhu.riʃ a.ˈkil.χi ˈla.kiːz ˈlir.wa a.ˈhaː.ri.ʃa/",
+      "segmented": "harash~BRK a-kilkh-i lakīz lirwa a-hārish-a",
+      "gloss": "write\\PASS DEF-story-NOM new BY DEF-writer-ACC"
+    },
+    {
+      "category": "Relative Clause",
+      "english": "I love the star that shines.",
+      "ortho": "Laġathas atiġngā ka fanguv.",
+      "ipa": "/ˈla.ɢa.θas a.ˈtiɢ.ŋaː ka ˈfa.ŋuv/",
+      "segmented": "laġath-as a-tiġng-ā ka fangav~BRK",
+      "gloss": "love-1SG DEF-star-ACC REL shine\\IPFV"
+    },
+    {
+      "category": "Proverb",
+      "english": "Wisdom brings peace to the heart.",
+      "ortho": "Pathun pingngi finyā qa afinnā.",
+      "ipa": "/ˈpa.θun ˈpiŋ.ŋi ˈfin.jaː qa a.ˈfin.naː/",
+      "segmented": "pathan~BRK pingng-i finy-ā qa a-finn-ā",
+      "gloss": "bring\\IPFV wisdom-NOM peace-ACC TO DEF-heart-ACC"
+    },
+    {
+      "category": "Fable (1/5): North Wind & Sun",
+      "english": "The North Wind and the Sun disputed (fought) over strength.",
+      "ortho": "Dakhuḍa adirḥi tikha abikyā.",
+      "ipa": "/ˈda.χu.dˤa a.ˈdir.ħi ˈtik.ha a.ˈbik.jaː/",
+      "segmented": "dakhaḍa~BRK a-dirḥ-i tikha a-biky-ā",
+      "gloss": "fight\\IPFV DEF-wind-NOM north DEF-sun-ACC"
+    },
+    {
+      "category": "Fable (2/5): North Wind & Sun",
+      "english": "A traveler walked along the road.",
+      "ortho": "Ngadhul kidqi kha ayibpā.",
+      "ipa": "/ˈŋa.ðul ˈkid.qi χa a.ˈjib.paː/",
+      "segmented": "ngadhal~BRK kidq-i kha a-yibp-ā",
+      "gloss": "walk\\IPFV traveler-NOM ON DEF-road-ACC"
+    },
+    {
+      "category": "Fable (3/5): North Wind & Sun",
+      "english": "The Wind blew with great strength.",
+      "ortho": "Harang adirḥi shu nughūdha bisatīng.",
+      "ipa": "/ˈha.raŋ a.ˈdir.ħi ʃu nu.ˈʁuː.ða ˈbi.sa.tiːŋ/",
+      "segmented": "harang a-dirḥ-i shu nughūdh-a bisatīng",
+      "gloss": "blow DEF-wind-NOM WITH strength-ACC great"
+    },
+    {
+      "category": "Fable (4/5): North Wind & Sun",
+      "english": "The Sun shone warmly from the sky.",
+      "ortho": "Fangav abikyi a ahabama.",
+      "ipa": "/ˈfa.ŋav a.ˈbik.ji a a.ˈha.ba.ma/",
+      "segmented": "fangav a-biky-i a a-habam-a",
+      "gloss": "shine DEF-sun-NOM FROM DEF-sky-ACC"
+    },
+    {
+      "category": "Fable (5/5): North Wind & Sun",
+      "english": "The warm Sun won the contest.",
+      "ortho": "Bakaḍa abikyi nakīk aṣukūra.",
+      "ipa": "/ˈba.ka.dˤa a.ˈbik.ji ˈna.kiːk a.sˤu.ˈkuː.ra/",
+      "segmented": "bakaḍa a-biky-i nakīk a-ṣukūr-a",
+      "gloss": "win DEF-sun-NOM warm DEF-victory-ACC"
+    }
+  ]
+}

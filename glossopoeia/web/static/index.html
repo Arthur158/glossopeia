@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glossopoeia — Research-Backed Natural Language Generator</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-block">
+      <div class="brand">GLOSSOPOEIA</div>
+      <div class="lang-title-wrap">
+        <span class="lang-name" id="headerLangName">Loading…</span>
+        <span class="lang-ipa" id="headerLangIpa"></span>
+        <span class="gen-time" id="headerGenTime"></span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn" id="btnRandomSeed" title="Roll a fresh seed and regenerate">🎲 Random Seed</button>
+      <button class="btn btn-teal" id="btnSaveLang">💾 Save Language</button>
+      <a class="btn" id="btnExportZip" href="#" download>📦 Export ZIP</a>
+      <a class="btn" id="btnExportMd" href="#" download>📄 Grammar .md</a>
+      <a class="btn" id="btnExportYaml" href="#" download>⚙️ Config .yaml</a>
+    </div>
+  </header>
+
+  <div class="badges-bar" id="badgesBar"></div>
+
+  <div class="workspace">
+    <!-- LEFT SIDEBAR: Interactive Multi-Layer Configurator + Raw YAML -->
+    <aside class="sidebar">
+      <div class="sidebar-mode-tabs">
+        <button class="mode-tab active" data-side="form">HTML Form</button>
+        <button class="mode-tab" data-side="yaml">Concise YAML</button>
+      </div>
+
+      <div id="sideFormPane">
+        <!-- Identity & Preset -->
+        <details class="cfg-group" open>
+          <summary>Identity, Seed &amp; Preset <span class="layer-tag">CORE</span></summary>
+          <div class="cfg-body">
+            <div class="field">
+              <label>Typological Preset</label>
+              <select id="cfg_preset"></select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Seed</label>
+                <input type="text" id="cfg_seed" value="42" />
+              </div>
+              <div class="field">
+                <label>Name (or "auto")</label>
+                <input type="text" id="cfg_name" value="auto" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Aesthetic Profile</label>
+                <select id="cfg_aesthetic_profile">
+                  <option value="auto">auto</option>
+                  <option value="melodic_elvish">melodic_elvish</option>
+                  <option value="celtic_fluid">celtic_fluid</option>
+                  <option value="carved_guttural">carved_guttural</option>
+                  <option value="harsh_obsidian">harsh_obsidian</option>
+                  <option value="tonal_silk">tonal_silk</option>
+                  <option value="classical_marble">classical_marble</option>
+                  <option value="oceanic_breeze">oceanic_breeze</option>
+                  <option value="steppe_harmonic">steppe_harmonic</option>
+                  <option value="nordic_frost">nordic_frost</option>
+                  <option value="neutral">neutral</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Vocab Size</label>
+                <input type="number" id="cfg_vocab_size" value="10000" min="500" max="10000" step="500" />
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Layer 1: Phonology -->
+        <details class="cfg-group">
+          <summary>Phonology &amp; Inventory <span class="layer-tag">LAYER 1</span></summary>
+          <div class="cfg-body">
+            <div class="field-row">
+              <div class="field">
+                <label>Consonant Size</label>
+                <select id="p_consonant_size">
+                  <option value="auto">auto</option>
+                  <option value="small">small (10–14)</option>
+                  <option value="medium_small">medium_small</option>
+                  <option value="average">average (19–25)</option>
+                  <option value="medium_large">medium_large</option>
+                  <option value="large">large (28+)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Laryngeal Series</label>
+                <select id="p_laryngeal_series">
+                  <option value="auto">auto</option>
+                  <option value="plain_voiceless">plain_voiceless</option>
+                  <option value="voiceless_voiced">voiceless_voiced</option>
+                  <option value="voiceless_aspirated">voiceless_aspirated</option>
+                  <option value="three_way_asp">three_way_asp</option>
+                  <option value="voiceless_ejective">voiceless_ejective</option>
+                  <option value="three_way_ejective">three_way_ejective</option>
+                  <option value="four_way_breathy">four_way_breathy</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Fricatives</label>
+                <select id="p_fricative_richness">
+                  <option value="auto">auto</option>
+                  <option value="minimal">minimal</option>
+                  <option value="moderate">moderate</option>
+                  <option value="rich">rich</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Affricates</label>
+                <select id="p_affricates">
+                  <option value="auto">auto</option>
+                  <option value="none">none</option>
+                  <option value="sibilant">sibilant</option>
+                  <option value="rich">rich</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Liquids</label>
+                <select id="p_liquids">
+                  <option value="auto">auto</option>
+                  <option value="single">single (l or r)</option>
+                  <option value="r_l_pair">r_l_pair</option>
+                  <option value="rich">rich</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Secondary Artic.</label>
+                <select id="p_secondary_articulation">
+                  <option value="auto">auto</option>
+                  <option value="none">none</option>
+                  <option value="palatalized">palatalized</option>
+                  <option value="labialized">labialized</option>
+                  <option value="emphatic">emphatic</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>Vowel System (Dispersion Theory)</label>
+              <select id="p_vowel_system">
+                <option value="auto">auto</option>
+                <option value="3_triangular">3_triangular (i a u)</option>
+                <option value="4_asymmetric">4_asymmetric</option>
+                <option value="5_classic">5_classic (i e a o u)</option>
+                <option value="6_central">6_central (+ ə)</option>
+                <option value="7_atr_mid">7_atr_mid (i e ɛ a ɔ o u)</option>
+                <option value="7_front_rounded">7_front_rounded (+ y ø)</option>
+                <option value="8_front_rounded">8_front_rounded (+ y ø æ)</option>
+                <option value="9_rich">9_rich (full ATR)</option>
+                <option value="3_vertical">3_vertical (ɨ ə a)</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Vowel Length</label>
+                <select id="p_vowel_length">
+                  <option value="auto">auto</option>
+                  <option value="true">yes</option>
+                  <option value="false">no</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Diphthongs</label>
+                <select id="p_diphthongs">
+                  <option value="auto">auto</option>
+                  <option value="none">none</option>
+                  <option value="falling">falling</option>
+                  <option value="rich">rich</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>Vowel Nasality</label>
+              <select id="p_vowel_nasality">
+                <option value="auto">auto</option>
+                <option value="true">yes</option>
+                <option value="false">no</option>
+              </select>
+            </div>
+          </div>
+        </details>
+
+        <!-- Layer 2: Phonotactics & Prosody -->
+        <details class="cfg-group">
+          <summary>Syllables, Prosody &amp; Sandhi <span class="layer-tag">LAYER 2</span></summary>
+          <div class="cfg-body">
+            <div class="field-row">
+              <div class="field">
+                <label>Syllable Complexity</label>
+                <select id="pt_syllable_complexity">
+                  <option value="auto">auto</option>
+                  <option value="simple">simple (CV)</option>
+                  <option value="moderate">moderate</option>
+                  <option value="complex">complex</option>
+                  <option value="very_complex">very_complex</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Onset Clusters (SSP)</label>
+                <select id="pt_onset_clusters">
+                  <option value="auto">auto</option>
+                  <option value="none">none</option>
+                  <option value="glide_only">glide_only</option>
+                  <option value="obstruent_liquid">obstruent_liquid</option>
+                  <option value="sibilant_plus">sibilant_plus</option>
+                  <option value="free_ssp">free_ssp</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Coda Restriction</label>
+                <select id="pt_coda_restriction">
+                  <option value="auto">auto</option>
+                  <option value="none_open">none_open</option>
+                  <option value="nasals_only">nasals_only</option>
+                  <option value="sonorants_only">sonorants_only</option>
+                  <option value="unrestricted">unrestricted</option>
+                  <option value="clusters">clusters</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Hiatus Strategy</label>
+                <select id="pt_hiatus_strategy">
+                  <option value="auto">auto</option>
+                  <option value="glide_epenthesis">glide_epenthesis</option>
+                  <option value="vowel_elision">vowel_elision</option>
+                  <option value="coalescence">coalescence</option>
+                  <option value="allow">allow</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Stress System</label>
+                <select id="pt_stress">
+                  <option value="auto">auto</option>
+                  <option value="initial">initial</option>
+                  <option value="penultimate">penultimate</option>
+                  <option value="ultimate">ultimate</option>
+                  <option value="antepenultimate">antepenultimate</option>
+                  <option value="second">second</option>
+                  <option value="weight_sensitive">weight_sensitive</option>
+                  <option value="none">none</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Tone System</label>
+                <select id="pt_tone">
+                  <option value="auto">auto</option>
+                  <option value="none">none</option>
+                  <option value="two_level">two_level (H/L)</option>
+                  <option value="three_level">three_level (H/M/L)</option>
+                  <option value="contour">contour (H/L/R/F)</option>
+                  <option value="pitch_accent">pitch_accent</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Vowel Harmony</label>
+                <select id="pt_vowel_harmony">
+                  <option value="auto">auto</option>
+                  <option value="none">none</option>
+                  <option value="front_back">front_back</option>
+                  <option value="rounding">rounding</option>
+                  <option value="atr">atr</option>
+                  <option value="height">height</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Orthography Style</label>
+                <select id="pt_orthography">
+                  <option value="auto">auto</option>
+                  <option value="classic_diacritic">classic_diacritic</option>
+                  <option value="digraph_practical">digraph_practical</option>
+                  <option value="nordic_celtic">nordic_celtic</option>
+                  <option value="scholarly_ipa">scholarly_ipa</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Lenition (Intervocalic)</label>
+                <select id="pt_intervocalic_lenition">
+                  <option value="auto">auto</option>
+                  <option value="true">yes</option>
+                  <option value="false">no</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Palatalization</label>
+                <select id="pt_palatalization">
+                  <option value="auto">auto</option>
+                  <option value="true">yes</option>
+                  <option value="false">no</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Layer 3: Morphology -->
+        <details class="cfg-group">
+          <summary>Morphology, Cases &amp; Verbs <span class="layer-tag">LAYER 3</span></summary>
+          <div class="cfg-body">
+            <div class="field-row">
+              <div class="field">
+                <label>Morphological Type</label>
+                <select id="m_morph_type">
+                  <option value="auto">auto</option>
+                  <option value="isolating">isolating</option>
+                  <option value="agglutinative">agglutinative</option>
+                  <option value="fusional">fusional</option>
+                  <option value="polysynthetic">polysynthetic</option>
+                  <option value="templatic">templatic (Semitic)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Affix Position</label>
+                <select id="m_affix_position">
+                  <option value="auto">auto</option>
+                  <option value="strongly_suffixing">strongly_suffixing</option>
+                  <option value="weakly_suffixing">weakly_suffixing</option>
+                  <option value="mixed">mixed</option>
+                  <option value="weakly_prefixing">weakly_prefixing</option>
+                  <option value="strongly_prefixing">strongly_prefixing</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Inflection Strategy</label>
+                <select id="m_inflection_strategy">
+                  <option value="auto">auto</option>
+                  <option value="stem_replacing">stem_replacing (Latin/Quenya)</option>
+                  <option value="mixed_fusional">mixed_fusional (IE Blend)</option>
+                  <option value="internal_mutation">internal_mutation (Sindarin/Semitic)</option>
+                  <option value="suprasegmental">suprasegmental (Tone/Length)</option>
+                  <option value="compact_affixal">compact_affixal (Tight Suffixes)</option>
+                  <option value="analytic">analytic (Particles)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Stem Variation Rate</label>
+                <select id="m_stem_modification_rate">
+                  <option value="auto">auto</option>
+                  <option value="0">0% — Pure Affixing/Suffixing</option>
+                  <option value="0.25">25% — Mostly Suffixes</option>
+                  <option value="0.45">45% — Balanced Blend</option>
+                  <option value="0.65">65% — Strong Stem Variation</option>
+                  <option value="0.85">85% — Heavy Internal Mutation</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>Stem-Modifying Mechanisms <span style="opacity:.7;font-weight:400;">(unchecked = auto)</span></label>
+              <div id="m_stem_mutations_grid" class="mut-checkbox-grid">
+                <label class="mut-pill"><input type="checkbox" value="thematic_replacement" /> Thematic -V</label>
+                <label class="mut-pill"><input type="checkbox" value="ablaut" /> Ablaut</label>
+                <label class="mut-pill"><input type="checkbox" value="umlaut" /> Umlaut</label>
+                <label class="mut-pill"><input type="checkbox" value="consonant_gradation" /> Gradation</label>
+                <label class="mut-pill"><input type="checkbox" value="initial_mutation" /> Initial Mut.</label>
+                <label class="mut-pill"><input type="checkbox" value="vowel_length_shift" /> Length Vː</label>
+                <label class="mut-pill"><input type="checkbox" value="tone_shift" /> Tone Shift</label>
+                <label class="mut-pill"><input type="checkbox" value="subtractive" /> Subtractive</label>
+                <label class="mut-pill"><input type="checkbox" value="broken_plural" /> Broken PL</label>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Alignment</label>
+                <select id="m_alignment">
+                  <option value="auto">auto</option>
+                  <option value="nominative_accusative">nominative_accusative</option>
+                  <option value="ergative_absolutive">ergative_absolutive</option>
+                  <option value="tripartite">tripartite</option>
+                  <option value="active_stative">active_stative</option>
+                  <option value="direct_inverse">direct_inverse</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Number of Cases</label>
+                <select id="m_case_count">
+                  <option value="auto">auto</option>
+                  <option value="0">0 (caseless)</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="10">10</option>
+                  <option value="12">12</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Number System</label>
+                <select id="m_number_system">
+                  <option value="auto">auto</option>
+                  <option value="none">none</option>
+                  <option value="sg_pl">sg_pl</option>
+                  <option value="sg_du_pl">sg_du_pl (Dual)</option>
+                  <option value="sg_du_tr_pl">sg_du_tr_pl (Trial)</option>
+                  <option value="singulative_collective">singulative_collective</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Gender / Classes</label>
+                <select id="m_gender_system">
+                  <option value="auto">auto</option>
+                  <option value="none">none</option>
+                  <option value="masc_fem">masc_fem</option>
+                  <option value="masc_fem_neut">masc_fem_neut</option>
+                  <option value="anim_inanim">anim_inanim</option>
+                  <option value="human_anim_inanim">human_anim_inanim</option>
+                  <option value="noun_classes_6">noun_classes_6 (Bantu)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Definiteness</label>
+                <select id="m_definiteness">
+                  <option value="auto">auto</option>
+                  <option value="none">none</option>
+                  <option value="def_article">def_article</option>
+                  <option value="def_indef_articles">def_indef_articles</option>
+                  <option value="affixal_def">affixal_def</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Verb Agreement</label>
+                <select id="m_verb_agreement">
+                  <option value="auto">auto</option>
+                  <option value="none">none</option>
+                  <option value="subject_only">subject_only</option>
+                  <option value="polypersonal">polypersonal (S+O)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Tense System</label>
+                <select id="m_tense_system">
+                  <option value="auto">auto</option>
+                  <option value="none">none (tenseless)</option>
+                  <option value="past_nonpast">past_nonpast</option>
+                  <option value="future_nonfuture">future_nonfuture</option>
+                  <option value="past_pres_fut">past_pres_fut</option>
+                  <option value="remoteness_past">remoteness_past</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Aspect System</label>
+                <select id="m_aspect_system">
+                  <option value="auto">auto</option>
+                  <option value="none">none</option>
+                  <option value="pfv_ipfv">pfv_ipfv</option>
+                  <option value="prog_perf">prog_perf</option>
+                  <option value="rich_aspect">rich_aspect</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Evidentiality</label>
+                <select id="m_evidentiality">
+                  <option value="auto">auto</option>
+                  <option value="none">none</option>
+                  <option value="direct_indirect">direct_indirect</option>
+                  <option value="three_way">three_way</option>
+                  <option value="four_way">four_way</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Clusivity (1PL)</label>
+                <select id="m_clusivity">
+                  <option value="auto">auto</option>
+                  <option value="true">yes (incl/excl)</option>
+                  <option value="false">no</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Mood</label>
+                <select id="m_mood_system">
+                  <option value="auto">auto</option>
+                  <option value="ind_imp">ind_imp</option>
+                  <option value="ind_imp_sbjv">ind_imp_sbjv</option>
+                  <option value="ind_imp_opt_cond">ind_imp_opt_cond</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Voice / Valency</label>
+                <select id="m_voice_system">
+                  <option value="auto">auto</option>
+                  <option value="active_only">active_only</option>
+                  <option value="passive">passive</option>
+                  <option value="antipassive">antipassive</option>
+                  <option value="passive_causative">passive_causative</option>
+                  <option value="rich_valency">rich_valency</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Layer 4: Syntax -->
+        <details class="cfg-group">
+          <summary>Syntax &amp; Word Order <span class="layer-tag">LAYER 4</span></summary>
+          <div class="cfg-body">
+            <div class="field-row">
+              <div class="field">
+                <label>Word Order (81A)</label>
+                <select id="s_word_order">
+                  <option value="auto">auto</option>
+                  <option value="SOV">SOV</option>
+                  <option value="SVO">SVO</option>
+                  <option value="VSO">VSO</option>
+                  <option value="VOS">VOS</option>
+                  <option value="OVS">OVS</option>
+                  <option value="OSV">OSV</option>
+                  <option value="free">free</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Adpositions (85A)</label>
+                <select id="s_adpositions">
+                  <option value="auto">auto</option>
+                  <option value="prepositions">prepositions</option>
+                  <option value="postpositions">postpositions</option>
+                  <option value="circumpositions">circumpositions</option>
+                  <option value="none">none (pure case)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Genitive (86A)</label>
+                <select id="s_genitive_order">
+                  <option value="auto">auto</option>
+                  <option value="GN">Genitive-Noun</option>
+                  <option value="NG">Noun-Genitive</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Adjective (87A)</label>
+                <select id="s_adjective_order">
+                  <option value="auto">auto</option>
+                  <option value="AN">Adj-Noun</option>
+                  <option value="NA">Noun-Adj</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Demonstrative (88A)</label>
+                <select id="s_demonstrative_order">
+                  <option value="auto">auto</option>
+                  <option value="DemN">Dem-Noun</option>
+                  <option value="NDem">Noun-Dem</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Rel. Clause (90A)</label>
+                <select id="s_relclause_order">
+                  <option value="auto">auto</option>
+                  <option value="RelN">Rel-Noun</option>
+                  <option value="NRel">Noun-Rel</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Negation Strategy</label>
+                <select id="s_negation_strategy">
+                  <option value="auto">auto</option>
+                  <option value="preverbal_particle">preverbal_particle</option>
+                  <option value="postverbal_particle">postverbal_particle</option>
+                  <option value="verbal_affix">verbal_affix</option>
+                  <option value="bipartite">bipartite (ne...pas)</option>
+                  <option value="negative_auxiliary">negative_auxiliary</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Polar Question</label>
+                <select id="s_polar_question">
+                  <option value="auto">auto</option>
+                  <option value="particle_initial">particle_initial</option>
+                  <option value="particle_final">particle_final</option>
+                  <option value="verbal_affix">verbal_affix</option>
+                  <option value="inversion">inversion</option>
+                  <option value="intonation">intonation</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Possession Marking</label>
+                <select id="s_possession_marking">
+                  <option value="auto">auto</option>
+                  <option value="dependent">dependent</option>
+                  <option value="head">head</option>
+                  <option value="double">double</option>
+                  <option value="juxtaposition">juxtaposition</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Numeral Base</label>
+                <select id="s_numeral_base">
+                  <option value="auto">auto</option>
+                  <option value="decimal">decimal (10)</option>
+                  <option value="vigesimal">vigesimal (20)</option>
+                  <option value="duodecimal">duodecimal (12)</option>
+                  <option value="quinary_decimal">quinary_decimal (5/10)</option>
+                  <option value="senary">senary (6)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Layer 5: Lexicon & Semantic Graph -->
+        <details class="cfg-group">
+          <summary>Semantic Graph &amp; Lexicon <span class="layer-tag">LAYER 5</span></summary>
+          <div class="cfg-body">
+            <div class="field-row">
+              <div class="field">
+                <label>Max Derivation Depth</label>
+                <select id="l_max_derivation_depth">
+                  <option value="1">1</option>
+                  <option value="2" selected>2</option>
+                  <option value="3">3</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Root Ratio</label>
+                <select id="l_target_root_ratio">
+                  <option value="auto">auto (typology)</option>
+                  <option value="0.22">0.22 (deep families)</option>
+                  <option value="0.35">0.35 (balanced)</option>
+                  <option value="0.55">0.55 (analytic/rich roots)</option>
+                </select>
+              </div>
+            </div>
+            <label class="chk-label">
+              <input type="checkbox" id="l_use_semantic_graph" checked />
+              Use CLICS³ + WordNet Semantic Subtree Forest
+            </label>
+          </div>
+        </details>
+      </div>
+
+      <!-- Raw YAML Config Editor Pane -->
+      <div id="sideYamlPane" style="display: none;">
+        <p style="font-size: 12px; color: var(--muted); margin: 0 0 8px;">
+          Complete concise YAML specification. Edit directly and click <strong>Generate from YAML</strong>.
+        </p>
+        <textarea id="yamlEditor" class="yaml-editor" spellcheck="false"></textarea>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button class="btn btn-primary" id="btnGenYaml" style="flex:1;">Generate from YAML</button>
+          <button class="btn" id="btnCopyYaml">Copy</button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer" id="formFooter">
+        <button class="btn btn-primary" id="btnGenerate" style="flex: 1;">⚡ Generate Language</button>
+        <button class="btn" id="btnResetAuto" title="Reset all overrides to auto">Reset</button>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN PANEL: 5 Rich Tabs -->
+    <main class="main-panel">
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="summary">📜 Summary &amp; Grammar</button>
+        <button class="nav-tab" data-tab="family">🌳 Family Tree</button>
+        <button class="nav-tab" data-tab="phrases">🗣️ Phrases &amp; Composer</button>
+        <button class="nav-tab" data-tab="dictionary">📖 Dictionary (10k)</button>
+        <button class="nav-tab" data-tab="trees">🌿 Semantic Trees &amp; Stats</button>
+        <button class="nav-tab" data-tab="saved">🗂️ Saved Library</button>
+      </nav>
+
+      <!-- TAB 1: SUMMARY & GRAMMAR -->
+      <section class="tab-pane active" id="tab-summary">
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="card">
+          <h2>1. Phonology &amp; Segment Inventory <span class="badge badge-teal" id="phonoScoreBadge"></span></h2>
+          <div id="phonoDiagnostics"></div>
+          <h3>Consonant Inventory (IPA &amp; Orthography)</h3>
+          <div class="table-wrap" id="consonantTableWrap"></div>
+          <h3>Vowel System</h3>
+          <div id="vowelSummaryWrap"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h2>2. Phonotactics, Prosody &amp; Sandhi</h2>
+            <div id="phonotacticsWrap"></div>
+          </div>
+          <div class="card">
+            <h2>4. Syntax &amp; Word Order</h2>
+            <div id="syntaxWrap"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>3. Morphology, Declension &amp; Conjugation</h2>
+          <div id="morphMetaWrap"></div>
+          <div class="two-col" style="margin-top: 12px;">
+            <div>
+              <h3>Noun Declension Paradigm</h3>
+              <div class="table-wrap" id="nounDeclWrap"></div>
+            </div>
+            <div>
+              <h3>Verb Conjugation Paradigm</h3>
+              <div class="table-wrap" id="verbConjWrap"></div>
+              <div id="tameShowcaseWrap" style="margin-top: 10px;"></div>
+            </div>
+          </div>
+          <h3>Personal Pronouns &amp; Possessive Affixes</h3>
+          <div class="table-wrap" id="pronounTableWrap"></div>
+          <h3>Derivational Word-Formation Operators (Live Lexicon Examples)</h3>
+          <div class="table-wrap" id="derivTableWrap"></div>
+          <div class="two-col" style="margin-top: 12px;">
+            <div>
+              <h3>Compound Words</h3>
+              <div class="table-wrap" id="compoundTableWrap"></div>
+            </div>
+            <div>
+              <h3>CLICS³ Cross-Linguistic Colexifications</h3>
+              <div class="table-wrap" id="colexTableWrap"></div>
+            </div>
+          </div>
+          <h3>Numeral System</h3>
+          <div id="numeralWrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PHRASES & INTERACTIVE COMPOSER -->
+      <section class="tab-pane" id="tab-phrases">
+        <div class="card">
+          <h2>Interactive Sentence Composer &amp; Leipzig Glosser</h2>
+          <div class="composer-grid">
+            <div class="field">
+              <label>Subject Type</label>
+              <select id="cmp_subj_type">
+                <option value="noun">Noun Phrase</option>
+                <option value="pronoun">Pronoun</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Subject (noun or 1SG/2SG/3SG/1PL.INCL)</label>
+              <input type="text" id="cmp_subj_val" value="wolf" />
+            </div>
+            <div class="field">
+              <label>Subject Adjective</label>
+              <input type="text" id="cmp_subj_adj" value="white" />
+            </div>
+            <div class="field">
+              <label>Subject Number</label>
+              <select id="cmp_subj_num">
+                <option value="SG">Singular</option>
+                <option value="PL">Plural</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Verb</label>
+              <input type="text" id="cmp_verb" value="see" />
+            </div>
+            <div class="field">
+              <label>Object Noun (empty = intr.)</label>
+              <input type="text" id="cmp_obj_val" value="dragon" />
+            </div>
+            <div class="field">
+              <label>Object Adjective</label>
+              <input type="text" id="cmp_obj_adj" value="ancient" />
+            </div>
+            <div class="field">
+              <label>Oblique Adposition</label>
+              <select id="cmp_obl_adp">
+                <option value="">(none)</option>
+                <option value="in">in</option>
+                <option value="on">on</option>
+                <option value="to">to</option>
+                <option value="from">from</option>
+                <option value="with">with</option>
+                <option value="under">under</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Oblique Noun</label>
+              <input type="text" id="cmp_obl_noun" value="mountain" />
+            </div>
+            <div class="field">
+              <label>Tense</label>
+              <select id="cmp_tense">
+                <option value="PRS">Present</option>
+                <option value="PST">Past</option>
+                <option value="FUT">Future</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Aspect</label>
+              <select id="cmp_aspect">
+                <option value="PFV">Perfective</option>
+                <option value="IPFV">Imperfective</option>
+                <option value="PROG">Progressive</option>
+                <option value="HAB">Habitual</option>
+                <option value="PERF">Perfect</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Mood</label>
+              <select id="cmp_mood">
+                <option value="IND">Indicative</option>
+                <option value="IMP">Imperative</option>
+                <option value="SBJV">Subjunctive</option>
+                <option value="OPT">Optative</option>
+                <option value="COND">Conditional</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Voice</label>
+              <select id="cmp_voice">
+                <option value="ACT">Active</option>
+                <option value="PASS">Passive</option>
+                <option value="ANTIP">Antipassive</option>
+                <option value="CAUS">Causative</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Evidentiality</label>
+              <select id="cmp_evid">
+                <option value="">(default)</option>
+                <option value="VIS">Visual</option>
+                <option value="INFR">Inferred</option>
+                <option value="REP">Reported/Hearsay</option>
+                <option value="IND.EV">Indirect</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Polarity &amp; Clause</label>
+              <div style="display:flex; gap:10px; padding-top:6px;">
+                <label class="chk-label"><input type="checkbox" id="cmp_neg" /> Negate</label>
+                <label class="chk-label"><input type="checkbox" id="cmp_q" /> Question</label>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="btnCompose">✨ Realize &amp; Gloss Sentence</button>
+          <div id="composerResult" style="margin-top: 14px;"></div>
+        </div>
+
+        <div class="card">
+          <h2>Showcase Phrases &amp; <em>The North Wind and the Sun</em></h2>
+          <div id="examplesList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SEARCHABLE 10,000-WORD DICTIONARY -->
+      <section class="tab-pane" id="tab-dictionary">
+        <div class="card">
+          <h2>Searchable Lexicon <span class="badge badge-accent" id="dictTotalBadge"></span></h2>
+          <div class="dict-controls">
+            <input type="text" id="dictSearch" placeholder="Search English gloss, generated word, IPA, definition, or relation…" />
+            <select id="dictPos">
+              <option value="">All POS</option>
+              <option value="N">Noun (N)</option>
+              <option value="V">Verb (V)</option>
+              <option value="ADJ">Adjective (ADJ)</option>
+              <option value="ADV">Adverb (ADV)</option>
+              <option value="PRON">Pronoun</option>
+              <option value="ADP">Adposition</option>
+              <option value="NUM">Numeral</option>
+            </select>
+            <select id="dictOrigin">
+              <option value="">All Origins</option>
+              <option value="root">root</option>
+              <option value="derived">derived</option>
+              <option value="compound">compound</option>
+              <option value="analytic_compound">analytic_compound</option>
+              <option value="colexified">colexified</option>
+              <option value="templatic">templatic</option>
+              <option value="reduplicated">reduplicated</option>
+              <option value="converted">converted</option>
+            </select>
+            <select id="dictDomain"><option value="">All Domains</option></select>
+            <a class="btn btn-sm" id="btnExportCsv" href="#" download>⬇ CSV</a>
+            <a class="btn btn-sm" id="btnExportJson" href="#" download>⬇ JSON</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>English</th>
+                  <th>Word</th>
+                  <th>IPA</th>
+                  <th>POS</th>
+                  <th>Origin</th>
+                  <th>Morphemes &amp; Gloss</th>
+                  <th>Definition</th>
+                </tr>
+              </thead>
+              <tbody id="dictTableBody"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span id="dictPageInfo" style="color: var(--muted); font-size: 12.5px;"></span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-sm" id="btnDictPrev">← Prev</button>
+              <button class="btn btn-sm" id="btnDictNext">Next →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SEMANTIC SUBTREE VISUALIZER & ANALYTICS -->
+      <section class="tab-pane" id="tab-trees">
+        <div class="card">
+          <h2>Semantic Word-Family Subtree Explorer (CLICS³ + WordNet)</h2>
+          <div class="dict-controls">
+            <input type="text" id="treeSearchInput" placeholder="Enter any English concept (e.g. teach, fire, water, sun, happy, hand, employ)…" />
+            <button class="btn btn-primary" id="btnTreeSearch">Inspect Family</button>
+          </div>
+          <div class="family-chips" id="familyChips"></div>
+          <div id="treeCanvas"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h2>Zipf's Law of Abbreviation (Length vs Frequency)</h2>
+            <p style="font-size:12px; color:var(--muted); margin-top:0;">
+              Empirical verification of Zipf (1949) &amp; Piantadosi et al. (2011): high-frequency concepts are systematically shorter.
+            </p>
+            <div id="zipfBars"></div>
+          </div>
+          <div class="card">
+            <h2>Lexicon Origin Breakdown</h2>
+            <div id="originBars"></div>
+            <h3>Top Phonemes in Running Lexicon</h3>
+            <div id="phonemeBars"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DIACHRONIC LANGUAGE FAMILY TREE -->
+      <section class="tab-pane" id="tab-family">
+        <div class="card">
+          <h2>
+            <span>Phylogenetic Language Family Tree <span class="badge badge-accent" id="famNameBadge">No Family Yet</span></span>
+            <span style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="btnStartFamily">🌱 New Family from Active Language</button>
+              <button class="btn btn-teal btn-sm" id="btnSaveFamily" disabled>💾 Save Family</button>
+              <a class="btn btn-sm" id="btnExportChronicle" href="#" download style="display:none;">📜 Chronicle .md</a>
+              <a class="btn btn-sm" id="btnExportCognates" href="#" download style="display:none;">📊 Cognates .csv</a>
+            </span>
+          </h2>
+          <div class="family-toolbar">
+            <select id="savedFamilySelect" style="padding:6px 9px;border-radius:7px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:12.5px;">
+              <option value="">Load a saved language family…</option>
+            </select>
+            <button class="btn btn-sm" id="btnLoadSavedFamily">Load Family</button>
+            <span style="font-size:12px;color:var(--muted);">
+              Click any language node in the tree to inspect its historical sound laws, open its full 10k lexicon, or spawn a new daughter branch from it!
+            </span>
+          </div>
+          <div id="familyTreeCanvas"></div>
+        </div>
+
+        <div class="family-split" id="familyWorkArea" style="display:none;">
+          <!-- Selected Node Chronicle & Actions -->
+          <div class="card" style="margin-bottom:0;">
+            <h2>
+              <span>Selected Language: <span id="selNodeTitle">—</span></span>
+              <span class="badge badge-teal" id="selNodeYear">Yr 0</span>
+            </h2>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;" id="selNodeBadges"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+              <button class="btn btn-primary btn-sm" id="btnOpenNodeWorkbench">📖 Open in Full Workbench (10k Dict)</button>
+              <button class="btn btn-teal btn-sm" id="btnQuickBranch3">⚡ Quick-Split 3 Divergent Daughters</button>
+              <button class="btn btn-danger btn-sm" id="btnPruneNode" style="display:none;">🗑️ Prune Branch</button>
+            </div>
+            <div id="selNodeChronicle"></div>
+          </div>
+
+          <!-- Spawn New Daughter Branch from Selected Node -->
+          <div class="card" style="margin-bottom:0;">
+            <h2>🌱 Evolve Daughter from <span id="evoParentLabel" style="color:var(--teal);">Proto</span></h2>
+            <div class="cfg-body" style="padding:0;">
+              <div class="field-row">
+                <div class="field">
+                  <label>Daughter Name (or "auto")</label>
+                  <input type="text" id="evo_name" value="auto" />
+                </div>
+                <div class="field">
+                  <label>Branch Label</label>
+                  <input type="text" id="evo_branch_label" placeholder="e.g. Western Coastal, Highland…" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label>Time Depth (Centuries: 1–30)</label>
+                  <input type="number" id="evo_centuries" value="6" min="1" max="30" />
+                </div>
+                <div class="field">
+                  <label>Branch Seed</label>
+                  <div style="display:flex;gap:5px;">
+                    <input type="text" id="evo_seed" value="101" />
+                    <button class="btn btn-sm" id="btnEvoRandSeed" type="button">🎲</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label>Evolutionary Profile</label>
+                <select id="evo_profile">
+                  <option value="auto">auto (random historical trajectory)</option>
+                  <option value="leniting_romance">leniting_romance (lenition, palatalization, case erosion)</option>
+                  <option value="chain_shift_germanic">chain_shift_germanic (Grimm's Law, i-umlaut, Great Vowel Shift)</option>
+                  <option value="tonogenetic_asian">tonogenetic_asian (Haudricourt voicing split + contour tones)</option>
+                  <option value="harmonic_steppe">harmonic_steppe (vowel harmony + agglutinative case growth)</option>
+                  <option value="conservative_archaic">conservative_archaic (Icelandic/Quenya-like slow drift)</option>
+                  <option value="innovative_analytic">innovative_analytic (rapid erosion &amp; analytic shift)</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label>Tonogenesis</label>
+                  <select id="evo_tonogenesis">
+                    <option value="auto">auto</option>
+                    <option value="true">force enable</option>
+                    <option value="false">disable</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Grammaticalization &amp; Drift</label>
+                  <select id="evo_grammaticalization">
+                    <option value="auto">auto</option>
+                    <option value="true">enable</option>
+                    <option value="false">disable</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label>Custom Sound Laws (optional — leave unchecked to use Profile)</label>
+                <div class="sound-law-box" id="evoSoundLawList"></div>
+              </div>
+              <button class="btn btn-primary" id="btnSpawnDaughter" style="margin-top:6px;">
+                🌿 Evolve &amp; Add Daughter to Tree
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparative Philology Panels -->
+        <div id="familyCompareArea" style="display:none;">
+          <div class="card">
+            <h2>Parallel Sentences Across the Family</h2>
+            <div id="parallelSentencesWrap"></div>
+          </div>
+
+          <div class="card">
+            <h2>Comparative Cognate Table (Search All 10,000 Concepts)</h2>
+            <div class="dict-controls">
+              <input type="text" id="cogSearchInput" placeholder="Search any English word or cognate form (e.g. fire, water, king, wolf, teach)…" />
+              <span style="font-size:11.5px;color:var(--muted);">
+                Legend: <span class="cog-proto">Proto</span> · <span class="cog-sound_shifted">Sound-shifted cognate</span> · <span class="cog-semantic_shift">CLICS³ semantic shift</span> · <span class="cog-replaced">Lexical renewal</span>
+              </span>
+            </div>
+            <div class="table-wrap" id="cognateTableWrap"></div>
+          </div>
+
+          <div class="card">
+            <h2>Swadesh Pairwise Cognate Overlap Matrix (Lexicostatistics)</h2>
+            <div class="table-wrap" id="similarityMatrixWrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SAVED LANGUAGES LIBRARY -->
+      <section class="tab-pane" id="tab-saved">
+        <div class="card">
+          <h2>Saved Language Packs <span class="badge" id="savedCountBadge"></span></h2>
+          <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
+            Saved locally to <code>saved_languages/&lt;slug&gt;/</code> with concise <code>config.yaml</code>, full Markdown grammar book <code>summary.md</code>, and 10k <code>dictionary.csv/json</code>.
+          </p>
+          <div class="saved-grid" id="savedGrid"></div>
+        </div>
+        <div class="card">
+          <h2>Saved Phylogenetic Language Families <span class="badge" id="savedFamCountBadge"></span></h2>
+          <p style="font-size:12.5px; color:var(--muted); margin-top:0;">
+            Saved locally to <code>saved_families/&lt;slug&gt;/</code> with reproducible tree blueprint <code>family.json</code>, comparative <code>chronicle.md</code>, and 10k <code>cognates.csv</code>.
+          </p>
+          <div class="saved-grid" id="savedFamiliesGrid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Word Etymology Inspector Modal -->
+  <div class="modal-backdrop" id="wordModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div>
+          <span class="word-em" style="font-size:22px;" id="wmWord"></span>
+          <span class="ipa" style="margin-left:8px;" id="wmIpa"></span>
+        </div>
+        <button class="btn btn-sm" id="btnCloseModal">✕ Close</button>
+      </div>
+      <div id="wmBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

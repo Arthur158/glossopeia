@@ -1,0 +1,89 @@
+"""End-to-end API tests for the Glossopoeia FastAPI web server."""
+
+from __future__ import annotations
+
+import unittest
+from fastapi.testclient import TestClient
+
+from glossopoeia.web.server import app
+
+
+class TestGlossopoeiaWebAPI(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.client = TestClient(app)
+
+    def test_index_and_static_assets(self):
+        r = self.client.get("/")
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("GLOSSOPOEIA", r.text)
+        self.assertEqual(self.client.get("/static/styles.css").status_code, 200)
+        self.assertEqual(self.client.get("/static/app.js").status_code, 200)
+
+    def test_presets_endpoint(self):
+        r = self.client.get("/api/presets")
+        self.assertEqual(r.status_code, 200)
+        data = r.json()
+        self.assertIn("melodic_elvish", data["presets"])
+        self.assertIn("carved_semitic", data["presets"])
+
+    def test_generate_dict_family_compose_export_flow(self):
+        # 1. Generate
+        r = self.client.post("/api/generate", json={"config": {"seed": 42, "preset": "carved_semitic", "lexicon": {"vocab_size": 2500}}})
+        self.assertEqual(r.status_code, 200)
+        gen = r.json()
+        lid = gen["lang_id"]
+        self.assertTrue(lid)
+        self.assertEqual(gen["lexicon_analytics"]["total_words"], 2500)
+        self.assertIn("config_yaml", gen)
+        self.assertEqual(gen["morphology"]["inflection_strategy"], "internal_mutation")
+        self.assertGreater(gen["morphology"]["stem_modification_rate"], 0.5)
+        self.assertGreaterEqual(len(gen["morphology"]["stem_mutation_rules"]), 1)
+
+        # 2. Dictionary search
+        rd = self.client.get(f"/api/lang/{lid}/dictionary", params={"q": "teach", "page": 1, "page_size": 20})
+        self.assertEqual(rd.status_code, 200)
+        self.assertGreaterEqual(rd.json()["total"], 2)
+
+        # 3. Word detail + inflection
+        rw = self.client.get(f"/api/lang/{lid}/word/wolf")
+        self.assertEqual(rw.status_code, 200)
+        self.assertTrue(len(rw.json()["inflections"]) >= 1)
+
+        # 4. Family graph (use a multi-word showcase family root from the generated lexicon)
+        top_fam_root = gen["lexicon_analytics"]["showcase_families"][0]["root_id"]
+        rf = self.client.get(f"/api/lang/{lid}/family/{top_fam_root}")
+        self.assertEqual(rf.status_code, 200)
+        self.assertGreaterEqual(len(rf.json()["nodes"]), 2)
+
+        # 5. Live Sentence Composer
+        rc = self.client.post(f"/api/lang/{lid}/compose", json={
+            "verb": "see",
+            "subject_type": "noun",
+            "subject_value": "wolf",
+            "subject_adj": "white",
+            "object_value": "dragon",
+            "tense": "PST",
+            "negated": True,
+            "question": True,
+        })
+        self.assertEqual(rc.status_code, 200)
+        comp = rc.json()
+        self.assertTrue(comp["ortho"].endswith("?"))
+        self.assertIn("wolf", comp["gloss"])
+        self.assertIn("NEG", comp["gloss"])
+
+        # 6. YAML parse & re-generate
+        ry = self.client.post("/api/parse-yaml", json={"yaml_text": gen["config_yaml"]})
+        self.assertEqual(ry.status_code, 200)
+        self.assertTrue(ry.json()["ok"])
+
+        # 7. Exports (yaml, markdown, csv, json, zip)
+        for fmt in ("yaml", "markdown", "csv", "json", "zip"):
+            rexp = self.client.get(f"/api/lang/{lid}/export/{fmt}")
+            self.assertEqual(rexp.status_code, 200, f"Export failed for {fmt}")
+            self.assertGreater(len(rexp.content), 200)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
