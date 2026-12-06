@@ -1,0 +1,100 @@
+name: Nyoyalno
+seed: 787252
+preset: auto
+aesthetic_profile: oceanic_breeze
+phonology:
+  consonant_size: medium_small
+  laryngeal_series: three_way_asp
+  extra_places:
+  - uvular
+  - palatal
+  fricative_richness: minimal
+  affricates: sibilant
+  liquids: r_l_pair
+  secondary_articulation: none
+  allow_natural_gaps: false
+  vowel_system: 5_classic
+  vowel_length: true
+  vowel_nasality: true
+  diphthongs: falling
+phonotactics:
+  syllable_complexity: complex
+  onset_clusters: obstruent_liquid
+  coda_restriction: sonorants_only
+  min_sonority_distance: 2
+  hiatus_strategy: glide_epenthesis
+  stress: penultimate
+  tone: none
+  vowel_harmony: none
+  nasal_assimilation: true
+  voicing_assimilation: true
+  palatalization: true
+  intervocalic_lenition: false
+  final_devoicing: false
+  unstressed_syncope: false
+  orthography: classic_diacritic
+  sound_symbolism: 0.35
+morphology:
+  morph_type: fusional
+  inflection_strategy: mixed_fusional
+  stem_modification_rate: 0.55
+  stem_mutations:
+  - thematic_replacement
+  - umlaut
+  - subtractive
+  - vowel_length_shift
+  affix_position: strongly_suffixing
+  locus_of_marking: double
+  fusion_degree: fusional_portmanteau
+  number_system: sg_pl
+  gender_system: none
+  case_count: 4
+  cases:
+  - NOM
+  - ACC
+  - GEN
+  - DAT
+  definiteness: none
+  declension_classes: 2
+  alignment: nominative_accusative
+  verb_agreement: none
+  clusivity: false
+  tense_system: past_pres_fut
+  aspect_system: rich_aspect
+  mood_system: ind_imp
+  evidentiality: four_way
+  voice_system: passive_causative
+  conjugation_classes: 3
+  irregular_core_verbs: true
+  derivation_rate: 0.54
+  compounding_rate: 0.18
+  colexification_rate: 0.14
+  reduplication_rate: 0.04
+  conversion_rate: 0.1
+syntax:
+  word_order: free
+  adpositions: postpositions
+  genitive_order: GN
+  adjective_order: NA
+  demonstrative_order: NDem
+  numeral_order: NNum
+  relclause_order: NRel
+  auxiliary_order: AuxV
+  negation_strategy: negative_auxiliary
+  polar_question: particle_initial
+  copula_strategy: zero_present
+  possession_marking: double
+  alienable_distinction: false
+  pro_drop: false
+  adjective_agreement: none
+  numeral_base: vigesimal
+  subordination_strategy: complementizer
+  topic_focus_marking: topic_particle
+  comparative_strategy: exceed_verb
+  split_ergativity: none
+  external_sandhi: none
+lexicon:
+  vocab_size: 10000
+  max_derivation_depth: 2
+  target_root_ratio: auto
+  use_semantic_graph: true

@@ -96,6 +96,49 @@ class TestGlossopoeiaWebAPI(unittest.TestCase):
             self.assertEqual(rexp.status_code, 200, f"Export failed for {fmt}")
             self.assertGreater(len(rexp.content), 200)
 
+    def test_playable_ipa_audio_endpoints_and_coverage(self):
+        import io
+        import wave
+        from glossopoeia.audio import IPA_TO_ESPEAK_DE, _synth_formant_fallback, ipa_to_espeak_spec
+        from glossopoeia.phonology import CONSONANT_DB, VOWEL_DB
+
+        # 1. 100% phoneme mapping coverage across all 84 consonants & 17 vowels
+        self.assertEqual([c for c in CONSONANT_DB if c not in IPA_TO_ESPEAK_DE], [])
+        self.assertEqual([v for v in VOWEL_DB if v not in IPA_TO_ESPEAK_DE], [])
+
+        # 2. Voices list endpoint
+        rv = self.client.get("/api/ipa/voices")
+        self.assertEqual(rv.status_code, 200)
+        vdata = rv.json()
+        self.assertGreaterEqual(len(vdata["voices"]), 4)
+
+        # 3. GET & POST /api/ipa/speak across plain, Semitic pharyngeal, ejective, and contour-tonal IPA
+        samples = [
+            "/ne.ˈje.li/",
+            "/ˈʃu.ʕu.si/",
+            "/t͡ʃʼu.ˈɡu/",
+            "/wâ pi ně ôɲ kʰjûn pi/",
+        ]
+        for ipa in samples:
+            r_post = self.client.post("/api/ipa/speak", json={"ipa": ipa, "voice": "warm_female", "rate": 145})
+            self.assertEqual(r_post.status_code, 200)
+            self.assertEqual(r_post.headers["content-type"], "audio/wav")
+            with wave.open(io.BytesIO(r_post.content)) as wf:
+                self.assertEqual(wf.getnchannels(), 1)
+                self.assertGreater(wf.getnframes(), 500)
+                self.assertLess(wf.getnframes() / wf.getframerate(), 15.0)
+
+        r_get = self.client.get("/api/ipa/speak", params={"ipa": "/ˈlu.nu ˈpi.jo/", "voice": "deep_male", "rate": 120})
+        self.assertEqual(r_get.status_code, 200)
+        self.assertTrue(r_get.content.startswith(b"RIFF"))
+
+        # 4. Base-voice auto-selection for Arabic pharyngeals + zero-dependency formant fallback check
+        self.assertEqual(ipa_to_espeak_spec("/ˈʃu.ʕu.si/")["base_voice"], "ar")
+        self.assertTrue(ipa_to_espeak_spec("/wâ pi ně/")["has_tones"])
+        fb_wav = _synth_formant_fallback("/ne.ˈje.li/", "warm_female", 145, 50)
+        with wave.open(io.BytesIO(fb_wav)) as wf:
+            self.assertGreater(wf.getnframes(), 500)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -17,7 +17,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from typing import Any
 
-from .config import LanguageConfig
+from .config import LanguageConfig, LexiconConfig
 from .data_loader import load_semantic_graph
 from .morphology import MorphologySystem
 from .phonology import CONSONANT_DB
@@ -84,7 +84,7 @@ DIRECT_DERIV_RELS = {
     "agent", "undergoer", "instrument", "location", "result", "action",
     "quality", "state", "pertainym", "characterized_by", "privative",
     "causative", "verbalize", "potential", "result_adj", "diminutive",
-    "collective", "adverbial", "iterative", "part_of", "material",
+    "augmentative", "collective", "adverbial", "iterative", "part_of", "material",
 }
 
 # Isolating language analytic compound heads (like Mandarin teach+person, bake+house, cut+tool)
@@ -98,9 +98,421 @@ ISOLATING_ROLE_HEADS = {
     "quality": "heart",
     "state": "way",
     "collective": "group",
-    "diminutive": "child",
+    "diminutive": "small",
+    "augmentative": "big",
     "privative": "not",
 }
+
+# ---------------------------------------------------------------------------
+# 1. Cultural / Conceptual Metaphor Profiles (Lakoff & Johnson 1980; Sweetser 1990; Sharifian 2008)
+# ---------------------------------------------------------------------------
+METAPHOR_PROFILES: dict[str, dict[str, Any]] = {
+    "heart_celestial": {
+        "label": "Heart & Celestial (Emotion in Heart · Wisdom in Light/Stars)",
+        "seat_of_emotion": "heart",
+        "time_orientation": "future_ahead",
+        "recipes": {
+            "courage": ("heart", "fire"),
+            "anger": ("heart", "flame"),
+            "grief": ("heart", "shadow"),
+            "sorrow": ("heart", "dark"),
+            "joy": ("heart", "sun"),
+            "mercy": ("heart", "warm"),
+            "pride": ("head", "sun"),
+            "shame": ("face", "dark"),
+            "wisdom": ("light", "star"),
+            "destiny": ("path", "star"),
+            "fate": ("word", "sky"),
+            "hope": ("star", "dawn"),
+            "memory": ("shadow", "heart"),
+            "soul": ("star", "breath"),
+            "passion": ("fire", "blood"),
+            "doubt": ("shadow", "mind"),
+            "jealousy": ("heart", "bitter"),
+            "brave": ("heart", "strong"),
+            "coward": ("heart", "cold"),
+            "oracle": ("voice", "star"),
+        },
+        "taxonomic_mods": ["star", "sun", "light", "sky", "fire", "gold", "silver", "white", "bright", "high", "wind", "stone", "water", "night", "forest"],
+    },
+    "maritime": {
+        "label": "Maritime & Seafaring (Sea, Ship, Wave, Tide & Star Navigation)",
+        "seat_of_emotion": "heart",
+        "time_orientation": "future_ahead",
+        "recipes": {
+            "leader": ("hand", "ship"),
+            "captain": ("head", "ship"),
+            "journey": ("path", "sea"),
+            "wealth": ("gold", "sea"),
+            "horizon": ("shore", "sky"),
+            "fate": ("tide", "sea"),
+            "destiny": ("road", "star"),
+            "courage": ("heart", "wave"),
+            "hope": ("shore", "star"),
+            "anger": ("wave", "storm"),
+            "freedom": ("sail", "wind"),
+            "stranger": ("guest", "sea"),
+            "echo": ("voice", "wave"),
+            "grief": ("water", "deep"),
+            "joy": ("sun", "shore"),
+            "memory": ("tide", "mind"),
+            "doubt": ("fog", "sea"),
+            "trust": ("anchor", "heart"),
+            "brave": ("heart", "storm"),
+            "wisdom": ("star", "sea"),
+        },
+        "taxonomic_mods": ["sea", "water", "wave", "salt", "shore", "wind", "ship", "star", "deep", "blue", "white", "storm", "sky", "stone", "sun"],
+    },
+    "pastoral_steppe": {
+        "label": "Pastoral & Steppe (Horse, Herd, Grass, Wind & Open Sky)",
+        "seat_of_emotion": "heart",
+        "time_orientation": "future_ahead",
+        "recipes": {
+            "wealth": ("herd", "big"),
+            "leader": ("head", "herd"),
+            "journey": ("road", "horse"),
+            "courage": ("heart", "horse"),
+            "freedom": ("wind", "plain"),
+            "anger": ("fire", "storm"),
+            "hope": ("rain", "grass"),
+            "fate": ("arrow", "wind"),
+            "destiny": ("path", "sky"),
+            "pride": ("head", "high"),
+            "stranger": ("guest", "plain"),
+            "ancestor": ("blood", "old"),
+            "joy": ("sun", "grass"),
+            "grief": ("wind", "cold"),
+            "wisdom": ("eye", "sky"),
+            "memory": ("road", "past"),
+            "trust": ("shield", "friend"),
+            "brave": ("heart", "iron"),
+            "passion": ("fire", "wind"),
+            "mercy": ("water", "plain"),
+        },
+        "taxonomic_mods": ["horse", "wind", "grass", "plain", "sun", "sky", "iron", "fire", "red", "white", "black", "wild", "fast", "high", "stone"],
+    },
+    "mountain_forest": {
+        "label": "Mountain & Woodland (Stone, Peak, Tree, Root & River)",
+        "seat_of_emotion": "heart",
+        "time_orientation": "future_ahead",
+        "recipes": {
+            "ancestor": ("root", "old"),
+            "wisdom": ("root", "deep"),
+            "echo": ("voice", "mountain"),
+            "courage": ("heart", "stone"),
+            "hope": ("seed", "light"),
+            "grief": ("stone", "heavy"),
+            "memory": ("bark", "tree"),
+            "leader": ("head", "peak"),
+            "fate": ("path", "river"),
+            "destiny": ("river", "mountain"),
+            "freedom": ("wind", "peak"),
+            "anger": ("fire", "stone"),
+            "joy": ("leaf", "sun"),
+            "mercy": ("moss", "soft"),
+            "pride": ("peak", "tall"),
+            "trust": ("root", "stone"),
+            "doubt": ("mist", "forest"),
+            "brave": ("heart", "mountain"),
+            "soul": ("seed", "forest"),
+            "shame": ("cave", "dark"),
+        },
+        "taxonomic_mods": ["stone", "mountain", "tree", "forest", "river", "root", "moss", "deep", "green", "dark", "high", "cold", "water", "wild", "earth"],
+    },
+    "liver_earth": {
+        "label": "Liver & Earth (Malay/Basque Seat of Emotion in Liver · Grounded in Earth/Seed)",
+        "seat_of_emotion": "liver",
+        "time_orientation": "past_ahead",
+        "recipes": {
+            "courage": ("liver", "strong"),
+            "anger": ("liver", "hot"),
+            "grief": ("liver", "dark"),
+            "sorrow": ("liver", "heavy"),
+            "joy": ("liver", "bright"),
+            "mercy": ("liver", "soft"),
+            "pride": ("liver", "tall"),
+            "shame": ("liver", "black"),
+            "jealousy": ("liver", "bitter"),
+            "fear": ("liver", "cold"),
+            "trust": ("liver", "clean"),
+            "passion": ("liver", "fire"),
+            "brave": ("liver", "hard"),
+            "coward": ("liver", "small"),
+            "soul": ("breath", "liver"),
+            "hope": ("seed", "liver"),
+            "wisdom": ("earth", "deep"),
+            "fate": ("road", "earth"),
+            "wealth": ("seed", "earth"),
+            "ancestor": ("bone", "earth"),
+        },
+        "taxonomic_mods": ["earth", "seed", "water", "liver", "blood", "root", "mud", "green", "red", "dark", "warm", "deep", "stone", "rain", "forest"],
+    },
+    "belly_breath": {
+        "label": "Belly & Breath (Japanese Hara / Papuan Character in Belly · Spirit in Breath/Wind)",
+        "seat_of_emotion": "belly",
+        "time_orientation": "past_ahead",
+        "recipes": {
+            "courage": ("belly", "big"),
+            "anger": ("belly", "fire"),
+            "grief": ("belly", "heavy"),
+            "sorrow": ("belly", "cold"),
+            "joy": ("belly", "warm"),
+            "mercy": ("belly", "soft"),
+            "pride": ("belly", "high"),
+            "shame": ("belly", "dark"),
+            "jealousy": ("belly", "sour"),
+            "trust": ("belly", "straight"),
+            "passion": ("belly", "flame"),
+            "desire": ("belly", "hunger"),
+            "brave": ("belly", "strong"),
+            "coward": ("belly", "empty"),
+            "spirit": ("wind", "breath"),
+            "thought": ("wind", "head"),
+            "memory": ("shadow", "head"),
+            "doubt": ("fog", "mind"),
+            "wisdom": ("breath", "calm"),
+            "fate": ("wind", "sky"),
+        },
+        "taxonomic_mods": ["wind", "breath", "water", "fire", "cloud", "mist", "mountain", "river", "bamboo" if False else "tree", "white", "black", "red", "deep", "high", "night"],
+    },
+}
+
+# ---------------------------------------------------------------------------
+# 2. Competing Real-World Compound Recipes (Urban 2012 *Analyzability & Semantic Associations*)
+# Each concept lists attested cross-linguistic recipes: (kind, head_id, mod_id)
+# ---------------------------------------------------------------------------
+COMPETING_COMPOUNDS: dict[str, list[tuple[str, str | None, str | None]]] = {
+    "sun": [("atomic", None, None), ("atomic", None, None), ("atomic", None, None), ("compound", "eye", "day"), ("compound", "fire", "sky")],
+    "tear": [("compound", "water", "eye"), ("compound", "drop", "eye"), ("compound", "rain", "eye")],
+    "nostril": [("compound", "hole", "nose"), ("compound", "gate", "breath")],
+    "wrist": [("compound", "neck", "hand"), ("compound", "joint", "hand")],
+    "ankle": [("compound", "neck", "foot"), ("compound", "eye", "foot"), ("compound", "joint", "foot")],
+    "pupil": [("compound", "child", "eye"), ("compound", "seed", "eye"), ("compound", "star", "eye")],
+    "eyebrow": [("compound", "hair", "eye"), ("compound", "ridge", "eye"), ("compound", "arch", "eye")],
+    "eyelash": [("compound", "feather", "eye"), ("compound", "thorn", "eye"), ("compound", "hair", "eye")],
+    "lightning": [("compound", "fire", "sky"), ("compound", "spear", "cloud"), ("compound", "arrow", "storm")],
+    "thunder": [("compound", "voice", "sky"), ("compound", "drum", "storm"), ("compound", "roar", "cloud")],
+    "rainbow": [("compound", "bow", "sky"), ("compound", "bridge", "rain"), ("compound", "snake", "sky")],
+    "waterfall": [("compound", "fall", "water"), ("compound", "cliff", "river"), ("compound", "leap", "water")],
+    "echo": [("compound", "voice", "mountain"), ("compound", "shadow", "sound"), ("compound", "ghost", "voice")],
+    "island": [("compound", "earth", "water"), ("compound", "land", "sea"), ("compound", "stone", "sea")],
+    "horizon": [("compound", "edge", "sky"), ("compound", "shore", "sky"), ("compound", "line", "earth")],
+    "glacier": [("compound", "river", "ice"), ("compound", "mountain", "ice"), ("compound", "stone", "snow")],
+    "volcano": [("compound", "mountain", "fire"), ("compound", "mouth", "flame"), ("compound", "peak", "ash")],
+    "desert": [("compound", "land", "sand"), ("compound", "sea", "sand"), ("compound", "plain", "dry")],
+    "oasis": [("compound", "island", "water"), ("compound", "eye", "desert"), ("compound", "garden", "sand")],
+    "swamp": [("compound", "land", "mud"), ("compound", "forest", "water"), ("compound", "earth", "water")],
+    "marsh": [("compound", "grass", "water"), ("compound", "plain", "mud")],
+    "fog": [("compound", "cloud", "earth"), ("compound", "smoke", "water")],
+    "mist": [("compound", "breath", "river"), ("compound", "smoke", "rain"), ("compound", "cloud", "water")],
+    "dew": [("compound", "sweat", "night"), ("compound", "water", "dawn"), ("compound", "tear", "sky")],
+    "frost": [("compound", "hair", "ice"), ("compound", "salt", "cold"), ("compound", "snow", "night")],
+    "hail": [("compound", "stone", "rain"), ("compound", "seed", "ice"), ("compound", "arrow", "ice")],
+    "avalanche": [("compound", "fall", "snow"), ("compound", "river", "snow"), ("compound", "thunder", "mountain")],
+    "dawn": [("compound", "birth", "day"), ("compound", "eye", "morning"), ("compound", "fire", "east")],
+    "dusk": [("compound", "shadow", "day"), ("compound", "sleep", "sun"), ("compound", "edge", "night")],
+    "twilight": [("compound", "edge", "day"), ("compound", "shadow", "sun")],
+    "midnight": [("compound", "heart", "night"), ("compound", "belly", "night"), ("compound", "deep", "night")],
+    "noon": [("compound", "heart", "day"), ("compound", "peak", "sun"), ("compound", "head", "day")],
+    "eclipse": [("compound", "shadow", "sun"), ("compound", "death", "moon"), ("compound", "bite", "sun")],
+    "comet": [("compound", "star", "hair"), ("compound", "star", "tail"), ("compound", "arrow", "star")],
+    "orphan": [("compound", "child", "alone"), ("compound", "child", "shadow"), ("compound", "child", "empty")],
+    "widow": [("compound", "woman", "alone"), ("compound", "woman", "shadow")],
+    "stranger": [("compound", "person", "far"), ("compound", "guest", "road"), ("compound", "face", "new")],
+    "pilgrim": [("compound", "traveler", "star"), ("compound", "walker", "road"), ("compound", "seeker", "truth")],
+    "blacksmith": [("compound", "maker", "iron"), ("compound", "master", "iron"), ("compound", "hammer", "fire")],
+    "shepherd": [("compound", "guard", "sheep"), ("compound", "keeper", "herd"), ("compound", "master", "flock")],
+    "sailor": [("compound", "person", "sea"), ("compound", "rider", "wave"), ("compound", "worker", "ship")],
+    "ancestor": [("compound", "father", "old"), ("compound", "root", "blood"), ("compound", "bone", "old")],
+    "heir": [("compound", "child", "gold"), ("compound", "seed", "king"), ("compound", "hand", "future")],
+    "spring": [("compound", "time", "flower"), ("compound", "birth", "leaf"), ("compound", "dawn", "year")],
+    "autumn": [("compound", "time", "leaf"), ("compound", "fall", "leaf"), ("compound", "dusk", "year")],
+    "winter": [("compound", "time", "snow"), ("compound", "sleep", "earth"), ("compound", "night", "year")],
+    "summer": [("compound", "time", "sun"), ("compound", "fire", "year"), ("compound", "noon", "year")],
+}
+
+# ---------------------------------------------------------------------------
+# 3. Diminutive / Augmentative Size & Intensity Links + Polarity-Flipping Antonyms
+# ---------------------------------------------------------------------------
+SIZE_INTENSITY_LINKS: dict[str, tuple[str, str]] = {
+    # target -> (base_parent, "diminutive" | "augmentative")
+    "hill": ("mountain", "diminutive"),
+    "brook": ("river", "diminutive"),
+    "creek": ("river", "diminutive"),
+    "stream": ("river", "diminutive"),
+    "pond": ("lake", "diminutive"),
+    "puddle": ("pond", "diminutive"),
+    "hut": ("house", "diminutive"),
+    "cabin": ("house", "diminutive"),
+    "cottage": ("house", "diminutive"),
+    "twig": ("branch", "diminutive"),
+    "grove": ("forest", "diminutive"),
+    "spark": ("fire", "diminutive"),
+    "ember": ("flame", "diminutive"),
+    "breeze": ("wind", "diminutive"),
+    "dagger": ("sword", "diminutive"),
+    "knife": ("sword", "diminutive"),
+    "lane": ("road", "diminutive"),
+    "alley": ("road", "diminutive"),
+    "trail": ("path", "diminutive"),
+    "whisper": ("voice", "diminutive"),
+    "kitten": ("cat", "diminutive"),
+    "puppy": ("dog", "diminutive"),
+    "lamb": ("sheep", "diminutive"),
+    "calf": ("cow", "diminutive"),
+    "foal": ("horse", "diminutive"),
+    "chick": ("bird", "diminutive"),
+    "cub": ("bear", "diminutive"),
+    "dwarf": ("person", "diminutive"),
+    "boat": ("ship", "diminutive"),
+    # Augmentatives (large / intense X)
+    "boulder": ("stone", "augmentative"),
+    "cliff": ("rock", "augmentative"),
+    "ocean": ("sea", "augmentative"),
+    "gale": ("wind", "augmentative"),
+    "hurricane": ("storm", "augmentative"),
+    "blaze": ("fire", "augmentative"),
+    "palace": ("house", "augmentative"),
+    "castle": ("tower", "augmentative"),
+    "fortress": ("wall", "augmentative"),
+    "highway": ("road", "augmentative"),
+    "roar": ("voice", "augmentative"),
+    "shout": ("speak", "augmentative"),
+    "giant": ("person", "augmentative"),
+    "titan": ("giant", "augmentative"),
+    "fury": ("anger", "augmentative"),
+    "rage": ("anger", "augmentative"),
+}
+
+# Antonym polarity pairs where languages vary WHICH pole is basic vs privative (UN-base)!
+POLARITY_PAIRS: list[tuple[str, str]] = [
+    ("hot", "cold"),
+    ("warm", "cool"),
+    ("big", "small"),
+    ("tall", "short"),
+    ("wide", "narrow"),
+    ("deep", "shallow"),
+    ("heavy", "light"),
+    ("hard", "soft"),
+    ("sharp", "blunt"),
+    ("fast", "slow"),
+    ("strong", "weak"),
+    ("young", "old"),
+    ("bright", "dark"),
+    ("clean", "dirty"),
+    ("wet", "dry"),
+    ("full", "empty"),
+    ("alive", "dead"),
+    ("awake", "asleep"),
+    ("true", "false"),
+    ("happy", "sad"),
+    ("kind", "cruel"),
+    ("wise", "foolish"),
+    ("safe", "dangerous"),
+    ("rich", "poor"),
+    ("loud", "quiet"),
+    ("sweet", "bitter"),
+]
+
+# ---------------------------------------------------------------------------
+# 4. Valency-Changing Verb Families (Dixon & Aikhenvald 2000; Haspelmath 1993; Peterson 2007)
+# ---------------------------------------------------------------------------
+# target_verb -> (base_verb, voice_code)
+VALENCY_CAUSATIVE_PAIRS: list[tuple[str, str]] = [
+    ("feed", "eat"),           # cause to eat (Turkish yedir-, Japanese tabesaseru, Swahili lisha)
+    ("kill", "die"),           # cause to die (Turkish öldür-, Japanese korosu, Quechua wañuchiy)
+    ("teach", "learn"),        # cause to learn (Arabic ʕallama, Turkish öğret-, Swahili fundisha)
+    ("show", "see"),           # cause to see (Japanese miseru, Turkish göster-, Swahili onyesha)
+    ("remind", "remember"),    # cause to remember
+    ("drop", "fall"),          # cause to fall (English fall/fell, Japanese otosu)
+    ("raise", "rise"),         # cause to rise (English rise/raise)
+    ("lay", "lie"),            # cause to lie (English lie/lay)
+    ("set", "sit"),            # cause to sit (English sit/set)
+    ("frighten", "fear"),      # cause to fear
+    ("scare", "fear"),         # cause to fear
+    ("ignite", "burn"),        # cause to burn
+    ("kindle", "burn"),        # cause to burn
+    ("drown", "sink"),         # cause to sink
+    ("wake", "sleep"),         # cause to leave sleep / awaken
+    ("send", "go"),            # cause to go (Swahili peleka)
+    ("bring", "come"),         # cause to come
+    ("inform", "know"),        # cause to know
+    ("tell", "know"),          # cause to know
+    ("heal", "live"),          # cause to live / recover
+    ("stop", "stand"),         # cause to stand still
+    ("move", "walk"),          # cause to walk/move
+    ("amuse", "laugh"),        # cause to laugh
+    ("please", "smile"),       # cause to smile
+    ("boil", "flow"),          # cause liquid to boil
+    ("dry", "burn"),           # cause to dry
+    ("melt", "flow"),          # cause solid to flow
+    ("hide", "disappear"),     # cause to disappear
+]
+
+VALENCY_ANTICAUS_PAIRS: list[tuple[str, str]] = [
+    ("shatter", "break"),      # break by itself (Russian razbit'-sja, Spanish romper-se)
+    ("crack", "break"),        # split/crack spontaneously
+    ("vanish", "hide"),        # disappear by itself
+    ("fade", "dim"),           # fade spontaneously
+    ("gather", "collect"),     # gather together by itself (Russian sobirat'-sja)
+    ("assemble", "gather"),    # assemble spontaneously
+    ("scatter", "throw"),      # disperse by itself
+    ("spin", "turn"),          # turn by itself (Spanish girar-se)
+    ("roll", "turn"),          # roll spontaneously
+    ("split", "cut"),          # split open by itself
+    ("burst", "break"),        # burst by itself
+    ("bend", "fold"),          # bend spontaneously
+    ("sink", "drop"),          # sink by itself
+    ("melt", "soften"),        # melt by itself
+    ("rot", "spoil"),          # decay by itself
+    ("decay", "destroy"),      # decay spontaneously
+    ("freeze", "cool"),        # freeze by itself
+]
+
+VALENCY_RECP_PAIRS: list[tuple[str, str]] = [
+    ("meet", "see"),           # see each other (Swahili on-an-a, Russian videt'-sja)
+    ("fight", "strike"),       # strike each other (Arabic ta-qātala, Swahili pig-an-a)
+    ("battle", "hit"),         # hit each other
+    ("argue", "speak"),        # speak against each other
+    ("debate", "speak"),       # speak with each other
+    ("agree", "hear"),         # hear/understand each other
+    ("trade", "give"),         # give to each other (exchange)
+    ("exchange", "give"),      # give mutually
+    ("share", "divide"),       # divide with each other
+    ("embrace", "hold"),       # hold each other
+    ("hug", "hold"),           # hold each other
+    ("marry", "take"),         # take each other
+    ("race", "run"),           # run against each other
+    ("compete", "run"),        # run against each other
+    ("greet", "welcome"),      # welcome each other
+    ("kiss", "touch"),         # touch each other
+]
+
+VALENCY_APPL_PAIRS: list[tuple[str, str]] = [
+    ("pursue", "run"),         # run-APPL (run after / for X)
+    ("chase", "run"),          # run-APPL (run after X)
+    ("visit", "go"),           # go-APPL (go to X, Swahili end-e-a)
+    ("approach", "come"),      # come-APPL (come toward X)
+    ("guard", "stand"),        # stand-APPL (stand over/for X)
+    ("watch", "look"),         # look-APPL (look over X)
+    ("serve", "work"),         # work-APPL (work for X, Swahili fany-i-a)
+    ("assist", "work"),        # work-APPL (work with/for X)
+    ("mourn", "cry"),          # cry-APPL (cry for X)
+    ("pray", "speak"),         # speak-APPL (speak to/for X)
+    ("inhabit", "live"),       # live-APPL (live in X)
+    ("carry", "walk"),         # walk-APPL (walk with X)
+    ("wait", "stay"),          # stay-APPL (stay for X)
+    ("answer", "speak"),       # speak-APPL (speak back to X)
+    ("obey", "hear"),          # hear-APPL (listen to X)
+    ("follow", "walk"),        # walk-APPL (walk behind X)
+]
+
+VALENCY_REFL_PAIRS: list[tuple[str, str]] = [
+    ("bathe", "wash"),         # wash oneself (Spanish lavar-se, Russian myt'-sja)
+    ("dress", "cover"),        # cover oneself
+    ("rest", "lay"),           # lay oneself down
+    ("prepare", "ready"),      # ready oneself
+]
 
 
 @dataclass
@@ -126,6 +538,7 @@ class Lexeme:
     gender: str = ""
     decl_class: int = 1
     conj_class: int = 1
+    phonetic_ipa: str = ""              # Narrow surface allophonic transcription [...]
 
     def to_dict(self, include_syllables: bool = False) -> dict[str, Any]:
         d: dict[str, Any] = {
@@ -137,6 +550,7 @@ class Lexeme:
             "rank": self.rank,
             "ortho": self.ortho,
             "ipa": self.ipa,
+            "phonetic_ipa": self.phonetic_ipa or f"[{self.ipa.strip('/')}]",
             "origin": self.origin,
             "root_id": self.root_id,
             "parent_id": self.parent_id,
@@ -162,6 +576,7 @@ class GeneratedLexicon:
     by_id: dict[str, Lexeme]
     families: dict[str, list[str]]      # root_id -> list of member concept IDs
     analytics: dict[str, Any]
+    resolved_config: LexiconConfig | None = None
 
     def lookup_map(self) -> dict[str, dict[str, Any]]:
         """Fast lookup map with syllables for ClauseRealizer."""
@@ -323,16 +738,46 @@ def generate_lexicon(
 ) -> GeneratedLexicon:
     """
     Generate up to 10,000 coherent, etymologically linked words via Seeded Semantic
-    Subtree Forest Partitioning over the compiled CLICS3 + Open English WordNet graph.
+    Subtree Forest Partitioning over the compiled CLICS3 + Open English WordNet graph,
+    enriched with Cultural Metaphor Profiles, Urban (2012) Competing Compounds,
+    Diminutive/Augmentative Links, and Polarity-Flipping Antonyms.
     """
+    root_rng = rng
+    res_rng = root_rng.fork("resolve")
+    lex_cfg = config.lexicon.model_copy(deep=True)
     graph = load_semantic_graph()
     pt = phonotactics
     morph = morphology
     m_type = morph.resolved_config.morph_type
-    vocab_size = min(config.lexicon.vocab_size, len(graph["concepts"]))
-    max_depth = config.lexicon.max_derivation_depth
+    vocab_size = min(lex_cfg.vocab_size, len(graph["concepts"]))
+    max_depth = lex_cfg.max_derivation_depth
     ss_strength = float(pt.resolved_config.sound_symbolism)
-    use_graph = config.lexicon.use_semantic_graph
+    use_graph = lex_cfg.use_semantic_graph
+
+    # Resolve target_root_ratio, metaphor_profile, and polarity_flip_rate strictly inside `resolve` fork!
+    if lex_cfg.target_root_ratio == "auto":
+        target_root_ratio = {
+            "isolating": 0.46,
+            "agglutinative": 0.34,
+            "fusional": 0.36,
+            "polysynthetic": 0.30,
+            "templatic": 0.28,
+        }[m_type]
+        lex_cfg.target_root_ratio = target_root_ratio
+    else:
+        target_root_ratio = float(lex_cfg.target_root_ratio)
+
+    if lex_cfg.metaphor_profile == "auto":
+        lex_cfg.metaphor_profile = res_rng.choice(list(METAPHOR_PROFILES.keys()))  # type: ignore
+    metaphor_key = str(lex_cfg.metaphor_profile)
+    metaphor_spec = METAPHOR_PROFILES[metaphor_key]
+
+    if lex_cfg.polarity_flip_rate == "auto":
+        lex_cfg.polarity_flip_rate = round(res_rng.uniform(0.24, 0.44), 2)
+    polarity_flip_rate = max(0.0, min(0.85, float(lex_cfg.polarity_flip_rate)))
+
+    # Switch to isolated build fork so resolved YAML configs roundtrip bit-for-bit!
+    rng = root_rng.fork("build")
 
     selected_concepts = graph["concepts"][:vocab_size]
     concepts_by_id = {c["id"]: c for c in selected_concepts}
@@ -351,17 +796,91 @@ def generate_lexicon(
         if k in selected_set and v[0] in selected_set and v[1] in selected_set
     }
 
-    # Target root ratio calibrated to morphological typology
-    if config.lexicon.target_root_ratio == "auto":
-        target_root_ratio = {
-            "isolating": 0.46,
-            "agglutinative": 0.34,
-            "fusional": 0.36,
-            "polysynthetic": 0.30,
-            "templatic": 0.28,
-        }[m_type]
-    else:
-        target_root_ratio = float(config.lexicon.target_root_ratio)
+    # --- 1. Cultural Metaphor Compounds (+ Time-as-Space Orientation!) ---
+    metaphor_map: dict[str, tuple[str, str]] = {}
+    if use_graph:
+        for tgt, (h_id, m_id) in metaphor_spec["recipes"].items():
+            if tgt in selected_set and h_id in selected_set and m_id in selected_set and rng.bernoulli(0.76):
+                metaphor_map[tgt] = (h_id, m_id)
+        # Time-as-Space orientation: future_ahead (European) vs past_ahead (Aymara / Classical Chinese!)
+        if metaphor_spec["time_orientation"] == "past_ahead":
+            t_links = [("past", "time", "front"), ("future", "time", "behind"), ("yesterday", "day", "front"), ("tomorrow", "day", "behind")]
+        else:
+            t_links = [("future", "time", "front"), ("past", "time", "behind"), ("tomorrow", "day", "front"), ("yesterday", "day", "behind")]
+        for tgt, h_id, m_id in t_links:
+            if tgt in selected_set and h_id in selected_set and m_id in selected_set and rng.bernoulli(0.55):
+                metaphor_map[tgt] = (h_id, m_id)
+
+    # --- 2. Competing Real-World Compound Recipes (Urban 2012) ---
+    competing_map: dict[str, tuple[str, str]] = {}
+    if use_graph:
+        for tgt, options in COMPETING_COMPOUNDS.items():
+            if tgt not in selected_set or tgt in metaphor_map:
+                continue
+            valid_opts = [
+                opt for opt in options
+                if opt[0] == "atomic" or (opt[1] in selected_set and opt[2] in selected_set)
+            ]
+            if not valid_opts:
+                continue
+            chosen = rng.choice(valid_opts)
+            if chosen[0] == "compound" and chosen[1] and chosen[2] and rng.bernoulli(0.80):
+                competing_map[tgt] = (chosen[1], chosen[2])
+
+    # --- 3. Diminutive / Augmentative Size & Intensity Links ---
+    size_links: dict[str, tuple[str, str]] = {}
+    if use_graph:
+        for tgt, (base_id, op_kind) in SIZE_INTENSITY_LINKS.items():
+            if tgt in selected_set and base_id in selected_set and tgt not in metaphor_map and tgt not in competing_map:
+                if rng.bernoulli(0.65):
+                    size_links[tgt] = (base_id, op_kind)
+
+    # --- 4. Polarity-Flipping Antonym Links (UN-base with variable direction!) ---
+    polarity_links: dict[str, tuple[str, bool]] = {}  # derived -> (base, inverted_direction)
+    if use_graph and polarity_flip_rate > 0.0:
+        used_pol: set[str] = set()
+        for pos_a, pos_b in POLARITY_PAIRS:
+            if pos_a not in selected_set or pos_b not in selected_set:
+                continue
+            if pos_a in used_pol or pos_b in used_pol or pos_a in metaphor_map or pos_b in metaphor_map:
+                continue
+            if rng.bernoulli(polarity_flip_rate):
+                # 55% unmarked positive -> negative (cold = UN-hot), 45% inverted (hot = UN-cold, bright = UN-dark!)
+                invert = rng.bernoulli(0.45)
+                base_p, der_p = (pos_b, pos_a) if invert else (pos_a, pos_b)
+                polarity_links[der_p] = (base_p, invert)
+                used_pol.add(pos_a)
+                used_pol.add(pos_b)
+
+    # --- 5. Valency-Changing Verb Families (CAUS, ANTICAUS, RECP, APPL, REFL) ---
+    valency_links: dict[str, tuple[str, str]] = {}  # derived_verb -> (base_verb, voice_code)
+    if use_graph and len(morph.voices) > 1:
+        v_orient = getattr(morph, "valency_orientation", "causative_dominant")
+        p_caus = 0.78 if v_orient == "causative_dominant" else (0.58 if v_orient == "mixed_equipollent" else 0.38)
+        p_anti = 0.74 if v_orient == "anticausative_dominant" else (0.55 if v_orient == "mixed_equipollent" else 0.34)
+        used_val_targets: set[str] = set()
+        used_val_bases: set[str] = set()
+
+        def _register_valency_pairs(pairs: list[tuple[str, str]], vcode: str, prob: float) -> None:
+            if vcode not in morph.voices or vcode not in morph.voice_affixes:
+                return
+            for tgt, base in pairs:
+                if tgt not in selected_set or base not in selected_set:
+                    continue
+                if tgt in valency_links or tgt in used_val_bases or base in used_val_targets:
+                    continue
+                if tgt in metaphor_map or tgt in competing_map or tgt in size_links or tgt in polarity_links:
+                    continue
+                if rng.bernoulli(prob):
+                    valency_links[tgt] = (base, vcode)
+                    used_val_targets.add(tgt)
+                    used_val_bases.add(base)
+
+        _register_valency_pairs(VALENCY_CAUSATIVE_PAIRS, "CAUS", p_caus)
+        _register_valency_pairs(VALENCY_ANTICAUS_PAIRS, "ANTICAUS", p_anti)
+        _register_valency_pairs(VALENCY_RECP_PAIRS, "RECP", 0.68)
+        _register_valency_pairs(VALENCY_APPL_PAIRS, "APPL", 0.72)
+        _register_valency_pairs(VALENCY_REFL_PAIRS, "REFL", 0.65)
 
     by_id: dict[str, Lexeme] = {}
     used_orthos: set[str] = set()
@@ -377,11 +896,15 @@ def generate_lexicon(
 
     def make_meta(cobj: dict[str, Any], syls: list[Syllable]) -> tuple[str, int, int]:
         gender = morph.assign_gender(cobj["domain"], cobj["gloss"], syls, rng) if cobj["pos"] == "N" else ""
-        # Assign declension/conjugation class partly phonologically (stem ending!) + seeded
+        # Assign declension class coupling gender + stem phonology (with ~18% realistic cross-class exceptions like Latin poēta!)
         bv = syls[-1].base_vowel() if syls else "a"
         has_coda = bool(syls[-1].coda) if syls else False
         if n_decl > 1:
-            dcls = 1 if (not has_coda and bv in ("a", "e", "i")) else (2 if not has_coda else min(n_decl, 3))
+            if gender and morph.genders and rng.bernoulli(0.82):
+                g_idx = morph.genders.index(gender) if gender in morph.genders else 0
+                dcls = (g_idx % n_decl) + 1
+            else:
+                dcls = 1 if (not has_coda and bv in ("a", "e", "i")) else (2 if not has_coda else min(n_decl, 3))
         else:
             dcls = 1
         if n_conj > 1:
@@ -394,21 +917,18 @@ def generate_lexicon(
     # Step 1: Seed Grammatical Function Words & Numerals from Layers 3 & 4
     # -----------------------------------------------------------------------
     pron_map = {
-        "I": "1SG",
-        "you": "2SG",
-        "he": "3SG",
-        "she": "3SG",
-        "it": "3SG",
-        "we": "1PL.INCL" if "1PL.INCL" in morph.pronoun_stems else "1PL",
-        "they": "3PL",
+        "I": morph.normalize_person("1SG"),
+        "you": morph.normalize_person("2SG"),
+        "he": morph.normalize_person("3SG.M"),
+        "she": morph.normalize_person("3SG.F"),
+        "it": morph.normalize_person("3SG.N"),
+        "we": morph.normalize_person("1PL"),
+        "they": morph.normalize_person("3PL"),
     }
     for cid, pkey in pron_map.items():
         if cid in concepts_by_id and pkey in morph.pronoun_stems:
             cobj = concepts_by_id[cid]
             syls = morph.pronoun_stems[pkey]
-            # Differentiate he / she / it gently if 3SG maps to multiple English pronouns
-            if cid in ("she", "it"):
-                syls = pt.generate_root(rng, target_syllables=1, is_function_word=True, pos="PRON")
             o, ipa = pt.render_word(syls)
             used_orthos.add(o)
             by_id[cid] = Lexeme(
@@ -643,9 +1163,18 @@ def generate_lexicon(
                     gender=g, decl_class=dcls, conj_class=ccls,
                 )
 
-        # 3. Reduplication (iterative, collective, diminutive, semantic_near)
+        # 3. Reduplication (partial C₁V~ / C₁e~ / ~VC or full reduplication for iterative, collective, diminutive)
         if rel in ("iterative", "collective", "diminutive", "semantic_near") and rng.bernoulli(morph.wf_weights["reduplication"] * 2.2):
-            red_syls = _reduplicate(pt, p_lex.syllables, full=(m_type == "isolating"))
+            use_full = (m_type == "isolating") and len(p_lex.syllables) == 1 and rng.bernoulli(0.50)
+            if use_full:
+                red_syls = _reduplicate(pt, p_lex.syllables, full=True)
+                red_seg = f"{p_lex.ortho}~{p_lex.ortho}"
+                red_mgloss = f"RED~{p_lex.gloss}"
+            else:
+                r_pat = "vc_suf" if (rel == "diminutive" and rng.bernoulli(0.50)) else ("cv_fixed_e" if m_type == "fusional" else "cv_pre")
+                red_syls, red_o, side, _ok = pt.apply_partial_reduplication(p_lex.syllables, pattern=r_pat)
+                red_seg = f"{p_lex.ortho}~{red_o}" if side == "suf" else f"{red_o}~{p_lex.ortho}"
+                red_mgloss = f"{p_lex.gloss}~RED" if side == "suf" else f"RED~{p_lex.gloss}"
             o, ipa = pt.render_word(red_syls)
             if o and o not in used_orthos and len(red_syls) <= 4:
                 used_orthos.add(o)
@@ -653,8 +1182,8 @@ def generate_lexicon(
                 return Lexeme(
                     cid, cobj["gloss"], cobj["pos"], cobj["domain"], cobj["def"], cobj["rank"],
                     o, ipa, red_syls, "reduplicated", p_lex.root_id, parent_id=parent_id,
-                    relation=f"redup:{rel}", segmented=f"RED~{p_lex.ortho}",
-                    morpheme_gloss=f"RED~{p_lex.gloss}", depth=p_lex.depth + 1,
+                    relation=f"redup:{rel}", segmented=red_seg,
+                    morpheme_gloss=red_mgloss, depth=p_lex.depth + 1,
                     gender=g, decl_class=dcls, conj_class=ccls,
                 )
 
@@ -729,7 +1258,8 @@ def generate_lexicon(
             af = forms[0]
 
         # Guard word length (avoid 5-syllable monsters!)
-        if len(p_lex.syllables) + len(af.syllables) > 4:
+        extra_syls = len(af.syllables) + len(af.prefix_syllables)
+        if len(p_lex.syllables) + extra_syls > (5 if af.position == "circumfix" else 4):
             return None
 
         syls, seg = morph.attach_affix(p_lex.syllables, af)
@@ -738,7 +1268,16 @@ def generate_lexicon(
             return None
         used_orthos.add(o)
         g, dcls, ccls = make_meta(cobj, syls)
-        m_gloss = f"{af.gloss}-{p_lex.gloss}" if af.position == "prefix" else f"{p_lex.gloss}-{af.gloss}"
+        if af.position == "infix":
+            m_gloss = f"{p_lex.gloss}<{af.gloss}>"
+        elif af.position == "circumfix":
+            m_gloss = f"{af.gloss}-{p_lex.gloss}-{af.gloss}"
+        elif af.position == "reduplication":
+            m_gloss = f"{p_lex.gloss}~{af.gloss}" if af.mutation_param == "vc_suf" else f"{af.gloss}~{p_lex.gloss}"
+        elif af.position == "prefix":
+            m_gloss = f"{af.gloss}-{p_lex.gloss}"
+        else:
+            m_gloss = f"{p_lex.gloss}-{af.gloss}"
         return Lexeme(
             cid, cobj["gloss"], cobj["pos"], cobj["domain"], cobj["def"], cobj["rank"],
             o, ipa, syls, "derived", p_lex.root_id, parent_id=parent_id,
@@ -755,15 +1294,27 @@ def generate_lexicon(
     STRONG_DERIV_RELS = {
         "agent", "undergoer", "instrument", "location", "result", "action",
         "quality", "state", "pertainym", "characterized_by", "privative",
-        "adverbial", "diminutive", "collective", "iterative", "potential",
+        "adverbial", "diminutive", "augmentative", "collective", "iterative", "potential",
         "result_adj", "causative", "verbalize",
     }
 
-    # Compute iterative topological dependency depth on STRONG_DERIV_RELS + compounds
-    # (guarantees learn -> teach -> teacher, build -> builder, employ -> employee, water+fall -> waterfall!)
+    # Compute iterative topological dependency depth on STRONG_DERIV_RELS + compounds + metaphors + size + polarity
+    # (guarantees base words are ALWAYS lexicalized before their derived/compounded/metaphorical children!)
     strong_parents: dict[str, list[str]] = defaultdict(list)
     for cid in selected_set:
-        if cid in compounds_map:
+        if cid in metaphor_map:
+            h_id, m_id = metaphor_map[cid]
+            strong_parents[cid].extend([h_id, m_id])
+        elif cid in competing_map:
+            h_id, m_id = competing_map[cid]
+            strong_parents[cid].extend([h_id, m_id])
+        elif cid in size_links:
+            strong_parents[cid].append(size_links[cid][0])
+        elif cid in polarity_links:
+            strong_parents[cid].append(polarity_links[cid][0])
+        elif cid in valency_links:
+            strong_parents[cid].append(valency_links[cid][0])
+        elif cid in compounds_map:
             h_id, m_id = compounds_map[cid]
             strong_parents[cid].extend([h_id, m_id])
         for src, rel, _ in incoming.get(cid, []):
@@ -796,7 +1347,8 @@ def generate_lexicon(
     )
 
     # Primal cross-linguistic basic-vocabulary anchors (Tadmor, Haspelmath & Taylor 2010; Urban 2012):
-    # Almost always atomic roots across world languages (only allowing genuine CLICS3 colexification)
+    # Almost always atomic roots across world languages (excluding concepts explicitly chosen by
+    # THIS language's metaphor profile, Urban-2012 competing compounds, size links, or polarity flips!)
     PRIMAL_ANCHORS = {
         "sun", "moon", "star", "water", "fire", "wind", "earth", "stone", "mountain",
         "river", "sea", "lake", "sky", "rain", "snow", "ice", "cloud", "tree", "forest",
@@ -814,7 +1366,13 @@ def generate_lexicon(
         "happy", "good", "bad", "big", "small", "old", "new", "hot", "cold", "warm",
         "dark", "bright", "white", "black", "red", "blue", "green", "tall", "deep",
         "sharp", "fast", "swift", "slow", "wise", "strong", "free", "ancient",
-    }
+    } - set(metaphor_map.keys()) - set(competing_map.keys()) - set(size_links.keys()) - set(polarity_links.keys()) - set(valency_links.keys())
+
+    metaphor_examples: list[dict[str, str]] = []
+    competing_examples: list[dict[str, str]] = []
+    size_examples: list[dict[str, str]] = []
+    polarity_examples: list[dict[str, Any]] = []
+    valency_examples: list[dict[str, str]] = []
 
     for cobj in traversal_order:
         cid = cobj["id"]
@@ -831,6 +1389,99 @@ def generate_lexicon(
             by_id[cid] = lex
             family_size[lex.root_id] += 1
             continue
+
+        # A0. Cultural Metaphor Compounds (Lakoff & Johnson 1980; Sweetser 1990)
+        if cid in metaphor_map:
+            h_id, m_id = metaphor_map[cid]
+            if h_id in by_id and m_id in by_id:
+                comp = try_form_compound(cobj, h_id, m_id, rel=f"metaphor:{metaphor_key}")
+                if comp:
+                    by_id[cid] = comp
+                    family_size[comp.root_id] += 1
+                    metaphor_examples.append({
+                        "gloss": comp.gloss, "ortho": comp.ortho,
+                        "segmented": comp.segmented, "morpheme_gloss": comp.morpheme_gloss,
+                    })
+                    continue
+
+        # A1. Competing Real-World Compound Recipes (Urban 2012)
+        if cid in competing_map:
+            h_id, m_id = competing_map[cid]
+            if h_id in by_id and m_id in by_id:
+                comp = try_form_compound(cobj, h_id, m_id, rel="urban_compound")
+                if comp:
+                    by_id[cid] = comp
+                    family_size[comp.root_id] += 1
+                    competing_examples.append({
+                        "gloss": comp.gloss, "ortho": comp.ortho,
+                        "segmented": comp.segmented, "morpheme_gloss": comp.morpheme_gloss,
+                    })
+                    continue
+
+        # A2. Diminutive / Augmentative Size & Intensity Links (brook=river-DIM, boulder=stone-AUG!)
+        if cid in size_links:
+            base_id, op_kind = size_links[cid]
+            if base_id in by_id:
+                derived = try_derive_from_parent(cobj, base_id, op_kind)
+                if derived:
+                    by_id[cid] = derived
+                    family_size[derived.root_id] += 1
+                    size_examples.append({
+                        "gloss": derived.gloss, "ortho": derived.ortho,
+                        "op": op_kind, "base": base_id,
+                        "segmented": derived.segmented, "morpheme_gloss": derived.morpheme_gloss,
+                    })
+                    continue
+
+        # A3. Polarity-Flipping Antonym Derivations (cold=UN-hot OR hot=UN-cold!)
+        if cid in polarity_links:
+            base_id, inverted = polarity_links[cid]
+            if base_id in by_id:
+                derived = try_derive_from_parent(cobj, base_id, "privative")
+                if derived:
+                    derived.relation = "polarity_flip" if inverted else "privative"
+                    by_id[cid] = derived
+                    family_size[derived.root_id] += 1
+                    polarity_examples.append({
+                        "gloss": derived.gloss, "ortho": derived.ortho,
+                        "base": base_id, "inverted": inverted,
+                        "segmented": derived.segmented, "morpheme_gloss": derived.morpheme_gloss,
+                    })
+                    continue
+
+        # A4. Valency-Changing Verb Derivations (eat->feed CAUS, run->pursue APPL, see->meet RECP, break->shatter ANTICAUS!)
+        if cid in valency_links:
+            base_id, vcode = valency_links[cid]
+            if base_id in by_id:
+                p_lex = by_id[base_id]
+                v_res = morph.derive_valency_verb(p_lex.syllables, p_lex.gloss, vcode)
+                if v_res:
+                    v_syls, v_seg, v_mgloss = v_res
+                    o, ipa = pt.render_word(v_syls)
+                    if o and o not in used_orthos and _aesthetic_ok(o, v_syls):
+                        used_orthos.add(o)
+                        g, dcls, ccls = make_meta(cobj, v_syls)
+                        v_lex = Lexeme(
+                            cid, cobj["gloss"], cobj["pos"], cobj["domain"], cobj["def"], cobj["rank"],
+                            o, ipa, v_syls, "derived", p_lex.root_id, parent_id=base_id,
+                            relation=f"valency:{vcode.lower()}", segmented=v_seg, morpheme_gloss=v_mgloss,
+                            depth=p_lex.depth + 1, gender=g, decl_class=dcls, conj_class=ccls,
+                        )
+                        by_id[cid] = v_lex
+                        family_size[v_lex.root_id] += 1
+                        valency_examples.append({
+                            "id": cid,
+                            "gloss": v_lex.gloss,
+                            "ortho": v_lex.ortho,
+                            "ipa": v_lex.ipa,
+                            "base": p_lex.gloss,
+                            "base_ortho": p_lex.ortho,
+                            "base_ipa": p_lex.ipa,
+                            "voice": vcode,
+                            "segmented": v_seg,
+                            "morpheme_gloss": v_mgloss,
+                        })
+                        continue
 
         # Primal Swadesh/Leipzig-Jakarta anchors stay crisp atomic roots (allowing only high-weight CLICS3 colex)
         if cid in PRIMAL_ANCHORS:
@@ -850,7 +1501,7 @@ def generate_lexicon(
             family_size[lex.root_id] += 1
             continue
 
-        # A. Verified Transparent Compounds (waterfall, sunlight, watchtower, blacksmith...)
+        # A4. Verified Transparent Compounds from Compiled Graph (waterfall, sunlight, watchtower...)
         if cid in compounds_map:
             h_id, m_id = compounds_map[cid]
             if h_id in by_id and m_id in by_id:
@@ -908,14 +1559,10 @@ def generate_lexicon(
 
             if rng.bernoulli(attach_prob):
                 for _sc, pid, rel in cand_edges[:3]:
-                    # Taxonomic compounding for hyponyms (e.g., oak = great+tree, eagle = sky+bird)
+                    # Culturally framed taxonomic compounding for hyponyms (uses this language's metaphor modifier pool!)
                     if rel == "hyponym" and rng.bernoulli(0.55 if m_type in ("isolating", "polysynthetic") else 0.28):
                         mod_pool = [
-                            m for m in (
-                                "big", "small", "wild", "water", "fire", "stone", "mountain", "forest",
-                                "night", "sun", "red", "white", "black", "gold", "iron", "high", "deep",
-                                "sky", "sea", "earth", "wind", "cold", "warm", "dark", "bright",
-                            )
+                            m for m in metaphor_spec["taxonomic_mods"]
                             if m in by_id and m != pid
                         ]
                         if mod_pool:
@@ -994,6 +1641,16 @@ def generate_lexicon(
         "top_relations": dict(rel_counts.most_common(15)),
         "zipf_length_curve": zipf_curve,
         "top_phonemes": top_phonemes,
+        "metaphor_profile": metaphor_key,
+        "metaphor_label": metaphor_spec["label"],
+        "seat_of_emotion": metaphor_spec["seat_of_emotion"],
+        "time_orientation": metaphor_spec["time_orientation"],
+        "polarity_flip_rate": polarity_flip_rate,
+        "metaphor_examples": metaphor_examples[:12],
+        "competing_compound_examples": competing_examples[:12],
+        "size_intensity_examples": size_examples[:12],
+        "polarity_examples": polarity_examples[:12],
+        "valency_examples": valency_examples[:18],
         "showcase_families": [
             {
                 "root_id": rid,
@@ -1005,4 +1662,19 @@ def generate_lexicon(
         ],
     }
 
-    return GeneratedLexicon(entries=entries, by_id=by_id, families=dict(families), analytics=analytics)
+    # Compute narrow surface phonetic transcription [...] for every lexeme & populate rule examples
+    for lex in entries:
+        lex.phonetic_ipa = pt.render_phonetic(lex.syllables)
+    for vx in analytics.get("valency_examples", []):
+        lx = by_id.get(vx.get("id", ""))
+        if lx:
+            vx["phonetic_ipa"] = lx.phonetic_ipa
+        blx = by_id.get(vx.get("base", ""))
+        if blx:
+            vx["base_phonetic_ipa"] = blx.phonetic_ipa
+    pt.populate_allophony_examples(entries)
+
+    return GeneratedLexicon(
+        entries=entries, by_id=by_id, families=dict(families),
+        analytics=analytics, resolved_config=lex_cfg,
+    )

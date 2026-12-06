@@ -1,7 +1,7 @@
 # Neyeli `/ne.ˈje.li/`
 
 > **Typological Profile:** SVO · Agglutinative · Nominative-Accusative · 8 Cases · 17C / 5V · Front/Back Harmony · Stem Replacing · Gradation + Quantity · Clusivity
-> **Seed:** `42` | **Aesthetic:** `melodic_elvish` | **Vocabulary:** `10,000` words (`672` multi-word semantic families)
+> **Seed:** `42` | **Aesthetic:** `melodic_elvish` | **Vocabulary:** `10,000` words (`649` multi-word semantic families)
 
 ## 1. Phonology & Segment Inventory
 
@@ -41,394 +41,404 @@
 
 - **Type:** `agglutinative` | **Inflection Strategy:** `stem_replacing` (Stem Modification Rate: `35%`) | **Affix Position:** `strongly_suffixing` | **Locus:** `dependent` | **Alignment:** `nominative_accusative`
 - **Active Stem-Modification Mechanisms:** **Thematic Vowel Replacement** (*Aronoff (1994); Stump (2001)*); **Stem Consonant Gradation** (*Haspelmath & Sims (2010); Bickel & Nichols (2005)*); **Quantity-Grade Vowel Length** (*Dryer (WALS Ch. 33A); Bickel & Nichols (2007)*)
-- **Nominal:** Number `SG, DU, PL` · Gender/Classes `none` · Cases (8): `NOM, ACC, GEN, DAT, LOC, INS, ABL, ALL` · Definiteness `def_article`
-- **Verbal (Bybee Relevance Order):** Agreement `subject_only` · Clusivity `True` · Tense `PRS, PST, FUT` · Aspect `PFV, IPFV` · Mood `IND, IMP, OPT, COND` · Evidentiality `none` · Voice `ACT, PASS, CAUS`
+- **Nominal:** Number `SG, DU, PL` · Gender/Classes `none` · Cases (8): `NOM, ACC, GEN, DAT, LOC, INS, ABL, ALL` · Definiteness `affixal_def_suffix` (Agreement: `number`) · V/C Stem Allomorphy `True`
+- **Agreeing Definite Forms:** `SG` = **-o**, `DU` = **-e**, `PL` = **-al**
+- **Irregular / Suppletive Plurals:** *person* → **deni**, *man* → **kēmi**, *woman* → **nairai**, *child* → **kaiwan**
+- **Suppletive Comparatives (Bobaljik 2012):** *good* → **zeimi** / **kirmis**, *bad* → **yoiltei** / **leni**, *big* → **nūlā** / **lanyās**, *small* → **wikim** / **tīlil**
+- **Verbal (Bybee Relevance Order):** Agreement `subject_only` · Gendered 3SG Pronouns `False` · Verb Gender Agreement `none` · Clusivity `True` · Tense `PRS, PST, FUT` · Aspect `PFV, IPFV` · Mood `IND, IMP, OPT, COND` · Evidentiality `none` · Voice `ACT, PASS, CAUS`
 
-### Noun Declension — *star* (`oiyoi`, Class 1)
+### Noun Declension — *star* (`line`, Class 1)
 
 | Case | SG | DU | PL |
 |---|---|---|---|
-| NOM (Nominative) | **oiyoi** `oiyoi` | **oiyoiya** `oiyoi-ya` | **oiyol** `oiy-ol` |
-| ACC (Accusative) | **oiyar** `oiy-ar` | **oiyoiyār** `oiyoi-ya-ar` | **oiyolar** `oiy-ol-ar` |
-| GEN (Genitive) | **oilyom** `oiyoi~GRD-om` | **oiyoilyom** `oiyoi~GRD-ya-om` | **oilyolom** `oiy~GRD-ol-om` |
-| DAT (Dative) | **oiyu** `oiy-u` | **oiyoiyu** `oiyoi-ya-u` | **oiyolu** `oiy-ol-u` |
-| LOC (Locative) | **oiyoim** `oiyoi-m` | **oiyoiyam** `oiyoi-ya-m` | **oiyolam** `oiy-ol-am` |
-| INS (Instrumental) | **oiyul** `oiy-ul` | **oiyoiyul** `oiyoi-ya-ul` | **oiyolul** `oiy-ol-ul` |
-| ABL (Ablative) | **oiyum** `oiy-um` | **oiyoiyum** `oiyoi-ya-um` | **oiyolum** `oiy-ol-um` |
-| ALL (Allative) | **oiyus** `oiy-us` | **oiyoiyus** `oiyoi-ya-us` | **oiyolus** `oiy-ol-us` |
+| NOM (Nominative) | **line** `line` | **līne** `line~LEN` | **lineni** `line-ni` |
+| ACC (Accusative) | **liner** `lin-er` | **līner** `line~LEN-er` | **linener** `line-ni-er` |
+| GEN (Genitive) | **linyem** `line~GRD-em` | **līnyem** `line~LEN~GRD-em` | **linenyem** `line~GRD-ni-em` |
+| DAT (Dative) | **lini** `lin-i` | **līni** `line~LEN-i` | **linenī** `line-ni-i` |
+| LOC (Locative) | **linem** `line-m` | **līnem** `line~LEN-m` | **linenim** `line-ni-m` |
+| INS (Instrumental) | **linil** `lin-il` | **līnil** `line~LEN-il` | **linenīl** `line-ni-il` |
+| ABL (Ablative) | **linim** `lin-im` | **līnim** `line~LEN-im` | **linenīm** `line-ni-im` |
+| ALL (Allative) | **linis** `lin-is` | **līnis** `line~LEN-is` | **linenīs** `line-ni-is` |
 
-### Verb Conjugation — *to speak* (`dir` /dir/)
+### Verb Conjugation — *to speak* (`yan` /jan/)
 
 | Person | PRS | PST | FUT |
 |---|---|---|---|
-| 1SG | **dirno** `dir-no` | **direlne** `dir-el-ne` | **dīrno** `dir~LEN-no` |
-| 2SG | **diru** `dir-u` | **direli** `dir-el-i` | **dīru** `dir~LEN-u` |
-| 3SG | **dir** `dir` | **direl** `dir-el` | **dīr** `dir~LEN` |
-| 1PL.INCL | **direny** `dir-eny` | **direleny** `dir-el-eny` | **dīreny** `dir~LEN-eny` |
-| 1PL.EXCL | **diren** `dir-en` | **direlen** `dir-el-en` | **dīren** `dir~LEN-en` |
-| 2PL | **dirin** `dir-in` | **direlin** `dir-el-in` | **dīrin** `dir~LEN-in` |
-| 3PL | **diris** `dir-is` | **direlis** `dir-el-is` | **dīris** `dir~LEN-is` |
+| 1SG | **yanaly** `yan-aly` | **yanalaly** `yan-al-aly` | **yānaly** `yan~LEN-aly` |
+| 2SG | **yanal** `yan-al` | **yanalal** `yan-al-al` | **yānal** `yan~LEN-al` |
+| 3SG | **yan** `yan` | **yanal** `yan-al` | **yān** `yan~LEN` |
+| 1PL.INCL | **yanur** `yan-ur` | **yanalur** `yan-al-ur` | **yānur** `yan~LEN-ur` |
+| 1PL.EXCL | **yanaya** `yan-ya` | **yanalaya** `yan-al-ya` | **yānaya** `yan~LEN-ya` |
+| 2PL | **yana** `yan-a` | **yanala** `yan-al-a` | **yāna** `yan~LEN-a` |
+| 3PL | **yana** `yan-na` | **yanalna** `yan-al-na` | **yāna** `yan~LEN-na` |
 
 **Aspect, Mood, Evidentiality & Voice Forms (3SG):**
 
-- **Aspect (PFV):** **dir** `/dir/` (`speak`)
-- **Aspect (IPFV):** **dīr** `/diːr/` (`speak\IPFV`)
-- **Mood (IMP):** **diramu** `/di.ˈra.mu/` (`speak-IMP-2SG`)
-- **Mood (OPT):** **direm** `/ˈdi.rem/` (`speak-OPT`)
-- **Mood (COND):** **diral** `/ˈdi.ral/` (`speak-COND`)
-- **Voice (PASS):** **direr** `/ˈdi.rer/` (`speak-PASS`)
-- **Voice (CAUS):** **diro** `/ˈdi.ro/` (`speak-CAUS`)
+- **Aspect (PFV):** **yan** `/jan/` (`speak`)
+- **Aspect (IPFV):** **yān** `/jaːn/` (`speak\IPFV`)
+- **Mood (IMP):** **yanaral** `/ja.ˈna.ral/` (`speak-IMP-2SG`)
+- **Mood (OPT):** **miyan** `/ˈmi.jan/` (`OPT-speak`)
+- **Mood (COND):** **yanun** `/ˈja.nun/` (`speak-COND`)
+- **Voice (PASS):** **yanu** `/ˈja.nu/` (`speak-PASS`)
+- **Voice (CAUS):** **yanan** `/ˈja.nan/` (`speak-CAUS`)
 
 ### Derivational Morphology & Word-Formation Examples
 
 | Operator | Meaning | Affix | Examples from Generated Lexicon |
 |---|---|---|---|
-| `agent` (AGT) | One who performs the verb (like -er / -or) | `-nam`, `-iny` | *dine* (`ladala`) → **ladalanam** *dinner* (`ladala-nam`); *long* (`leye`) → **leyenem** *longer* (`leye-nem`) |
-| `undergoer` (PAT) | One who undergoes or receives the verb (like -ee) | `-da` | *locate* (`kansu`) → **kansuda** *location* (`kansu-da`); *employ* (`otos`) → **otosada** *employee* (`otos-da`) |
-| `instrument` (INS.N) | Tool or means for performing the verb | `-na`, `-ily` | *inform* (`yuna`) → **yunuly** *information* (`yuna-uly`); *kill* (`nyitei`) → **nyitily** *killer* (`nyitei-ily`) |
-| `location` (LOC.N) | Place associated with action or entity (like -ery / -dom) | `-raly` | *deliver* (`hine`) → **hinerely** *delivery* (`hine-rely`); *rob* (`nyayu`) → **nyayuraly** *robbery* (`nyayu-raly`) |
-| `result` (RES) | Result or product of an action | `-mo` | *try* (`nul`) → **nulmo** *trial* (`nul-mo`); *combine* (`nōkuba`) → **nōkubamo** *combination* (`nōkuba-mo`) |
-| `action` (NMLZ) | Action or event nominalization (like -tion / -ment) | `-ni`, `-is` | *come* (`penel`) → **penelni** *coming* (`penel-ni`); *get* (`dairā`) → **dairānu** *getting* (`dairā-nu`) |
-| `quality` (QUAL) | Abstract quality from adjective (like -ness / -ity) | `-yo`, `-eny` | *timely* (`zeinīm`) → **zeinīmeye** *time* (`zeinīm-ye`); *alive* (`mulan`) → **mulanayo** *life* (`mulan-yo`) |
-| `state` (STAT) | State, office, or condition (like -hood / -ship) | `-li` | *act* (`ponō`) → **ponōlu** *action* (`ponō-lu`); *friend* (`gunoi`) → **gunoilu** *friendship* (`gunoi-lu`) |
-| `pertainym` (REL) | Relational adjective (like -al / -ic: sun -> solar) | `-ol`, `-en` | *person* (`rala`) → **ralān** *personal* (`rala-an`); *nation* (`nyeki`) → **nyekel** *national* (`nyeki-el`) |
-| `characterized_by` (PROP) | Characterized by / full of (like -ful / -y) | `-moly`, `-em` | *care* (`sewi`) → **sewem** *careful* (`sewi-em`); *wonder* (`unas`) → **unasam** *wonderful* (`unas-am`) |
-| `privative` (PRIV) | Absence or negation (like un- / -less) | `-nye` | *possible* (`rakur`) → **rakurnya** *impossible* (`rakur-nya`); *fear* (`lama`) → **lamanya** *fearless* (`lama-nya`) |
-| `causative` (CAUS) | Cause to become / verbalizer (like -ize / -en) | `-yi` | *hold* (`lyaina`) → **lyainayu** *use* (`lyaina-yu`); *shut* (`enēnye`) → **enēnyeyi** *close* (`enēnye-yi`) |
-| `verbalize` (VBLZ) | Derive verb from noun | `-pe` | *tale* (`nyitimu`) → **nyitimupa** *tell* (`nyitimu-pa`); *drift* (`kūnoi`) → **kūnoipa** *drive* (`kūnoi-pa`) |
-| `collective` (COLL) | Group, set, or grove of entities | `-lo` | *humans* (`maunotu`) → **maunotulo** *people* (`maunotu-lo`); *school* (`kan`) → **kanlo** *staff* (`kan-lo`) |
-| `adverbial` (ADVZ) | Manner adverb from adjective (like -ly) | `-ke` | *real* (`mawai`) → **mawaika** *really* (`mawai-ka`); *actual* (`mawa`) → **mawaka** *actually* (`mawa-ka`) |
-| `part_of` (PART) | Component or part derived from whole | `-yer` | *tent* (`zol`) → **zolayar** *guy* (`zol-yar`); *wall* (`yumo`) → **yumoyar** *course* (`yumo-yar`) |
-| `material` (MAT) | Substance or material relation | `-mu` | *apply* (`tulya`) → **tulyamu** *application* (`tulya-mu`); *eggs* (`yetēl`) → **yetēlmi** *protein* (`yetēl-mi`) |
+| `agent` (AGT) | One who performs the verb (like -er / -or) | `-lany`, `-in` | *long* (`nezi`) → **nezīn** *longer* (`nezi-in`); *let* (`lily`) → **lilyelany** *letter* (`lily-lany`) |
+| `undergoer` (PAT) | One who undergoes or receives the verb (like -ee) | `-yu`, `-as` | *attend* (`nenle`) → **nenleyi** *attention* (`nenle-yi`); *locate* (`yanākaim`) → **yanākaiyu** *location* (`yanākaim-yu`) |
+| `instrument` (INS.N) | Tool or means for performing the verb | `-tul`, `-ro` | *govern* (`nālyai`) → **nālyairo** *government* (`nālyai-ro`); *educate* (`wana`) → **wanaro** *education* (`wana-ro`) |
+| `location` (LOC.N) | Place associated with action or entity (like -ery / -dom) | `-ka`, `-ri` | *deliver* (`naipa`) → **naipaka** *delivery* (`naipa-ka`); *rob* (`yalun`) → **yalunaka** *robbery* (`yalun-ka`) |
+| `result` (RES) | Result or product of an action | `-da`, `-se` | *try* (`mal`) → **malda** *trial* (`mal-da`); *organize* (`nyuyutoin`) → **nyuyutoinda** *organization* (`nyuyutoin-da`) |
+| `action` (NMLZ) | Action or event nominalization (like -tion / -ment) | `-nyer`, `-ni` | *go* (`lānyoin`) → **lānyoinanyar** *going* (`lānyoin-nyar`); *be* (`ta`) → **tanyar** *being* (`ta-nyar`) |
+| `quality` (QUAL) | Abstract quality from adjective (like -ness / -ity) | `yan-`, `nye-` | *timely* (`dalur`) → **yandalur** *time* (`yan-dalur`); *homey* (`nelēye`) → **yanalāya** *home* (`yan-nelēye`) |
+| `state` (STAT) | State, office, or condition (like -hood / -ship) | `-gil`, `-er` | *act* (`noimany`) → **noimanyagul** *action* (`noimany-gul`); *friend* (`nilen`) → **nilenegil** *friendship* (`nilen-gil`) |
+| `pertainym` (REL) | Relational adjective (like -al / -ic: sun -> solar) | `-ely`, `-i` | *person* (`nikau`) → **niku** *personal* (`nikau-u`); *nation* (`niger`) → **nigerely** *national* (`niger-ely`) |
+| `characterized_by` (PROP) | Characterized by / full of (like -ful / -y) | `-ye`, `-ti` | *care* (`noir`) → **noirtu** *careful* (`noir-tu`); *wonder* (`nyēri`) → **nyēriti** *wonderful* (`nyēri-ti`) |
+| `privative` (PRIV) | Absence or negation (like un- / -less) | `-la` | *big* (`nyuram`) → **nyuranla** *small* (`nyuram-la`); *possible* (`nasu`) → **nasula** *impossible* (`nasu-la`) |
+| `causative` (CAUS) | Cause to become / verbalizer (like -ize / -en) | `na-` | *hold* (`gis`) → **nagus** *use* (`na-gis`); *shut* (`yōmīr`) → **nayōmūr** *close* (`na-yōmīr`) |
+| `verbalize` (VBLZ) | Derive verb from noun | `-ril` | *tale* (`simi`) → **simiril** *tell* (`simi-ril`); *belief* (`piwei`) → **piweiril** *believe* (`piwei-ril`) |
+| `diminutive` (DIM) | Small, young, or endearing (like -let / -ling) | `eny-`, `ku-` | *sword* (`mula`) → **enyemile** *knife* (`eny-mula`); *flame* (`lede`) → **enyelede** *ember* (`eny-lede`) |
+| `augmentative` (AUG) | Large, intense, or mighty (like Italian -one / Spanish -azo) | `-beny` | *speak* (`yan`) → **yanabany** *shout* (`yan-bany`); *sea* (`nyaltun`) → **nyaltunabany** *ocean* (`nyaltun-bany`) |
+| `collective` (COLL) | Group, set, or grove of entities | `mony-` | *mankind* (`yanul`) → **monyayanul** *people* (`mony-yanul`); *school* (`pōna`) → **monyapōna** *staff* (`mony-pōna`) |
+| `adverbial` (ADVZ) | Manner adverb from adjective (like -ly) | `-al`, `-ur` | *real* (`enē`) → **enir** *really* (`enē-ir`); *actual* (`nyimeile`) → **nyimeilir** *actually* (`nyimeile-ir`) |
+| `part_of` (PART) | Component or part derived from whole | `-bas` | *tent* (`sēyi`) → **sēyibes** *guy* (`sēyi-bes`); *wall* (`neye`) → **neyebes** *course* (`neye-bes`) |
+| `material` (MAT) | Substance or material relation | `-lily` | *cloth* (`nādōl`) → **nādōluly** *pick* (`nādōl-luly`); *meat* (`rēs`) → **rēslily** *protein* (`rēs-lily`) |
 
 ## 4. Syntax & Word Order
 
-- **Clause Template:** `Subject + Verb + Object  |  Adpositional Phrase: NP + Postp`
+- **Clause Template:** `V2 Main (S-V-O / Adv-V-S-O / [Sub]-V-S-O) + Subordinate SOV  |  Adpositional Phrase: NP + Postp` (Variation: `v2_subordinate_sov`)
 - **Noun Phrase Template:** `Dem + Num + Gen + Adj + NOUN + RelClause`
 - **Compound Order:** `Modifier + Head` | **Negation:** `negative_auxiliary` (`do`) | **Polar Question:** `particle_initial` (`ru`)
-- **Copula:** `overt` | **Possession:** `head` | **Pro-Drop:** `True` | **Adjective Agreement:** `number`
+- **Copula:** `overt` | **Possession:** `head` (Alienable split: `False`) | **Pro-Drop:** `True` | **Adjective Agreement:** `number`
 - **Discourse & Complex Syntax:** Subordination `complementizer` | Comparative `particle_standard` (WALS 121A) | Topic/Focus `none` | Split Ergativity `none` | External Sandhi `vowel_elision`
 - **Numeral Base:** `duodecimal` | **WALS/Dryer Harmonicity:** `50.0/100`
 
 ### Numerals
 
-**zero** = *we* (`zero`), **one** = *be* (`one`), **two** = *nye* (`two`), **three** = *ne* (`three`), **four** = *lu* (`four`), **five** = *da* (`five`), **six** = *le* (`six`), **seven** = *ke* (`seven`), **eight** = *ku* (`eight`), **nine** = *sa* (`nine`), **ten** = *ba* (`ten`), **eleven** = *ru* (`eleven`), **twelve** = *wa* (`twelve`), **twenty** = *waku* (`twelve+eight`), **hundred** = *salo* (`hundred`), **thousand** = *netau* (`thousand`)
+**zero** = *ru* (`zero`), **one** = *pu* (`one`), **two** = *li* (`two`), **three** = *ne* (`three`), **four** = *mi* (`four`), **five** = *u* (`five`), **six** = *nyo* (`six`), **seven** = *ga* (`seven`), **eight** = *wa* (`eight`), **nine** = *sa* (`nine`), **ten** = *ti* (`ten`), **eleven** = *so* (`eleven`), **twelve** = *pa* (`twelve`), **twenty** = *pawa* (`twelve+eight`), **hundred** = *rize* (`hundred`), **thousand** = *waha* (`thousand`)
 
 ## 5. Example Sentences & *The North Wind and the Sun* (Leipzig Glosses)
 
 ### 1. Greeting
-- **Orthography:** **Pu, gunoi! Lenēr!**
-- **IPA:** `/pu ˈɡu.noi | ˈle.neːr/`
-- **Morphemes:** `pu gunoi lenēr`
+- **Orthography:** **Nye, nilen! Nelim!**
+- **IPA:** `/ɲe ˈni.len | ˈne.lim/`
+- **Morphemes:** `nye nilen nelim`
 - **Gloss:** `hello friend peace`
 - **English:** “Hello, friend! Peace!”
 
 ### 2. Basic Transitive & Adjectives
-- **Orthography:** **Zanāny lu nyēde yaunān dalany lu kūrar.**
-- **IPA:** `/ˈza.naːɲ lu ˈɲeː.de ˈjau.naːn ˈda.laɲ lu ˈkuː.rar/`
-- **Morphemes:** `zanāny lu nyēde yaunan~LEN dalany lu kūr-ar`
-- **Gloss:** `white DEF wolf see\IPFV swift DEF deer-ACC`
+- **Orthography:** **Mon rumo yailaitu raiga nyūsāro.**
+- **IPA:** `/mon ˈru.mo jai.ˈlai.tu ˈrai.ɡa ɲuː.ˈsaː.ro/`
+- **Morphemes:** `mon rum-o yailai-tu raiga nyūs-ar-o`
+- **Gloss:** `white wolf-DEF see-IPFV swift deer-ACC-DEF`
 - **English:** “The white wolf sees the fast deer.”
 
 ### 3. Past Tense, Plural & Locative
-- **Orthography:** **Lu neilnemel neilelis polan weyer l'anyam.**
-- **IPA:** `/lu neil.ˈne.mel nei.ˈle.lis ˈpo.lan ˈwe.jer lu ˈa.ɲam/`
-- **Morphemes:** `lu neilnem-el neil-el-is polan wey-er lu anya-m`
-- **Gloss:** `DEF builder-PL build-PST-3PL tall tower-ACC DEF mountain-LOC`
+- **Orthography:** **Rēyenlenyelel rēyenelne lyūlnū lyoigār nyiheime.**
+- **IPA:** `/reː.jen.le.ˈɲe.lel reː.je.ˈnel.ne ˈʎuːl.nuː ˈʎoi.ɡaːr ɲi.ˈhei.me/`
+- **Morphemes:** `rēyenleny-el-el rēyen-el-ne lyūlnū lyoig-ar nyihei-m-e`
+- **Gloss:** `builder-PL-DEF.PL build-PST-3PL tall tower-ACC mountain-LOC-DEF`
 - **English:** “The builders built a tall tower on the mountain.”
 
 ### 4. Possession & Instrumental
-- **Orthography:** **Kerei sa lu nānlūny ainā lu nyāwar tūnā leril.**
-- **IPA:** `/ˈke.rei sa lu ˈnaːn.luːɲ ˈai.naː lu ˈɲaː.war ˈtuː.naː ˈle.ril/`
-- **Morphemes:** `kerei sa lu nānlūny aina~LEN lu nyāw-ar tūnā ler-il`
-- **Gloss:** `king GEN DEF warrior guard\IPFV DEF gate-ACC sharp sword-INS`
+- **Orthography:** **Suna sa lunūno nāma iyere yautī mulul.**
+- **IPA:** `/ˈsu.na sa lu.ˈnuː.no ˈnaː.ma i.ˈje.re ˈjau.tiː ˈmu.lul/`
+- **Morphemes:** `suna sa lunūn-o nama~LEN iy-er-e yautī mul-ul`
+- **Gloss:** `king GEN warrior-DEF guard\IPFV gate-ACC-DEF sharp sword-INS`
 - **English:** “The king's warrior guards the gate with a sharp sword.”
 
 ### 5. Future Tense & Dative/Recipient
-- **Orthography:** **Mēne monu zumara lu sēwinyis.**
-- **IPA:** `/ˈmeː.ne ˈmo.nu zu.ˈma.ra lu seː.ˈwi.ɲis/`
-- **Morphemes:** `me~LEN-ne monu zum-ar-a lu sēwiny-is`
-- **Gloss:** `give\FUT-1SG old book-ACC-1SG.POSS DEF teacher-ALL`
+- **Orthography:** **Mēly kainy denyenerer teirelenyise.**
+- **IPA:** `/meːʎ kaiɲ de.ɲe.ˈne.rer tei.re.le.ˈɲi.se/`
+- **Morphemes:** `me~LEN-ly kainy denyen-er-er teireleny-is-e`
+- **Gloss:** `give\FUT-1SG old book-ACC-1SG.POSS teacher-ALL-DEF`
 - **English:** “I will give my old book to the teacher.”
 
 ### 6. Negation & Clusivity
-- **Orthography:** **Dony lamany l'unurolar.**
-- **IPA:** `/doɲ ˈla.maɲ lu u.nu.ˈro.lar/`
-- **Morphemes:** `do-ny lama-ny lu unur-ol-ar`
-- **Gloss:** `NEG.AUX-1PL.INCL fear-1PL.INCL DEF shadow-PL-ACC`
+- **Orthography:** **Doyur nyeinir lyesenelerel.**
+- **IPA:** `/ˈdo.jur ˈɲei.nir ʎe.se.ne.ˈle.rel/`
+- **Morphemes:** `do-ur nyein-ir lyesen-el-er-el`
+- **Gloss:** `NEG.AUX-1PL.INCL fear-1PL.INCL shadow-PL-ACC-DEF.PL`
 - **English:** “We (inclusive) do not fear the shadows.”
 
 ### 7. Polar Question
-- **Orthography:** **Ru tu lagonalu nyowa sa lu reiner?**
-- **IPA:** `/ru tu la.ɡo.ˈna.lu ˈɲo.wa sa lu ˈrei.ner/`
-- **Morphemes:** `ru tu lagon-al-u nyowa sa lu rein-er`
-- **Gloss:** `Q 2SG hear-PST-2SG bird GEN DEF song-ACC`
+- **Orthography:** **Ru narālal y'yene sa mainānaro?**
+- **IPA:** `/ru na.ˈraː.lal je ˈje.ne sa mai.naː.ˈna.ro/`
+- **Morphemes:** `ru narā-l-al ye yene sa mainān-ar-o`
+- **Gloss:** `Q hear-PST-2SG 2SG bird GEN song-ACC-DEF`
 - **English:** “Did you hear the bird's song?”
 
 ### 8. Copula & Demonstrative
-- **Orthography:** **Ka lu nīleim ta bul.**
-- **IPA:** `/ka lu ˈniː.leim ta bul/`
-- **Morphemes:** `ka lu nīleim ta bul`
-- **Gloss:** `THIS DEF water be cold`
+- **Orthography:** **Ku kanrail e ronyān.**
+- **IPA:** `/ku ˈkan.rail e ˈro.ɲaːn/`
+- **Morphemes:** `ku kanrail e ronyān`
+- **Gloss:** `THIS water be cold`
 - **English:** “This water is cold.”
 
 ### 9. Numerals & Adverbs
-- **Orthography:** **Ne saulunyol runūlus nyunaika bagār lu nezelyer a.**
-- **IPA:** `/ne sau.ˈlu.ɲol ru.ˈnuː.lus ɲu.ˈnai.ka ˈba.ɡaːr lu ne.ˈze.ʎer a/`
-- **Morphemes:** `ne sauluny-ol rūnū~LEN-l-us nyunaika bagār lu nezely-er a`
-- **Gloss:** `three traveler-PL walk\IPFV-PST-3PL silently dark DEF forest-ACC THROUGH`
+- **Orthography:** **Wānūr nairtulna ne rīslanyol naulmū pimaro a.**
+- **IPA:** `/ˈwaː.nuːr nair.ˈtul.na ne riːs.ˈla.ɲol ˈnaul.muː pi.ˈma.ro a/`
+- **Morphemes:** `wānūr nair-tu-l-na ne rīslany-ol naulmū pim-ar-o a`
+- **Gloss:** `silently walk-IPFV-PST-3PL three traveler-PL dark forest-ACC-DEF THROUGH`
 - **English:** “Three travelers walked silently through the dark forest.”
 
 ### 10. Narrative Past
-- **Orthography:** **Lu miliny zelēl naikal nemer l'erīnem.**
-- **IPA:** `/lu ˈmi.liɲ ˈze.leːl ˈnai.kal ˈne.mer lu e.ˈriː.nem/`
-- **Morphemes:** `lu miliny zelē-l naikal nem-er lu erīn-em`
-- **Gloss:** `DEF hunter find-PST ancient gold-ACC DEF river-LOC`
+- **Orthography:** **Moilyuno genyēl ganūl kidar nerememe.**
+- **IPA:** `/moi.ˈʎu.no ˈɡe.ɲeːl ˈɡa.nuːl ˈki.dar ne.re.ˈme.me/`
+- **Morphemes:** `moilyun-o genyē-l ganūl kid-ar nerem-em-e`
+- **Gloss:** `hunter-DEF find-PST ancient gold-ACC river-LOC-DEF`
 - **English:** “The hunter found ancient gold in the river.”
 
 ### 11. Imperative Mood
-- **Orthography:** **Diramu lu nyōnar!**
-- **IPA:** `/di.ˈra.mu lu ˈɲoː.nar/`
-- **Morphemes:** `dir-am-u lu nyōn-ar`
-- **Gloss:** `speak-IMP-2SG DEF truth-ACC`
+- **Orthography:** **Yanaral kilere!**
+- **IPA:** `/ja.ˈna.ral ki.ˈle.re/`
+- **Morphemes:** `yan-ar-al kil-er-e`
+- **Gloss:** `speak-IMP-2SG truth-ACC-DEF`
 - **English:** “Speak the truth!”
 
 ### 12. Voice (PASS)
-- **Orthography:** **Mano lu naitu sererel lu gomlyumar nelir.**
-- **IPA:** `/ˈma.no lu ˈnai.tu se.ˈre.rel lu ɡom.ˈʎu.mar ˈne.lir/`
-- **Morphemes:** `mano lu naitu sere-r-el lu gomlyum-ar nelir`
-- **Gloss:** `new DEF story write-PASS-PST DEF writer-ACC BY`
+- **Orthography:** **Deim nyoizo welyil welyinere sewē.**
+- **IPA:** `/deim ˈɲoi.zo ˈwe.ʎil we.ʎi.ˈne.re ˈse.weː/`
+- **Morphemes:** `deim nyoiz-o wely-i-l welyin-er-e sewē`
+- **Gloss:** `new story-DEF write-PASS-PST writer-ACC-DEF BY`
 - **English:** “The new story was written by the writer.”
 
 ### 13. Relative Clause
-- **Orthography:** **Kuyāsno l'oiyar u weirē.**
-- **IPA:** `/ku.ˈjaːs.no lu ˈoi.jar u ˈwei.reː/`
-- **Morphemes:** `kuyās-no lu oiy-ar u weire~LEN`
-- **Gloss:** `love-1SG DEF star-ACC REL shine\IPFV`
+- **Orthography:** **Ribelely linere u rīnyē.**
+- **IPA:** `/ri.ˈbe.leʎ li.ˈne.re u ˈriː.ɲeː/`
+- **Morphemes:** `ribel-ely lin-er-e u rīnye~LEN`
+- **Gloss:** `love-1SG star-ACC-DEF REL shine\IPFV`
 - **English:** “I love the star that shines.”
 
 ### 14. Proverb
-- **Orthography:** **Nāla nyāmā lenērer lu naramus.**
-- **IPA:** `/ˈnaː.la ˈɲaː.maː le.ˈneː.rer lu na.ˈra.mus/`
-- **Morphemes:** `nāla nyamā~LEN lenēr-er lu naram-us`
-- **Gloss:** `wisdom bring\IPFV peace-ACC DEF heart-ALL`
+- **Orthography:** **Linebauwa wīre nelimer nadāruso.**
+- **IPA:** `/li.ne.ˈbau.wa ˈwiː.re ne.ˈli.mer na.daː.ˈru.so/`
+- **Morphemes:** `linebauwa wire~LEN nelim-er nadār-us-o`
+- **Gloss:** `wisdom bring\IPFV peace-ACC heart-ALL-DEF`
 - **English:** “Wisdom brings peace to the heart.”
 
 ### 15. Fable (1/5): North Wind & Sun
-- **Orthography:** **Mēbaul lu hīrse nēmil l'yasar.**
-- **IPA:** `/ˈmeː.baul lu ˈhiːr.se ˈneː.mil lu ˈja.sar/`
-- **Morphemes:** `mēbaul lu hīrse nemi~LEN-l lu yas-ar`
-- **Gloss:** `north DEF wind fight\IPFV-PST DEF sun-ACC`
+- **Orthography:** **Guba menī naumatul nawalaro.**
+- **IPA:** `/ˈɡu.ba ˈme.niː nau.ˈma.tul na.wa.ˈla.ro/`
+- **Morphemes:** `guba men-i naum-tu-l nawal-ar-o`
+- **Gloss:** `north wind-DEF fight-IPFV-PST sun-ACC-DEF`
 - **English:** “The North Wind and the Sun disputed (fought) over strength.”
 
 ### 16. Fable (2/5): North Wind & Sun
-- **Orthography:** **Sauluny runūl lu zunum.**
-- **IPA:** `/ˈsau.luɲ ˈru.nuːl lu ˈzu.num/`
-- **Morphemes:** `sauluny rūnū~LEN-l lu zunu-m`
-- **Gloss:** `traveler walk\IPFV-PST DEF road-LOC`
+- **Orthography:** **Rīslany nairtul nemeneme.**
+- **IPA:** `/ˈriːs.laɲ ˈnair.tul ne.me.ˈne.me/`
+- **Morphemes:** `rīslany nair-tu-l nemen-em-e`
+- **Gloss:** `traveler walk-IPFV-PST road-LOC-DEF`
 - **English:** “A traveler walked along the road.”
 
 ### 17. Fable (3/5): North Wind & Sun
-- **Orthography:** **Lu hīrse nerel maunamoly pānunyānyul.**
-- **IPA:** `/lu ˈhiːr.se ˈne.rel mau.ˈna.moʎ paː.nu.ˈɲaː.ɲul/`
-- **Morphemes:** `lu hīrse ner-el maunamoly pānunyāny-ul`
-- **Gloss:** `DEF wind blow-PST great strength-INS`
+- **Orthography:** **Menī nālyal periye nyemeiyēlil.**
+- **IPA:** `/ˈme.niː ˈnaː.ʎal pe.ˈri.je ɲe.mei.ˈjeː.lil/`
+- **Morphemes:** `men-i nālya-l periye nyemeiyēl-il`
+- **Gloss:** `wind-DEF blow-PST great strength-INS`
 - **English:** “The Wind blew with great strength.”
 
 ### 18. Fable (4/5): North Wind & Sun
-- **Orthography:** **L'yas weirel lu ruhum.**
-- **IPA:** `/lu jas ˈwei.rel lu ˈru.hum/`
-- **Morphemes:** `lu yas weire-l lu ruh-um`
-- **Gloss:** `DEF sun shine-PST DEF sky-ABL`
+- **Orthography:** **Nawalo rīnyel narumo.**
+- **IPA:** `/na.ˈwa.lo ˈriː.ɲel na.ˈru.mo/`
+- **Morphemes:** `nawal-o rīnye-l nar-um-o`
+- **Gloss:** `sun-DEF shine-PST sky-ABL-DEF`
 - **English:** “The Sun shone warmly from the sky.”
 
 ### 19. Fable (5/5): North Wind & Sun
-- **Orthography:** **Nūm l'yas yeilyil lu begimēnyer.**
-- **IPA:** `/nuːm lu jas ˈjei.ʎil lu be.ɡi.ˈmeː.ɲer/`
-- **Morphemes:** `nūm lu yas yeilyi-l lu begimēny-er`
-- **Gloss:** `warm DEF sun win-PST DEF victory-ACC`
+- **Orthography:** **Neri nawalo haumal nyepelerere.**
+- **IPA:** `/ˈne.ri na.ˈwa.lo ˈhau.mal ɲe.pe.le.ˈre.re/`
+- **Morphemes:** `neri nawal-o haum-al nyepeler-er-e`
+- **Gloss:** `warm sun-DEF win-PST victory-ACC-DEF`
 - **English:** “The warm Sun won the contest.”
 
 ### 20. Comparative (Particle Standard)
-- **Orthography:** **L'yas ta nūmum we lu hīrse.**
-- **IPA:** `/lu jas ta ˈnuː.mum we lu ˈhiːr.se/`
-- **Morphemes:** `lu yas ta nūm-um we lu hīrse`
-- **Gloss:** `DEF sun be warm-COMP THAN DEF wind`
+- **Orthography:** **Nawalo e nerim we menī.**
+- **IPA:** `/na.ˈwa.lo e ˈne.rim we ˈme.niː/`
+- **Morphemes:** `nawal-o e ner-im we men-i`
+- **Gloss:** `sun-DEF be warm-COMP THAN wind-DEF`
 - **English:** “The sun is warmer than the wind.”
 
 ### 21. Complement Clause (Complementizer)
-- **Orthography:** **Bisilno si lu nyēde tel lu kerer.**
-- **IPA:** `/bi.ˈsil.no si lu ˈɲeː.de tel lu ˈke.rer/`
-- **Morphemes:** `bisil-no si lu nyēde te-l lu ker-er`
-- **Gloss:** `know-1SG COMP DEF wolf see-PST DEF king-ACC`
+- **Orthography:** **Welely si rumo sunaro tel.**
+- **IPA:** `/ˈwe.leʎ si ˈru.mo su.ˈna.ro tel/`
+- **Morphemes:** `wel-ely si rum-o sun-ar-o te-l`
+- **Gloss:** `know-1SG COMP wolf-DEF king-ACC-DEF see-PST`
 - **English:** “I know that the wolf saw the king.”
 
 ### 22. Conditional (Complementizer)
-- **Orthography:** **Te lu hīrse ner lu sauluny lāmal lu gesiyēmenyer.**
-- **IPA:** `/te lu ˈhiːr.se ner lu ˈsau.luɲ ˈlaː.mal lu ɡe.si.jeː.ˈme.ɲer/`
-- **Morphemes:** `te lu hīrse ner lu sauluny lama~LEN-al lu gesiyēmeny-er`
-- **Gloss:** `IF DEF wind blow DEF traveler fear\FUT-COND DEF storm-ACC`
+- **Orthography:** **Te menī nālya, nyeinilyin rīslanyo zadularo.**
+- **IPA:** `/te ˈme.niː ˈnaː.ʎa ɲei.ˈni.ʎin riːs.ˈla.ɲo za.du.ˈla.ro/`
+- **Morphemes:** `te men-i nālya nyein-ily-in rīslany-o zadul-ar-o`
+- **Gloss:** `IF wind-DEF blow fear-FUT-COND traveler-DEF storm-ACC-DEF`
 - **English:** “If the wind blows, the traveler will fear the storm.”
 
 ### 23. Clause Chaining / Serial (Complementizer)
-- **Orthography:** **Lu miliny ripel lerer ne lu miliny eibel lu nyēder.**
-- **IPA:** `/lu ˈmi.liɲ ˈri.pel ˈle.rer ne lu ˈmi.liɲ ˈei.bel lu ˈɲeː.der/`
-- **Morphemes:** `lu miliny ripe-l ler-er ne lu miliny eibe-l lu nyēd-er`
-- **Gloss:** `DEF hunter take-PST sword-ACC AND DEF hunter strike-PST DEF wolf-ACC`
+- **Orthography:** **Moilyuno yāwenel mular ne moilyuno yelēl rumaro.**
+- **IPA:** `/moi.ˈʎu.no jaː.ˈwe.nel ˈmu.lar ne moi.ˈʎu.no ˈje.leːl ru.ˈma.ro/`
+- **Morphemes:** `moilyun-o yāwen-el mul-ar ne moilyun-o yelē-l rum-ar-o`
+- **Gloss:** `hunter-DEF take-PST sword-ACC AND hunter-DEF strike-PST wolf-ACC-DEF`
 - **English:** “The hunter took a sword and struck the wolf.”
 
 ### 24. Contrastive Topic & Focus
-- **Orthography:** **Lu hīrse nerel reyelke, nu l'yas yeilyil.**
-- **IPA:** `/lu ˈhiːr.se ˈne.rel re.ˈjel.ke nu lu jas ˈjei.ʎil/`
-- **Morphemes:** `lu hīrse ner-el reyelke nu lu yas yeilyi-l`
-- **Gloss:** `DEF wind blow-PST strongly BUT DEF sun win-PST`
+- **Orthography:** **Dolal nālyal menī, nu nawalo haumal.**
+- **IPA:** `/ˈdo.lal ˈnaː.ʎal ˈme.niː nu na.ˈwa.lo ˈhau.mal/`
+- **Morphemes:** `dolal nālya-l men-i nu nawal-o haum-al`
+- **Gloss:** `strongly blow-PST wind-DEF BUT sun-DEF win-PST`
 - **English:** “As for the wind, it blew strongly, but the sun won.”
 
 ## 6. Lexicon Analytics & Semantic Word Families
 
-- **Total Words:** 10,000 | **Unique Forms:** 9,854 | **Atomic Roots:** 6,956 (69.6%)
-- **Origin Breakdown:** `root`: 6,956, `derived`: 2,206, `compound`: 625, `colexified`: 102, `reduplicated`: 46, `converted`: 44, `grammatical`: 21
-- **Zipf's Law of Abbreviation Check (Length vs Frequency Rank):** Rank 1-100: `3.11` chars (`1.36` syl) → Rank 101-500: `4.97` chars (`1.99` syl) → Rank 501-2000: `5.39` chars (`2.2` syl) → Rank 2001-5000: `6.03` chars (`2.49` syl) → Rank 5001-10000: `6.28` chars (`2.59` syl)
+- **Total Words:** 10,000 | **Unique Forms:** 9,863 | **Atomic Roots:** 6,915 (69.2%)
+- **Origin Breakdown:** `root`: 6,915, `derived`: 2,197, `compound`: 677, `colexified`: 101, `reduplicated`: 58, `converted`: 31, `grammatical`: 21
+- **Zipf's Law of Abbreviation Check (Length vs Frequency Rank):** Rank 1-100: `3.06` chars (`1.31` syl) → Rank 101-500: `5.05` chars (`2.0` syl) → Rank 501-2000: `5.66` chars (`2.29` syl) → Rank 2001-5000: `6.17` chars (`2.53` syl) → Rank 5001-10000: `6.39` chars (`2.64` syl)
+- **Conceptual Metaphor Profile:** `heart_celestial` (Heart & Celestial (Emotion in Heart · Wisdom in Light/Stars)) · Seat of Emotion: `heart` · Time Orientation: `future_ahead`
+- **Cultural Metaphor Coinages:** *soul* = **hunyainline** (`breath+star`); *doubt* = **morolyesen** (`mind+shadow`); *anger* = **ledenadār** (`flame+heart`); *brave* = **dolnadār** (`strong+heart`); *grief* = **lyesenadār** (`shadow+heart`); *wisdom* = **linebauwa** (`star+light`); *memory* = **nadālyesen** (`heart+shadow`); *pride* = **nawayālany** (`sun+head`)
+- **Cross-Linguistic Compounds (Urban 2012):** *island* = **nyaltunile** (`sea+land`); *dawn* = **runurin** (`morning+eye`); *frost* = **genēsmerin** (`night+snow`); *midnight* = **genēslaimu** (`night+belly`); *rainbow* = **narsan** (`sky+snake`); *spring* = **yudaruma** (`leaf+birth`); *winter* = **ninyegenēs** (`year+night`); *tear* = **rinewanya** (`eye+drop`)
+- **Diminutive & Augmentative Links:** *knife* = **enyemile** (`DIM-sword`); *ember* = **enyelede** (`DIM-flame`); *shout* = **yanabany** (`speak-AUG`); *trail* = **kuluba** (`DIM-path`); *whisper* = **kuzodu** (`DIM-voice`); *hill* = **kunyuhai** (`DIM-mountain`); *ocean* = **nyaltunabany** (`sea-AUG`); *hut* = **enyemer** (`DIM-house`)
+- **Polarity-Flipped Antonyms:** *small* = **nyuranla** (`big-PRIV`); *cruel* = **nālyala** (`kind-PRIV`)
 
 ### Sample Semantic Families (Subtrees of the CLICS³ + WordNet Graph)
 
-- **Root `lasainy`** (*head*, `/ˈla.saiɲ/`) — 19 words:
-  - **lasainy** *top* (`V`, `colexified:colexification`, `lasainy` = `head(COLEX)`)
-  - **yelasainya** *inside* (`ADJ`, `compound:compound`, `ye+lasainya` = `in+side`)
-  - **lasainya** *side* (`N`, `derived:antonym`, `lasainy-nya` = `top-PRIV`)
-  - **walasainya** *outside* (`ADJ`, `compound:compound`, `wa+lasainya` = `out+side`)
-  - **nemelasainy** *title* (`N`, `compound:taxonomic_compound`, `neme+lasainy` = `gold+head`)
-  - **melilasainy** *baldhead* (`N`, `compound:compound`, `meli+lasainy` = `bald+head`)
-  - **lēnēlasainy** *laptop* (`N`, `compound:compound`, `lēnē+lasainy` = `lap+top`)
-  - **mōlasainya** *countryside* (`N`, `compound:compound`, `mōl+lasainya` = `country+side`)
-- **Root `lekim`** (*line*, `/ˈle.kim/`) — 17 words:
-  - **konlekim** *track* (`N`, `compound:taxonomic_compound`, `kon+lekim` = `red+line`)
-  - **nālyulekim** *bloodline* (`N`, `compound:compound`, `nālyu+lekim` = `blood+line`)
-  - **konlekini** *tracking* (`N`, `derived:action`, `konlekim-ni` = `track-NMLZ`)
-  - **nuwaulekim** *guideline* (`N`, `compound:compound`, `nuwaul+lekim` = `guide+line`)
-  - **nyairālekim** *deadline* (`N`, `compound:compound`, `nyairā+lekim` = `dead+line`)
-  - **zīgeinlekim** *airline* (`N`, `compound:compound`, `zīgein+lekim` = `air+line`)
-  - **lekimeni** *lining* (`N`, `derived:action`, `lekim-ni` = `line-NMLZ`)
-  - **unalekim** *pipeline* (`N`, `compound:compound`, `unal+lekim` = `pipe+line`)
-- **Root `zeinīm`** (*timely*, `/ˈzei.niːm/`) — 15 words:
-  - **muzeinī** *lifetime* (`N`, `compound:compound`, `mu+zeinī` = `life+time`)
-  - **dazeinī** *meantime* (`N`, `compound:compound`, `da+zeinī` = `mean+time`)
-  - **yūzeinī** *bedtime* (`N`, `compound:compound`, `yū+zeinī` = `bed+time`)
-  - **mēzeinī** *daytime* (`N`, `compound:compound`, `mē+zeinī` = `day+time`)
-  - **sēlzeinī** *lunchtime* (`N`, `compound:compound`, `sēl+zeinī` = `lunch+time`)
-  - **yoizeinī** *showtime* (`N`, `compound:compound`, `yoi+zeinī` = `show+time`)
-  - **zeinīm** *timely* (`ADJ`, `root:atomic_root`, `zeinīm` = `timely`)
-  - **kazeinī** *nighttime* (`N`, `compound:compound`, `ka+zeinī` = `night+time`)
-- **Root `mala`** (*less*, `/ˈma.la/`) — 13 words:
-  - **ranyamala** *endless* (`ADJ`, `compound:compound`, `ranya+mala` = `end+less`)
-  - **lyainamala** *useless* (`ADJ`, `compound:compound`, `lyaina+mala` = `use+less`)
-  - **nataimala** *homeless* (`ADJ`, `compound:compound`, `natai+mala` = `home+less`)
-  - **kuwoimala** *hopeless* (`ADJ`, `compound:compound`, `kuwoi+mala` = `hope+less`)
-  - **kānamala** *harmless* (`ADJ`, `compound:compound`, `kāna+mala` = `harm+less`)
-  - **leremala** *pointless* (`ADJ`, `compound:compound`, `lere+mala` = `point+less`)
-  - **danamala** *meaningless* (`ADJ`, `compound:compound`, `dana+mala` = `meaning+less`)
-  - **yekemala** *restless* (`ADJ`, `compound:compound`, `yeke+mala` = `rest+less`)
-- **Root `yen`** (*go*, `/jen/`) — 12 words:
-  - **yen** *leave* (`V`, `colexified:colexification`, `yen` = `go(COLEX)`)
-  - **liteneyen** *hurry* (`V`, `compound:taxonomic_compound`, `liten+yen` = `black+go`)
-  - **yeneyen** *step* (`V`, `compound:taxonomic_compound`, `yene+yen` = `bright+go`)
-  - **muyeneyen** *footstep* (`N`, `compound:compound`, `mu+yeneyen` = `foot+step`)
-  - **rēneyen** *widow* (`V`, `compound:taxonomic_compound`, `rēne+yen` = `deep+leave`)
-  - **lanyayen** *crawl* (`V`, `compound:taxonomic_compound`, `lany+yen` = `sea+go`)
-  - **sānayeni** *ticking* (`N`, `derived:action`, `sānayen-ni` = `tick-NMLZ`)
-  - **lanyayeni** *crawling* (`N`, `derived:action`, `lanyayen-ni` = `crawl-NMLZ`)
-- **Root `moran`** (*house*, `/ˈmo.ran/`) — 12 words:
-  - **moranayar** *study* (`N`, `derived:part_of`, `moran-yar` = `house-PART`)
-  - **weneimoran** *warehouse* (`V`, `compound:compound`, `wenei+moran` = `store+house`)
-  - **moranu** *housing* (`N`, `derived:action`, `moran-nu` = `house-NMLZ`)
-  - **hunamora** *survey* (`V`, `compound:taxonomic_compound`, `hun+mora` = `wild+study`)
-  - **moranas** *cottage* (`N`, `derived:hyponym`, `moran-as` = `house-DIM`)
-  - **yēmemoran** *courthouse* (`N`, `compound:compound`, `yēmen+moran` = `court+house`)
-  - **kamora** *audit* (`V`, `compound:taxonomic_compound`, `ka+mora` = `night+study`)
-  - **linemoran** *lighthouse* (`N`, `compound:compound`, `lin+moran` = `light+house`)
-- **Root `lailyā`** (*bad*, `/ˈlai.ʎaː/`) — 12 words:
-  - **lalailyā** *hard* (`ADJ`, `reduplicated:redup:semantic_near`, `RED~lailyā` = `RED~bad`)
-  - **lailyā** *sick* (`ADJ`, `colexified:colexification`, `lailyā` = `bad(COLEX)`)
-  - **lalailyāka** *hardly* (`ADV`, `derived:adverbial`, `lalailyā-ka` = `hard-ADVZ`)
-  - **lailyām** *rotten* (`ADJ`, `derived:semantic_near`, `lailyā-am` = `bad-PROP`)
-  - **lalailyā** *solid* (`ADJ`, `colexified:colexification`, `lalailyā` = `hard(COLEX)`)
-  - **lalailyām** *embarrassing* (`ADJ`, `derived:semantic_near`, `lalailyā-am` = `hard-PROP`)
-  - **lailyāmoly** *naughty* (`ADJ`, `derived:semantic_near`, `lailyā-moly` = `bad-PROP`)
-  - **lalailyāmoly** *delicate* (`ADJ`, `derived:semantic_near`, `lalailyā-moly` = `hard-PROP`)
-- **Root `tara`** (*room*, `/ˈta.ra/`) — 12 words:
-  - **lumātara** *john* (`N`, `compound:taxonomic_compound`, `lumā+tara` = `high+room`)
-  - **tarayar** *floor* (`N`, `derived:part_of`, `tara-yar` = `room-PART`)
-  - **rēnetara** *bar* (`N`, `compound:taxonomic_compound`, `rēne+tara` = `deep+room`)
-  - **mebētara** *bathroom* (`N`, `compound:compound`, `mebē+tara` = `bath+room`)
-  - **yūnautara** *bedroom* (`N`, `compound:compound`, `yūnau+tara` = `bed+room`)
-  - **tara** *hut* (`N`, `colexified:colexification`, `tara` = `room(COLEX)`)
-  - **bultara** *lobby* (`N`, `compound:taxonomic_compound`, `bul+tara` = `cold+room`)
-  - **zanyatara** *classroom* (`N`, `compound:compound`, `zanyany+tara` = `class+room`)
+- **Root `dalur`** (*timely*, `/ˈda.lur/`) — 17 words:
+  - **loyandalur** *past* (`N`, `compound:metaphor:heart_celestial`, `lo+yandalur` = `behind+time`)
+  - **rāyandalur** *future* (`ADJ`, `compound:metaphor:heart_celestial`, `rā+yandalur` = `front+time`)
+  - **yuyandalur** *autumn* (`N`, `compound:urban_compound`, `yu+yandalur` = `leaf+time`)
+  - **nyeyandalur** *lifetime* (`N`, `compound:compound`, `nye+yandalur` = `life+time`)
+  - **seyandalur** *meantime* (`N`, `compound:compound`, `se+yandalur` = `mean+time`)
+  - **iyandalur** *overtime* (`N`, `compound:compound`, `i+yandalur` = `over+time`)
+  - **siyandalur** *bedtime* (`N`, `compound:compound`, `si+yandalur` = `bed+time`)
+  - **yandaluro** *timer* (`N`, `derived:instrument`, `yandalur-ro` = `time-INS.N`)
+- **Root `nadār`** (*heart*, `/ˈna.daːr/`) — 15 words:
+  - **tuyaine** *afternoon* (`N`, `compound:compound`, `tu+yaine` = `after+noon`)
+  - **ledenadār** *anger* (`N`, `compound:metaphor:heart_celestial`, `lede+nadār` = `flame+heart`)
+  - **dolnadār** *brave* (`ADJ`, `compound:metaphor:heart_celestial`, `dol+nadār` = `strong+heart`)
+  - **waikulnadār** *courage* (`N`, `compound:metaphor:heart_celestial`, `waikul+nadār` = `fire+heart`)
+  - **lyesenadār** *grief* (`N`, `compound:metaphor:heart_celestial`, `lyesen+nadār` = `shadow+heart`)
+  - **nerinadār** *mercy* (`N`, `compound:metaphor:heart_celestial`, `neri+nadār` = `warm+heart`)
+  - **ronyānadār** *coward* (`N`, `compound:metaphor:heart_celestial`, `ronyān+nadār` = `cold+heart`)
+  - **yainenadār** *noon* (`N`, `compound:urban_compound`, `yainen+nadār` = `day+heart`)
+- **Root `wāro`** (*top*, `/ˈwaː.ro/`) — 15 words:
+  - **yewārola** *inside* (`ADJ`, `compound:compound`, `ye+wārola` = `in+side`)
+  - **wārola** *side* (`N`, `derived:antonym`, `wāro-la` = `top-PRIV`)
+  - **guwārola** *outside* (`ADJ`, `compound:compound`, `gu+wārola` = `out+side`)
+  - **yeiwārola** *upside* (`N`, `compound:compound`, `yei+wārola` = `up+side`)
+  - **niwārola** *countryside* (`N`, `compound:compound`, `ni+wārola` = `country+side`)
+  - **airawāro** *rooftop* (`N`, `compound:compound`, `aira+wāro` = `roof+top`)
+  - **newārola** *riverside* (`N`, `compound:compound`, `ne+wārola` = `river+side`)
+  - **siwārola** *bedside* (`N`, `compound:compound`, `si+wārola` = `bed+side`)
+- **Root `waul`** (*man*, `/waul/`) — 13 words:
+  - **tērewaul** *gentleman* (`N`, `compound:compound`, `tēr+waul` = `gentle+man`)
+  - **tūzawaul** *chairman* (`V`, `compound:compound`, `tūza+waul` = `chair+man`)
+  - **nyeriwaul** *businessman* (`N`, `compound:compound`, `nyeri+waul` = `business+man`)
+  - **derewaul** *salesman* (`N`, `compound:compound`, `dere+waul` = `sales+man`)
+  - **tutūwaul** *cameraman* (`N`, `compound:compound`, `tutū+waul` = `camera+man`)
+  - **rūnuwaul** *doorman* (`N`, `compound:compound`, `rūnu+waul` = `door+man`)
+  - **midilewaul** *postman* (`N`, `compound:compound`, `midil+waul` = `post+man`)
+  - **wākawaul** *councilman* (`N`, `compound:compound`, `wāka+waul` = `council+man`)
+- **Root `bimel`** (*hand*, `/ˈbi.mel/`) — 13 words:
+  - **bimelbes** *ball* (`N`, `derived:part_of`, `bimel-bes` = `hand-PART`)
+  - **bimel** *arm* (`N`, `colexified:colexification`, `bimel` = `hand(COLEX)`)
+  - **dabimelbes** *baseball* (`N`, `compound:compound`, `da+bimelbes` = `base+ball`)
+  - **pabimelbes** *basketball* (`N`, `compound:compound`, `pa+bimelbes` = `basket+ball`)
+  - **bimelely** *manual* (`ADJ`, `derived:pertainym`, `bimel-ely` = `hand-REL`)
+  - **bimelily** *fist* (`N`, `derived:hyponym`, `bimel-lily` = `hand-MAT`)
+  - **nawalbimel** *hooks* (`N`, `compound:taxonomic_compound`, `nawal+bimel` = `sun+hand`)
+  - **nēbimelbes** *softball* (`N`, `compound:compound`, `nē+bimelbes` = `soft+ball`)
+- **Root `nukun`** (*line*, `/ˈnu.kun/`) — 13 words:
+  - **yoipisnukun** *bloodline* (`N`, `compound:compound`, `yoipis+nukun` = `blood+line`)
+  - **nukun** *thread* (`V`, `colexified:colexification`, `nukun` = `line(COLEX)`)
+  - **taumanukun** *guideline* (`N`, `compound:compound`, `tauman+nukun` = `guide+line`)
+  - **lyulsolnukun** *deadline* (`N`, `compound:compound`, `lyulsol+nukun` = `dead+line`)
+  - **nukunanyar** *lining* (`N`, `derived:action`, `nukun-nyar` = `line-NMLZ`)
+  - **yālanukun** *headline* (`V`, `compound:compound`, `yālany+nukun` = `head+line`)
+  - **yandanukun** *timeline* (`N`, `compound:compound`, `yanda+nukun` = `time+line`)
+  - **monyanukun** *quadrant* (`N`, `derived:hyponym`, `mony-nukun` = `COLL-line`)
+- **Root `wanya`** (*fall*, `/ˈwa.ɲa/`) — 13 words:
+  - **wanya** *drop* (`V`, `colexified:colexification`, `wanya` = `fall(COLEX)`)
+  - **nawanya** *fell* (`V`, `derived:causative`, `na-wanya` = `CAUS-fall`)
+  - **tamoiwanya** *raindrop* (`N`, `compound:compound`, `tamoi+wanya` = `rain+drop`)
+  - **wanyala** *rise* (`V`, `derived:antonym`, `wanya-la` = `fall-PRIV`)
+  - **meriwanya** *snowfall* (`N`, `compound:compound`, `merin+wanya` = `snow+fall`)
+  - **nawanyala** *sunrise* (`N`, `compound:compound`, `na+wanyala` = `sun+rise`)
+  - **kanraiwanya** *waterfall* (`N`, `compound:compound`, `kanrail+wanya` = `water+fall`)
+  - **monawanya** *crash* (`V`, `compound:taxonomic_compound`, `mon+wanya` = `white+fall`)
+- **Root `peri`** (*good*, `/ˈpe.ri/`) — 12 words:
+  - **periye** *great* (`ADJ`, `derived:semantic_near`, `peri-ye` = `good-PROP`)
+  - **perile** *evil* (`ADJ`, `derived:antonym`, `peri-le` = `good-PRIV`)
+  - **bauwaperi** *product* (`N`, `compound:taxonomic_compound`, `bauwa+peri` = `light+good`)
+  - **yanaparu** *goodness* (`N`, `derived:quality`, `yan-peri` = `QUAL-good`)
+  - **periti** *decent* (`ADJ`, `derived:semantic_near`, `peri-ti` = `good-PROP`)
+  - **periyēl** *greatly* (`ADV`, `derived:adverbial`, `periye-el` = `great-ADVZ`)
+  - **peperi** *superb* (`ADJ`, `reduplicated:redup:semantic_near`, `RED~peri` = `RED~good`)
+  - **nyeperiye** *greatness* (`N`, `derived:quality`, `nye-periye` = `QUAL-great`)
 
 ### Core Swadesh Vocabulary Sample (First 60 Entries)
 
 | English | Word | IPA | POS | Origin | Etymology / Morphemes |
 |---|---|---|---|---|---|
-| I | **la** | `/la/` | PRON | grammatical | `la` (1SG) |
-| you | **tu** | `/tu/` | PRON | grammatical | `tu` (2SG) |
-| he | **ro** | `/ro/` | PRON | grammatical | `ro` (3SG) |
-| she | **ni** | `/ni/` | PRON | grammatical | `ni` (3SG) |
-| it | **li** | `/li/` | PRON | grammatical | `li` (3SG) |
-| we | **u** | `/u/` | PRON | grammatical | `u` (1PL.INCL) |
-| they | **re** | `/re/` | PRON | grammatical | `re` (3PL) |
-| this | **ka** | `/ka/` | DET | root | `ka` (this) |
-| that | **ki** | `/ki/` | DET | root | `ki` (that) |
-| who | **to** | `/to/` | PRON | root | `to` (who) |
-| what | **ma** | `/ma/` | PRON | root | `ma` (what) |
-| all | **hi** | `/hi/` | DET | root | `hi` (all) |
-| some | **nu** | `/nu/` | DET | root | `nu` (some) |
-| every | **di** | `/di/` | DET | root | `di` (every) |
-| no | **bi** | `/bi/` | DET | root | `bi` (no) |
-| yes | **luya** | `/ˈlu.ja/` | INTJ | root | `luya` (yes) |
-| and | **pi** | `/pi/` | CONJ | root | `pi` (and) |
-| or | **i** | `/i/` | CONJ | root | `i` (or) |
-| but | **wo** | `/wo/` | CONJ | root | `wo` (but) |
-| if | **lyo** | `/ʎo/` | CONJ | root | `lyo` (if) |
-| because | **ya** | `/ja/` | CONJ | root | `ya` (because) |
-| while | **lye** | `/ʎe/` | CONJ | root | `lye` (while) |
-| before | **de** | `/de/` | ADP | root | `de` (before) |
-| after | **ti** | `/ti/` | ADP | root | `ti` (after) |
+| I | **yu** | `/ju/` | PRON | grammatical | `yu` (1SG) |
+| you | **ye** | `/je/` | PRON | grammatical | `ye` (2SG) |
+| he | **a** | `/a/` | PRON | grammatical | `a` (3SG) |
+| she | **a** | `/a/` | PRON | grammatical | `a` (3SG) |
+| it | **a** | `/a/` | PRON | grammatical | `a` (3SG) |
+| we | **nya** | `/ɲa/` | PRON | grammatical | `nya` (1PL.INCL) |
+| they | **lu** | `/lu/` | PRON | grammatical | `lu` (3PL) |
+| this | **ku** | `/ku/` | DET | root | `ku` (this) |
+| that | **ya** | `/ja/` | DET | root | `ya` (that) |
+| who | **la** | `/la/` | PRON | root | `la` (who) |
+| what | **ke** | `/ke/` | PRON | root | `ke` (what) |
+| all | **mu** | `/mu/` | DET | root | `mu` (all) |
+| some | **bi** | `/bi/` | DET | root | `bi` (some) |
+| every | **te** | `/te/` | DET | root | `te` (every) |
+| no | **i** | `/i/` | DET | root | `i` (no) |
+| yes | **po** | `/po/` | INTJ | root | `po` (yes) |
+| and | **re** | `/re/` | CONJ | root | `re` (and) |
+| or | **no** | `/no/` | CONJ | root | `no` (or) |
+| but | **o** | `/o/` | CONJ | root | `o` (but) |
+| if | **nu** | `/nu/` | CONJ | root | `nu` (if) |
+| because | **ra** | `/ra/` | CONJ | root | `ra` (because) |
+| while | **he** | `/he/` | CONJ | root | `he` (while) |
+| before | **we** | `/we/` | ADP | root | `we` (before) |
+| after | **tu** | `/tu/` | ADP | root | `tu` (after) |
 | in | **ye** | `/je/` | ADP | grammatical | `ye` (IN) |
 | on | **me** | `/me/` | ADP | grammatical | `me` (ON) |
-| at | **ra** | `/ra/` | ADP | root | `ra` (at) |
+| at | **le** | `/le/` | ADP | root | `le` (at) |
 | to | **se** | `/se/` | ADP | grammatical | `se` (TO) |
 | from | **ge** | `/ɡe/` | ADP | grammatical | `ge` (FROM) |
 | with | **su** | `/su/` | ADP | grammatical | `su` (WITH) |
 | without | **ze** | `/ze/` | ADP | grammatical | `ze` (WITHOUT) |
 | under | **du** | `/du/` | ADP | grammatical | `du` (UNDER) |
-| above | **te** | `/te/` | ADP | root | `te` (above) |
-| between | **nyu** | `/ɲu/` | ADP | root | `nyu` (between) |
+| above | **ma** | `/ma/` | ADP | root | `ma` (above) |
+| between | **zu** | `/zu/` | ADP | root | `zu` (between) |
 | through | **a** | `/a/` | ADP | grammatical | `a` (THROUGH) |
 | near | **gu** | `/ɡu/` | ADP | grammatical | `gu` (NEAR) |
-| behind | **hu** | `/hu/` | ADP | root | `hu` (behind) |
-| beside | **zi** | `/zi/` | ADP | root | `zi` (beside) |
-| against | **ri** | `/ri/` | ADP | root | `ri` (against) |
+| behind | **lo** | `/lo/` | ADP | root | `lo` (behind) |
+| beside | **mo** | `/mo/` | ADP | root | `mo` (beside) |
+| against | **ka** | `/ka/` | ADP | root | `ka` (against) |
 | about | **na** | `/na/` | ADP | grammatical | `na` (ABOUT) |
 | for | **nya** | `/ɲa/` | ADP | grammatical | `nya` (FOR) |
 | of | **e** | `/e/` | ADP | grammatical | `e` (OF) |
-| zero | **we** | `/we/` | NUM | root | `we` (zero) |
-| one | **be** | `/be/` | NUM | root | `be` (one) |
-| two | **nye** | `/ɲe/` | NUM | root | `nye` (two) |
+| zero | **ru** | `/ru/` | NUM | root | `ru` (zero) |
+| one | **pu** | `/pu/` | NUM | root | `pu` (one) |
+| two | **li** | `/li/` | NUM | root | `li` (two) |
 | three | **ne** | `/ne/` | NUM | root | `ne` (three) |
-| four | **lu** | `/lu/` | NUM | root | `lu` (four) |
-| five | **da** | `/da/` | NUM | root | `da` (five) |
-| six | **le** | `/le/` | NUM | root | `le` (six) |
-| seven | **ke** | `/ke/` | NUM | root | `ke` (seven) |
-| eight | **ku** | `/ku/` | NUM | root | `ku` (eight) |
+| four | **mi** | `/mi/` | NUM | root | `mi` (four) |
+| five | **u** | `/u/` | NUM | root | `u` (five) |
+| six | **nyo** | `/ɲo/` | NUM | root | `nyo` (six) |
+| seven | **ga** | `/ɡa/` | NUM | root | `ga` (seven) |
+| eight | **wa** | `/wa/` | NUM | root | `wa` (eight) |
 | nine | **sa** | `/sa/` | NUM | root | `sa` (nine) |
-| ten | **ba** | `/ba/` | NUM | root | `ba` (ten) |
-| eleven | **ru** | `/ru/` | NUM | root | `ru` (eleven) |
-| twelve | **wa** | `/wa/` | NUM | root | `wa` (twelve) |
-| twenty | **waku** | `/ˈwa.ku/` | NUM | compound | `wa+ku` (twelve+eight) |
-| hundred | **salo** | `/ˈsa.lo/` | NUM | root | `salo` (hundred) |
-| thousand | **netau** | `/ˈne.tau/` | NUM | root | `netau` (thousand) |
-| hello | **pu** | `/pu/` | INTJ | root | `pu` (hello) |
-| farewell | **yo** | `/jo/` | INTJ | root | `yo` (farewell) |
+| ten | **ti** | `/ti/` | NUM | root | `ti` (ten) |
+| eleven | **so** | `/so/` | NUM | root | `so` (eleven) |
+| twelve | **pa** | `/pa/` | NUM | root | `pa` (twelve) |
+| twenty | **pawa** | `/ˈpa.wa/` | NUM | compound | `pa+wa` (twelve+eight) |
+| hundred | **rize** | `/ˈri.ze/` | NUM | root | `rize` (hundred) |
+| thousand | **waha** | `/ˈwa.ha/` | NUM | root | `waha` (thousand) |
+| hello | **nye** | `/ɲe/` | INTJ | root | `nye` (hello) |
+| farewell | **ko** | `/ko/` | INTJ | root | `ko` (farewell) |
 
 ## 7. Concise Language Configuration (`config.yaml`)
 
@@ -491,10 +501,14 @@ morphology:
   - INS
   - ABL
   - ALL
-  definiteness: def_article
+  definiteness: affixal_def_suffix
+  article_agreement: number
+  stem_allomorphy: true
   declension_classes: 1
   alignment: nominative_accusative
   verb_agreement: subject_only
+  gendered_pronouns: false
+  verb_gender_agreement: none
   clusivity: true
   tense_system: past_pres_fut
   aspect_system: pfv_ipfv
@@ -510,6 +524,7 @@ morphology:
   conversion_rate: 0.05
 syntax:
   word_order: SVO
+  word_order_variation: v2_subordinate_sov
   adpositions: postpositions
   genitive_order: GN
   adjective_order: AN
@@ -533,6 +548,8 @@ syntax:
 lexicon:
   vocab_size: 10000
   max_derivation_depth: 2
-  target_root_ratio: auto
+  target_root_ratio: 0.34
   use_semantic_graph: true
+  metaphor_profile: heart_celestial
+  polarity_flip_rate: 0.31
 ```

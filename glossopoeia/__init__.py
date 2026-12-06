@@ -1,5 +1,6 @@
 """Glossopoeia: Research-backed procedural natural language generator."""
 
+from .audio import VOICE_PROFILES, ipa_to_espeak_spec, synthesize_ipa_wav
 from .config import PRESETS, LanguageConfig, apply_preset
 from .diachronics import SOUND_CHANGE_LIBRARY, EvolutionConfig, evolve_language
 from .exporter import (

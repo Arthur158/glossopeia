@@ -73,6 +73,7 @@ DERIVATIONAL_OPERATORS: list[tuple[str, str, str, str]] = [
     ("potential", "POT", "Capable of being verbed (like -able)", "ADJ"),
     ("result_adj", "RES.ADJ", "Participial / resultative adjective", "ADJ"),
     ("diminutive", "DIM", "Small, young, or endearing (like -let / -ling)", "N"),
+    ("augmentative", "AUG", "Large, intense, or mighty (like Italian -one / Spanish -azo)", "N"),
     ("collective", "COLL", "Group, set, or grove of entities", "N"),
     ("adverbial", "ADVZ", "Manner adverb from adjective (like -ly)", "ADV"),
     ("iterative", "ITER", "Repeated or renewed action (like re-)", "V"),
@@ -135,22 +136,83 @@ STEM_MUTATION_DESCRIPTIONS: dict[str, dict[str, str]] = {
         "desc": "Consonant roots re-interleave into new internal vowel patterns for plural, imperfective, or passive (Arabic, Khuzdul).",
         "citation": "McCarthy & Prince (1990)",
     },
+    "infix": {
+        "name": "Post-Onset Infixation (<um> / <in>)",
+        "desc": "A VC morpheme inserts directly after the initial onset consonant (Tagalog sulat → s<um>ulat, basa → b<in>asa, Bontok, Khasi).",
+        "citation": "Yu (2007) *A Natural History of Infixation*",
+    },
+    "circumfix": {
+        "name": "Simultaneous Circumfixation (ge-...-t / ke-...-an)",
+        "desc": "A discontinuous prefix+suffix wraps both edges of a stem together (German ge-mach-t, Indonesian ke-raja-an, Georgian me-p'ur-e).",
+        "citation": "Bauer (2003); Haspelmath & Sims (2010)",
+    },
+    "partial_reduplication": {
+        "name": "Partial Reduplication (C₁V~ / C₁e~ / ~VC)",
+        "desc": "Copies a single light CV, fixed-vowel Ce, heavy CVC, or final VC template onto the stem (Tagalog ba~basa, Greek le~loipa, Ilokano, Samoan).",
+        "citation": "Rubino (WALS Ch. 27); McCarthy & Prince (1995)",
+    },
+}
+
+VALENCY_OPERATOR_META: dict[str, dict[str, str]] = {
+    "CAUS": {
+        "name": "Causative",
+        "delta": "+1",
+        "role_shift": "Adds a Causer subject; original subject becomes Causee object (eat → feed, die → kill).",
+        "citation": "Comrie (1985); Dixon & Aikhenvald (2000)",
+    },
+    "APPL": {
+        "name": "Applicative",
+        "delta": "+1",
+        "role_shift": "Promotes an oblique beneficiary, goal, or instrument directly to Direct Object with no adposition (run → run-for).",
+        "citation": "Peterson (2007); Dixon & Aikhenvald (2000)",
+    },
+    "PASS": {
+        "name": "Passive",
+        "delta": "-1",
+        "role_shift": "Promotes Patient to Subject; demotes Agent to optional oblique (INS/ABL) phrase.",
+        "citation": "Keenan & Dryer (2007); Dixon & Aikhenvald (2000)",
+    },
+    "ANTIP": {
+        "name": "Antipassive",
+        "delta": "-1",
+        "role_shift": "Detransitivizes ergative clauses: Agent shifts ERG → ABS; Patient demotes to oblique/INS (Dyirbal, Inuit, Chukchi).",
+        "citation": "Polinsky (2017); Dixon (1994)",
+    },
+    "RECP": {
+        "name": "Reciprocal",
+        "delta": "-1",
+        "role_shift": "Plural subject acts mutually on itself (see → see-each-other, strike → fight, give → trade).",
+        "citation": "Nedjalkov (2007); Dixon & Aikhenvald (2000)",
+    },
+    "ANTICAUS": {
+        "name": "Anticausative / Middle",
+        "delta": "-1",
+        "role_shift": "Suppresses external Agent so Patient undergoes change spontaneously (break → shatter/break-by-itself).",
+        "citation": "Haspelmath (1993)",
+    },
+    "REFL": {
+        "name": "Reflexive",
+        "delta": "-1",
+        "role_shift": "Subject acts upon itself directly on the verb stem (wash → bathe-oneself, hide → hide-oneself).",
+        "citation": "Geniušienė (1987); Dixon & Aikhenvald (2000)",
+    },
 }
 
 
 @dataclass
 class AffixForm:
     syllables: list[Syllable]
-    position: str            # "suffix", "prefix", "particle_pre", "particle_post", "mutation", "zero"
+    position: str            # "suffix", "prefix", "infix", "circumfix", "reduplication", "particle_pre", "particle_post", "mutation", "zero"
     gloss: str
     ortho: str = ""
     ipa: str = ""
-    mode: str = "concat"     # "concat" | "replace_vowel" | "coda_c" | "ablaut" | "umlaut" |
-                             # "consonant_gradation" | "initial_mutation" | "vowel_length" |
+    mode: str = "concat"     # "concat" | "replace_vowel" | "coda_c" | "infix" | "circumfix" | "partial_reduplication" |
+                             # "ablaut" | "umlaut" | "consonant_gradation" | "initial_mutation" | "vowel_length" |
                              # "tone_shift" | "subtractive" | "broken_plural" | "zero"
     mutation_param: str = ""
-    secondary_mode: str = "" # Optional compact ending stacked with a stem mutation ("coda_c", "replace_vowel", "concat")
+    secondary_mode: str = "" # Optional compact ending stacked with a stem mutation or circumfix suffix ("coda_c", "replace_vowel", "concat")
     secondary_param: str = ""
+    prefix_syllables: list[Syllable] = field(default_factory=list)  # Prefix half for circumfixes (e.g. ge- in ge-...-t)
 
 
 @dataclass
@@ -214,9 +276,181 @@ class MorphologySystem:
     # Possessive affixes/clitics for head-marked possession
     possessive_affixes: dict[str, AffixForm]
 
+    # Agreeing article paradigms, suppletion & phonologically conditioned stem allomorphy
+    definite_paradigm: dict[tuple[str, str, str], AffixForm] = field(default_factory=dict)
+    indefinite_paradigm: dict[tuple[str, str], AffixForm] = field(default_factory=dict)
+    suppletive_pronouns: dict[tuple[str, str], list[Syllable]] = field(default_factory=dict)
+    irregular_plurals: dict[str, list[Syllable]] = field(default_factory=dict)
+    suppletive_comparatives: dict[str, dict[str, list[Syllable]]] = field(default_factory=dict)
+    open_stem_allomorphs: dict[str, AffixForm] = field(default_factory=dict)
+    # Gender-conditioned case declension & verbal gender/class agreement + natural syncretism (Baerman et al. 2005)
+    gender_case_overrides: dict[tuple[str, str, str], AffixForm] = field(default_factory=dict)
+    verb_gender_affixes: dict[str, AffixForm] = field(default_factory=dict)
+    syncretism_notes: list[str] = field(default_factory=list)
+    # Haspelmath (1993) Valency Orientation ("causative_dominant" | "anticausative_dominant" | "mixed_equipollent")
+    valency_orientation: str = "causative_dominant"
+
+    def derive_valency_verb(
+        self,
+        stem: list[Syllable],
+        base_gloss: str,
+        voice: str,
+    ) -> tuple[list[Syllable], str, str] | None:
+        """
+        Derive a new lexical verb stem by applying this language's exact grammatical valency marker
+        (`CAUS`, `APPL`, `RECP`, `ANTICAUS`, `REFL`, `PASS`, `ANTIP`) directly to `stem`!
+        Returns `(new_syllables, segmented_ortho, morpheme_gloss)` or `None` if voice is unavailable.
+        """
+        if not stem or voice not in self.voice_affixes:
+            return None
+        af = self.voice_affixes[voice]
+        if af.mode == "zero" or af.position == "zero":
+            return None
+        stem_o, _ = self.phonotactics.render_word(stem)
+        state: dict[str, Any] = {
+            "seg_stem": stem_o,
+            "pre_particles": [],
+            "post_particles": [],
+            "seg_pre": [],
+            "seg_post": [],
+            "seg_pre_mut": [],
+            "seg_muts": [],
+            "gloss_pre": [],
+            "gloss_post": [],
+            "gloss_muts": [],
+        }
+        cur = self._apply_inflection_marker([s.copy() for s in stem], af, voice, state, is_verb=True)
+        # Analytic particle valency: fuse particle + stem into lexicalized compound verb stem if short
+        if state["pre_particles"] or state["post_particles"]:
+            if af.syllables:
+                if af.position == "particle_pre":
+                    cur = self.phonotactics.join_morphemes(af.syllables, stem, is_compound=True)
+                    seg = f"{af.ortho}-{stem_o}"
+                    m_gloss = f"{voice}-{base_gloss}"
+                else:
+                    cur = self.phonotactics.join_morphemes(stem, af.syllables, is_compound=True)
+                    seg = f"{stem_o}-{af.ortho}"
+                    m_gloss = f"{base_gloss}-{voice}"
+                return cur, seg, m_gloss
+            return None
+
+        core_seg = state["seg_stem"]
+        if state["seg_pre_mut"]:
+            core_seg = "~".join(state["seg_pre_mut"]) + "~" + core_seg
+        if state["seg_muts"]:
+            core_seg = core_seg + "~" + "~".join(state["seg_muts"])
+        seg = "-".join([*state["seg_pre"], core_seg, *state["seg_post"]])
+        core_gloss = base_gloss
+        if state.get("gloss_infixes"):
+            core_gloss = core_gloss + "".join(f"<{g}>" for g in state["gloss_infixes"])
+        if state.get("gloss_redup_pre"):
+            core_gloss = "~".join(state["gloss_redup_pre"]) + "~" + core_gloss
+        if state.get("gloss_redup_post"):
+            core_gloss = core_gloss + "~" + "~".join(state["gloss_redup_post"])
+        if state["gloss_muts"]:
+            core_gloss = core_gloss + "\\" + "\\".join(state["gloss_muts"])
+        m_gloss = "-".join([*state["gloss_pre"], core_gloss, *state["gloss_post"]])
+        return cur, seg, m_gloss
+
+    def normalize_person(self, person: str, gender: str = "") -> str:
+        """Map canonical person keys (3SG, 3SG.M, 3SG.F, 3SG.N, 1PL...) onto this language's actual `persons` list."""
+        if person in self.persons:
+            return person
+        # Clusivity mapping
+        if person == "1PL":
+            return "1PL.INCL" if "1PL.INCL" in self.persons else (self.persons[0] if self.persons else "1PL")
+        if person in ("1PL.INCL", "1PL.EXCL"):
+            return "1PL" if "1PL" in self.persons else (self.persons[0] if self.persons else "1PL")
+        # Gendered 3SG mapping
+        if person == "3SG" or person.startswith("3SG."):
+            req_g = gender or (person.split(".", 1)[1] if "." in person else "")
+            if req_g and f"3SG.{req_g}" in self.persons:
+                return f"3SG.{req_g}"
+            # Map M/F -> ANIM/HUM and N -> INAN gracefully across gender systems!
+            if req_g in ("M", "F"):
+                for cand in ("3SG.HUM", "3SG.ANIM", "3SG.M", "3SG"):
+                    if cand in self.persons:
+                        return cand
+            elif req_g == "N":
+                for cand in ("3SG.N", "3SG.INAN", "3SG.M", "3SG"):
+                    if cand in self.persons:
+                        return cand
+            if "3SG" in self.persons:
+                return "3SG"
+            for p in self.persons:
+                if p.startswith("3SG"):
+                    return p
+        return self.persons[0] if self.persons else "3SG"
+
+    def get_definite_article(self, gender: str = "", number: str = "SG", case: str = "NOM") -> AffixForm | None:
+        """Look up the agreeing definite article/affix for (gender, number, case) honoring `article_agreement`."""
+        if not self.definite_marker:
+            return None
+        agr = self.resolved_config.article_agreement
+        if agr == "invariant" or not self.definite_paradigm:
+            return self.definite_marker
+        eff_g = gender if gender in self.genders else (self.genders[0] if self.genders else "")
+        eff_n = number if number in self.numbers else (self.numbers[0] if self.numbers else "SG")
+        eff_c = case if case in self.cases else (self.cases[0] if self.cases else "NOM")
+        # Try exact match, then gracefully back off across dimensions
+        for key in (
+            (eff_g, eff_n, eff_c),
+            (eff_g, eff_n, ""),
+            ("", eff_n, eff_c),
+            ("", eff_n, ""),
+            (eff_g, "", ""),
+        ):
+            if key in self.definite_paradigm:
+                return self.definite_paradigm[key]
+        return self.definite_marker
+
+    def get_indefinite_article(self, gender: str = "", case: str = "NOM") -> AffixForm | None:
+        """Look up the agreeing indefinite article for (gender, case)."""
+        if not self.indefinite_marker:
+            return None
+        if not self.indefinite_paradigm:
+            return self.indefinite_marker
+        eff_g = gender if gender in self.genders else (self.genders[0] if self.genders else "")
+        eff_c = case if case in self.cases else (self.cases[0] if self.cases else "NOM")
+        for key in ((eff_g, eff_c), (eff_g, ""), ("", eff_c)):
+            if key in self.indefinite_paradigm:
+                return self.indefinite_paradigm[key]
+        return self.indefinite_marker
+
     def attach_affix(self, stem: list[Syllable], affix: AffixForm) -> tuple[list[Syllable], str]:
-        """Attach an AffixForm to a stem, returning (new_syllables, segmented_ortho_hint)."""
-        if affix.position == "zero" or not affix.syllables:
+        """Attach an AffixForm (prefix, suffix, infix, circumfix, or partial reduplication) to a stem."""
+        if affix.position == "zero":
+            o, _ = self.phonotactics.render_word(stem)
+            return [s.copy() for s in stem], o
+        if affix.position == "infix" or affix.mode == "infix":
+            joined, seg, ok = self.phonotactics.apply_infix(stem, affix.syllables)
+            if ok:
+                return joined, seg
+            o_s, _ = self.phonotactics.render_word(stem)
+            return [s.copy() for s in stem], o_s
+        if affix.position == "circumfix" or affix.mode == "circumfix":
+            joined, pre_o, suf_o, ok = self.phonotactics.apply_circumfix(
+                stem,
+                affix.prefix_syllables,
+                affix.syllables,
+                suf_mode=affix.secondary_mode or "concat",
+                suf_param=affix.secondary_param,
+            )
+            o_s, _ = self.phonotactics.render_word(stem)
+            if ok:
+                seg = f"{pre_o}-{o_s}-{suf_o}" if suf_o else f"{pre_o}-{o_s}"
+                return joined, seg
+            return [s.copy() for s in stem], o_s
+        if affix.position == "reduplication" or affix.mode == "partial_reduplication":
+            joined, red_o, side, ok = self.phonotactics.apply_partial_reduplication(
+                stem, pattern=affix.mutation_param or "cv_pre", fixed_v=affix.secondary_param
+            )
+            o_s, _ = self.phonotactics.render_word(stem)
+            if ok:
+                seg = f"{o_s}~{red_o}" if side == "suf" else f"{red_o}~{o_s}"
+                return joined, seg
+            return [s.copy() for s in stem], o_s
+        if not affix.syllables:
             o, _ = self.phonotactics.render_word(stem)
             return [s.copy() for s in stem], o
         if affix.position == "prefix":
@@ -342,6 +576,52 @@ class MorphologySystem:
             return cur
         if af.position == "particle_post":
             state["post_particles"].append((af.ortho, af.ipa, label))
+            return cur
+
+        # True Post-Onset Infixation (Tagalog s<um>ulat, b<in>asa; Leipzig Rule 4C: <>!)
+        if af.position == "infix" or af.mode == "infix":
+            new_cur, inf_seg, ok = pt.apply_infix(cur, af.syllables)
+            if ok:
+                if not state["seg_pre"] and not state["seg_post"] and not state["seg_muts"]:
+                    state["seg_stem"] = inf_seg
+                else:
+                    state["seg_stem"] = f"{state['seg_stem']}<{af.ortho.strip('<>')}>"
+                state.setdefault("gloss_infixes", []).append(label)
+                return new_cur
+            return cur
+
+        # Simultaneous Circumfixation (German ge-mach-t, Indonesian ke-raja-an; Leipzig Rule 4B!)
+        if af.position == "circumfix" or af.mode == "circumfix":
+            new_cur, pre_o, suf_o, ok = pt.apply_circumfix(
+                cur,
+                af.prefix_syllables,
+                af.syllables,
+                suf_mode=af.secondary_mode or "concat",
+                suf_param=af.secondary_param,
+            )
+            if ok:
+                if pre_o:
+                    state["seg_pre"].insert(0, pre_o)
+                    state["gloss_pre"].insert(0, label)
+                if suf_o:
+                    state["seg_post"].append(suf_o)
+                    state["gloss_post"].append(label)
+                return new_cur
+            return cur
+
+        # Partial Reduplication (Tagalog ba~basa, Greek le~loipa, Ilokano kal~kalding, Chamorro tara~ra; Leipzig Rule 4E: ~!)
+        if af.position == "reduplication" or af.mode == "partial_reduplication":
+            new_cur, red_o, side, ok = pt.apply_partial_reduplication(
+                cur, pattern=af.mutation_param or "cv_pre", fixed_v=af.secondary_param
+            )
+            if ok:
+                if side == "suf":
+                    state["seg_stem"] = f"{state['seg_stem']}~{red_o}"
+                    state.setdefault("gloss_redup_post", []).append(label)
+                else:
+                    state["seg_stem"] = f"{red_o}~{state['seg_stem']}"
+                    state.setdefault("gloss_redup_pre", []).append(label)
+                return new_cur
             return cur
 
         def _apply_segmental_ending(
@@ -474,6 +754,14 @@ class MorphologySystem:
         seg_word = "-".join([*state["seg_pre"], core_seg, *state["seg_post"]])
 
         core_gloss = gloss
+        if state.get("gloss_infixes"):
+            # Official Leipzig Glossing Rule 4C: angle brackets `<...>` for infixes!
+            core_gloss = core_gloss + "".join(f"<{g}>" for g in state["gloss_infixes"])
+        if state.get("gloss_redup_pre"):
+            # Official Leipzig Glossing Rule 4E: tilde `~` for reduplication!
+            core_gloss = "~".join(state["gloss_redup_pre"]) + "~" + core_gloss
+        if state.get("gloss_redup_post"):
+            core_gloss = core_gloss + "~" + "~".join(state["gloss_redup_post"])
         if state["gloss_muts"]:
             # Official Leipzig Glossing Rule 4D: backslash `\` for non-linear stem modification!
             core_gloss = core_gloss + "\\" + "\\".join(state["gloss_muts"])
@@ -486,9 +774,11 @@ class MorphologySystem:
         full_seg_parts = [p[0] for p in pre_p] + [seg_word] + [p[0] for p in post_p]
         full_gloss_parts = [p[2] for p in pre_p] + [gloss_word] + [p[2] for p in post_p]
 
+        full_ipa = "/" + " ".join(full_ipa_parts) + "/"
         return {
             "ortho": " ".join(full_ortho_parts),
-            "ipa": "/" + " ".join(full_ipa_parts) + "/",
+            "ipa": full_ipa,
+            "phonetic_ipa": self.phonotactics.apply_allophony_to_ipa_phrase(full_ipa),
             "segmented": " ".join(full_seg_parts),
             "gloss": " ".join(full_gloss_parts),
         }
@@ -503,14 +793,25 @@ class MorphologySystem:
         decl_class: int = 1,
         gender: str = "",
         possessor: str = "",
+        skip_article: bool = False,
+        is_modifier: bool = False,
     ) -> dict[str, Any]:
         """
-        Inflect a noun fully for Gender/Class, Number, Case, Definiteness, and Head-Marked Possession,
-        blending compact affixes with real-world stem modifications (umlaut, gradation, initial mutation,
-        broken plurals, thematic replacement, subtractive truncation, tone/length shifts).
+        Inflect a noun (or agreeing modifier: adjective/demonstrative/numeral) for Gender/Class,
+        Number, Case, Definiteness, and Head-Marked Possession, blending compact affixes with
+        stem modifications, phonologically conditioned V/C allomorphy, and irregular plurals.
         """
-        cur = [s.copy() for s in stem]
-        stem_ortho, _ = self.phonotactics.render_word(stem)
+        eff_num = number if number in self.numbers else (self.numbers[0] if self.numbers else "SG")
+
+        # Suppletive / irregular plural stem check (e.g. person->people, child->children!)
+        used_irreg_pl = False
+        base_stem = stem
+        if not is_modifier and eff_num == "PL" and gloss in self.irregular_plurals:
+            base_stem = self.irregular_plurals[gloss]
+            used_irreg_pl = True
+
+        cur = [s.copy() for s in base_stem]
+        stem_ortho, _ = self.phonotactics.render_word(base_stem)
         state: dict[str, Any] = {
             "seg_stem": stem_ortho,
             "pre_particles": [],
@@ -521,7 +822,7 @@ class MorphologySystem:
             "seg_muts": [],
             "gloss_pre": [],
             "gloss_post": [],
-            "gloss_muts": [],
+            "gloss_muts": ["PL"] if used_irreg_pl else [],
         }
 
         # Map requested canonical case to this language's actual case inventory
@@ -535,33 +836,68 @@ class MorphologySystem:
             }
             eff_case = fallback.get(case, self.cases[0])
 
-        eff_num = number if number in self.numbers else (self.numbers[0] if self.numbers else "SG")
+        stem_is_open = bool(cur and not cur[-1].coda)
 
-        # Noun class prefix (Bantu-style 6 classes)
-        if self.resolved_config.gender_system == "noun_classes_6" and gender in self.gender_markers:
-            cur = self._apply_inflection_marker(cur, self.gender_markers[gender], gender, state)
+        # Gender / Noun Class agreement:
+        #   - Bantu 6-class prefix on both nouns AND agreeing modifiers
+        #   - Sex/animacy gender marker on agreeing modifiers (singular & plural adjectives/demonstratives!)
+        if gender and gender in self.gender_markers:
+            if self.resolved_config.gender_system == "noun_classes_6":
+                cur = self._apply_inflection_marker(cur, self.gender_markers[gender], gender, state)
+            elif is_modifier and self.resolved_config.gender_system != "none":
+                # Keep unmarked default gender (first gender e.g. M/ANIM) clean when non-fusional, mark contrasting genders!
+                if gender != self.genders[0] or self.resolved_config.morph_type == "fusional":
+                    cur = self._apply_inflection_marker(cur, self.gender_markers[gender], gender, state)
 
         # Fusional portmanteau Case × Number paradigm vs Agglutinative/Templatic/Analytic
+        # (including gender-conditioned case variants & Neuter NOM=ACC syncretism!)
+        g_ovr = self.gender_case_overrides.get((gender, eff_num, eff_case)) if (gender and not is_modifier) else None
         if self.resolved_config.morph_type == "fusional" and self.cases and decl_class in self.fusional_noun_paradigms:
-            af = self.fusional_noun_paradigms[decl_class].get((eff_num, eff_case))
+            lookup_num = self.numbers[0] if used_irreg_pl else eff_num
+            # Indo-European Neuter / Inanimate NOM=ACC syncretism
+            if not is_modifier and gender in ("N", "INAN") and eff_case == "ACC" and "NOM" in self.cases:
+                af = self.fusional_noun_paradigms[decl_class].get((lookup_num, "NOM"))
+            elif g_ovr is not None and not used_irreg_pl:
+                af = g_ovr
+            else:
+                af = self.fusional_noun_paradigms[decl_class].get((lookup_num, eff_case))
             if af:
-                lbl = f"{eff_case}.{eff_num}" if len(self.numbers) > 1 else eff_case
+                lbl = eff_case if used_irreg_pl else (f"{eff_case}.{eff_num}" if len(self.numbers) > 1 else eff_case)
                 cur = self._apply_inflection_marker(cur, af, lbl, state)
         else:
             # Number marker (closer to stem than Case, Greenberg Universal 39!)
-            if eff_num != "SG" and eff_num in self.number_affixes:
-                cur = self._apply_inflection_marker(cur, self.number_affixes[eff_num], eff_num, state)
-            # Case marker
-            if eff_case in self.case_affixes:
-                cur = self._apply_inflection_marker(cur, self.case_affixes[eff_case], eff_case, state)
+            if not used_irreg_pl and eff_num != "SG" and eff_num in self.number_affixes:
+                num_af = self.open_stem_allomorphs.get(f"NUM:{eff_num}", self.number_affixes[eff_num]) if stem_is_open else self.number_affixes[eff_num]
+                cur = self._apply_inflection_marker(cur, num_af, eff_num, state)
+            # Case marker (with optional gender-conditioned override OR V-stem vs C-stem allomorphy!)
+            if g_ovr is not None:
+                cur = self._apply_inflection_marker(cur, g_ovr, eff_case, state)
+            elif eff_case in self.case_affixes:
+                cur_open = bool(cur and not cur[-1].coda)
+                cs_af = self.open_stem_allomorphs.get(f"CASE:{eff_case}", self.case_affixes[eff_case]) if cur_open else self.case_affixes[eff_case]
+                cur = self._apply_inflection_marker(cur, cs_af, eff_case, state)
 
         # Head-marked possessive affix (e.g. house-1SG.POSS "my house")
-        if possessor and possessor in self.possessive_affixes:
-            cur = self._apply_inflection_marker(cur, self.possessive_affixes[possessor], f"{possessor}.POSS", state)
+        if possessor:
+            p_norm = self.normalize_person(possessor)
+            if p_norm in self.possessive_affixes:
+                cur = self._apply_inflection_marker(cur, self.possessive_affixes[p_norm], f"{p_norm}.POSS", state)
 
-        # Definiteness
-        if definite and self.definite_marker:
-            cur = self._apply_inflection_marker(cur, self.definite_marker, "DEF", state)
+        # Definiteness (bound affixal definites attach directly here; standalone articles may be placed at NP edge when skip_article=True)
+        if not skip_article and definite and self.definite_marker:
+            def_af = self.get_definite_article(gender=gender, number=eff_num, case=eff_case)
+            if def_af:
+                lbl = "DEF"
+                if self.resolved_config.article_agreement != "invariant":
+                    parts_l = ["DEF"]
+                    if gender and "gender" in self.resolved_config.article_agreement:
+                        parts_l.append(gender)
+                    if eff_num != "SG" and "number" in self.resolved_config.article_agreement:
+                        parts_l.append(eff_num)
+                    if "case" in self.resolved_config.article_agreement and self.cases:
+                        parts_l.append(eff_case)
+                    lbl = ".".join(parts_l)
+                cur = self._apply_inflection_marker(cur, def_af, lbl, state)
 
         return self._finalize_inflection(cur, gloss, state)
 
@@ -579,17 +915,34 @@ class MorphologySystem:
         conj_class: int = 1,
         negated_affix: AffixForm | None = None,
         question_affix: AffixForm | None = None,
+        subject_gender: str = "",
     ) -> dict[str, Any]:
         """
         Inflect a verb obeying Bybee's (1985) Semantic Relevance Hierarchy:
-          ROOT + VALENCY/VOICE + ASPECT + TENSE + MOOD + EVIDENTIAL + OBJECT + SUBJECT
+          ROOT + VALENCY/VOICE + ASPECT + TENSE + MOOD + EVIDENTIAL + OBJECT + SUBJECT (+ GENDER/CLASS)
         with support for internal stem ablaut, vocalic transfixes, consonant mutation,
-        suprasegmentals, thematic vowel replacement, and compact affixes.
+        suprasegmentals, thematic vowel replacement, compact affixes, and verbal gender agreement.
         """
-        # Suppletive irregular stem check (Bybee 1985 frequency-driven irregularity!)
+        eff_g = subject_gender or (subject.split(".", 1)[1] if subject.startswith("3SG.") else "")
+        eff_subj = self.normalize_person(subject, gender=eff_g)
+        if (not eff_g or eff_g not in self.verb_gender_affixes) and eff_subj.startswith("3SG."):
+            eff_g = eff_subj.split(".", 1)[1]
+        eff_obj = self.normalize_person(obj) if obj else ""
+
+        # Suppletive irregular stem check (Bybee 1985 frequency-driven irregularity — including present-tense "be" am/is/are!)
         base_stem = stem
-        if gloss in self.irregular_verbs and tense in self.irregular_verbs[gloss]:
-            base_stem = self.irregular_verbs[gloss][tense]
+        if gloss in self.irregular_verbs:
+            irreg_tbl = self.irregular_verbs[gloss]
+            prs_key = f"PRS.{eff_subj}"
+            base_3sg = "PRS.3SG" if eff_subj.startswith("3SG") else ""
+            if tense in ("PRS", "NPST", "NFUT") and prs_key in irreg_tbl:
+                base_stem = irreg_tbl[prs_key]
+            elif tense in ("PRS", "NPST", "NFUT") and base_3sg and base_3sg in irreg_tbl:
+                base_stem = irreg_tbl[base_3sg]
+            elif tense in ("PRS", "NPST", "NFUT") and "PL" in eff_subj and "PRS.PL" in irreg_tbl:
+                base_stem = irreg_tbl["PRS.PL"]
+            elif tense in irreg_tbl:
+                base_stem = irreg_tbl[tense]
 
         cur = [s.copy() for s in base_stem]
         stem_ortho, _ = self.phonotactics.render_word(base_stem)
@@ -621,7 +974,6 @@ class MorphologySystem:
         eff_mood = mood if mood in self.moods else ""
         eff_evid = evidential if evidential in self.evidentials else (self.evidentials[0] if self.evidentials and evidential else "")
         eff_voice = voice if voice in self.voices else ""
-        eff_subj = subject if subject in self.persons else (self.persons[0] if self.persons else "3SG")
 
         # 1. Valency / Voice (closest to verb root per Bybee 1985!)
         if eff_voice and eff_voice != "ACT" and eff_voice in self.voice_affixes:
@@ -632,6 +984,10 @@ class MorphologySystem:
             cur = self._apply_inflection_marker(cur, self.aspect_affixes[eff_aspect], eff_aspect, state, is_verb=True)
 
         # 3. Tense × Person (portmanteau/ablaut-structured in fusional, separate in agglutinative/templatic/analytic)
+        v_g_agr = self.resolved_config.verb_gender_agreement
+        is_past_tense = eff_tense in ("PST", "REC.PST", "REM.PST") or (not self.tenses and tense == "PST")
+        used_gendered_cell = False
+
         if (
             self.resolved_config.morph_type == "fusional"
             and self.resolved_config.verb_agreement != "none"
@@ -641,6 +997,8 @@ class MorphologySystem:
             t_key = eff_tense or "PRS"
             af = self.fusional_verb_paradigms[conj_class][(t_key, eff_subj)]
             cur = self._apply_inflection_marker(cur, af, f"{t_key}.{eff_subj}", state, is_verb=True)
+            if eff_subj.startswith("3SG.") and v_g_agr in ("third_person", "past_only"):
+                used_gendered_cell = True
             if eff_mood and eff_mood != "IND" and eff_mood in self.mood_affixes:
                 cur = self._apply_inflection_marker(cur, self.mood_affixes[eff_mood], eff_mood, state, is_verb=True)
             if eff_evid and eff_evid in self.evidential_affixes:
@@ -652,10 +1010,21 @@ class MorphologySystem:
                 cur = self._apply_inflection_marker(cur, self.mood_affixes[eff_mood], eff_mood, state, is_verb=True)
             if eff_evid and eff_evid in self.evidential_affixes:
                 cur = self._apply_inflection_marker(cur, self.evidential_affixes[eff_evid], eff_evid, state, is_verb=True)
-            if self.resolved_config.verb_agreement == "polypersonal" and obj and obj in self.object_affixes:
-                cur = self._apply_inflection_marker(cur, self.object_affixes[obj], f"{obj}.OBJ", state, is_verb=True)
+            if self.resolved_config.verb_agreement == "polypersonal" and eff_obj and eff_obj in self.object_affixes:
+                cur = self._apply_inflection_marker(cur, self.object_affixes[eff_obj], f"{eff_obj}.OBJ", state, is_verb=True)
             if self.resolved_config.verb_agreement in ("subject_only", "polypersonal") and eff_subj in self.subject_affixes:
                 cur = self._apply_inflection_marker(cur, self.subject_affixes[eff_subj], eff_subj, state, is_verb=True)
+                if eff_subj.startswith("3SG.") and v_g_agr == "third_person":
+                    used_gendered_cell = True
+
+        # 4. Verbal Gender / Noun-Class Agreement (Bantu class prefixes, Slavic past-only M/F/N, Semitic fallback!)
+        if self.resolved_config.verb_agreement != "none" and eff_g and eff_g in self.verb_gender_affixes:
+            if v_g_agr == "all_classes" and eff_subj.startswith("3"):
+                cur = self._apply_inflection_marker(cur, self.verb_gender_affixes[eff_g], eff_g, state, is_verb=True)
+            elif v_g_agr == "past_only" and is_past_tense and eff_subj.startswith("3SG") and not used_gendered_cell:
+                cur = self._apply_inflection_marker(cur, self.verb_gender_affixes[eff_g], eff_g, state, is_verb=True)
+            elif v_g_agr == "third_person" and eff_subj.startswith("3SG") and not used_gendered_cell and self.genders and eff_g != self.genders[0]:
+                cur = self._apply_inflection_marker(cur, self.verb_gender_affixes[eff_g], eff_g, state, is_verb=True)
 
         # Optional verbal negation / polar question affixes
         if negated_affix:
@@ -690,10 +1059,21 @@ class MorphologySystem:
             "case_count": len(self.cases),
             "cases": [{"code": c, "name": CASE_FULL_NAMES.get(c, c), "marker": self.case_affixes[c].ortho if c in self.case_affixes else "Ø"} for c in self.cases],
             "definiteness": cfg.definiteness,
+            "article_agreement": cfg.article_agreement,
+            "stem_allomorphy": cfg.stem_allomorphy,
             "definite_marker": self.definite_marker.ortho if self.definite_marker else None,
+            "definite_paradigm": {
+                ".".join(p for p in k if p) or "BASE": (
+                    ("-" + af.ortho if af.position == "suffix" else af.ortho + "-" if af.position == "prefix" else af.ortho)
+                )
+                for k, af in list(self.definite_paradigm.items())[:12]
+            },
             "indefinite_marker": self.indefinite_marker.ortho if self.indefinite_marker else None,
             "declension_classes": cfg.declension_classes,
             "verb_agreement": cfg.verb_agreement,
+            "gendered_pronouns": cfg.gendered_pronouns,
+            "verb_gender_agreement": cfg.verb_gender_agreement,
+            "syncretism_notes": list(self.syncretism_notes),
             "clusivity": cfg.clusivity,
             "tense_system": cfg.tense_system,
             "tenses": self.tenses,
@@ -705,8 +1085,29 @@ class MorphologySystem:
             "evidentials": self.evidentials,
             "voice_system": cfg.voice_system,
             "voices": self.voices,
+            "valency_orientation": self.valency_orientation,
+            "valency_operators": [
+                {
+                    "code": vc,
+                    **VALENCY_OPERATOR_META[vc],
+                    "marker": (
+                        f"~{self.voice_affixes[vc].ortho}" if self.voice_affixes[vc].position == "mutation"
+                        else ("-" + self.voice_affixes[vc].ortho if self.voice_affixes[vc].position == "suffix"
+                              else (self.voice_affixes[vc].ortho + "-" if self.voice_affixes[vc].position == "prefix"
+                                    else self.voice_affixes[vc].ortho))
+                    ),
+                    "mode": self.voice_affixes[vc].mode,
+                }
+                for vc in self.voices
+                if vc != "ACT" and vc in VALENCY_OPERATOR_META and vc in self.voice_affixes
+            ],
             "conjugation_classes": cfg.conjugation_classes,
             "irregular_core_verbs": sorted(self.irregular_verbs.keys()),
+            "irregular_plurals": {k: self.phonotactics.render_word(v)[0] for k, v in self.irregular_plurals.items()},
+            "suppletive_comparatives": {
+                k: {deg: self.phonotactics.render_word(syls)[0] for deg, syls in dmap.items()}
+                for k, dmap in self.suppletive_comparatives.items()
+            },
             "word_formation_weights": {k: round(v, 3) for k, v in self.wf_weights.items()},
             "derivational_operators": [
                 {
@@ -716,7 +1117,10 @@ class MorphologySystem:
                     "pos_out": pout,
                     "forms": [
                         {
-                            "ortho": ("-" + af.ortho if af.position == "suffix" else af.ortho + "-" if af.position == "prefix" else af.ortho),
+                            "ortho": (
+                                af.ortho if af.position in ("infix", "circumfix", "reduplication", "mutation")
+                                else ("-" + af.ortho if af.position == "suffix" else af.ortho + "-" if af.position == "prefix" else af.ortho)
+                            ),
                             "ipa": af.ipa,
                             "position": af.position,
                         }
@@ -811,7 +1215,13 @@ def _make_mutation_affix(
         "vowel_length": "~Vː" if param != "shorten" else "~V̆",
         "tone_shift": f"~T({param})" if param else "~TONE",
         "subtractive": "-Ø(trunc)",
-        "broken_plural": "C1uC2ūC3" if param == "broken_plural" else ("C1aC2āC3" if param == "broken_dual" else ("C1uC2iC3" if param == "verb_pass" else "C1aC2uC3")),
+        "broken_plural": (
+            "C1uC2ūC3" if param == "broken_plural"
+            else ("C1aC2āC3" if param == "broken_dual"
+                  else ("C1uC2iC3" if param == "verb_pass"
+                        else ("C1aC2C2aC3" if param == "verb_caus"
+                              else ("taC1āC2aC3" if param == "verb_recp" else "C1aC2uC3"))))
+        ),
     }
     base_o = labels.get(mode, "~MUT")
     if sec_af and sec_af.position != "zero" and sec_af.mode != "zero":
@@ -837,6 +1247,119 @@ def _make_mutation_affix(
         ipa=f"/{base_o}/",
         mode=mode,
         mutation_param=param,
+    )
+
+
+def _make_infix_affix(
+    pt: PhonotacticSystem,
+    rng: SeededRNG,
+    gloss: str,
+    used_sigs: set[str],
+) -> AffixForm:
+    """Create a crisp VC post-onset infix (`<um>`, `<in>`, `<al>`, `<ar>` — Tagalog/Austronesian style!)."""
+    sonorants = [c.ipa for c in pt.phonology.consonants if c.manner in ("nasal", "lateral", "trill", "tap") and c.ipa != "ŋ"]
+    if not sonorants:
+        sonorants = [c.ipa for c in pt.phonology.consonants if c.ipa != "ʔ" and c.laryngeal == "plain"]
+    v_pool = [v.ipa for v in pt.phonology.vowels if v.ipa in ("u", "i", "a", "e", "o")] or pt.phonology.vowel_ipas
+    tone = rng.choices(pt.tones, weights=pt.tone_weights, k=1)[0] if pt.tones else ""
+
+    for _ in range(30):
+        v = rng.choice(v_pool)
+        c = rng.choice(sonorants)
+        syl = Syllable(onset=[], nucleus=v, coda=[c], tone=tone)
+        o_raw = pt.phonology.romanize_segment(v) + pt.phonology.romanize_segment(c)
+        sig = f"INF:{o_raw}"
+        if o_raw and sig not in used_sigs:
+            used_sigs.add(sig)
+            return AffixForm(
+                syllables=[syl],
+                position="infix",
+                gloss=gloss,
+                ortho=f"<{o_raw}>",
+                ipa=f"/<{v}{c}>/",
+                mode="infix",
+                mutation_param=f"{v}{c}",
+            )
+    v, c = v_pool[0], sonorants[0]
+    o_raw = pt.phonology.romanize_segment(v) + pt.phonology.romanize_segment(c)
+    return AffixForm([Syllable([], v, [c], tone)], "infix", gloss, f"<{o_raw}>", f"/<{v}{c}>/", mode="infix")
+
+
+def _make_circumfix_affix(
+    pt: PhonotacticSystem,
+    rng: SeededRNG,
+    gloss: str,
+    used_sigs: set[str],
+    compact_suffix: bool = True,
+) -> AffixForm:
+    """Create a simultaneous circumfix (`ge-...-t`, `ke-...-an`, `me-...-e` — German/Indonesian/Georgian style!)."""
+    # Crisp CV prefix half
+    c_pool = [c.ipa for c in pt.phonology.consonants if c.ipa != "ʔ" and c.laryngeal == "plain" and c.secondary == "none"] or pt.phonology.consonant_ipas
+    v_pool = pt.phonology.vowel_ipas
+    tone = rng.choices(pt.tones, weights=pt.tone_weights, k=1)[0] if pt.tones else ""
+    pre_syls = [Syllable(onset=[rng.choice(c_pool)], nucleus=rng.choice(v_pool), coda=[], tone=tone)]
+    pre_o, pre_ipa = pt.render_word(pre_syls)
+
+    # Compact suffix half (either -C coda like German ge-...-t or short VC/V like Indonesian ke-...-an)
+    if compact_suffix and pt.resolved_config.coda_restriction != "none_open":
+        suf_syls, suf_mode, suf_param = pt.generate_compact_affix(rng, position="suffix", allow_coda_c=True, prefer_thematic=False)
+        if suf_mode == "coda_c":
+            suf_o = pt.phonology.romanize_segment(suf_param)
+            suf_ipa = suf_param
+        else:
+            suf_o, suf_ipa_raw = pt.render_word(suf_syls)
+            suf_ipa = suf_ipa_raw.strip("/")
+    else:
+        suf_syls = pt.generate_affix(rng, short=True)
+        suf_mode = "concat"
+        suf_param = ""
+        suf_o, suf_ipa_raw = pt.render_word(suf_syls)
+        suf_ipa = suf_ipa_raw.strip("/")
+
+    label_o = f"{pre_o}-...-{suf_o}"
+    label_ipa = f"/{pre_ipa.strip('/')}-...-{suf_ipa}/"
+    used_sigs.add(f"CIRC:{label_o}")
+    return AffixForm(
+        syllables=suf_syls,
+        position="circumfix",
+        gloss=gloss,
+        ortho=label_o,
+        ipa=label_ipa,
+        mode="circumfix",
+        secondary_mode=suf_mode,
+        secondary_param=suf_param,
+        prefix_syllables=pre_syls,
+    )
+
+
+def _make_redup_affix(
+    pt: PhonotacticSystem,
+    rng: SeededRNG,
+    gloss: str,
+    pattern: str = "cv_pre",
+) -> AffixForm:
+    """Create a partial-reduplication template marker (`C₁V~`, `C₁e~`, `C₁VC₂~`, `~VC` — Tagalog/Greek/Ilokano/Samoan)."""
+    fv = ""
+    if pattern == "cv_fixed_e":
+        v_set = set(pt.phonology.vowel_ipas)
+        fv = next((v for v in ("e", "i", "a", "ə") if v in v_set), pt.phonology.vowels[0].ipa)
+        fv_o = pt.phonology.romanize_segment(fv)
+        disp = f"C₁{fv_o}~"
+    elif pattern == "cvc_pre":
+        disp = "C₁VC₂~"
+    elif pattern == "vc_suf":
+        disp = "~VC"
+    else:
+        disp = "C₁V~"
+    return AffixForm(
+        syllables=[],
+        position="reduplication",
+        gloss=gloss,
+        ortho=disp,
+        ipa=f"/{disp}/",
+        mode="partial_reduplication",
+        mutation_param=pattern,
+        secondary_param=fv,
     )
 
 
@@ -965,16 +1488,22 @@ def generate_morphology(
                 muts.append("subtractive")
             if has_len and rng.bernoulli(0.35):
                 muts.append("vowel_length_shift")
+            if rng.bernoulli(0.28):
+                muts.append(rng.choice(["circumfix", "partial_reduplication"]))
         elif m.inflection_strategy == "stem_replacing":
             muts.append("thematic_replacement")
             if rng.bernoulli(0.82):
                 muts.append(rng.choice(["consonant_gradation", "umlaut", "ablaut"]))
             if has_len and rng.bernoulli(0.45):
                 muts.append("vowel_length_shift")
+            if rng.bernoulli(0.24):
+                muts.append(rng.choice(["circumfix", "partial_reduplication", "infix"]))
         else:  # compact_affixal
             muts.append("thematic_replacement")
             if rng.bernoulli(0.78):
                 muts.append(rng.choice(["consonant_gradation", "ablaut", "vowel_length_shift" if has_len else "umlaut"]))
+            if rng.bernoulli(0.32):
+                muts.append(rng.choice(["infix", "circumfix", "partial_reduplication"]))
         seen_m: set[str] = set()
         m.stem_mutations = [x for x in muts if not (x in seen_m or seen_m.add(x))]
     elif float(m.stem_modification_rate) <= 0.0:
@@ -1105,12 +1634,44 @@ def generate_morphology(
         m.case_count = len(cases)
 
     if m.definiteness == "auto":
+        # WALS Ch. 37A-38A: ~45% have NO definite article at all; the rest split across pre/post/prefix/suffix/def+indef!
         m.definiteness = rng.weighted_choice({
-            "none": 0.44,
-            "def_article": 0.24,
-            "def_indef_articles": 0.18,
-            "affixal_def": 0.14,
+            "none": 0.45,
+            "def_article": 0.16,
+            "def_article_post": 0.07,
+            "def_indef_articles": 0.12,
+            "affixal_def_suffix": 0.12,
+            "affixal_def_prefix": 0.08,
         })
+
+    if m.article_agreement == "auto":
+        if m.definiteness == "none":
+            m.article_agreement = "invariant"
+        elif m.gender_system != "none" and m.morph_type == "fusional":
+            m.article_agreement = rng.weighted_choice({
+                "gender_number": 0.45,
+                "case_gender_number": 0.35,
+                "number": 0.10,
+                "invariant": 0.10,
+            })
+        elif m.gender_system != "none":
+            m.article_agreement = rng.weighted_choice({
+                "gender_number": 0.50,
+                "number": 0.22,
+                "invariant": 0.28,
+            })
+        elif m.number_system != "none":
+            m.article_agreement = rng.weighted_choice({
+                "number": 0.52,
+                "invariant": 0.48,
+            })
+        else:
+            m.article_agreement = "invariant"
+
+    if m.stem_allomorphy == "auto":
+        # Phonologically conditioned open-vs-closed stem allomorphy (Quenya -r/-i, Turkish -I/-yI):
+        # common in agglutinative & fusional languages, absent in isolating!
+        m.stem_allomorphy = m.morph_type in ("agglutinative", "fusional") and rng.bernoulli(0.55)
 
     if m.declension_classes == "auto":
         m.declension_classes = rng.choice([2, 3]) if (m.morph_type == "fusional" and len(cases) >= 2) else 1
@@ -1123,6 +1684,37 @@ def generate_morphology(
             m.verb_agreement = rng.weighted_choice({"polypersonal": 0.72, "subject_only": 0.28})
         else:
             m.verb_agreement = rng.weighted_choice({"subject_only": 0.62, "polypersonal": 0.22, "none": 0.16})
+
+    if m.gendered_pronouns == "auto":
+        # Siewierska (WALS 44A): ~75% of gendered languages (and ~15% of genderless like English!) distinguish 3SG.M/F(/N) pronouns
+        if m.gender_system != "none":
+            m.gendered_pronouns = rng.bernoulli(0.75)
+        else:
+            m.gendered_pronouns = rng.bernoulli(0.15)
+
+    if m.verb_gender_agreement == "auto":
+        if m.verb_agreement == "none" or m.gender_system == "none":
+            m.verb_gender_agreement = "none"
+        elif m.gender_system == "noun_classes_6":
+            m.verb_gender_agreement = rng.weighted_choice({"all_classes": 0.78, "none": 0.22})
+        elif m.morph_type == "templatic":
+            m.verb_gender_agreement = rng.weighted_choice({"third_person": 0.72, "none": 0.28})
+        elif m.morph_type == "fusional":
+            m.verb_gender_agreement = rng.weighted_choice({
+                "none": 0.48,
+                "past_only": 0.28,
+                "third_person": 0.18,
+                "all_classes": 0.06,
+            })
+        else:
+            m.verb_gender_agreement = rng.weighted_choice({
+                "none": 0.60,
+                "third_person": 0.20,
+                "all_classes": 0.14,
+                "past_only": 0.06,
+            })
+    elif m.verb_agreement == "none" or m.gender_system == "none":
+        m.verb_gender_agreement = "none"
 
     if m.clusivity == "auto":
         # WALS 39A: ~35% of world languages distinguish 1PL inclusive vs exclusive!
@@ -1257,13 +1849,48 @@ def generate_morphology(
 
     voices = {
         "active_only": ["ACT"],
-        "passive": ["ACT", "PASS"],
-        "antipassive": ["ACT", "ANTIP"],
-        "passive_causative": ["ACT", "PASS", "CAUS"],
-        "rich_valency": ["ACT", "PASS", "ANTIP", "CAUS", "REFL", "APPL"],
+        "passive": ["ACT", "PASS", "ANTICAUS", "RECP"],
+        "antipassive": ["ACT", "ANTIP", "CAUS", "RECP"],
+        "passive_causative": (
+            ["ACT", "PASS", "CAUS", "APPL", "ANTICAUS", "RECP"]
+            if (m.morph_type in ("agglutinative", "polysynthetic") or m.locus_of_marking in ("head", "double"))
+            else ["ACT", "PASS", "CAUS", "ANTICAUS", "RECP"]
+        ),
+        "rich_valency": ["ACT", "PASS", "ANTIP", "CAUS", "APPL", "RECP", "ANTICAUS", "REFL"],
     }[m.voice_system]
 
-    persons = ["1SG", "2SG", "3SG", "1PL.INCL", "1PL.EXCL", "2PL", "3PL"] if m.clusivity else ["1SG", "2SG", "3SG", "1PL", "2PL", "3PL"]
+    # Haspelmath (1993) Causative vs Anticausative orientation for inchoative/causative verb pairs
+    if "CAUS" in voices and "ANTICAUS" in voices:
+        valency_orientation = rng.weighted_choice({
+            "causative_dominant": 0.42 if m.morph_type in ("agglutinative", "polysynthetic", "templatic") else 0.28,
+            "anticausative_dominant": 0.40 if m.morph_type == "fusional" else 0.22,
+            "mixed_equipollent": 0.36,
+        })
+    elif "CAUS" in voices:
+        valency_orientation = "causative_dominant"
+    elif "ANTICAUS" in voices:
+        valency_orientation = "anticausative_dominant"
+    else:
+        valency_orientation = "mixed_equipollent"
+
+    if m.gendered_pronouns:
+        if m.gender_system == "masc_fem":
+            p3_keys = ["3SG.M", "3SG.F"]
+        elif m.gender_system in ("masc_fem_neut", "none"):
+            p3_keys = ["3SG.M", "3SG.F", "3SG.N"]
+        elif m.gender_system == "anim_inanim":
+            p3_keys = ["3SG.ANIM", "3SG.INAN"]
+        else:  # human_anim_inanim / noun_classes_6
+            p3_keys = ["3SG.HUM", "3SG.ANIM", "3SG.INAN"]
+    else:
+        p3_keys = ["3SG"]
+
+    persons = (
+        ["1SG", "2SG", *p3_keys, "1PL.INCL", "1PL.EXCL", "2PL", "3PL"]
+        if m.clusivity
+        else ["1SG", "2SG", *p3_keys, "1PL", "2PL", "3PL"]
+    )
+    syncretism_notes: list[str] = []
 
     is_analytic = m.morph_type == "isolating" and m.inflection_strategy == "analytic"
     strat = m.inflection_strategy
@@ -1301,6 +1928,11 @@ def generate_morphology(
         if "broken_plural" in mut_set and m.morph_type == "templatic" and num in ("PL", "DU", "COLL"):
             pat_k = "broken_dual" if num == "DU" else "broken_plural"
             number_affixes[num] = _make_mutation_affix(pt, rng, "broken_plural", pat_k, num)
+        elif "partial_reduplication" in mut_set and num in ("PL", "COLL") and (is_analytic or mod_rate >= 0.35):
+            r_pat = "cvc_pre" if (pt.resolved_config.coda_restriction != "none_open" and rng.bernoulli(0.40)) else ("vc_suf" if rng.bernoulli(0.25) else "cv_pre")
+            number_affixes[num] = _make_redup_affix(pt, rng, num, pattern=r_pat)
+        elif "infix" in mut_set and num in ("PL", "COLL") and mod_rate >= 0.50 and not is_analytic:
+            number_affixes[num] = _make_infix_affix(pt, rng, num, used_nominal)
         elif "umlaut" in mut_set and num in ("PL", "COLL") and (strat in ("internal_mutation", "mixed_fusional") or mod_rate >= 0.45):
             number_affixes[num] = _make_mutation_affix(pt, rng, "umlaut", "", num)
         elif "tone_shift" in mut_set and tone_pool and (strat == "suprasegmental" or mod_rate >= 0.55):
@@ -1434,6 +2066,23 @@ def generate_morphology(
                                 allow_coda_c=False, prefer_thematic=prefer_thematic, allow_replace_vowel=allow_replace,
                             )
                     table[(num, cs)] = cand_af
+
+            # Organic Fusional Case Syncretism (Baerman, Brown & Corbett 2005):
+            # Real declensions deliberately collapse specific plural/oblique cells (Latin -īs DAT=ABL, NOM.PL=ACC.PL)!
+            if len(numbers) > 1 and len(cases) >= 3:
+                pl_num = numbers[-1]
+                if "NOM" in cases and "ACC" in cases and (pl_num, "NOM") in table and (pl_num, "ACC") in table:
+                    if dcls >= 2 or rng.bernoulli(0.55):
+                        table[(pl_num, "ACC")] = table[(pl_num, "NOM")]
+                        if dcls == 1:
+                            syncretism_notes.append(f"Plural NOM = ACC syncretism ({pl_num})")
+                if "DAT" in cases and (pl_num, "DAT") in table:
+                    for paired in ("ABL", "INS", "LOC"):
+                        if paired in cases and (pl_num, paired) in table and rng.bernoulli(0.60):
+                            table[(pl_num, paired)] = table[(pl_num, "DAT")]
+                            if dcls == 1:
+                                syncretism_notes.append(f"Plural DAT = {paired} syncretism (Latin -īs pattern)")
+                            break
             fusional_noun_paradigms[dcls] = table
 
     # Gender / Noun Class markers
@@ -1446,17 +2095,128 @@ def generate_morphology(
         for g in genders:
             gender_markers[g] = _make_compact_affix(pt, rng, g_pos, g, used_nominal, allow_coda_c=True, prefer_thematic=True, allow_replace_vowel=allow_replace)
 
-    # Definiteness
+    # Gender-Conditioned Case Declension Overrides & Neuter Syncretism (Baerman et al. 2005)
+    # Gender varies selected oblique cases (e.g. F GEN/DAT) while other cases & plural stay identical across genders!
+    gender_case_overrides: dict[tuple[str, str, str], AffixForm] = {}
+    if genders and cases:
+        if m.morph_type == "fusional" and any(g in ("N", "INAN") for g in genders) and "NOM" in cases and "ACC" in cases:
+            syncretism_notes.append("Neuter/Inanimate NOM = ACC syncretism across SG & PL (IE pattern)")
+        if m.morph_type == "fusional" or (m.morph_type in ("agglutinative", "templatic") and rng.bernoulli(0.55)):
+            g_pos = "suffix" if m.affix_position != "strongly_prefixing" else "prefix"
+            sg_num = numbers[0]
+            cand_obliques = [c for c in ("GEN", "DAT", "ACC", "LOC", "INS") if c in cases]
+            # Preserve internal stem mutations (e.g. Celtic ACC initial lenition) by preferring non-mutation cells!
+            if m.morph_type == "fusional" and 1 in fusional_noun_paradigms:
+                non_mut = [c for c in cand_obliques if fusional_noun_paradigms[1].get((sg_num, c)) and fusional_noun_paradigms[1][(sg_num, c)].position != "mutation"]
+                if non_mut:
+                    cand_obliques = non_mut
+            if cand_obliques:
+                for g in genders[1:3]:  # Vary 1–2 non-default genders; remaining genders/cases stay identical!
+                    g_used = set(used_nominal)
+                    g_cases = [c for c in cand_obliques if not (g in ("N", "INAN") and c == "ACC")][:2]
+                    for ci, cs in enumerate(g_cases):
+                        # Classic Feminine GEN.SG = DAT.SG syncretism (Latin rosae / German der!)
+                        if g == "F" and cs == "DAT" and (g, sg_num, "GEN") in gender_case_overrides and rng.bernoulli(0.55):
+                            gender_case_overrides[(g, sg_num, cs)] = gender_case_overrides[(g, sg_num, "GEN")]
+                            syncretism_notes.append("Feminine GEN.SG = DAT.SG syncretism (Latin/German pattern)")
+                        else:
+                            gender_case_overrides[(g, sg_num, cs)] = _make_compact_affix(
+                                pt, rng, g_pos, f"{cs}.{g}", g_used,
+                                allow_coda_c=True, prefer_thematic=True, allow_replace_vowel=allow_replace,
+                            )
+
+    # Definiteness (pre-article, post-article, prefixal, suffixal, def+indef, or none!)
+    # + Etymologically cohesive agreeing article paradigms (e.g. le/la/les, der/die/das/den, -en/-et/-na!)
     definite_marker: AffixForm | None = None
     indefinite_marker: AffixForm | None = None
+    definite_paradigm: dict[tuple[str, str, str], AffixForm] = {}
+    indefinite_paradigm: dict[tuple[str, str], AffixForm] = {}
+
+    def _derive_article_variant(base_af: AffixForm, pos: str, gloss_lbl: str, used_v: set[str]) -> AffixForm:
+        """Vary an article's vowel/coda while keeping its etymological base consonant (le/la/les, der/die/das)."""
+        v_pool = pt.phonology.vowel_ipas
+        coda_pool = [c[0] for c in pt.valid_codas if len(c) == 1 and c[0] != "ʔ"]
+        base_s = base_af.syllables[0] if base_af.syllables else Syllable(onset=[], nucleus=v_pool[0], coda=[])
+        onset0 = list(base_s.onset)
+        for _ in range(30):
+            v_new = rng.choice(v_pool)
+            c_new: list[str] = []
+            if coda_pool and rng.bernoulli(0.45):
+                c_new = [rng.choice(coda_pool)]
+            cand_syls = [Syllable(onset=list(onset0), nucleus=v_new, coda=c_new, tone=base_s.tone)]
+            o_v, ipa_v = pt.render_word(cand_syls)
+            if o_v and o_v not in used_v and len(o_v) <= 4:
+                used_v.add(o_v)
+                mode_v = "replace_vowel" if (pos == "suffix" and not onset0 and allow_replace) else "concat"
+                return AffixForm(cand_syls, pos, gloss_lbl, o_v, ipa_v, mode=mode_v)
+        return _make_compact_affix(pt, rng, pos, gloss_lbl, used_v, allow_coda_c=(pos == "suffix"), allow_replace_vowel=allow_replace)
+
+    def_pos: str | None = None
     if m.definiteness == "def_article":
-        definite_marker = _make_affix(pt, rng, "particle_pre", "DEF", used_nominal, short=True)
+        def_pos = "particle_pre"
+    elif m.definiteness == "def_article_post":
+        def_pos = "particle_post"
     elif m.definiteness == "def_indef_articles":
-        definite_marker = _make_affix(pt, rng, "particle_pre", "DEF", used_nominal, short=True)
-        indefinite_marker = _make_affix(pt, rng, "particle_pre", "INDF", used_nominal, short=True)
+        def_pos = "particle_pre"
+    elif m.definiteness == "affixal_def_prefix":
+        def_pos = "prefix"
+    elif m.definiteness == "affixal_def_suffix":
+        def_pos = "suffix"
     elif m.definiteness == "affixal_def":
-        pos = "prefix" if m.morph_type == "templatic" else _pick_affix_pos(m.affix_position, rng)
-        definite_marker = _make_compact_affix(pt, rng, pos, "DEF", used_nominal, allow_coda_c=True, allow_replace_vowel=allow_replace)
+        def_pos = "prefix" if m.morph_type == "templatic" else _pick_affix_pos(m.affix_position, rng)
+
+    if def_pos is not None:
+        if def_pos in ("prefix", "suffix"):
+            definite_marker = _make_compact_affix(pt, rng, def_pos, "DEF", used_nominal, allow_coda_c=(def_pos == "suffix"), allow_replace_vowel=allow_replace)
+        else:
+            definite_marker = _make_affix(pt, rng, def_pos, "DEF", used_nominal, short=True)
+
+        # Build agreeing definite article paradigm if article_agreement != "invariant"!
+        agr = m.article_agreement
+        if agr != "invariant" and definite_marker:
+            art_used: set[str] = {definite_marker.ortho}
+            g_list = genders if ("gender" in agr and genders) else [""]
+            n_list = numbers if ("number" in agr and len(numbers) > 1) else [""]
+            c_list = cases[:4] if ("case" in agr and cases) else [""]
+            for gi, g in enumerate(g_list):
+                for ni, n in enumerate(n_list):
+                    for ci, c in enumerate(c_list):
+                        if gi == 0 and ni == 0 and ci == 0:
+                            definite_paradigm[(g, n, c)] = definite_marker
+                        else:
+                            definite_paradigm[(g, n, c)] = _derive_article_variant(definite_marker, def_pos, "DEF", art_used)
+            used_nominal.update(art_used)
+
+    if m.definiteness == "def_indef_articles":
+        indefinite_marker = _make_affix(pt, rng, "particle_pre", "INDF", used_nominal, short=True)
+        if m.article_agreement != "invariant" and genders:
+            ind_used: set[str] = set(used_nominal)
+            c_list = cases[:3] if ("case" in m.article_agreement and cases) else [""]
+            for gi, g in enumerate(genders):
+                for ci, c in enumerate(c_list):
+                    if gi == 0 and ci == 0:
+                        indefinite_paradigm[(g, c)] = indefinite_marker
+                    else:
+                        indefinite_paradigm[(g, c)] = _derive_article_variant(indefinite_marker, "particle_pre", "INDF", ind_used)
+            used_nominal.update(ind_used)
+
+    # Phonologically conditioned Open-Stem vs Closed-Stem Allomorphs (Quenya -r/-i, Turkish -yI/-I!)
+    open_stem_allomorphs: dict[str, AffixForm] = {}
+    if m.stem_allomorphy and m.morph_type in ("agglutinative", "fusional") and pt.resolved_config.coda_restriction != "none_open":
+        allo_used = set(used_nominal)
+        for num in numbers[1:]:
+            base_af = number_affixes.get(num)
+            if base_af and base_af.position == "suffix" and base_af.mode != "coda_c":
+                # Open-vowel stems get a crisp single-coda consonant plural (Quenya -r after V vs -i after C!)
+                open_stem_allomorphs[f"NUM:{num}"] = _make_compact_affix(
+                    pt, rng, "suffix", num, allo_used, allow_coda_c=True, prefer_thematic=False, allow_replace_vowel=False
+                )
+        for cs in cases[1:4]:
+            base_af = case_affixes.get(cs)
+            if base_af and base_af.position == "suffix" and base_af.mode == "concat":
+                open_stem_allomorphs[f"CASE:{cs}"] = _make_compact_affix(
+                    pt, rng, "suffix", cs, allo_used, allow_coda_c=True, prefer_thematic=True, allow_replace_vowel=allow_replace
+                )
 
     # -----------------------------------------------------------------------
     # 4b. Verbal Voice, Aspect, Tense, Mood, Evidentiality & Person Agreement
@@ -1467,13 +2227,46 @@ def generate_morphology(
             voice_affixes[vc] = AffixForm([], "zero", vc, "Ø", "/Ø/", mode="zero")
         elif vc == "PASS" and m.morph_type == "templatic" and "broken_plural" in mut_set:
             voice_affixes[vc] = _make_mutation_affix(pt, rng, "broken_plural", "verb_pass", vc)
+        elif vc == "CAUS" and m.morph_type == "templatic" and "broken_plural" in mut_set:
+            voice_affixes[vc] = _make_mutation_affix(pt, rng, "broken_plural", "verb_caus", vc)
+        elif vc == "RECP" and m.morph_type == "templatic" and "broken_plural" in mut_set:
+            voice_affixes[vc] = _make_mutation_affix(pt, rng, "broken_plural", "verb_recp", vc)
+        elif vc == "PASS" and "infix" in mut_set:
+            # Tagalog / Austronesian <in> passive/patient-focus infix!
+            voice_affixes[vc] = _make_infix_affix(pt, rng, vc, used_verbal)
+        elif vc == "PASS" and "circumfix" in mut_set and rng.bernoulli(0.55):
+            # German / Dutch ge-...-t passive participle circumfix!
+            voice_affixes[vc] = _make_circumfix_affix(pt, rng, vc, used_verbal, compact_suffix=True)
+        elif vc == "RECP" and "partial_reduplication" in mut_set and rng.bernoulli(0.55):
+            # Austronesian / Oceanic partial reduplication reciprocal!
+            voice_affixes[vc] = _make_redup_affix(pt, rng, vc, pattern="cv_pre")
         elif vc == "PASS" and "ablaut" in mut_set and mod_rate >= 0.45:
             voice_affixes[vc] = _make_mutation_affix(pt, rng, "ablaut", "3", vc)
+        elif vc == "CAUS" and "ablaut" in mut_set and mod_rate >= 0.55 and rng.bernoulli(0.55):
+            voice_affixes[vc] = _make_mutation_affix(pt, rng, "ablaut", "2", vc)
         elif vc == "PASS" and "initial_mutation" in mut_set and mod_rate >= 0.55:
             voice_affixes[vc] = _make_mutation_affix(pt, rng, "initial_mutation", "nasalize", vc)
+        elif vc == "ANTICAUS" and "consonant_gradation" in mut_set and mod_rate >= 0.45 and rng.bernoulli(0.45):
+            voice_affixes[vc] = _make_mutation_affix(pt, rng, "consonant_gradation", "weaken", vc)
         else:
             pos = _pick_affix_pos(m.affix_position, rng, is_analytic=is_analytic)
             voice_affixes[vc] = _make_compact_affix(pt, rng, pos, vc, used_verbal, allow_coda_c=True, prefer_thematic=prefer_thematic, allow_replace_vowel=allow_replace)
+
+    # Organic middle/reflexive valency syncretism (Spanish se, Russian -sja, French se: REFL = ANTICAUS or RECP!)
+    if "REFL" in voice_affixes and "ANTICAUS" in voice_affixes and rng.bernoulli(0.32):
+        af_r = voice_affixes["REFL"]
+        voice_affixes["ANTICAUS"] = AffixForm(
+            [s.copy() for s in af_r.syllables], af_r.position, "ANTICAUS", af_r.ortho, af_r.ipa,
+            mode=af_r.mode, mutation_param=af_r.mutation_param,
+        )
+        syncretism_notes.append("Middle voice syncretism: ANTICAUS = REFL (Romance/Slavic se/-sja pattern)")
+    elif "PASS" in voice_affixes and "ANTICAUS" in voice_affixes and rng.bernoulli(0.24):
+        af_p = voice_affixes["PASS"]
+        voice_affixes["ANTICAUS"] = AffixForm(
+            [s.copy() for s in af_p.syllables], af_p.position, "ANTICAUS", af_p.ortho, af_p.ipa,
+            mode=af_p.mode, mutation_param=af_p.mutation_param,
+        )
+        syncretism_notes.append("Medio-passive syncretism: ANTICAUS = PASS (Greek/Nordic -st pattern)")
 
     aspect_affixes: dict[str, AffixForm] = {}
     for idx, asp in enumerate(aspects):
@@ -1481,6 +2274,21 @@ def generate_morphology(
             aspect_affixes[asp] = AffixForm([], "zero", asp, "Ø", "/Ø/", mode="zero")
         elif asp == "IPFV" and m.morph_type == "templatic" and "broken_plural" in mut_set:
             aspect_affixes[asp] = _make_mutation_affix(pt, rng, "broken_plural", "verb_ipfv", asp)
+        elif asp == "PERF" and "circumfix" in mut_set:
+            # Classic Dutch/German ge-mach-t perfective/past-participle circumfix!
+            aspect_affixes[asp] = _make_circumfix_affix(pt, rng, asp, used_verbal, compact_suffix=True)
+        elif asp in ("PERF", "IPFV") and "partial_reduplication" in mut_set and m.morph_type == "fusional":
+            # Classic Ancient Greek le~loipa / Sanskrit da~dā fixed-vowel reduplication!
+            aspect_affixes[asp] = _make_redup_affix(pt, rng, asp, pattern="cv_fixed_e")
+        elif asp in ("PROG", "IPFV") and "partial_reduplication" in mut_set and not any(a.mode == "partial_reduplication" and a.mutation_param == "cv_pre" for a in aspect_affixes.values()):
+            # Tagalog ba~basa / Austronesian CV~ imperfective/progressive reduplication!
+            aspect_affixes[asp] = _make_redup_affix(pt, rng, asp, pattern="cv_pre")
+        elif asp == "HAB" and "partial_reduplication" in mut_set:
+            # Austronesian / Chamorro final ~VC / ~CV suffixal partial reduplication for habitual!
+            aspect_affixes[asp] = _make_redup_affix(pt, rng, asp, pattern="vc_suf")
+        elif asp == "PFV" and "infix" in mut_set:
+            # Tagalog s<um>ulat / b<in>asa completed-aspect infix!
+            aspect_affixes[asp] = _make_infix_affix(pt, rng, asp, used_verbal)
         elif asp in ("IPFV", "PROG", "HAB") and "vowel_length_shift" in mut_set and pt.phonology.long_vowels and mod_rate >= 0.30:
             aspect_affixes[asp] = _make_mutation_affix(pt, rng, "vowel_length", "lengthen", asp)
         elif asp == "PERF" and "ablaut" in mut_set and mod_rate >= 0.45 and not tenses:
@@ -1495,6 +2303,15 @@ def generate_morphology(
     for idx, tn in enumerate(tenses):
         if tn in ("PRS", "NPST", "NFUT") and not is_analytic:
             tense_affixes[tn] = AffixForm([], "zero", tn, "Ø", "/Ø/", mode="zero")
+        elif tn in ("PST", "REC.PST") and "infix" in mut_set:
+            # Tagalog s<um>ulat past/completed infix!
+            tense_affixes[tn] = _make_infix_affix(pt, rng, tn, used_verbal)
+        elif tn in ("PST", "REC.PST") and "circumfix" in mut_set and "PERF" not in aspects:
+            # German/Dutch ge-mach-t past circumfix!
+            tense_affixes[tn] = _make_circumfix_affix(pt, rng, tn, used_verbal, compact_suffix=True)
+        elif tn == "FUT" and "partial_reduplication" in mut_set:
+            # Tagalog ba~basa future/contemplated CV~ reduplication!
+            tense_affixes[tn] = _make_redup_affix(pt, rng, tn, pattern="cv_pre")
         elif tn in ("PST", "REC.PST") and "ablaut" in mut_set and mod_rate >= 0.25:
             # Germanic / PIE / Caucasian strong-verb ablaut for Past tense!
             tense_affixes[tn] = _make_mutation_affix(pt, rng, "ablaut", "1", tn)
@@ -1535,56 +2352,151 @@ def generate_morphology(
             pos = _pick_affix_pos(m.affix_position, rng, is_analytic=is_analytic)
             evidential_affixes[ev] = _make_compact_affix(pt, rng, pos, ev, used_verbal, allow_coda_c=True, prefer_thematic=prefer_thematic, allow_replace_vowel=allow_replace)
 
+    # Verbal Gender / Noun-Class Agreement Affixes (Semitic 3SG.M/F, Slavic past M/F/N, Bantu class prefixes!)
+    verb_gender_affixes: dict[str, AffixForm] = {}
+    if m.verb_agreement != "none" and genders and m.verb_gender_agreement != "none":
+        if m.gender_system == "noun_classes_6":
+            # Bantu echo concord: verb carries the same class prefix as the noun!
+            for g in genders:
+                if g in gender_markers:
+                    verb_gender_affixes[g] = gender_markers[g]
+        else:
+            vg_pos = "prefix" if (m.verb_gender_agreement == "all_classes" or m.affix_position == "strongly_prefixing") else "suffix"
+            vg_used = set(used_verbal)
+            for gi, g in enumerate(genders):
+                if gi == 0 and m.verb_gender_agreement in ("past_only", "third_person") and rng.bernoulli(0.55):
+                    # Slavic masculine past (*pisal* Ø vs *pisala* -a / *pisalo* -o) or Semitic 3SG.M unmarked!
+                    verb_gender_affixes[g] = AffixForm([], "zero", g, "Ø", "/Ø/", mode="zero")
+                else:
+                    verb_gender_affixes[g] = _make_compact_affix(
+                        pt, rng, vg_pos, g, vg_used,
+                        allow_coda_c=(vg_pos == "suffix"), prefer_thematic=True, allow_replace_vowel=allow_replace,
+                    )
+
     subject_affixes: dict[str, AffixForm] = {}
     object_affixes: dict[str, AffixForm] = {}
     if m.verb_agreement in ("subject_only", "polypersonal"):
         s_pos = "suffix" if m.affix_position in ("strongly_suffixing", "weakly_suffixing", "mixed") else "prefix"
+        # Watkins' Law: canonical 3SG is cross-linguistically the most frequent zero-marked person!
+        base_3sg_af = (
+            AffixForm([], "zero", "3SG", "Ø", "/Ø/", mode="zero")
+            if (m.morph_type in ("agglutinative", "templatic", "polysynthetic") and rng.bernoulli(0.75))
+            else _make_compact_affix(pt, rng, s_pos, "3SG", used_verbal, allow_coda_c=True, prefer_thematic=True, allow_replace_vowel=allow_replace)
+        )
+        # First pass for non-3SG persons so 3SG.F can optionally share 2SG (Classical Arabic taktubu syncretism!)
         for prs in persons:
-            # Watkins' Law: 3SG is cross-linguistically the most frequent zero-marked person!
-            if prs == "3SG" and m.morph_type in ("agglutinative", "templatic", "polysynthetic") and rng.bernoulli(0.75):
-                subject_affixes[prs] = AffixForm([], "zero", prs, "Ø", "/Ø/", mode="zero")
-            else:
+            if not prs.startswith("3SG"):
                 subject_affixes[prs] = _make_compact_affix(
                     pt, rng, s_pos, prs, used_verbal,
                     allow_coda_c=True, prefer_thematic=True, allow_replace_vowel=allow_replace,
                 )
+        # Second pass for 3SG / 3SG.M / 3SG.F / 3SG.N
+        seen_first_3sg = False
+        for prs in persons:
+            if not prs.startswith("3SG"):
+                continue
+            if not seen_first_3sg:
+                subject_affixes[prs] = base_3sg_af
+                seen_first_3sg = True
+            elif m.verb_gender_agreement == "third_person":
+                # Distinct 3SG.F / 3SG.N verb ending (with ~40% Arabic-style 3SG.F = 2SG syncretism!)
+                if prs == "3SG.F" and "2SG" in subject_affixes and rng.bernoulli(0.40):
+                    subject_affixes[prs] = subject_affixes["2SG"]
+                    syncretism_notes.append("Verbal 3SG.F = 2SG syncretism (Arabic taktubu pattern)")
+                else:
+                    subject_affixes[prs] = _make_compact_affix(
+                        pt, rng, s_pos, prs, used_verbal,
+                        allow_coda_c=True, prefer_thematic=True, allow_replace_vowel=allow_replace,
+                    )
+            else:
+                # verb_gender_agreement is none / past_only / all_classes -> base 3SG ending is shared!
+                subject_affixes[prs] = base_3sg_af
     if m.verb_agreement == "polypersonal":
         o_pos = "prefix" if m.affix_position != "strongly_suffixing" else "suffix"
+        base_3sg_obj = (
+            AffixForm([], "zero", "3SG.OBJ", "Ø", "/Ø/", mode="zero")
+            if rng.bernoulli(0.65)
+            else _make_compact_affix(pt, rng, o_pos, "3SG.OBJ", used_verbal, allow_coda_c=True, prefer_thematic=True, allow_replace_vowel=allow_replace)
+        )
         for prs in persons:
-            if prs == "3SG" and rng.bernoulli(0.65):
-                object_affixes[prs] = AffixForm([], "zero", f"{prs}.OBJ", "Ø", "/Ø/", mode="zero")
+            if prs.startswith("3SG"):
+                object_affixes[prs] = base_3sg_obj
             else:
                 object_affixes[prs] = _make_compact_affix(
                     pt, rng, o_pos, f"{prs}.OBJ", used_verbal,
                     allow_coda_c=True, prefer_thematic=True, allow_replace_vowel=allow_replace,
                 )
 
-    # Fusional Verb Conjugation Classes: Structured Tense-Stem Alternation × Compact Person Endings!
-    # (Models Latin/Spanish/Greek/German/Russian/Celtic — compact, recognizable, NEVER random multi-syllable soup!)
+    # Fusional Verb Conjugation Classes: Structured Tense-Stem Alternation × Compact Person Endings
+    # + Verbal Gender Agreement (Semitic 3SG.M/F, Slavic Past-Only M/F/N) & Organic Person Syncretism!
     fusional_verb_paradigms: dict[int, dict[tuple[str, str], AffixForm]] = {}
     if m.morph_type == "fusional" and m.verb_agreement != "none":
         v_pos = "suffix" if m.affix_position != "strongly_prefixing" else "prefix"
         t_list = tenses or ["PRS"]
+        sync_1pl_3pl = rng.bernoulli(0.45)  # German/Dutch wir=sie gehen syncretism!
+        sync_1sg_3sg_pst = (not sync_1pl_3pl) and rng.bernoulli(0.45)  # German/Dutch ich=er sang!
+        if sync_1pl_3pl:
+            syncretism_notes.append("Verbal 1PL = 3PL syncretism (German/Dutch pattern)")
+        elif sync_1sg_3sg_pst:
+            syncretism_notes.append("Past-tense 1SG = 3SG syncretism (Germanic strong-verb pattern)")
+        if m.verb_gender_agreement == "past_only" and len(p3_keys) > 1:
+            syncretism_notes.append("Slavic past-only gender split: 3SG.M/F/N identical in Present/Future, distinct in Past")
+        elif m.verb_gender_agreement == "none" and len(p3_keys) > 1:
+            syncretism_notes.append("Pronominal gender without verbal gender: distinct 3SG pronouns share one 3SG verb form")
+
         for ccls in range(1, int(m.conjugation_classes) + 1):
             c_used: set[str] = set()
-            # Generate 1 coherent, ultra-compact set of base person endings for this conjugation class!
             base_person_endings: dict[str, AffixForm] = {}
+            base_3sg_end = (
+                AffixForm([], "zero", "3SG", "Ø", "/Ø/", mode="zero")
+                if (ccls == 1 or rng.bernoulli(0.55))
+                else _make_compact_affix(pt, rng, v_pos, "3SG", c_used, allow_coda_c=True, prefer_thematic=True, allow_replace_vowel=allow_replace)
+            )
             for prs in persons:
-                if prs == "3SG" and (ccls == 1 or rng.bernoulli(0.55)):
-                    base_person_endings[prs] = AffixForm([], "zero", prs, "Ø", "/Ø/", mode="zero")
-                else:
+                if not prs.startswith("3SG"):
                     base_person_endings[prs] = _make_compact_affix(
                         pt, rng, v_pos, prs, c_used,
                         allow_coda_c=True, prefer_thematic=True, allow_replace_vowel=allow_replace,
                     )
+            if sync_1pl_3pl and "3PL" in base_person_endings:
+                pl1_k = "1PL" if "1PL" in base_person_endings else ("1PL.INCL" if "1PL.INCL" in base_person_endings else "")
+                if pl1_k:
+                    base_person_endings["3PL"] = base_person_endings[pl1_k]
+
+            seen_3sg = False
+            for prs in persons:
+                if not prs.startswith("3SG"):
+                    continue
+                if not seen_3sg:
+                    base_person_endings[prs] = base_3sg_end
+                    seen_3sg = True
+                elif m.verb_gender_agreement == "third_person":
+                    if prs == "3SG.F" and "2SG" in base_person_endings and rng.bernoulli(0.35):
+                        base_person_endings[prs] = base_person_endings["2SG"]
+                    else:
+                        base_person_endings[prs] = _make_compact_affix(
+                            pt, rng, v_pos, prs, c_used,
+                            allow_coda_c=True, prefer_thematic=True, allow_replace_vowel=allow_replace,
+                        )
+                else:
+                    # none / past_only / all_classes: base (present/future) 3SG ending is shared across genders!
+                    base_person_endings[prs] = base_3sg_end
 
             table: dict[tuple[str, str], AffixForm] = {}
             for t_idx, tn in enumerate(t_list):
                 is_unmarked_t = tn in ("PRS", "NPST", "NFUT") or t_idx == 0
-                # Choose this tense's stem-modification mechanism (if mod_rate > 0), else compact distinct endings!
+                is_past_t = tn in ("PST", "REC.PST", "REM.PST")
                 t_mut_mode = ""
                 t_mut_param = ""
-                if not is_unmarked_t and mod_rate > 0.0:
+                # German/Dutch weak-verb circumfix (ge-mach-t) on class 1 vs strong-verb ablaut on class 2+!
+                use_pst_circumfix = (
+                    tn in ("PST", "REC.PST")
+                    and "circumfix" in mut_set
+                    and ccls == 1
+                    and tn in tense_affixes
+                    and tense_affixes[tn].position == "circumfix"
+                )
+                if not is_unmarked_t and not use_pst_circumfix and mod_rate > 0.0:
                     if tn in ("PST", "REC.PST"):
                         if "ablaut" in mut_set and mod_rate >= 0.25:
                             t_mut_mode, t_mut_param = "ablaut", "1"
@@ -1608,43 +2520,116 @@ def generate_morphology(
                         elif "consonant_gradation" in mut_set and mod_rate >= 0.45:
                             t_mut_mode, t_mut_param = "consonant_gradation", "fortite"
 
+                shared_3sg_t_af: AffixForm | None = None
                 for prs in persons:
                     lbl = f"{tn}.{prs}"
+                    # Slavic past-only gender agreement: Past 3SG.<g> takes gender-specific suffix while Present/Future stay identical!
+                    if is_past_t and m.verb_gender_agreement == "past_only" and prs.startswith("3SG."):
+                        g_code = prs.split(".", 1)[1]
+                        g_af = verb_gender_affixes.get(g_code)
+                        if g_af is not None:
+                            if t_mut_mode:
+                                table[(tn, prs)] = (
+                                    _make_mutation_affix(pt, rng, t_mut_mode, t_mut_param, lbl)
+                                    if g_af.position == "zero"
+                                    else _make_mutation_affix(pt, rng, t_mut_mode, t_mut_param, lbl, sec_af=g_af)
+                                )
+                            else:
+                                table[(tn, prs)] = AffixForm(
+                                    list(g_af.syllables), g_af.position, lbl, g_af.ortho, g_af.ipa,
+                                    mode=g_af.mode, mutation_param=g_af.mutation_param,
+                                )
+                            continue
+
                     if is_unmarked_t:
                         p_af = base_person_endings[prs]
                         table[(tn, prs)] = AffixForm(
                             list(p_af.syllables), p_af.position, lbl, p_af.ortho, p_af.ipa,
                             mode=p_af.mode, mutation_param=p_af.mutation_param,
                         )
+                    elif use_pst_circumfix:
+                        base_c = tense_affixes[tn]
+                        p_af = base_person_endings[prs]
+                        if p_af.position == "zero" or p_af.mode == "zero":
+                            table[(tn, prs)] = AffixForm(
+                                list(base_c.syllables), "circumfix", lbl, base_c.ortho, base_c.ipa,
+                                mode="circumfix", secondary_mode=base_c.secondary_mode,
+                                secondary_param=base_c.secondary_param, prefix_syllables=list(base_c.prefix_syllables),
+                            )
+                        else:
+                            pre_o = base_c.ortho.split("-...-")[0]
+                            lbl_o = f"{pre_o}-...-{p_af.ortho}"
+                            table[(tn, prs)] = AffixForm(
+                                list(p_af.syllables), "circumfix", lbl, lbl_o, f"/{lbl_o}/",
+                                mode="circumfix", secondary_mode=p_af.mode,
+                                secondary_param=p_af.mutation_param, prefix_syllables=list(base_c.prefix_syllables),
+                            )
                     elif t_mut_mode:
-                        # Stem-mutated tense + compact person suffix (e.g. speak\PST-2SG = pochas, 3SG = pocha)!
                         p_af = base_person_endings[prs]
                         if p_af.position == "zero":
                             table[(tn, prs)] = _make_mutation_affix(pt, rng, t_mut_mode, t_mut_param, lbl)
                         else:
                             table[(tn, prs)] = _make_mutation_affix(pt, rng, t_mut_mode, t_mut_param, lbl, sec_af=p_af)
                     else:
-                        # Suffixal tense×person portmanteau (compact thematic/coda ending!)
-                        table[(tn, prs)] = _make_compact_affix(
-                            pt, rng, v_pos, lbl, c_used,
-                            allow_coda_c=True, prefer_thematic=True, allow_replace_vowel=allow_replace,
-                        )
+                        # For non-gendered verb agreement, keep all 3SG.* cells identical in suffixal tenses too!
+                        if prs.startswith("3SG.") and m.verb_gender_agreement in ("none", "past_only", "all_classes"):
+                            if shared_3sg_t_af is None:
+                                shared_3sg_t_af = _make_compact_affix(
+                                    pt, rng, v_pos, lbl, c_used,
+                                    allow_coda_c=True, prefer_thematic=True, allow_replace_vowel=allow_replace,
+                                )
+                            table[(tn, prs)] = shared_3sg_t_af
+                        else:
+                            table[(tn, prs)] = _make_compact_affix(
+                                pt, rng, v_pos, lbl, c_used,
+                                allow_coda_c=True, prefer_thematic=True, allow_replace_vowel=allow_replace,
+                            )
+
+                # Apply Germanic 1SG = 3SG past syncretism when selected
+                if is_past_t and sync_1sg_3sg_pst and (tn, "1SG") in table and (tn, p3_keys[0]) in table:
+                    table[(tn, "1SG")] = table[(tn, p3_keys[0])]
+                # Apply 1PL = 3PL syncretism across suffixal non-present tenses too
+                if sync_1pl_3pl and (tn, "3PL") in table:
+                    pl1_k = "1PL" if (tn, "1PL") in table else ("1PL.INCL" if (tn, "1PL.INCL") in table else "")
+                    if pl1_k:
+                        table[(tn, "3PL")] = table[(tn, pl1_k)]
             fusional_verb_paradigms[ccls] = table
 
-    # High-frequency suppletive / irregular core verbs (Bybee 1985!)
+    # High-frequency suppletive / irregular core verbs, plurals & comparatives (Bybee 1985; Bobaljik 2012!)
     irregular_verbs: dict[str, dict[str, list[Syllable]]] = {}
+    irregular_plurals: dict[str, list[Syllable]] = {}
+    suppletive_comparatives: dict[str, dict[str, list[Syllable]]] = {}
     if m.irregular_core_verbs:
         for v_gloss in ("be", "go", "come", "give", "see", "do"):
             irregular_verbs[v_gloss] = {
                 "PST": pt.generate_root(rng, target_syllables=1, is_function_word=True, pos="V"),
                 "FUT": pt.generate_root(rng, target_syllables=1, is_function_word=True, pos="V"),
             }
+        # Present-tense copula suppletion ("am / is / are" — universal across IE & many fusional families!)
+        irregular_verbs["be"]["PRS.1SG"] = pt.generate_root(rng, target_syllables=1, is_function_word=True, pos="V")
+        irregular_verbs["be"]["PRS.3SG"] = pt.generate_root(rng, target_syllables=1, is_function_word=True, pos="V")
+        irregular_verbs["be"]["PRS.PL"] = pt.generate_root(rng, target_syllables=1, is_function_word=True, pos="V")
+
+        # Suppletive irregular plurals on 4 ultra-high-frequency human/body nouns (person->people, child->children!)
+        if len(numbers) > 1 and m.morph_type in ("fusional", "templatic", "agglutinative"):
+            for n_gloss in ("person", "man", "woman", "child"):
+                irregular_plurals[n_gloss] = pt.generate_root(rng, target_syllables=1 if pt.bits_per_syllable >= 10 else 2, is_function_word=False, pos="N")
+
+        # Suppletive comparatives & superlatives (Bobaljik 2012: good/better/best, bad/worse/worst!)
+        for adj_g in ("good", "bad", "big", "small"):
+            suppletive_comparatives[adj_g] = {
+                "comp": pt.generate_root(rng, target_syllables=1 if pt.bits_per_syllable >= 10 else 2, pos="ADJ"),
+                "sup": pt.generate_root(rng, target_syllables=2, pos="ADJ"),
+            }
 
     # -----------------------------------------------------------------------
     # 5. Derivational Operator Inventory (with Allomorphy for Natural Variety!)
     # -----------------------------------------------------------------------
     derivational_affixes: dict[str, list[AffixForm]] = {}
-    multi_allomorph_keys = {"agent", "action", "quality", "pertainym", "characterized_by", "instrument"}
+    multi_allomorph_keys = {
+        "agent", "undergoer", "action", "quality", "state", "result",
+        "pertainym", "characterized_by", "instrument", "location", "diminutive", "adverbial",
+    }
     for key, gl, _desc, _pout in DERIVATIONAL_OPERATORS:
         # User explicit custom affix override
         if key in config.lexicon.custom_affixes:
@@ -1655,6 +2640,30 @@ def generate_morphology(
             v_fallback = pt.phonology.vowels[0].ipa
             syls = [Syllable(onset=[c_fallback], nucleus=v_fallback, coda=[])]
             derivational_affixes[key] = [AffixForm(syls, pos, gl, clean, f"/{clean}/")]
+            continue
+
+        # Non-concatenative derivational morphology when active:
+        #   - Circumfixes: Indonesian ke-raja-an (location/quality/state), German ge-birg-e (collective), Georgian me-p'ur-e (agent)
+        #   - Infixes: Tagalog s<in>ulat (result/instrument), b<um>asa (agent)
+        #   - Partial Reduplication: Tagalog/Malay/Samoan C₁V~ / ~VC (iterative, diminutive, collective)
+        if "circumfix" in mut_set and key in ("location", "quality", "collective"):
+            forms = [_make_circumfix_affix(pt, rng, gl, used_deriv, compact_suffix=(key == "collective"))]
+            if key in multi_allomorph_keys and m.morph_type != "isolating":
+                pos = _pick_affix_pos(m.affix_position, rng, is_analytic=False)
+                forms.append(_make_affix(pt, rng, pos, gl, used_deriv, short=True))
+            derivational_affixes[key] = forms
+            continue
+        if "infix" in mut_set and key in ("result", "instrument", "agent") and (key != "agent" or rng.bernoulli(0.55)):
+            forms = [_make_infix_affix(pt, rng, gl, used_deriv)]
+            if key in multi_allomorph_keys and m.morph_type != "isolating":
+                pos = _pick_affix_pos(m.affix_position, rng, is_analytic=False)
+                forms.append(_make_affix(pt, rng, pos, gl, used_deriv, short=True))
+            derivational_affixes[key] = forms
+            continue
+        if "partial_reduplication" in mut_set and key in ("iterative", "diminutive"):
+            r_pat = "vc_suf" if (key == "diminutive" and rng.bernoulli(0.55)) else ("cv_fixed_e" if m.morph_type == "fusional" else "cv_pre")
+            forms = [_make_redup_affix(pt, rng, gl, pattern=r_pat)]
+            derivational_affixes[key] = forms
             continue
 
         # Privative & iterative strongly favor prefixes even in weakly suffixing languages (cross-linguistic tendency!)
@@ -1702,6 +2711,8 @@ def generate_morphology(
         ("broken_dual", "DU", [], v_a, v_a_long, "", False, [], "C1aC2āC3"),
         ("verb_ipfv", "IPFV", [], v_a, v_u, "", False, [], "C1aC2uC3"),
         ("verb_pass", "PASS", [], v_u, v_i, "", False, [], "C1uC2iC3"),
+        ("verb_caus", "CAUS", [], v_a, v_a, "", True, [], "C1aC2C2aC3"),
+        ("verb_recp", "RECP", pref_ta, v_a_long, v_a, "", False, [], "taC1āC2aC3"),
         ("agent", "AGT", [], v_a_long, v_i, "", False, [], "C1āC2iC3"),
         ("undergoer", "PAT", pref_ma, "", v_u_long, "", False, [], "maC1C2ūC3"),
         ("instrument", "INS.N", pref_mi, "", v_a_long, "", False, [], "miC1C2āC3"),
@@ -1715,6 +2726,7 @@ def generate_morphology(
         ("causative", "CAUS", pref_a, "", v_a, "", False, [], "aC1C2aC3"),
         ("iterative", "ITER", [], v_a, v_a, "", True, [], "C1aC2C2aC3"),
         ("diminutive", "DIM", [], v_u, v_a, v_i, False, [], "C1uC2aC3i"),
+        ("augmentative", "AUG", [], v_a, v_a_long, "", True, [], "C1aC2C2āC3"),
         ("collective", "COLL", pref_a, "", v_a_long, "", False, [], "aC1C2āC3"),
         ("privative", "PRIV", pref_mu, "", v_i, "", False, [], "muC1C2iC3"),
         ("adverbial", "ADVZ", [], v_a, v_a, "", False, suf_an, "C1aC2aC3an"),
@@ -1746,6 +2758,18 @@ def generate_morphology(
                 break
         if prs not in pronoun_stems:
             pronoun_stems[prs] = pt.generate_root(rng, target_syllables=1, is_function_word=True, pos="PRON")
+
+    # Suppletive Oblique / Genitive Pronoun Stems (I/me/my, he/him/his, she/her — Corbett 2005!)
+    suppletive_pronouns: dict[tuple[str, str], list[Syllable]] = {}
+    if m.irregular_core_verbs and m.morph_type != "isolating":
+        for prs in persons:
+            if prs.startswith(("1", "2", "3SG")):
+                # Neuter/Inanimate 3SG pronoun keeps NOM = OBL syncretism (English it/it, German es/es!)
+                if prs in ("3SG.N", "3SG.INAN"):
+                    suppletive_pronouns[(prs, "OBL")] = pronoun_stems[prs]
+                else:
+                    suppletive_pronouns[(prs, "OBL")] = pt.generate_root(rng, target_syllables=1, is_function_word=True, pos="PRON")
+                suppletive_pronouns[(prs, "GEN")] = pt.generate_root(rng, target_syllables=1, is_function_word=True, pos="PRON")
 
     possessive_affixes: dict[str, AffixForm] = {}
     p_pos = "suffix" if m.affix_position in ("strongly_suffixing", "weakly_suffixing", "mixed") else "prefix"
@@ -1788,4 +2812,14 @@ def generate_morphology(
         wf_weights=wf_weights,
         pronoun_stems=pronoun_stems,
         possessive_affixes=possessive_affixes,
+        definite_paradigm=definite_paradigm,
+        indefinite_paradigm=indefinite_paradigm,
+        suppletive_pronouns=suppletive_pronouns,
+        irregular_plurals=irregular_plurals,
+        suppletive_comparatives=suppletive_comparatives,
+        open_stem_allomorphs=open_stem_allomorphs,
+        gender_case_overrides=gender_case_overrides,
+        verb_gender_affixes=verb_gender_affixes,
+        syncretism_notes=syncretism_notes,
+        valency_orientation=valency_orientation,
     )

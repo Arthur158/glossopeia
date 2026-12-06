@@ -58,17 +58,21 @@ morphology:
   - INS
   - ABL
   definiteness: none
+  article_agreement: invariant
+  stem_allomorphy: true
   declension_classes: 1
   alignment: ergative_absolutive
   verb_agreement: polypersonal
-  clusivity: true
+  gendered_pronouns: true
+  verb_gender_agreement: third_person
+  clusivity: false
   tense_system: past_nonpast
   aspect_system: pfv_ipfv
   mood_system: ind_imp
   evidentiality: direct_indirect
   voice_system: antipassive
   conjugation_classes: 1
-  irregular_core_verbs: false
+  irregular_core_verbs: true
   derivation_rate: 0.56
   compounding_rate: 0.2
   colexification_rate: 0.12
@@ -76,6 +80,7 @@ morphology:
   conversion_rate: 0.05
 syntax:
   word_order: SOV
+  word_order_variation: none
   adpositions: postpositions
   genitive_order: GN
   adjective_order: NA
@@ -99,5 +104,7 @@ syntax:
 lexicon:
   vocab_size: 10000
   max_derivation_depth: 2
-  target_root_ratio: auto
+  target_root_ratio: 0.34
   use_semantic_graph: true
+  metaphor_profile: pastoral_steppe
+  polarity_flip_rate: 0.31

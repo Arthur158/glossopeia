@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Glossopoeia — Research-Backed Natural Language Generator</title>
-  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/styles.css?v=cmp1" />
 </head>
 <body>
   <header class="topbar">
@@ -13,10 +13,32 @@
       <div class="lang-title-wrap">
         <span class="lang-name" id="headerLangName">Loading…</span>
         <span class="lang-ipa" id="headerLangIpa"></span>
+        <button class="ipa-play-btn" id="btnPlayEndonym" title="Listen to language name pronunciation" style="display:none;">🔊</button>
         <span class="gen-time" id="headerGenTime"></span>
       </div>
     </div>
     <div class="topbar-actions">
+      <div class="audio-bar" title="Neural Human IPA Voice (Kokoro-82M) &amp; Speed">
+        <span style="font-size:12px;">🔊</span>
+        <select id="audioVoice" aria-label="Voice">
+          <option value="neural_elvish_f" selected>Emma (British F)</option>
+          <option value="neural_narrator_m">George (Deep British M)</option>
+          <option value="neural_soft_f">Bella (Soft Warm F)</option>
+          <option value="neural_bold_m">Fenrir (Resonant M)</option>
+          <option value="neural_french_f">Siwis (French F · y/ø/ʁ)</option>
+          <option value="neural_spanish_f">Dora (Spanish F · Pure V)</option>
+          <option value="neural_italian_m">Nicola (Italian M · Classical)</option>
+          <option value="neural_japanese_f">Alpha (Japanese F · Crisp CV)</option>
+          <option value="neural_mandarin_f">Xiaoxiao (Mandarin F · Tonal)</option>
+          <option value="neural_hindi_m">Omega (Hindi M · Retroflex)</option>
+          <option value="espeak_phonetic">Analytical eSpeak (Strict IPA)</option>
+        </select>
+        <select id="audioRate" aria-label="Speed">
+          <option value="110">0.75×</option>
+          <option value="145" selected>1.0×</option>
+          <option value="180">1.25×</option>
+        </select>
+      </div>
       <button class="btn" id="btnRandomSeed" title="Roll a fresh seed keeping current settings">🎲 Random Seed</button>
       <button class="btn" id="btnRandomConfig" title="Reset all settings to auto and roll a completely random coherent language">✨ Random Config</button>
       <button class="btn btn-teal" id="btnSaveLang">💾 Save Language</button>
@@ -313,6 +335,27 @@
                 </select>
               </div>
             </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Surface Allophony</label>
+                <select id="pt_allophony_depth">
+                  <option value="auto">auto</option>
+                  <option value="none">none (/X/ = [X])</option>
+                  <option value="minimal">minimal (2 rules)</option>
+                  <option value="moderate">moderate (4 rules)</option>
+                  <option value="rich">rich (6 rules)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Positional Asymmetry</label>
+                <select id="pt_positional_asymmetry">
+                  <option value="auto">auto</option>
+                  <option value="symmetric">symmetric</option>
+                  <option value="moderate">moderate</option>
+                  <option value="strong">strong (#st-, *#ŋ, -nt#)</option>
+                </select>
+              </div>
+            </div>
           </div>
         </details>
 
@@ -381,6 +424,9 @@
                 <label class="mut-pill"><input type="checkbox" value="tone_shift" /> Tone Shift</label>
                 <label class="mut-pill"><input type="checkbox" value="subtractive" /> Subtractive</label>
                 <label class="mut-pill"><input type="checkbox" value="broken_plural" /> Broken PL</label>
+                <label class="mut-pill"><input type="checkbox" value="infix" /> Infix &lt;um&gt;</label>
+                <label class="mut-pill"><input type="checkbox" value="circumfix" /> Circumfix</label>
+                <label class="mut-pill"><input type="checkbox" value="partial_reduplication" /> Partial Redup</label>
               </div>
             </div>
             <div class="field-row">
@@ -438,13 +484,36 @@
             </div>
             <div class="field-row">
               <div class="field">
-                <label>Definiteness</label>
+                <label>Definiteness (WALS 37A)</label>
                 <select id="m_definiteness">
                   <option value="auto">auto</option>
-                  <option value="none">none</option>
-                  <option value="def_article">def_article</option>
-                  <option value="def_indef_articles">def_indef_articles</option>
-                  <option value="affixal_def">affixal_def</option>
+                  <option value="none">none (no articles)</option>
+                  <option value="def_article">def_article (pre-NP)</option>
+                  <option value="def_article_post">def_article_post (post-NP)</option>
+                  <option value="def_indef_articles">def_indef_articles (DEF + INDF)</option>
+                  <option value="affixal_def_prefix">affixal_def_prefix (al-N)</option>
+                  <option value="affixal_def_suffix">affixal_def_suffix (N-en)</option>
+                  <option value="affixal_def">affixal_def (auto side)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Article Agreement</label>
+                <select id="m_article_agreement">
+                  <option value="auto">auto</option>
+                  <option value="invariant">invariant (1 form)</option>
+                  <option value="number">number (SG/PL)</option>
+                  <option value="gender_number">gender_number (le/la/les)</option>
+                  <option value="case_gender_number">case_gender_number (der/die/das)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>V/C Stem Allomorphy</label>
+                <select id="m_stem_allomorphy">
+                  <option value="auto">auto</option>
+                  <option value="true">yes (open/closed stem variants)</option>
+                  <option value="false">no (uniform endings)</option>
                 </select>
               </div>
               <div class="field">
@@ -454,6 +523,26 @@
                   <option value="none">none</option>
                   <option value="subject_only">subject_only</option>
                   <option value="polypersonal">polypersonal (S+O)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>3SG Pronouns (WALS 44A)</label>
+                <select id="m_gendered_pronouns">
+                  <option value="auto">auto</option>
+                  <option value="true">gendered (he/she/it)</option>
+                  <option value="false">gender-neutral (3SG)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Verb Gender Agreement</label>
+                <select id="m_verb_gender_agreement">
+                  <option value="auto">auto</option>
+                  <option value="none">none (shared 3SG)</option>
+                  <option value="third_person">third_person (Semitic 3SG.M/F)</option>
+                  <option value="past_only">past_only (Slavic past M/F/N)</option>
+                  <option value="all_classes">all_classes (Bantu/Caucasian)</option>
                 </select>
               </div>
             </div>
@@ -544,6 +633,78 @@
                 </select>
               </div>
               <div class="field">
+                <label>V2 / Main–Subordinate</label>
+                <select id="s_word_order_variation">
+                  <option value="auto">auto</option>
+                  <option value="none">none (uniform)</option>
+                  <option value="v2_subordinate_sov">v2_subordinate_sov (Dutch/German)</option>
+                  <option value="v2_symmetric">v2_symmetric (Icelandic/Yiddish)</option>
+                  <option value="main_subordinate_split">main_subordinate_split</option>
+                  <option value="topic_focus_fronting">topic_focus_fronting</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>Periphrastic Auxiliaries &amp; Verbal Brace</label>
+              <select id="s_periphrastic_auxiliaries">
+                <option value="auto">auto</option>
+                <option value="none">none (pure affix/particle)</option>
+                <option value="modal_only">modal_only (must/can + INF)</option>
+                <option value="periphrastic_tam">periphrastic_tam (have/be/will + PTCP/INF)</option>
+                <option value="verbal_brace">verbal_brace (Dutch/German V2 Aux ... PTCP#)</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Ditransitives (105A)</label>
+                <select id="s_ditransitive_alignment">
+                  <option value="auto">auto</option>
+                  <option value="indirective_dative">indirective (give X to Y)</option>
+                  <option value="double_object">double_object (give Y X)</option>
+                  <option value="secundative">secundative (give Y with X)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Predicative “Have” (117A)</label>
+                <select id="s_predicative_possession">
+                  <option value="auto">auto</option>
+                  <option value="have_verb">have_verb (I have X)</option>
+                  <option value="locational_at">locational (At me is X)</option>
+                  <option value="dative_to">dative (To me is X)</option>
+                  <option value="comitative_with">comitative (I am with X)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Differential Object (DOM)</label>
+                <select id="s_differential_object_marking">
+                  <option value="auto">auto</option>
+                  <option value="none">none (uniform)</option>
+                  <option value="animate_only">animate_only (Spanish a / Hindi)</option>
+                  <option value="definite_only">definite_only (Hebrew et / Turkish)</option>
+                  <option value="animate_and_definite">animate_and_definite</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Quirky Dative Subjects</label>
+                <select id="s_quirky_dative_subjects">
+                  <option value="auto">auto</option>
+                  <option value="true">yes (Experiencer DAT)</option>
+                  <option value="false">no</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>Numeral Classifiers (WALS 55A)</label>
+              <select id="s_numeral_classifiers">
+                <option value="auto">auto</option>
+                <option value="none">none</option>
+                <option value="obligatory">obligatory (HUM / ANIM / LONG / FLAT / ROUND / GEN)</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field">
                 <label>Adpositions (85A)</label>
                 <select id="s_adpositions">
                   <option value="auto">auto</option>
@@ -553,8 +714,6 @@
                   <option value="none">none (pure case)</option>
                 </select>
               </div>
-            </div>
-            <div class="field-row">
               <div class="field">
                 <label>Genitive (86A)</label>
                 <select id="s_genitive_order">
@@ -563,6 +722,8 @@
                   <option value="NG">Noun-Genitive</option>
                 </select>
               </div>
+            </div>
+            <div class="field-row">
               <div class="field">
                 <label>Adjective (87A)</label>
                 <select id="s_adjective_order">
@@ -571,8 +732,6 @@
                   <option value="NA">Noun-Adj</option>
                 </select>
               </div>
-            </div>
-            <div class="field-row">
               <div class="field">
                 <label>Demonstrative (88A)</label>
                 <select id="s_demonstrative_order">
@@ -581,6 +740,8 @@
                   <option value="NDem">Noun-Dem</option>
                 </select>
               </div>
+            </div>
+            <div class="field-row">
               <div class="field">
                 <label>Rel. Clause (90A)</label>
                 <select id="s_relclause_order">
@@ -589,8 +750,6 @@
                   <option value="NRel">Noun-Rel</option>
                 </select>
               </div>
-            </div>
-            <div class="field-row">
               <div class="field">
                 <label>Negation Strategy</label>
                 <select id="s_negation_strategy">
@@ -602,6 +761,8 @@
                   <option value="negative_auxiliary">negative_auxiliary</option>
                 </select>
               </div>
+            </div>
+            <div class="field-row">
               <div class="field">
                 <label>Polar Question</label>
                 <select id="s_polar_question">
@@ -613,8 +774,6 @@
                   <option value="intonation">intonation</option>
                 </select>
               </div>
-            </div>
-            <div class="field-row">
               <div class="field">
                 <label>Possession Marking</label>
                 <select id="s_possession_marking">
@@ -715,6 +874,30 @@
                 </select>
               </div>
             </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Metaphor Profile</label>
+                <select id="l_metaphor_profile">
+                  <option value="auto">auto</option>
+                  <option value="heart_celestial">heart_celestial (Heart · Stars)</option>
+                  <option value="maritime">maritime (Sea · Ship · Tide)</option>
+                  <option value="pastoral_steppe">pastoral_steppe (Horse · Wind)</option>
+                  <option value="mountain_forest">mountain_forest (Stone · Root)</option>
+                  <option value="liver_earth">liver_earth (Liver · Earth)</option>
+                  <option value="belly_breath">belly_breath (Belly · Breath)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Antonym Polarity Flips</label>
+                <select id="l_polarity_flip_rate">
+                  <option value="auto">auto (~35%)</option>
+                  <option value="0">0% (independent antonyms)</option>
+                  <option value="0.25">25% (moderate UN- flips)</option>
+                  <option value="0.5">50% (frequent UN- flips)</option>
+                  <option value="0.75">75% (heavy polarity links)</option>
+                </select>
+              </div>
+            </div>
             <label class="chk-label">
               <input type="checkbox" id="l_use_semantic_graph" checked />
               Use CLICS³ + WordNet Semantic Subtree Forest
@@ -746,6 +929,7 @@
       <nav class="nav-tabs">
         <button class="nav-tab active" data-tab="summary">📜 Summary &amp; Grammar</button>
         <button class="nav-tab" data-tab="family">🌳 Family Tree</button>
+        <button class="nav-tab" data-tab="compare">⚖️ Compare (A vs B)</button>
         <button class="nav-tab" data-tab="phrases">🗣️ Phrases &amp; Composer</button>
         <button class="nav-tab" data-tab="dictionary">📖 Dictionary (10k)</button>
         <button class="nav-tab" data-tab="trees">🌿 Semantic Trees &amp; Stats</button>
@@ -777,6 +961,11 @@
         </div>
 
         <div class="card">
+          <h2>2b. Surface Allophony (/Phonemic/ → [Phonetic]) &amp; Positional Asymmetries <span class="badge badge-accent" id="allophonyBadge"></span></h2>
+          <div id="allophonyWrap"></div>
+        </div>
+
+        <div class="card">
           <h2>3. Morphology, Declension &amp; Conjugation</h2>
           <div id="morphMetaWrap"></div>
           <div class="two-col" style="margin-top: 12px;">
@@ -792,6 +981,8 @@
           </div>
           <h3>Personal Pronouns &amp; Possessive Affixes</h3>
           <div class="table-wrap" id="pronounTableWrap"></div>
+          <h3>Valency-Changing Verb Morphology &amp; Derived Verb Families</h3>
+          <div id="valencyWrap"></div>
           <h3>Derivational Word-Formation Operators (Live Lexicon Examples)</h3>
           <div class="table-wrap" id="derivTableWrap"></div>
           <div class="two-col" style="margin-top: 12px;">
@@ -804,6 +995,8 @@
               <div class="table-wrap" id="colexTableWrap"></div>
             </div>
           </div>
+          <h3>Conceptual Metaphors, Cross-Linguistic Compounds &amp; Size/Polarity Links</h3>
+          <div id="semanticLinksWrap"></div>
           <h3>Numeral System</h3>
           <div id="numeralWrap"></div>
         </div>
@@ -828,6 +1021,16 @@
         <div class="card">
           <h2>Interactive Sentence Composer &amp; Leipzig Glosser</h2>
           <div class="composer-grid">
+            <div class="field">
+              <label>Clause Type</label>
+              <select id="cmp_clause_type">
+                <option value="standard">Standard / Ditransitive</option>
+                <option value="possession">Possession (“have” typology)</option>
+                <option value="existential">Existential (“there is”)</option>
+                <option value="impersonal">Impersonal (“one V…”)</option>
+                <option value="weather">Weather (“it rains”)</option>
+              </select>
+            </div>
             <div class="field">
               <label>Subject Type</label>
               <select id="cmp_subj_type">
@@ -861,6 +1064,10 @@
             <div class="field">
               <label>Object Adjective</label>
               <input type="text" id="cmp_obj_adj" value="ancient" />
+            </div>
+            <div class="field">
+              <label>Recipient (3rd Arg · give/tell/show)</label>
+              <input type="text" id="cmp_recip_val" value="" placeholder="e.g. teacher, king, 1SG" />
             </div>
             <div class="field">
               <label>Oblique Adposition</label>
@@ -907,12 +1114,25 @@
               </select>
             </div>
             <div class="field">
-              <label>Voice</label>
+              <label>Voice / Valency</label>
               <select id="cmp_voice">
-                <option value="ACT">Active</option>
-                <option value="PASS">Passive</option>
-                <option value="ANTIP">Antipassive</option>
-                <option value="CAUS">Causative</option>
+                <option value="ACT">Active (ACT)</option>
+                <option value="CAUS">Causative (+1 · make X V)</option>
+                <option value="APPL">Applicative (+1 · V-for/with X)</option>
+                <option value="PASS">Passive (-1 · be V-ed by)</option>
+                <option value="ANTIP">Antipassive (-1 · ERG→ABS)</option>
+                <option value="RECP">Reciprocal (-1 · V each other)</option>
+                <option value="ANTICAUS">Anticausative (-1 · V by itself)</option>
+                <option value="REFL">Reflexive (-1 · V oneself)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Modal Auxiliary</label>
+              <select id="cmp_modal">
+                <option value="">(none)</option>
+                <option value="must">must (+ INF)</option>
+                <option value="can">can (+ INF)</option>
+                <option value="will">will (+ INF)</option>
               </select>
             </div>
             <div class="field">
@@ -1064,6 +1284,7 @@
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;" id="selNodeBadges"></div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
               <button class="btn btn-primary btn-sm" id="btnOpenNodeWorkbench">📖 Open in Full Workbench (10k Dict)</button>
+              <button class="btn btn-sm" id="btnCompareNodeSideBySide" title="Open side-by-side comparison against its parent / Proto-language">⚖️ Compare Side-by-Side</button>
               <button class="btn btn-teal btn-sm" id="btnQuickBranch3">⚡ Quick-Split 3 Divergent Daughters</button>
               <button class="btn btn-danger btn-sm" id="btnPruneNode" style="display:none;">🗑️ Prune Branch</button>
             </div>
@@ -1163,6 +1384,83 @@
         </div>
       </section>
 
+      <!-- TAB 4b: SIDE-BY-SIDE LANGUAGE COMPARISON (A vs B) -->
+      <section class="tab-pane" id="tab-compare">
+        <div class="card cmp-picker-card">
+          <div class="cmp-picker-bar">
+            <div class="field" style="flex:1; min-width:210px;">
+              <label>Language A (Left)</label>
+              <select id="cmpSelectA"></select>
+            </div>
+            <button class="btn btn-sm" id="btnCmpSwap" title="Swap Language A and B" style="align-self:flex-end; margin-bottom:2px;">⇄ Swap</button>
+            <div class="field" style="flex:1; min-width:210px;">
+              <label>Language B (Right)</label>
+              <select id="cmpSelectB"></select>
+            </div>
+            <button class="btn btn-primary btn-sm" id="btnRunCompare" style="align-self:flex-end; margin-bottom:2px;">⚖️ Compare</button>
+            <button class="btn btn-teal btn-sm" id="btnCmpQuickFamily" title="Quick-split 3 daughters in the active family tree so you can compare Proto vs Daughters immediately" style="align-self:flex-end; margin-bottom:2px; display:none;">⚡ Split Family Daughters</button>
+            <label class="chk-label" style="align-self:flex-end; margin-bottom:6px; white-space:nowrap;">
+              <input type="checkbox" id="cmpOnlyDiffs" /> Only differences
+            </label>
+          </div>
+          <div id="cmpFamilyBanner" style="margin-top:10px; display:none;"></div>
+        </div>
+
+        <div id="cmpContentArea" style="display:none;">
+          <!-- Side-by-Side Language Headers & KPIs -->
+          <div class="cmp-split" id="cmpHeadersWrap"></div>
+
+          <!-- Side-by-Side Live Passage Translator -->
+          <div class="card">
+            <h2>Live Side-by-Side Sentence &amp; Passage Comparison</h2>
+            <div style="display:flex; gap:8px; align-items:flex-start; flex-wrap:wrap; margin-bottom:10px;">
+              <textarea id="cmpTransInput" rows="2" style="flex:1; min-width:260px;" placeholder="Type any English sentence or passage to compare A and B side by side…">The king gives a sharp sword to the warrior. I have seen the white wolf in the forest. It rains on the mountain.</textarea>
+              <button class="btn btn-primary" id="btnCmpTranslate">⚖️ Translate Both</button>
+            </div>
+            <div id="cmpTransOutput"></div>
+          </div>
+
+          <!-- Side-by-Side Aligned Showcase Sentences -->
+          <div class="card">
+            <h2>Parallel Grammatical Examples (Side-by-Side) <span class="badge badge-teal" id="cmpExCountBadge"></span></h2>
+            <div id="cmpExamplesWrap"></div>
+          </div>
+
+          <!-- Side-by-Side Core Vocabulary & Cognate Diff -->
+          <div class="card">
+            <h2>Core Vocabulary &amp; Cognate Comparison <span class="badge badge-accent" id="cmpCogBadge"></span></h2>
+            <div class="dict-controls" style="margin-bottom:10px;">
+              <input type="text" id="cmpLexSearch" placeholder="Search any English word or conlang form across all 10,000 concepts (e.g. fire, water, king, wolf, teach)…" />
+              <span style="font-size:11.5px; color:var(--muted);">Click 🔊 on either side to hear the sound divergence live!</span>
+            </div>
+            <div class="table-wrap" id="cmpLexWrap"></div>
+          </div>
+
+          <!-- Side-by-Side Phoneme Inventory & Grammar Diff -->
+          <div class="card">
+            <h2>Phoneme Inventory Diff (Shared vs. Lost / Gained)</h2>
+            <div id="cmpPhonemeDiffWrap"></div>
+          </div>
+
+          <div class="card">
+            <h2>Grammar &amp; Typology Comparison <span class="badge badge-accent" id="cmpDiffCountBadge"></span></h2>
+            <div class="table-wrap" id="cmpGrammarDiffWrap"></div>
+          </div>
+
+          <!-- Side-by-Side Surface Allophony Rules -->
+          <div class="card">
+            <h2>Surface Allophony Rules Side-by-Side (/X/ → [Y])</h2>
+            <div class="cmp-split" id="cmpAlloDiffWrap"></div>
+          </div>
+
+          <!-- Side-by-Side Paradigms (Same Noun, Same Verb, Pronouns) -->
+          <div class="card">
+            <h2>Side-by-Side Paradigms (Declension, Conjugation &amp; Pronouns)</h2>
+            <div id="cmpParadigmsWrap"></div>
+          </div>
+        </div>
+      </section>
+
       <!-- TAB 5: SAVED LANGUAGES LIBRARY -->
       <section class="tab-pane" id="tab-saved">
         <div class="card">
@@ -1199,6 +1497,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="/static/app.js"></script>
+  <script src="/static/app.js?v=dom1"></script>
 </body>
 </html>

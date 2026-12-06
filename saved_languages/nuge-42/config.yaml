@@ -56,9 +56,13 @@ morphology:
   - LOC
   - INS
   definiteness: none
+  article_agreement: invariant
+  stem_allomorphy: true
   declension_classes: 3
   alignment: nominative_accusative
   verb_agreement: subject_only
+  gendered_pronouns: true
+  verb_gender_agreement: past_only
   clusivity: false
   tense_system: past_pres_fut
   aspect_system: pfv_ipfv
@@ -74,6 +78,7 @@ morphology:
   conversion_rate: 0.1
 syntax:
   word_order: SOV
+  word_order_variation: topic_focus_fronting
   adpositions: prepositions
   genitive_order: NG
   adjective_order: NA
@@ -97,5 +102,7 @@ syntax:
 lexicon:
   vocab_size: 10000
   max_derivation_depth: 2
-  target_root_ratio: auto
+  target_root_ratio: 0.36
   use_semantic_graph: true
+  metaphor_profile: pastoral_steppe
+  polarity_flip_rate: 0.43

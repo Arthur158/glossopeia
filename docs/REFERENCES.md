@@ -50,14 +50,17 @@ Every layer of **Glossopoeia** is grounded in peer-reviewed linguistics research
 
 - **Aikhenvald, A. Y. (2004).** *Evidentiality*. Oxford University Press.
 - **Aronoff, M. (1994).** *Morphology by Itself: Stems and Inflectional Classes*. MIT Press.
+- **Baerman, M., Brown, D., & Corbett, G. G. (2005).** *The Syntax–Morphology Interface: A Study of Syncretism*. Cambridge University Press.
 - **Bauer, L. (2003).** *Introducing Linguistic Morphology* (2nd ed.). Edinburgh University Press.
 - **Bickel, B., & Nichols, J. (2005/2007).** Inflectional morphology. In T. Shopen (Ed.), *Language Typology and Syntactic Description, Vol. 3* (pp. 169–240). Cambridge University Press.
 - **Bickel, B., & Nichols, J. (2013).** Chapters 20A–25A (Fusion, Exponence, Inflectional Synthesis of the Verb, Locus of Marking). In *WALS Online*.
 - **Blake, B. J. (2001).** *Case* (2nd ed.). Cambridge University Press.
+- **Bobaljik, J. D. (2012).** *Universals in Comparative Morphology: Suppletion, Superlatives, and the Structure of Words*. MIT Press.
 - **Bybee, J. L. (1985).** *Morphology: A Study of the Relation between Meaning and Form*. John Benjamins.
 - **Comrie, B. (2013).** Chapter 98A (Alignment of Case Marking of Full Noun Phrases) & Chapter 131A (Numeral Bases). In *WALS Online*.
 - **Corbett, G. G. (1991).** *Gender*. Cambridge University Press.
 - **Corbett, G. G. (2000).** *Number*. Cambridge University Press.
+- **Corbett, G. G. (2005).** *Agreement*. Cambridge University Press.
 - **Dahl, Ö. (1985).** *Tense and Aspect Systems*. Blackwell.
 - **Dixon, R. M. W. (1994).** *Ergativity*. Cambridge University Press.
 - **Dryer, M. S. (2013).** Chapter 33A (Coding of Nominal Plurality). In *WALS Online*.
@@ -68,7 +71,9 @@ Every layer of **Glossopoeia** is grounded in peer-reviewed linguistics research
 - **McCarthy, J. J. (1981).** A prosodic theory of nonconcatenative morphology. *Linguistic Inquiry*, 12(3), 373–418.
 - **McCarthy, J. J., & Prince, A. (1990).** Foot and word in prosodic morphology: The Arabic broken plural. *Natural Language & Linguistic Theory*, 8(2), 209–283.
 - **Nichols, J. (1986).** Head-marking and dependent-marking grammar. *Language*, 62(1), 56–119.
+- **Nichols, J. (1988).** On alienable and inalienable possession. In W. Shipley (Ed.), *In Honor of Mary Haas* (pp. 557–609). Mouton de Gruyter.
 - **Rubino, C. (2013).** Chapter 27A (Reduplication). In *WALS Online*.
+- **Siewierska, A. (2013).** Chapter 44A (Gender Distinctions in Independent Personal Pronouns). In *WALS Online*.
 - **Štekauer, P., Valera, S., & Körtvélyessy, L. (2012).** *Word-Formation in the World's Languages: A Typological Survey*. Cambridge University Press.
 - **Stump, G. T. (2001).** *Inflectional Morphology: A Theory of Paradigm Structure*. Cambridge University Press.
 
@@ -85,11 +90,13 @@ Every layer of **Glossopoeia** is grounded in peer-reviewed linguistics research
 - **Haspelmath, M. (1995).** The converb as a cross-linguistically valid category. In M. Haspelmath & E. König (Eds.), *Converbs in Cross-Linguistic Perspective* (pp. 1–55). Mouton de Gruyter.
 - **Hawkins, J. A. (1983).** *Word Order Universals*. Academic Press.
 - **Hawkins, J. A. (2004).** *Efficiency and Complexity in Grammars*. Oxford University Press.
+- **Holmberg, A. (2015).** Verb Second. In T. Kiss & A. Alexiadou (Eds.), *Syntax – Theory and Analysis: An International Handbook* (Vol. 1, pp. 342–383). De Gruyter Mouton.
 - **Kaisse, E. M. (1985).** *Connected Speech: The Interaction of Syntax and Phonology*. Academic Press.
 - **Lambrecht, K. (1994).** *Information Structure and Sentence Form*. Cambridge University Press.
 - **Li, C. N., & Thompson, S. A. (1976).** Subject and topic: A new typology of language. In C. N. Li (Ed.), *Subject and Topic* (pp. 457–489). Academic Press.
 - **Silverstein, M. (1976).** Hierarchy of features and ergativity. In R. M. W. Dixon (Ed.), *Grammatical Categories in Australian Languages* (pp. 112–171). AIAS.
 - **Stassen, L. (1985).** *Comparison and Universal Grammar*. Blackwell. (WALS Ch. 121A).
+- **Vikner, S. (1995).** *Verb Movement and Expletive Subjects in the Germanic Languages*. Oxford University Press.
 
 ---
 
@@ -99,8 +106,11 @@ Every layer of **Glossopoeia** is grounded in peer-reviewed linguistics research
 - **Fellbaum, C. (Ed.). (1998).** *WordNet: An Electronic Lexical Database*. MIT Press.
 - **Fellbaum, C., Osherson, A., & Clark, P. E. (2009).** Putting semantics into WordNet's "morphosemantic" links. In *Human Language Technology: Challenges of the Information Society* (pp. 350–358). Springer.
 - **François, A. (2008).** Semantic maps and the typology of colexification: Intertwining polysemous networks across languages. In M. Vanhove (Ed.), *From Polysemy to Semantic Change* (pp. 163–215). John Benjamins.
+- **Lakoff, G., & Johnson, M. (1980).** *Metaphors We Live By*. University of Chicago Press.
 - **McCrae, J. P., Rademaker, A., Rudnicka, E., & Bond, F. (2020).** English WordNet 2020: Improving and extending a WordNet for English using an open-source methodology. *Proceedings of the LREC 2020 Workshop on Multimodal Wordnets* (Open English WordNet 2025 edition: https://github.com/globalwordnet/english-wordnet).
 - **Rzymski, C., Tresoldi, T., Greenhill, S. J., Wu, M.-S., Schweikhard, N. E., Koptjevskaja-Tamm, M., Gast, V., et al. (2020).** The Database of Cross-Linguistic Colexifications, reproducible analysis of cross-linguistic polysemies (*CLICS³*). *Scientific Data*, 7(1), 13. DOI: `10.1038/s41597-019-0341-x`.
+- **Sharifian, F., Dirven, R., Yu, N., & Niemeier, S. (Eds.). (2008).** *Culture, Body, and Language: Conceptualizations of Internal Body Organs across Cultures and Languages*. Mouton de Gruyter.
+- **Sweetser, E. (1990).** *From Etymology to Pragmatics: Metaphorical and Cultural Aspects of Semantic Structure*. Cambridge University Press.
 - **Tadmor, U., Haspelmath, M., & Taylor, B. (2010).** Borrowability and the notion of basic vocabulary. *Diachronica*, 27(2), 226–246.
 - **Urban, M. (2012).** *Analyzability and Semantic Associations in Referring Expressions: A Study in Comparative Lexicology*. PhD dissertation, Leiden University / Max Planck Institute for Evolutionary Anthropology.
 

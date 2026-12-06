@@ -1,0 +1,104 @@
+name: Nugí
+seed: 42
+preset: west_germanic_v2
+aesthetic_profile: celtic_fluid
+phonology:
+  consonant_size: average
+  laryngeal_series: voiceless_voiced
+  extra_places: []
+  fricative_richness: rich
+  affricates: none
+  liquids: r_l_pair
+  secondary_articulation: none
+  allow_natural_gaps: false
+  vowel_system: 7_front_rounded
+  vowel_length: true
+  vowel_nasality: false
+  diphthongs: falling
+phonotactics:
+  syllable_complexity: complex
+  onset_clusters: obstruent_liquid
+  coda_restriction: unrestricted
+  min_sonority_distance: 2
+  hiatus_strategy: allow
+  stress: initial
+  tone: none
+  vowel_harmony: none
+  nasal_assimilation: true
+  voicing_assimilation: false
+  palatalization: false
+  intervocalic_lenition: false
+  final_devoicing: true
+  unstressed_syncope: false
+  orthography: nordic_celtic
+  sound_symbolism: 0.35
+morphology:
+  morph_type: fusional
+  inflection_strategy: mixed_fusional
+  stem_modification_rate: 0.55
+  stem_mutations:
+  - umlaut
+  - ablaut
+  - thematic_replacement
+  affix_position: strongly_suffixing
+  locus_of_marking: dependent
+  fusion_degree: fusional_portmanteau
+  number_system: sg_pl
+  gender_system: masc_fem_neut
+  case_count: 4
+  cases:
+  - NOM
+  - ACC
+  - GEN
+  - DAT
+  definiteness: def_indef_articles
+  article_agreement: case_gender_number
+  stem_allomorphy: true
+  declension_classes: 2
+  alignment: nominative_accusative
+  verb_agreement: subject_only
+  gendered_pronouns: true
+  verb_gender_agreement: none
+  clusivity: false
+  tense_system: past_pres_fut
+  aspect_system: none
+  mood_system: ind_imp_sbjv
+  evidentiality: none
+  voice_system: passive
+  conjugation_classes: 2
+  irregular_core_verbs: true
+  derivation_rate: 0.54
+  compounding_rate: 0.18
+  colexification_rate: 0.14
+  reduplication_rate: 0.04
+  conversion_rate: 0.1
+syntax:
+  word_order: SVO
+  word_order_variation: v2_subordinate_sov
+  adpositions: prepositions
+  genitive_order: GN
+  adjective_order: AN
+  demonstrative_order: DemN
+  numeral_order: NumN
+  relclause_order: NRel
+  auxiliary_order: AuxV
+  negation_strategy: postverbal_particle
+  polar_question: inversion
+  copula_strategy: overt
+  possession_marking: dependent
+  alienable_distinction: false
+  pro_drop: false
+  adjective_agreement: case_number_gender
+  numeral_base: decimal
+  subordination_strategy: complementizer
+  topic_focus_marking: none
+  comparative_strategy: particle_standard
+  split_ergativity: none
+  external_sandhi: voicing_assimilation
+lexicon:
+  vocab_size: 10000
+  max_derivation_depth: 2
+  target_root_ratio: 0.36
+  use_semantic_graph: true
+  metaphor_profile: maritime
+  polarity_flip_rate: 0.31

@@ -1,0 +1,108 @@
+name: Tænøcæn
+seed: 995467
+preset: auto
+aesthetic_profile: celtic_fluid
+phonology:
+  consonant_size: small
+  laryngeal_series: voiceless_aspirated
+  extra_places:
+  - glottal
+  fricative_richness: minimal
+  affricates: none
+  liquids: rich
+  secondary_articulation: none
+  allow_natural_gaps: false
+  vowel_system: 8_front_rounded
+  vowel_length: false
+  vowel_nasality: false
+  diphthongs: falling
+phonotactics:
+  syllable_complexity: moderate
+  onset_clusters: none
+  coda_restriction: nasals_only
+  min_sonority_distance: 3
+  hiatus_strategy: coalescence
+  stress: initial
+  tone: none
+  vowel_harmony: front_back
+  nasal_assimilation: true
+  voicing_assimilation: true
+  palatalization: false
+  intervocalic_lenition: true
+  final_devoicing: false
+  unstressed_syncope: false
+  orthography: nordic_celtic
+  sound_symbolism: 0.35
+morphology:
+  morph_type: agglutinative
+  inflection_strategy: compact_affixal
+  stem_modification_rate: 0.25
+  stem_mutations:
+  - thematic_replacement
+  - consonant_gradation
+  affix_position: weakly_prefixing
+  locus_of_marking: dependent
+  fusion_degree: concatenative
+  number_system: sg_pl
+  gender_system: none
+  case_count: 8
+  cases:
+  - ABS
+  - ERG
+  - GEN
+  - DAT
+  - LOC
+  - INS
+  - ABL
+  - ALL
+  definiteness: none
+  article_agreement: invariant
+  stem_allomorphy: true
+  declension_classes: 1
+  alignment: ergative_absolutive
+  verb_agreement: polypersonal
+  gendered_pronouns: false
+  verb_gender_agreement: none
+  clusivity: true
+  tense_system: past_pres_fut
+  aspect_system: prog_perf
+  mood_system: ind_imp
+  evidentiality: direct_indirect
+  voice_system: rich_valency
+  conjugation_classes: 1
+  irregular_core_verbs: true
+  derivation_rate: 0.56
+  compounding_rate: 0.2
+  colexification_rate: 0.12
+  reduplication_rate: 0.07
+  conversion_rate: 0.05
+syntax:
+  word_order: SVO
+  word_order_variation: none
+  adpositions: none
+  genitive_order: NG
+  adjective_order: NA
+  demonstrative_order: NDem
+  numeral_order: NumN
+  relclause_order: NRel
+  auxiliary_order: AuxV
+  negation_strategy: preverbal_particle
+  polar_question: intonation
+  copula_strategy: zero_present
+  possession_marking: dependent
+  alienable_distinction: false
+  pro_drop: true
+  adjective_agreement: none
+  numeral_base: decimal
+  subordination_strategy: complementizer
+  topic_focus_marking: none
+  comparative_strategy: particle_standard
+  split_ergativity: tense_aspect_split
+  external_sandhi: vowel_elision
+lexicon:
+  vocab_size: 10000
+  max_derivation_depth: 2
+  target_root_ratio: 0.34
+  use_semantic_graph: true
+  metaphor_profile: liver_earth
+  polarity_flip_rate: 0.31

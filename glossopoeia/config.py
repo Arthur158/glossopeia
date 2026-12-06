@@ -89,6 +89,8 @@ class PhonotacticsConfig(BaseModel):
     unstressed_syncope: bool | Literal["auto"] = "auto"
 
     orthography: Literal["auto", "classic_diacritic", "digraph_practical", "nordic_celtic", "scholarly_ipa"] = "auto"
+    allophony_depth: Literal["auto", "none", "minimal", "moderate", "rich"] = "auto"  # Phonemic /.../ -> surface [...] rules
+    positional_asymmetry: Literal["auto", "symmetric", "moderate", "strong"] = "auto"  # Word-initial vs medial vs final constraints
     sound_symbolism: float | Literal["auto"] = "auto"  # 0.0..1.0 (Blasi et al. 2016)
 
 
@@ -102,6 +104,9 @@ STEM_MUTATION_TYPES = (
     "tone_shift",
     "subtractive",
     "broken_plural",
+    "infix",
+    "circumfix",
+    "partial_reduplication",
 )
 
 
@@ -131,12 +136,25 @@ class MorphologyConfig(BaseModel):
     ] = "auto"
     case_count: int | Literal["auto"] = "auto"  # 0..12 following Blake (2001) Case Hierarchy
     cases: list[str] | Literal["auto"] = "auto"  # Optional explicit case list
-    definiteness: Literal["auto", "none", "def_article", "def_indef_articles", "affixal_def"] = "auto"
+    definiteness: Literal[
+        "auto",
+        "none",
+        "def_article",
+        "def_article_post",
+        "def_indef_articles",
+        "affixal_def",
+        "affixal_def_prefix",
+        "affixal_def_suffix",
+    ] = "auto"
+    article_agreement: Literal["auto", "invariant", "number", "gender_number", "case_gender_number"] = "auto"
+    stem_allomorphy: bool | Literal["auto"] = "auto"  # Phonologically conditioned V-stem vs C-stem allomorphs (Quenya/Turkish)
     declension_classes: int | Literal["auto"] = "auto"  # 1..3
 
     # Verbal conjugation & alignment
     alignment: Literal["auto", "nominative_accusative", "ergative_absolutive", "tripartite", "active_stative", "direct_inverse"] = "auto"
     verb_agreement: Literal["auto", "none", "subject_only", "polypersonal"] = "auto"
+    gendered_pronouns: bool | Literal["auto"] = "auto"  # Dedicated 3SG.M/F(/N) pronouns (Siewierska, WALS 44A)
+    verb_gender_agreement: Literal["auto", "none", "third_person", "past_only", "all_classes"] = "auto"  # Semitic 3SG.M/F, Slavic past M/F/N, Bantu class prefixes
     clusivity: bool | Literal["auto"] = "auto"  # 1PL inclusive vs exclusive (WALS 39A)
     tense_system: Literal["auto", "none", "past_nonpast", "future_nonfuture", "past_pres_fut", "remoteness_past"] = "auto"
     aspect_system: Literal["auto", "none", "pfv_ipfv", "prog_perf", "rich_aspect"] = "auto"
@@ -158,6 +176,14 @@ class SyntaxConfig(BaseModel):
     """Layer 4: Clause & phrase word order and syntactic grammar (Greenberg / Dryer / WALS)."""
 
     word_order: Literal["auto", "SOV", "SVO", "VSO", "VOS", "OVS", "OSV", "free"] = "auto"
+    word_order_variation: Literal[
+        "auto",
+        "none",
+        "v2_subordinate_sov",     # Dutch / German: V2 main clauses (Adv-V-S-O / [Sub]-V-S-O) + SOV subordinate clauses
+        "v2_symmetric",           # Icelandic / Yiddish / Kashmiri: V2 in both main & subordinate clauses
+        "main_subordinate_split", # Main vs Subordinate split (SVO→SOV, VSO→SVO, or SOV→SVO extraposition)
+        "topic_focus_fronting",   # Hungarian / Russian / Finnish pragmatic fronting (OSV / Focus-V-S)
+    ] = "auto"
     adpositions: Literal["auto", "prepositions", "postpositions", "circumpositions", "none"] = "auto"
     genitive_order: Literal["auto", "GN", "NG"] = "auto"
     adjective_order: Literal["auto", "AN", "NA"] = "auto"
@@ -165,6 +191,12 @@ class SyntaxConfig(BaseModel):
     numeral_order: Literal["auto", "NumN", "NNum"] = "auto"
     relclause_order: Literal["auto", "RelN", "NRel"] = "auto"
     auxiliary_order: Literal["auto", "AuxV", "VAux"] = "auto"
+    periphrastic_auxiliaries: Literal["auto", "none", "modal_only", "periphrastic_tam", "verbal_brace"] = "auto"
+    ditransitive_alignment: Literal["auto", "indirective_dative", "double_object", "secundative"] = "auto"  # WALS 105A (Haspelmath 2005)
+    predicative_possession: Literal["auto", "have_verb", "locational_at", "dative_to", "comitative_with"] = "auto"  # WALS 117A (Stassen 2009)
+    differential_object_marking: Literal["auto", "none", "animate_only", "definite_only", "animate_and_definite"] = "auto"  # Bossong (1991); Aissen (2003)
+    quirky_dative_subjects: bool | Literal["auto"] = "auto"  # Experiencer dative subjects (Icelandic/Russian/German/Georgian)
+    numeral_classifiers: Literal["auto", "none", "obligatory"] = "auto"  # WALS 55A (Aikhenvald 2000; Gil 2013)
     negation_strategy: Literal[
         "auto", "preverbal_particle", "postverbal_particle", "verbal_affix", "bipartite", "negative_auxiliary"
     ] = "auto"
@@ -193,6 +225,44 @@ class LexiconConfig(BaseModel):
     max_derivation_depth: int = Field(default=2, ge=1, le=3)
     target_root_ratio: float | Literal["auto"] = "auto"  # Fraction of words that start new semantic subtrees
     use_semantic_graph: bool = True
+    # Conceptual Metaphor / Cultural Framing (Lakoff & Johnson 1980; Sweetser 1990; Sharifian 2008)
+    metaphor_profile: Literal[
+        "auto",
+        "heart_celestial",   # Emotion in heart, wisdom/destiny in star/sun/light
+        "maritime",          # Seafaring metaphors: sea, ship, wave, tide, shore, star
+        "pastoral_steppe",   # Steppe/herding metaphors: horse, herd, wind, grass, tent
+        "mountain_forest",   # Alpine/woodland metaphors: stone, mountain, tree, root, river
+        "liver_earth",       # Emotion in liver (Malay hati / Basque), grounding in earth/seed
+        "belly_breath",      # Character in belly (Japanese hara) & spirit in breath/wind
+    ] = "auto"
+    polarity_flip_rate: float | Literal["auto"] = "auto"  # 0.0..0.8 fraction of antonym pairs derived via UN- with variable direction
+    # Per-Language Semantic Worldview & Word-Formation DNA (Berlin & Kay 1969; CLICS3; Urban 2012; Viberg 1983)
+    lexical_strategy: Literal[
+        "auto",
+        "balanced",
+        "compounding_heavy",   # High dvandva, bahuvrihi, verb-object & layered compounds (German / Mandarin / Navajo-like)
+        "polysemy_heavy",      # Compact roots with rich 2-4 sense polysemy webs & semantic mergers
+        "derivation_heavy",    # Deep derivational root families via productive affixes/templates
+        "root_rich",           # Higher proportion of atomic roots with distinct nuances
+        "kenning_poetic",      # Vivid figurative bahuvrihi, metaphor & ecological coinage
+    ] = "auto"
+    color_system: Literal[
+        "auto",
+        "three_term",          # Black/dark, White/light, Red/warm (Berlin & Kay Stage II)
+        "five_term_grue",      # Black, White, Red, Yellow, Grue (green=blue) (Stage IIIb/IV)
+        "seven_term",          # 7 basic colors; orange/purple/pink/gray compounded
+        "eleven_term",         # Full basic 11-color partition
+        "blue_split",          # Distinguishes deep blue vs sky/light blue (Russian siniy/goluboy)
+    ] = "auto"
+    polysemy_density: Literal["auto", "low", "moderate", "high"] = "auto"
+    compound_linker: Literal[
+        "auto",
+        "bare",                # Direct juxtaposition: fire+mountain
+        "linking_vowel",       # Greek/Slavic thematic interfix: fire-o-mountain
+        "linking_consonant",   # German Fugen-s/-n interfix: fire-s-mountain
+        "analytic_of",         # Romance/Semitic construct: mountain OF fire
+    ] = "auto"
+    semantic_mergers: Literal["auto", "minimal", "moderate", "extensive"] = "auto"
     custom_affixes: dict[str, str] = Field(default_factory=dict)  # Optional user overrides e.g. {"agent": "or"}
 
 
@@ -288,9 +358,13 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "number_system": "sg_du_pl",
                 "gender_system": "none",
                 "case_count": 8,
-                "definiteness": "def_article",
+                "definiteness": "affixal_def_suffix",
+                "article_agreement": "number",
+                "stem_allomorphy": True,
                 "alignment": "nominative_accusative",
                 "verb_agreement": "subject_only",
+                "gendered_pronouns": False,
+                "verb_gender_agreement": "none",
                 "clusivity": True,
                 "tense_system": "past_pres_fut",
                 "aspect_system": "pfv_ipfv",
@@ -313,6 +387,9 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "topic_focus_marking": "none",
                 "comparative_strategy": "particle_standard",
                 "external_sandhi": "vowel_elision",
+            },
+            "lexicon": {
+                "metaphor_profile": "heart_celestial",
             },
         },
     },
@@ -356,8 +433,12 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "gender_system": "masc_fem",
                 "case_count": 3,
                 "definiteness": "def_article",
+                "article_agreement": "gender_number",
+                "stem_allomorphy": True,
                 "alignment": "nominative_accusative",
                 "verb_agreement": "subject_only",
+                "gendered_pronouns": True,
+                "verb_gender_agreement": "none",
                 "clusivity": False,
                 "tense_system": "past_pres_fut",
                 "aspect_system": "prog_perf",
@@ -367,6 +448,9 @@ PRESETS: dict[str, dict[str, Any]] = {
             },
             "syntax": {
                 "word_order": "VSO",
+                "word_order_variation": "main_subordinate_split",
+                "ditransitive_alignment": "indirective_dative",
+                "predicative_possession": "locational_at",
                 "adpositions": "prepositions",
                 "genitive_order": "NG",
                 "adjective_order": "NA",
@@ -380,6 +464,9 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "topic_focus_marking": "focus_particle",
                 "comparative_strategy": "particle_standard",
                 "external_sandhi": "initial_mutation",
+            },
+            "lexicon": {
+                "metaphor_profile": "mountain_forest",
             },
         },
     },
@@ -422,9 +509,12 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "number_system": "sg_du_pl",
                 "gender_system": "masc_fem",
                 "case_count": 3,
-                "definiteness": "affixal_def",
+                "definiteness": "affixal_def_prefix",
+                "article_agreement": "invariant",
                 "alignment": "nominative_accusative",
                 "verb_agreement": "subject_only",
+                "gendered_pronouns": True,
+                "verb_gender_agreement": "third_person",
                 "tense_system": "none",
                 "aspect_system": "pfv_ipfv",
                 "mood_system": "ind_imp_sbjv",
@@ -434,6 +524,9 @@ PRESETS: dict[str, dict[str, Any]] = {
             },
             "syntax": {
                 "word_order": "VSO",
+                "word_order_variation": "main_subordinate_split",
+                "ditransitive_alignment": "indirective_dative",
+                "predicative_possession": "locational_at",
                 "adpositions": "prepositions",
                 "genitive_order": "NG",
                 "adjective_order": "NA",
@@ -442,6 +535,7 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "relclause_order": "NRel",
                 "copula_strategy": "zero_present",
                 "possession_marking": "head",
+                "differential_object_marking": "definite_only",
                 "negation_strategy": "preverbal_particle",
                 "numeral_base": "decimal",
                 "subordination_strategy": "complementizer",
@@ -498,6 +592,8 @@ PRESETS: dict[str, dict[str, Any]] = {
             },
             "syntax": {
                 "word_order": "SOV",
+                "ditransitive_alignment": "secundative",
+                "predicative_possession": "locational_at",
                 "adpositions": "postpositions",
                 "genitive_order": "GN",
                 "adjective_order": "NA",
@@ -512,6 +608,9 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "comparative_strategy": "locational_ablative",
                 "split_ergativity": "tense_aspect_split",
                 "external_sandhi": "voicing_assimilation",
+            },
+            "lexicon": {
+                "metaphor_profile": "pastoral_steppe",
             },
         },
     },
@@ -570,10 +669,20 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "negation_strategy": "preverbal_particle",
                 "polar_question": "particle_final",
                 "numeral_base": "decimal",
+                "numeral_classifiers": "obligatory",
+                "differential_object_marking": "animate_only",
                 "subordination_strategy": "paratactic_serial",
                 "topic_focus_marking": "topic_particle",
                 "comparative_strategy": "exceed_verb",
                 "external_sandhi": "none",
+            },
+            "lexicon": {
+                "metaphor_profile": "belly_breath",
+                "lexical_strategy": "polysemy_heavy",
+                "color_system": "five_term_grue",
+                "polysemy_density": "high",
+                "compound_linker": "bare",
+                "semantic_mergers": "extensive",
             },
         },
     },
@@ -609,7 +718,7 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "morph_type": "fusional",
                 "inflection_strategy": "mixed_fusional",
                 "stem_modification_rate": 0.55,
-                "stem_mutations": ["thematic_replacement", "ablaut", "subtractive"],
+                "stem_mutations": ["thematic_replacement", "ablaut", "partial_reduplication", "subtractive"],
                 "affix_position": "strongly_suffixing",
                 "locus_of_marking": "dependent",
                 "number_system": "sg_pl",
@@ -619,6 +728,8 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "declension_classes": 3,
                 "alignment": "nominative_accusative",
                 "verb_agreement": "subject_only",
+                "gendered_pronouns": True,
+                "verb_gender_agreement": "past_only",
                 "clusivity": False,
                 "tense_system": "past_pres_fut",
                 "aspect_system": "pfv_ipfv",
@@ -630,6 +741,11 @@ PRESETS: dict[str, dict[str, Any]] = {
             },
             "syntax": {
                 "word_order": "SOV",
+                "word_order_variation": "topic_focus_fronting",
+                "ditransitive_alignment": "indirective_dative",
+                "predicative_possession": "dative_to",
+                "quirky_dative_subjects": True,
+                "differential_object_marking": "animate_only",
                 "adpositions": "prepositions",
                 "genitive_order": "NG",
                 "adjective_order": "NA",
@@ -645,6 +761,13 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "topic_focus_marking": "none",
                 "comparative_strategy": "locational_ablative",
                 "external_sandhi": "vowel_elision",
+            },
+            "lexicon": {
+                "lexical_strategy": "derivation_heavy",
+                "color_system": "seven_term",
+                "compound_linker": "linking_vowel",
+                "polysemy_density": "moderate",
+                "semantic_mergers": "moderate",
             },
         },
     },
@@ -677,14 +800,15 @@ PRESETS: dict[str, dict[str, Any]] = {
             "morphology": {
                 "morph_type": "isolating",
                 "inflection_strategy": "analytic",
-                "stem_modification_rate": 0.15,
-                "stem_mutations": ["vowel_length_shift"],
+                "stem_modification_rate": 0.42,
+                "stem_mutations": ["partial_reduplication", "infix", "vowel_length_shift"],
                 "affix_position": "weakly_prefixing",
                 "locus_of_marking": "dependent",
                 "number_system": "sg_du_pl",
                 "gender_system": "none",
                 "case_count": 0,
                 "definiteness": "def_indef_articles",
+                "article_agreement": "number",
                 "alignment": "ergative_absolutive",
                 "verb_agreement": "none",
                 "clusivity": True,
@@ -696,6 +820,9 @@ PRESETS: dict[str, dict[str, Any]] = {
             },
             "syntax": {
                 "word_order": "VSO",
+                "word_order_variation": "none",
+                "ditransitive_alignment": "secundative",
+                "predicative_possession": "comitative_with",
                 "adpositions": "prepositions",
                 "genitive_order": "NG",
                 "adjective_order": "NA",
@@ -706,11 +833,21 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "negation_strategy": "preverbal_particle",
                 "polar_question": "intonation",
                 "numeral_base": "decimal",
+                "numeral_classifiers": "obligatory",
+                "differential_object_marking": "animate_only",
                 "subordination_strategy": "paratactic_serial",
                 "topic_focus_marking": "focus_particle",
                 "comparative_strategy": "exceed_verb",
                 "split_ergativity": "pronoun_split",
                 "external_sandhi": "none",
+            },
+            "lexicon": {
+                "metaphor_profile": "maritime",
+                "lexical_strategy": "kenning_poetic",
+                "color_system": "five_term_grue",
+                "polysemy_density": "high",
+                "compound_linker": "analytic_of",
+                "semantic_mergers": "extensive",
             },
         },
     },
@@ -751,9 +888,12 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "number_system": "sg_du_pl",
                 "gender_system": "human_anim_inanim",
                 "case_count": 4,
-                "definiteness": "none",
+                "definiteness": "def_article_post",
+                "article_agreement": "gender_number",
                 "alignment": "ergative_absolutive",
                 "verb_agreement": "polypersonal",
+                "gendered_pronouns": True,
+                "verb_gender_agreement": "all_classes",
                 "clusivity": True,
                 "tense_system": "remoteness_past",
                 "aspect_system": "rich_aspect",
@@ -763,6 +903,8 @@ PRESETS: dict[str, dict[str, Any]] = {
             },
             "syntax": {
                 "word_order": "SOV",
+                "ditransitive_alignment": "secundative",
+                "predicative_possession": "locational_at",
                 "adpositions": "postpositions",
                 "genitive_order": "GN",
                 "adjective_order": "NA",
@@ -779,6 +921,101 @@ PRESETS: dict[str, dict[str, Any]] = {
                 "comparative_strategy": "locational_ablative",
                 "split_ergativity": "pronoun_split",
                 "external_sandhi": "none",
+            },
+            "lexicon": {
+                "metaphor_profile": "liver_earth",
+            },
+        },
+    },
+    "west_germanic_v2": {
+        "label": "North Sea V2 (Dutch / German Asymmetric V2 + SOV Subordinate)",
+        "description": "Verb-Second (V2) main clauses (Adv-V-S-O & [Sub]-V-S-O) paired with clause-final SOV subordinate clauses, umlaut plurals, ablaut verbs, agreeing DEF/INDF articles, and Prep+DEF contractions.",
+        "config": {
+            "aesthetic_profile": "celtic_fluid",
+            "phonology": {
+                "consonant_size": "average",
+                "laryngeal_series": "voiceless_voiced",
+                "extra_places": [],
+                "fricative_richness": "rich",
+                "affricates": "none",
+                "liquids": "r_l_pair",
+                "secondary_articulation": "none",
+                "vowel_system": "7_front_rounded",
+                "vowel_length": True,
+                "vowel_nasality": False,
+                "diphthongs": "falling",
+            },
+            "phonotactics": {
+                "syllable_complexity": "complex",
+                "onset_clusters": "obstruent_liquid",
+                "coda_restriction": "unrestricted",
+                "stress": "initial",
+                "tone": "none",
+                "vowel_harmony": "none",
+                "final_devoicing": True,
+                "nasal_assimilation": True,
+                "allophony_depth": "rich",
+                "positional_asymmetry": "strong",
+                "orthography": "nordic_celtic",
+            },
+            "morphology": {
+                "morph_type": "fusional",
+                "inflection_strategy": "mixed_fusional",
+                "stem_modification_rate": 0.55,
+                "stem_mutations": ["umlaut", "ablaut", "circumfix", "thematic_replacement"],
+                "affix_position": "strongly_suffixing",
+                "locus_of_marking": "dependent",
+                "number_system": "sg_pl",
+                "gender_system": "masc_fem_neut",
+                "case_count": 4,
+                "definiteness": "def_indef_articles",
+                "article_agreement": "case_gender_number",
+                "stem_allomorphy": True,
+                "alignment": "nominative_accusative",
+                "verb_agreement": "subject_only",
+                "gendered_pronouns": True,
+                "verb_gender_agreement": "none",
+                "clusivity": False,
+                "tense_system": "past_pres_fut",
+                "aspect_system": "none",
+                "mood_system": "ind_imp_sbjv",
+                "evidentiality": "none",
+                "voice_system": "passive",
+                "irregular_core_verbs": True,
+            },
+            "syntax": {
+                "word_order": "SVO",
+                "word_order_variation": "v2_subordinate_sov",
+                "periphrastic_auxiliaries": "verbal_brace",
+                "ditransitive_alignment": "indirective_dative",
+                "predicative_possession": "have_verb",
+                "quirky_dative_subjects": True,
+                "adpositions": "prepositions",
+                "genitive_order": "GN",
+                "adjective_order": "AN",
+                "demonstrative_order": "DemN",
+                "numeral_order": "NumN",
+                "relclause_order": "NRel",
+                "negation_strategy": "postverbal_particle",
+                "polar_question": "inversion",
+                "copula_strategy": "overt",
+                "possession_marking": "dependent",
+                "alienable_distinction": False,
+                "pro_drop": False,
+                "adjective_agreement": "case_number_gender",
+                "numeral_base": "decimal",
+                "subordination_strategy": "complementizer",
+                "topic_focus_marking": "none",
+                "comparative_strategy": "particle_standard",
+                "external_sandhi": "voicing_assimilation",
+            },
+            "lexicon": {
+                "metaphor_profile": "maritime",
+                "lexical_strategy": "compounding_heavy",
+                "color_system": "eleven_term",
+                "compound_linker": "linking_consonant",
+                "polysemy_density": "low",
+                "semantic_mergers": "minimal",
             },
         },
     },

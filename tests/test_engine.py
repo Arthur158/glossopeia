@@ -285,6 +285,243 @@ class TestGlossopoeiaEngine(unittest.TestCase):
         self.assertIn("TOP", cl_1sg["gloss"])
         self.assertNotIn("1SG-ERG", cl_1sg["gloss"])
 
+    def test_article_variation_agreement_alienability_and_suppletion(self):
+        """Verify varied definiteness (none/pre/post/prefix/suffix/INDF), agreeing articles, Prep+DEF contractions, alienability, suppletion & V/C allomorphy."""
+        # 1. None (zero DEF/INDF tokens anywhere)
+        no_art = generate_language(LanguageConfig(seed=42, preset="classical_fusional", lexicon={"vocab_size": 1200}))
+        self.assertEqual(no_art.morphology.resolved_config.definiteness, "none")
+        self.assertNotIn("DEF", no_art.examples[1]["gloss"])
+        self.assertNotIn("INDF", no_art.examples[2]["gloss"])
+
+        # 2. Affixal definite suffix (Swedish/Romanian style, agreeing for number)
+        elv = generate_language(LanguageConfig(seed=42, preset="melodic_elvish", lexicon={"vocab_size": 1200}))
+        self.assertEqual(elv.morphology.resolved_config.definiteness, "affixal_def_suffix")
+        self.assertEqual(elv.morphology.resolved_config.article_agreement, "number")
+        self.assertIn("-DEF", elv.examples[1]["gloss"])
+        self.assertIn("DEF.PL", elv.examples[2]["gloss"])
+        # No standalone bare DEF word in example 2
+        self.assertNotIn("DEF", elv.examples[1]["gloss"].split())
+
+        # 3. Affixal definite prefix (Arabic al- style)
+        sem = generate_language(LanguageConfig(seed=42, preset="carved_semitic", lexicon={"vocab_size": 1200}))
+        self.assertEqual(sem.morphology.resolved_config.definiteness, "affixal_def_prefix")
+        self.assertIn("DEF-", sem.examples[1]["gloss"])
+
+        # 4. Post-NP agreeing definite article (Basque/Lakota style)
+        poly = generate_language(LanguageConfig(seed=42, preset="polysynthetic_ergative", lexicon={"vocab_size": 1200}))
+        self.assertEqual(poly.morphology.resolved_config.definiteness, "def_article_post")
+        np_post = poly.realizer.realize_np("wolf", definite=True, adjective="white")
+        self.assertTrue(np_post["gloss"].split()[-1].startswith("DEF"))
+
+        # 5. Pre-NP agreeing DEF + Prep+DEF contractions + Singular adjective/demonstrative/numeral/REL agreement
+        sind = generate_language(LanguageConfig(seed=42, preset="celtic_sindarin", lexicon={"vocab_size": 1200}))
+        self.assertGreater(len(sind.morphology.definite_paradigm), 1)
+        self.assertGreater(len(sind.syntax.prep_article_contractions), 0)
+        m_nouns = [e.gloss for e in sind.lexicon.entries if e.pos == "N" and e.gender == "M"]
+        f_nouns = [e.gloss for e in sind.lexicon.entries if e.pos == "N" and e.gender == "F"]
+        self.assertTrue(m_nouns and f_nouns)
+        # Verify singular gender agreement produces genuinely different DEF, Adj, Dem, and low Numeral forms!
+        np_m = sind.realizer.realize_np(m_nouns[0], definite=True, adjective="white")
+        np_f = sind.realizer.realize_np(f_nouns[0], definite=True, adjective="white")
+        self.assertIn("DEF.M", np_m["gloss"])
+        self.assertIn("DEF.F", np_f["gloss"])
+        self.assertNotEqual(np_m["ortho"].split()[0], np_f["ortho"].split()[0])
+        self.assertIn("-M", np_m["gloss"])
+        self.assertIn("-F", np_f["gloss"])
+        dem_f = sind.realizer.realize_np(f_nouns[0], demonstrative="this")
+        num_f = sind.realizer.realize_np(f_nouns[0], numeral="three", number="PL")
+        self.assertIn("THIS-F", dem_f["gloss"])
+        self.assertIn("three-F", num_f["gloss"])
+        # Verify Prep+DEF contraction fires in realize_pp
+        pp_m = sind.realizer.realize_pp("to", {"noun": m_nouns[0], "definite": True})
+        self.assertIn("TO.DEF", pp_m["gloss"])
+
+        # 6. Active INDF + Zero DEF/INDF collision + Active Alienable vs Inalienable Possession (Oceanic)
+        oce = generate_language(LanguageConfig(seed=42, preset="oceanic_island", lexicon={"vocab_size": 1200}))
+        self.assertEqual(oce.morphology.resolved_config.definiteness, "def_indef_articles")
+        self.assertIn("INDF", oce.examples[2]["gloss"])
+        def_orths = {af.ortho for af in oce.morphology.definite_paradigm.values()}
+        self.assertNotIn(oce.morphology.indefinite_marker.ortho, def_orths)
+        np_alien = oce.realizer.realize_np("book", possessor_pron="1SG")
+        np_inalien = oce.realizer.realize_np("heart", possessor_pron="1SG")
+        self.assertIn("POSS.AL", np_alien["gloss"])
+        self.assertNotIn("POSS.AL", np_inalien["gloss"])
+
+        # 7. Suppletive pronouns, irregular plurals, suppletive comparatives (Bobaljik 2012) & YAML roundtrip
+        self.assertGreater(len(no_art.morphology.irregular_plurals), 0)
+        self.assertIn("good", no_art.morphology.suppletive_comparatives)
+        comp_good = no_art.realizer._inflect_adjectival_degree("good", "comp")
+        self.assertEqual(comp_good["gloss"], "good\\COMP")
+        yml = sind.resolved_config.to_yaml()
+        self.assertIn("article_agreement: gender_number", yml)
+        reloaded = generate_language(LanguageConfig.from_yaml(yml))
+        self.assertEqual(sind.examples, reloaded.examples)
+
+        # 8. Typological spread across 20 random auto seeds (not forced onto every language!)
+        defs_seen = set()
+        for sd in range(300, 320):
+            lg = generate_language(LanguageConfig(seed=sd, lexicon={"vocab_size": 600}))
+            defs_seen.add(lg.morphology.resolved_config.definiteness)
+        self.assertIn("none", defs_seen)
+        self.assertGreaterEqual(len(defs_seen), 4)
+
+    def test_v2_and_main_subordinate_word_order_variation(self):
+        """Verify Dutch/German V2 main + SOV subordinate, symmetric V2, main/subordinate splits, and topic/focus fronting."""
+        from glossopoeia import translate_passage
+
+        # 1. Dutch/German Asymmetric V2 (west_germanic_v2)
+        nl = generate_language(LanguageConfig(seed=42, preset="west_germanic_v2", lexicon={"vocab_size": 1500}))
+        self.assertEqual(nl.syntax.resolved_config.word_order_variation, "v2_subordinate_sov")
+
+        # Main declarative: S V O
+        main_cl = nl.realizer.realize_clause(
+            verb="see", subject={"noun": "wolf", "definite": True}, obj={"noun": "deer", "definite": True}, tense="PST"
+        )
+        g_main = main_cl["gloss"].split()
+        self.assertLess(g_main.index("wolf"), next(i for i, t in enumerate(g_main) if t.startswith("see")))
+        self.assertLess(next(i for i, t in enumerate(g_main) if t.startswith("see")), next(i for i, t in enumerate(g_main) if t.startswith("deer")))
+
+        # Main declarative with adverb -> V2 Adv-V-S-O ("Silently walked three travelers...")
+        adv_cl = nl.realizer.realize_clause(
+            verb="walk", subject={"noun": "traveler", "number": "PL"}, adverb="slowly", tense="PST"
+        )
+        g_adv = adv_cl["gloss"].split()
+        self.assertEqual(g_adv[0], "slowly")
+        self.assertTrue(g_adv[1].startswith("walk"))
+
+        # Complement subordinate clause -> SOV ("I know COMP wolf king saw")
+        comp_cl = nl.realizer.realize_complex_sentence(
+            relation="complement",
+            clause_a={"verb": "know", "subject": "1SG", "tense": "PRS"},
+            clause_b={"verb": "see", "subject": {"noun": "wolf", "definite": True}, "obj": {"noun": "king", "definite": True}, "tense": "PST"},
+        )
+        g_comp = comp_cl["gloss"].split()
+        comp_idx = g_comp.index("COMP")
+        sub_part = g_comp[comp_idx + 1 :]
+        # Finite verb must be final in the subordinate clause!
+        self.assertTrue(sub_part[-1].startswith("see"))
+
+        # Fronted conditional + V2 main inversion ("If wind blows, fears traveler storm")
+        cond_cl = nl.realizer.realize_complex_sentence(
+            relation="conditional",
+            clause_a={"verb": "blow", "subject": {"noun": "wind", "definite": True}, "tense": "PRS"},
+            clause_b={"verb": "fear", "subject": {"noun": "traveler", "definite": True}, "obj": {"noun": "storm", "definite": True}, "tense": "FUT"},
+        )
+        g_cond = cond_cl["gloss"].split()
+        blow_idx = next(i for i, t in enumerate(g_cond) if t.startswith("blow"))
+        # Right after the fronted IF-clause, main clause starts with the finite verb (`fear...`) before `traveler`!
+        self.assertTrue(g_cond[blow_idx + 1].startswith("fear"))
+
+        # 2. VSO Main -> SVO Subordinate (celtic_sindarin)
+        celt = generate_language(LanguageConfig(seed=42, preset="celtic_sindarin", lexicon={"vocab_size": 1500}))
+        self.assertEqual(celt.syntax.resolved_config.word_order_variation, "main_subordinate_split")
+        g_c_main = celt.examples[1]["gloss"].split()
+        self.assertTrue(g_c_main[0].startswith("see"))  # Main VSO
+        g_c_comp = celt.examples[20]["gloss"].split()
+        c_sub = g_c_comp[g_c_comp.index("COMP") + 1 :]
+        self.assertLess(next(i for i, t in enumerate(c_sub) if "wolf" in t), next(i for i, t in enumerate(c_sub) if t.startswith("see")))  # Sub SVO
+
+        # 3. Passage Translator preserves V2 + Subordinate SOV & YAML roundtrip is exact
+        tr = translate_passage(nl, "I know that the wolf saw the king.")
+        self.assertTrue(tr["sentences"][0]["gloss"].split()[-1].startswith("see"))
+        yml = nl.resolved_config.to_yaml()
+        self.assertIn("word_order_variation: v2_subordinate_sov", yml)
+        reloaded = generate_language(LanguageConfig.from_yaml(yml))
+        self.assertEqual(nl.examples, reloaded.examples)
+
+    def test_gendered_pronouns_conjugation_declension_and_syncretism(self):
+        """Verify dedicated 3SG.M/F/N pronouns, Semitic/Slavic/Bantu verbal gender agreement, gender-conditioned declension & organic syncretism."""
+        from glossopoeia import translate_passage
+
+        # 1. Semitic 3SG.M vs 3SG.F verbal agreement + distinct he/she pronouns
+        sem = generate_language(LanguageConfig(seed=42, preset="carved_semitic", lexicon={"vocab_size": 1200}))
+        self.assertTrue(sem.morphology.resolved_config.gendered_pronouns)
+        self.assertEqual(sem.morphology.resolved_config.verb_gender_agreement, "third_person")
+        self.assertIn("3SG.M", sem.morphology.persons)
+        self.assertIn("3SG.F", sem.morphology.persons)
+        v_stem = sem.lexicon.by_id["speak"].syllables
+        v_m = sem.morphology.inflect_verb(v_stem, "speak", subject="3SG.M")
+        v_f = sem.morphology.inflect_verb(v_stem, "speak", subject="3SG.F")
+        self.assertNotEqual(v_m["ortho"], v_f["ortho"])
+
+        # 2. Slavic past-only verbal gender split (Present identical across M/F/N, Past distinct M/F/N!) + Neuter NOM=ACC syncretism
+        clas = generate_language(LanguageConfig(seed=42, preset="classical_fusional", lexicon={"vocab_size": 1200}))
+        self.assertEqual(clas.morphology.resolved_config.verb_gender_agreement, "past_only")
+        vc_rows = {r["person"]: r["forms"] for r in clas.paradigms["verb_conjugation"]["rows"]}
+        # Present is syncretic across M/F/N!
+        self.assertEqual(vc_rows["3SG.M"]["PRS"]["ortho"], vc_rows["3SG.F"]["PRS"]["ortho"])
+        self.assertEqual(vc_rows["3SG.M"]["PRS"]["ortho"], vc_rows["3SG.N"]["PRS"]["ortho"])
+        # Past splits cleanly by gender!
+        self.assertEqual(len({vc_rows["3SG.M"]["PST"]["ortho"], vc_rows["3SG.F"]["PST"]["ortho"], vc_rows["3SG.N"]["PST"]["ortho"]}), 3)
+        # Neuter NOM == ACC syncretism across SG & PL
+        n_noun = next(e for e in clas.lexicon.entries if e.pos == "N" and e.gender == "N")
+        for num in ("SG", "PL"):
+            nom_n = clas.morphology.inflect_noun(n_noun.syllables, n_noun.gloss, case="NOM", number=num, decl_class=n_noun.decl_class, gender="N")
+            acc_n = clas.morphology.inflect_noun(n_noun.syllables, n_noun.gloss, case="ACC", number=num, decl_class=n_noun.decl_class, gender="N")
+            self.assertEqual(nom_n["ortho"], acc_n["ortho"])
+
+        # 3. Pronominal gender WITHOUT verbal gender (Dutch/German: distinct he/she/it pronouns sharing 1 verb form!)
+        nl = generate_language(LanguageConfig(seed=42, preset="west_germanic_v2", lexicon={"vocab_size": 1200}))
+        self.assertTrue(nl.morphology.resolved_config.gendered_pronouns)
+        self.assertEqual(nl.morphology.resolved_config.verb_gender_agreement, "none")
+        self.assertNotEqual(nl.lexicon.by_id["he"].ortho, nl.lexicon.by_id["she"].ortho)
+        self.assertNotEqual(nl.lexicon.by_id["he"].ortho, nl.lexicon.by_id["it"].ortho)
+        nl_vc = {r["person"]: r["forms"] for r in nl.paradigms["verb_conjugation"]["rows"]}
+        self.assertEqual(nl_vc["3SG.M"]["PRS"]["ortho"], nl_vc["3SG.F"]["PRS"]["ortho"])
+        self.assertEqual(nl_vc["3SG.M"]["PST"]["ortho"], nl_vc["3SG.N"]["PST"]["ortho"])
+
+        # 4. Bantu / Caucasian all_classes verbal agreement + Passage Translator he/she/it
+        poly = generate_language(LanguageConfig(seed=42, preset="polysynthetic_ergative", lexicon={"vocab_size": 1200}))
+        self.assertEqual(poly.morphology.resolved_config.verb_gender_agreement, "all_classes")
+        tr_poly = translate_passage(poly, "He saw her. It was cold.")
+        self.assertIn("HUM-", tr_poly["sentences"][0]["gloss"])
+        self.assertIn("INAN-", tr_poly["sentences"][1]["gloss"])
+
+        # 5. Gender-neutral 3SG (Quenya / Turkish style: he/she/it share the same 3SG pronoun!)
+        elv = generate_language(LanguageConfig(seed=42, preset="melodic_elvish", lexicon={"vocab_size": 1200}))
+        self.assertFalse(elv.morphology.resolved_config.gendered_pronouns)
+        self.assertEqual(elv.lexicon.by_id["he"].ortho, elv.lexicon.by_id["she"].ortho)
+
+        # 6. Bit-exact YAML roundtrip
+        yml = clas.resolved_config.to_yaml()
+        self.assertIn("verb_gender_agreement: past_only", yml)
+        reloaded = generate_language(LanguageConfig.from_yaml(yml))
+        self.assertEqual(clas.paradigms["verb_conjugation"], reloaded.paradigms["verb_conjugation"])
+        self.assertEqual(clas.paradigms["noun_declensions"], reloaded.paradigms["noun_declensions"])
+
+    def test_cultural_metaphors_competing_compounds_size_and_polarity(self):
+        """Verify cultural metaphor profiles, Urban-2012 competing compounds, DIM/AUG links, and polarity-flipped antonyms."""
+        mar = generate_language(LanguageConfig(seed=42, lexicon={"vocab_size": 3000, "metaphor_profile": "maritime", "polarity_flip_rate": 0.5}))
+        liv = generate_language(LanguageConfig(seed=42, lexicon={"vocab_size": 3000, "metaphor_profile": "liver_earth", "polarity_flip_rate": 0.5}))
+        a_mar = mar.lexicon.analytics
+        a_liv = liv.lexicon.analytics
+
+        # Distinct metaphor profiles yield distinct seat of emotion & time orientation + distinct etymologies!
+        self.assertEqual(a_mar["metaphor_profile"], "maritime")
+        self.assertEqual(a_liv["metaphor_profile"], "liver_earth")
+        self.assertEqual(a_liv["seat_of_emotion"], "liver")
+        self.assertEqual(a_liv["time_orientation"], "past_ahead")
+        self.assertGreater(len(a_mar["metaphor_examples"]), 0)
+        self.assertGreater(len(a_liv["metaphor_examples"]), 0)
+        self.assertTrue(any("liver" in x["morpheme_gloss"] for x in a_liv["metaphor_examples"]))
+        self.assertTrue(any(w in x["morpheme_gloss"] for x in a_mar["metaphor_examples"] for w in ("sea", "ship", "shore", "wave", "anchor")))
+
+        # Competing Urban-2012 compounds, DIM/AUG links, and polarity flips all fire cleanly
+        self.assertGreater(len(a_mar["competing_compound_examples"]), 0)
+        self.assertGreater(len(a_mar["size_intensity_examples"]), 0)
+        self.assertGreater(len(a_mar["polarity_examples"]), 0)
+
+        # polarity_flip_rate=0.0 disables polarity flips cleanly
+        no_pol = generate_language(LanguageConfig(seed=42, lexicon={"vocab_size": 1500, "polarity_flip_rate": 0.0}))
+        self.assertEqual(len(no_pol.lexicon.analytics["polarity_examples"]), 0)
+
+        # Bit-exact YAML roundtrip
+        yml = liv.resolved_config.to_yaml()
+        self.assertIn("metaphor_profile: liver_earth", yml)
+        reloaded = generate_language(LanguageConfig.from_yaml(yml))
+        self.assertEqual(liv.lexicon.analytics["metaphor_examples"], reloaded.lexicon.analytics["metaphor_examples"])
+        self.assertEqual(liv.lexicon.analytics["polarity_examples"], reloaded.lexicon.analytics["polarity_examples"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

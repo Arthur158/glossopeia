@@ -173,17 +173,17 @@ LITERARY_SYNONYMS: dict[str, str] = {
 }
 
 SUBJECT_PRONOUNS: dict[str, str] = {
-    "i": "1SG", "thou": "2SG", "you": "2SG", "he": "3SG", "she": "3SG", "it": "3SG",
+    "i": "1SG", "thou": "2SG", "you": "2SG", "he": "3SG.M", "she": "3SG.F", "it": "3SG.N",
     "we": "1PL", "they": "3PL",
 }
 OBJECT_PRONOUNS: dict[str, str] = {
-    "me": "1SG", "thee": "2SG", "you": "2SG", "him": "3SG", "her": "3SG", "it": "3SG",
+    "me": "1SG", "thee": "2SG", "you": "2SG", "him": "3SG.M", "her": "3SG.F", "it": "3SG.N",
     "us": "1PL", "them": "3PL",
     "myself": "REFL", "yourself": "REFL", "himself": "REFL", "herself": "REFL",
     "itself": "REFL", "ourselves": "REFL", "themselves": "REFL",
 }
 POSSESSIVE_DETS: dict[str, str] = {
-    "my": "1SG", "thy": "2SG", "your": "2SG", "his": "3SG", "her": "3SG", "its": "3SG",
+    "my": "1SG", "thy": "2SG", "your": "2SG", "his": "3SG.M", "her": "3SG.F", "its": "3SG.N",
     "our": "1PL", "their": "3PL",
 }
 PREPOSITIONS = {
@@ -475,9 +475,10 @@ class PassageTranslator:
                 p_lem, _ = self._resolve_lemma(base_p, prefer_pos="N")
                 possessor_np = p_lem
                 definite = True
-            elif lw in NUMERALS:
-                numeral = lw
-                if lw not in ("zero", "one"):
+            elif lw in NUMERALS or lw in {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10"}:
+                digit_map = {"1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten"}
+                numeral = digit_map.get(lw, lw)
+                if numeral not in ("zero", "one"):
                     number = "PL"
             elif lw in ("all", "many", "some", "few"):
                 number = "PL"
@@ -555,7 +556,7 @@ class PassageTranslator:
         s = re.sub(r"\bI'm\b", "I am", s, flags=re.I)
         s = re.sub(r"\bI'll\b", "I will", s, flags=re.I)
         s = re.sub(r"\bwe'll\b", "we will", s, flags=re.I)
-        return re.findall(r"[A-Za-z]+(?:'s)?", s)
+        return re.findall(r"[A-Za-z]+(?:'s)?|\d+", s)
 
     def _parse_simple_clause(
         self,
@@ -672,7 +673,9 @@ class PassageTranslator:
         subj_toks = toks[:verb_idx]
         rest = toks[verb_idx:]
 
-        # Consume auxiliary chain (will / did / has / was / may / be)
+        # Consume auxiliary chain (will / did / has / must / can / was / may / be)
+        p_aux_mode = self.lang.syntax.resolved_config.periphrastic_auxiliaries
+        modal = ""
         saw_copula = False
         while rest and (rest[0].lower() in aux_words or rest[0].lower() in cop_words):
             aw = rest[0].lower()
@@ -685,17 +688,29 @@ class PassageTranslator:
             elif aw in ("do", "does"):
                 rest = rest[1:]
             elif aw in ("has", "have", "had"):
-                aspect = "PERF" if "PERF" in self.lang.morphology.aspects else "PFV"
+                aspect = "PERF" if ("PERF" in self.lang.morphology.aspects or p_aux_mode in ("periphrastic_tam", "verbal_brace")) else "PFV"
                 if aw == "had":
                     tense = "PST"
                 rest = rest[1:]
-            elif aw in ("may", "might", "should"):
+            elif aw in ("must", "should"):
+                if p_aux_mode != "none":
+                    modal = "must"
+                else:
+                    mood = "OPT" if "OPT" in self.lang.morphology.moods else ("SBJV" if "SBJV" in self.lang.morphology.moods else "IND")
+                rest = rest[1:]
+            elif aw in ("can", "could"):
+                if p_aux_mode != "none":
+                    modal = "can"
+                    if aw == "could":
+                        tense = "PST"
+                else:
+                    mood = "COND" if "COND" in self.lang.morphology.moods else ("SBJV" if "SBJV" in self.lang.morphology.moods else "IND")
+                rest = rest[1:]
+            elif aw in ("may", "might"):
                 mood = "OPT" if "OPT" in self.lang.morphology.moods else ("SBJV" if "SBJV" in self.lang.morphology.moods else "IND")
                 rest = rest[1:]
-            elif aw in ("would", "could"):
+            elif aw == "would":
                 mood = "COND" if "COND" in self.lang.morphology.moods else ("SBJV" if "SBJV" in self.lang.morphology.moods else "IND")
-                rest = rest[1:]
-            elif aw in ("can", "must"):
                 rest = rest[1:]
             elif aw in cop_words:
                 saw_copula = True
@@ -718,7 +733,7 @@ class PassageTranslator:
                 v_cand, v_hints = self._resolve_lemma(r0, prefer_pos="V")
                 if v_hints.get("aspect") == "PROG":
                     verb_lem = v_cand
-                    aspect = "PROG" if "PROG" in self.lang.morphology.aspects else "IPFV"
+                    aspect = "PROG" if ("PROG" in self.lang.morphology.aspects or p_aux_mode in ("periphrastic_tam", "verbal_brace")) else "IPFV"
                     rest = rest[1:]
                 elif v_hints.get("ptcp") and v_hints.get("pos") == "V":
                     verb_lem = v_cand
@@ -769,16 +784,24 @@ class PassageTranslator:
             subj_val = "2SG"
         obj_val = self._parse_np(obj_toks) if (obj_toks and predicate_adj is None) else None
 
+        # Detect 3-argument ditransitive recipient ("give/tell/show/send <Theme> to <Recipient>")
+        recipient_val: dict[str, Any] | str | None = None
+        if verb_lem in ("give", "tell", "show", "send", "bring", "offer", "teach") and obl and obl[0] == "to":
+            recipient_val = obl[1]
+            obl = None
+
         return {
             "verb": verb_lem,
             "subject": subj_val,
             "obj": obj_val,
+            "recipient": recipient_val,
             "oblique": obl,
             "tense": tense,
             "aspect": aspect,
             "mood": mood,
             "evidential": evidential,
             "voice": voice,
+            "modal": modal,
             "negated": negated,
             "question": question,
             "adverb": adverb,
@@ -896,6 +919,79 @@ class PassageTranslator:
                 res["structure"] = f"Comparative ({c_strat})"
                 return res
 
+        # 7b. Existential ("There is / are / was a wolf in the forest")
+        m_ex = re.match(
+            r"^there\s+(is|are|was|were|will be)\s+(not\s+|no\s+)?(.+?)(?:\s+(in|on|near|under|at)\s+(.+))?$",
+            body, flags=re.I,
+        )
+        if m_ex:
+            cop_w = m_ex.group(1).lower()
+            neg = bool(m_ex.group(2))
+            th_np = self._parse_np(self._tokenize(m_ex.group(3)))
+            loc_adp = m_ex.group(4).lower() if m_ex.group(4) else ""
+            loc_np = self._parse_np(self._tokenize(m_ex.group(5))) if m_ex.group(5) else None
+            if isinstance(th_np, dict):
+                tn = "PST" if cop_w in ("was", "were") else ("FUT" if cop_w == "will be" else "PRS")
+                loc_pair = (PREP_CANON.get(loc_adp, loc_adp), loc_np) if (loc_adp and isinstance(loc_np, dict)) else None
+                res = realizer.realize_existential_or_possession(
+                    theme=th_np, possessor=None, location=loc_pair, tense=tn, negated=neg, question=is_q,
+                    english=sent, category="Existential Clause",
+                )
+                res["structure"] = "Existential"
+                return res
+
+        # 7c. Predicative Possession ("I have a sharp sword" / "The king has a horse" — Stassen WALS 117A!)
+        m_have = re.match(r"^(.+?)\s+(?:(do not|does not|did not|don't|doesn't|didn't)\s+)?(have|has|had)\s+(no\s+)?(.+)$", body, flags=re.I)
+        if m_have:
+            tail_toks = self._tokenize(m_have.group(5))
+            # Ensure tail is a Noun Phrase (NOT a perfect participle like "has seen"!)
+            first_t = tail_toks[0].lower() if tail_toks else ""
+            _, first_h = self._resolve_lemma(first_t, prefer_pos="V") if first_t else ("", {})
+            is_perf_part = bool(first_t and first_t not in ("a", "an", "the", "my", "your", "his", "her", "our", "their", "this", "that") and (first_h.get("ptcp") or first_h.get("tense") == "PST"))
+            if tail_toks and not is_perf_part:
+                poss_val = self._parse_np(self._tokenize(m_have.group(1)))
+                th_val = self._parse_np(tail_toks)
+                if poss_val is not None and isinstance(th_val, dict):
+                    neg = bool(m_have.group(2) or m_have.group(4))
+                    tn = "PST" if (m_have.group(3).lower() == "had" or (m_have.group(2) and "did" in m_have.group(2).lower())) else "PRS"
+                    p_strat = self.lang.syntax.resolved_config.predicative_possession
+                    res = realizer.realize_existential_or_possession(
+                        theme=th_val, possessor=poss_val, tense=tn, negated=neg, question=is_q,
+                        english=sent, category=f"Predicative Possession ({p_strat})",
+                    )
+                    res["structure"] = f"Possession ({p_strat})"
+                    return res
+
+        # 7d. Weather ("It rains/snows on the mountain") & Human Impersonal ("One speaks the truth")
+        m_wx = re.match(r"^it\s+(?:(does not|did not|doesn't|didn't)\s+)?(rains|rained|rain|snows|snowed|snow)(?:\s+(in|on|near|at)\s+(.+))?$", body, flags=re.I)
+        if m_wx:
+            w_raw = m_wx.group(2).lower()
+            w_lem = "snow" if w_raw.startswith("snow") else "rain"
+            neg = bool(m_wx.group(1))
+            tn = "PST" if (w_raw.endswith("ed") or (m_wx.group(1) and "did" in m_wx.group(1).lower())) else "PRS"
+            loc_adp = m_wx.group(3).lower() if m_wx.group(3) else ""
+            loc_np = self._parse_np(self._tokenize(m_wx.group(4))) if m_wx.group(4) else None
+            obl_p = (PREP_CANON.get(loc_adp, loc_adp), loc_np) if (loc_adp and isinstance(loc_np, dict)) else None
+            res = realizer.realize_impersonal(
+                verb=w_lem, mode="weather", oblique=obl_p, tense=tn, negated=neg, question=is_q,
+                english=sent, category="Weather Impersonal",
+            )
+            res["structure"] = "Weather Impersonal"
+            return res
+
+        m_one = re.match(r"^one\s+(?:(does not|doesn't|did not|didn't|never)\s+)?([A-Za-z]+)(?:\s+(.+))?$", body, flags=re.I)
+        if m_one:
+            neg = bool(m_one.group(1))
+            v_lem, v_h = self._resolve_lemma(m_one.group(2), prefer_pos="V")
+            tn = "PST" if (v_h.get("tense") == "PST" or (m_one.group(1) and "did" in m_one.group(1).lower())) else "PRS"
+            o_np = self._parse_np(self._tokenize(m_one.group(3))) if m_one.group(3) else None
+            res = realizer.realize_impersonal(
+                verb=v_lem, mode="human_one", obj=(o_np if isinstance(o_np, dict) else None),
+                tense=tn, negated=neg, question=is_q, english=sent, category="Impersonal ('One')",
+            )
+            res["structure"] = "Human Impersonal"
+            return res
+
         # 8. Simple clause (declarative, negative, passive, imperative, polar question, copular)
         cl = self._parse_simple_clause(body, is_question=is_q, is_exclam=is_ex)
         if "verbless_tokens" in cl:
@@ -910,11 +1006,13 @@ class PassageTranslator:
                     chunks.append(realizer._word_chunk(lem))
             punct = "?" if is_q else ("!" if is_ex else ".")
             o = " ".join(c["ortho"] for c in chunks)
+            phon_ipa = "/" + " ".join(c["ipa"] for c in chunks) + "/"
             return {
                 "english": sent,
                 "structure": "Interjection / Greeting",
                 "ortho": o[:1].upper() + o[1:] + punct if o else "",
-                "ipa": "/" + " ".join(c["ipa"] for c in chunks) + "/",
+                "ipa": phon_ipa,
+                "phonetic_ipa": self.lang.phonotactics.apply_allophony_to_ipa_phrase(phon_ipa),
                 "segmented": " ".join(c["seg"] for c in chunks),
                 "gloss": " ".join(c["gloss"] for c in chunks),
             }
@@ -951,13 +1049,16 @@ class PassageTranslator:
         results = [self.translate_sentence(s) for s in raw_sents]
         full_ortho = " ".join(r["ortho"] for r in results if r["ortho"])
         full_ipa = "  |  ".join(r["ipa"] for r in results if r["ipa"])
+        full_phonetic_ipa = "  |  ".join(r.get("phonetic_ipa") or r["ipa"] for r in results if r.get("phonetic_ipa") or r["ipa"])
         return {
             "full_ortho": full_ortho,
             "full_ipa": full_ipa,
+            "full_phonetic_ipa": full_phonetic_ipa,
             "sentences": results,
             "unknown_words": list(self.unknown_words),
             "discourse_profile": {
                 "word_order": self.lang.syntax.resolved_config.word_order,
+                "word_order_variation": self.lang.syntax.resolved_config.word_order_variation,
                 "subordination": self.lang.syntax.resolved_config.subordination_strategy,
                 "comparative": self.lang.syntax.resolved_config.comparative_strategy,
                 "topic_focus": self.lang.syntax.resolved_config.topic_focus_marking,

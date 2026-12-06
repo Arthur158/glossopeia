@@ -47,6 +47,8 @@ morphology:
   case_count: 0
   cases: []
   definiteness: none
+  article_agreement: invariant
+  stem_allomorphy: false
   declension_classes: 1
   alignment: nominative_accusative
   verb_agreement: none

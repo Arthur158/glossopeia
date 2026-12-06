@@ -46,8 +46,9 @@ Supports all six transitive permutations plus pragmatic `free` order (paired wit
   - `negative_auxiliary` (inflected negative auxiliary taking person/tense, as in Finnish *en/et/ei* and Quenya!).
 - **Polar Questions (WALS 116A):** `particle_initial`, `particle_final`, `verbal_affix` (Turkish `-mI` / Finnish `-ko` style), `inversion` (SVO → VSO), or `intonation`.
 - **Copula Strategy (WALS 120A):** `overt` copula verb, `zero_present` (zero copula in present tense as in Russian, Arabic, and Hungarian), or `verbalized_adj` (predicate adjectives conjugate directly as stative verbs, as in Korean, Japanese, and Mohawk!).
-- **Possession (Nichols 1986; WALS 24A, 59A):** `dependent` (genitive case or linker on possessor), `head` (possessive affix on possessed noun, *book-1SG.POSS*), `double` (both marked, as in Turkish and Hungarian!), or `juxtaposition`, plus optional **alienable vs. inalienable** distinction.
-- **Adjective Agreement & Pro-Drop:** Optional adjective concord (`none`, `number`, `gender_number`, `case_number_gender`) and null-subject `pro_drop` conditioned on rich verbal subject agreement.
+- **Possession & Alienability (Nichols 1986, 1988; WALS 24A, 59A):** `dependent` (genitive case or linker on possessor), `head` (possessive affix on possessed noun, *book-1SG.POSS*), `double` (both marked, as in Turkish and Hungarian!), or `juxtaposition`, plus active **alienable vs. inalienable** possession (`alienable_distinction`: body parts & kin take tight direct head-marking while alienable nouns like *book/sword* take an overt `POSS.AL` classifier).
+- **NP Agreement, Outer-Edge Articles & Contractions (Corbett 2005):** Optional concord (`none`, `number`, `gender_number`, `case_number_gender`) extends across singular & plural adjectives, demonstratives (`this/these`), low numerals (`one/two/three`), and fusional relative pronouns (`REL`), while standalone articles sit at the outer NP edge (`DEF white wolf` or post-NP `wolf white DEF`) and prepositional languages with pre-NP `DEF` fuse **Preposition + Article contractions** (*to+ig → jig*, `TO.DEF`).
+- **Pro-Drop:** Null-subject `pro_drop` conditioned on rich verbal subject agreement.
 - **Numeral Base Systems (Comrie, WALS Ch. 131A):**
   - `decimal` (base-10: `eleven = ten+one`, `twenty = two+ten`),
   - `vigesimal` (base-20: `hundred = five+twenty`, as in Basque, Welsh, Mayan, French *quatre-vingts*),
@@ -71,6 +72,12 @@ Beyond single clauses, Layer 4 models five cross-linguistic discourse & morphosy
   - `locational_ablative`: `Standard-ABL/FROM + Adj` (*"from the wind warm"* — Japanese/Turkish/Latin style),
   - `exceed_verb`: `Subject + Adj + EXCEED + Standard` (*"sun warm surpasses wind"* — West African/SE Asian style).
 - **Information Structure (`topic_focus_marking`; Li & Thompson 1976; Lambrecht 1994):** `none`, `topic_particle` (`TOP`, Japanese *wa*-style), `focus_particle` (`FOC`), or `topic_and_focus`, positioned harmonically with OV/VO headedness.
+- **Clause-Type Word-Order Variation (`word_order_variation`; Holmberg 2015; Vikner 1995; Dryer WALS 81B):** Languages need not be frozen into a single rigid word order across every clause type:
+  - `none` (~60% of `auto` languages): uniform order across main and subordinate clauses.
+  - `v2_subordinate_sov` (**Dutch / German Asymmetric V2**): Main clauses place the finite verb in **Position 2** (`S V O`, `Adv V S O`, and `[If/Because-Clause], V S O`), polar questions invert to `V S O`, while embedded subordinate clauses shift the finite verb to **clause-final `SOV`** (`COMP S O V`, `IF S V`, `...adj cop`, `...NEG V`).
+  - `v2_symmetric` (**Icelandic / Yiddish / Kashmiri Symmetric V2**): V2 operates in both main and subordinate clauses.
+  - `main_subordinate_split`: Main clauses keep primary order while subordinate clauses shift (`SVO → SOV` West Germanic/Kru style, `VSO/VOS → SVO` Breton/Welsh/Arabic `anna`-clause style, or `SOV → SVO` extraposition as in Hindi/Persian/Turkish *ki*-clauses).
+  - `topic_focus_fronting`: Pragmatic fronting of focused/topicalized constituents (`OSV` / `Adv-V-S-O` / flexible `free` order alternations as in Hungarian, Russian, and Finnish).
 - **Split Ergativity (`split_ergativity`; Silverstein 1976; Dixon 1994):** In `ergative_absolutive` languages, supports **Animacy/Pronoun Split** (`pronoun_split`: 1st/2nd person pronouns align NOM–ACC while 3rd-person nouns align ERG–ABS, like Dyirbal) and **Tense/Aspect Split** (`tense_aspect_split`: Past/Perfective aligns ERG–ABS while Non-Past/Imperfective aligns NOM–ACC, like Hindi-Urdu and Georgian).
 - **External Sandhi (`external_sandhi`; Kaisse 1985):** Cross-word phonological alternations across tight phrase boundaries: `initial_mutation` (Celtic/Sindarin soft lenition after `DEF`/prepositions), `vowel_elision` (French/Greek *l'étoile* contraction), and `voicing_assimilation` (Sanskrit/Slavic obstruent voicing across word seams).
 

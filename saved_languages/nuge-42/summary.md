@@ -1,7 +1,7 @@
 # Nugē `/ˈnu.ɡeː/`
 
 > **Typological Profile:** SOV · Fusional · Nominative-Accusative · 6 Cases · 24C / 5V · Mixed Fusional · Ablaut + Subtractive
-> **Seed:** `42` | **Aesthetic:** `classical_marble` | **Vocabulary:** `10,000` words (`670` multi-word semantic families)
+> **Seed:** `42` | **Aesthetic:** `classical_marble` | **Vocabulary:** `10,000` words (`694` multi-word semantic families)
 
 ## 1. Phonology & Segment Inventory
 
@@ -42,400 +42,423 @@
 
 - **Type:** `fusional` | **Inflection Strategy:** `mixed_fusional` (Stem Modification Rate: `55%`) | **Affix Position:** `strongly_suffixing` | **Locus:** `dependent` | **Alignment:** `nominative_accusative`
 - **Active Stem-Modification Mechanisms:** **Thematic Vowel Replacement** (*Aronoff (1994); Stump (2001)*); **Vocalic Ablaut (Apophony)** (*Haspelmath & Sims (2010); Bickel & Nichols (2007)*); **Subtractive Truncation** (*Haspelmath & Sims (2010); Martin (1988)*)
-- **Nominal:** Number `SG, PL` · Gender/Classes `M, F, N` · Cases (6): `NOM, ACC, GEN, DAT, LOC, INS` · Definiteness `none`
-- **Verbal (Bybee Relevance Order):** Agreement `subject_only` · Clusivity `False` · Tense `PRS, PST, FUT` · Aspect `PFV, IPFV` · Mood `IND, IMP, SBJV` · Evidentiality `none` · Voice `ACT, PASS`
+- **Nominal:** Number `SG, PL` · Gender/Classes `M, F, N` · Cases (6): `NOM, ACC, GEN, DAT, LOC, INS` · Definiteness `none` (Agreement: `invariant`) · V/C Stem Allomorphy `True`
+- **Irregular / Suppletive Plurals:** *person* → **nōg**, *man* → **koz**, *woman* → **bauk**, *child* → **saup**
+- **Suppletive Comparatives (Bobaljik 2012):** *good* → **shīt** / **romul**, *bad* → **lēn** / **zhadain**, *big* → **klob** / **lemō**, *small* → **smam** / **nela**
+- **Verbal (Bybee Relevance Order):** Agreement `subject_only` · Gendered 3SG Pronouns `True` · Verb Gender Agreement `past_only` · Clusivity `False` · Tense `PRS, PST, FUT` · Aspect `PFV, IPFV` · Mood `IND, IMP, SBJV` · Evidentiality `none` · Voice `ACT, PASS`
+- **Paradigm Syncretism (Baerman et al. 2005):** Plural DAT = INS syncretism (Latin -īs pattern); Neuter/Inanimate NOM = ACC syncretism across SG & PL (IE pattern); Feminine GEN.SG = DAT.SG syncretism (Latin/German pattern); Verbal 1PL = 3PL syncretism (German/Dutch pattern); Slavic past-only gender split: 3SG.M/F/N identical in Present/Future, distinct in Past
 
-### Noun Declension — *water* (`tōnyi`, Class 1, F)
-
-| Case | SG | PL |
-|---|---|---|
-| NOM (Nominative) | **tōnyi** `tōnyi` | **tōnyu** `tōny-u` |
-| ACC (Accusative) | **tōnyil** `tōny-il` | **tōnyul** `tōny-ul` |
-| GEN (Genitive) | **tōnyan** `tōny-an` | **tōny** `tōnyi~SUB` |
-| DAT (Dative) | **tōnye** `tōny-e` | **tōnyum** `tōny-um` |
-| LOC (Locative) | **tōnyis** `tōnyi-s` | **tōnyil** `tōnyi-l` |
-| INS (Instrumental) | **tōnyī** `tōny-ī` | **tōnyina** `tōnyi-na` |
-
-### Noun Declension — *king* (`prekhoi`, Class 2, M)
+### Noun Declension — *king* (`speima`, Class 1, M)
 
 | Case | SG | PL |
 |---|---|---|
-| NOM (Nominative) | **prekhoi** `prekhoi` | **prekhit** `prekh-it` |
-| ACC (Accusative) | **prekhe** `prekh-e` | **prekhō** `prekh-ō` |
-| GEN (Genitive) | **prekhik** `prekh-ik` | **prekhoinu** `prekhoi-nu` |
-| DAT (Dative) | **prekhoil** `prekhoi-l` | **prekhoit** `prekhoi-t` |
-| LOC (Locative) | **prekhu** `prekh-u` | **prekhak** `prekh-ak` |
-| INS (Instrumental) | **prekhi** `prekh-i` | **prekha** `prekh-a` |
+| NOM (Nominative) | **speima** `speima` | **speimu** `speim-u` |
+| ACC (Accusative) | **speimil** `speim-il` | **speimul** `speim-ul` |
+| GEN (Genitive) | **speiman** `speim-an` | **speim** `speima~SUB` |
+| DAT (Dative) | **speime** `speim-e` | **speimum** `speim-um` |
+| LOC (Locative) | **speimas** `speima-s` | **speimal** `speima-l` |
+| INS (Instrumental) | **speimi** `speim-i` | **speimum** `speim-um` |
 
-### Verb Conjugation — *to speak* (`slol` /slol/)
+### Noun Declension — *star* (`auma`, Class 2, F)
+
+| Case | SG | PL |
+|---|---|---|
+| NOM (Nominative) | **auma** `auma` | **aumo** `aum-o` |
+| ACC (Accusative) | **aumik** `aum-ik` | **aumo** `aum-o` |
+| GEN (Genitive) | **aumak** `auma-k` | **aumat** `auma-t` |
+| DAT (Dative) | **aumak** `auma-k` | **aumak** `aum-ak` |
+| LOC (Locative) | **aumi** `aum-i` | **aume** `aum-e` |
+| INS (Instrumental) | **aumit** `aum-it` | **aumak** `aum-ak` |
+
+### Noun Declension — *mountain* (`nyoklū`, Class 3, N)
+
+| Case | SG | PL |
+|---|---|---|
+| NOM (Nominative) | **nyoklū** `nyoklū` | **nyoklūn** `nyoklū-n` |
+| ACC (Accusative) | **nyoklū** `nyoklū` | **nyoklūn** `nyoklū-n` |
+| GEN (Genitive) | **nyoklēl** `nyokl-el` | **nyoklūra** `nyoklū-ra` |
+| DAT (Dative) | **nyoklō** `nyokl-o` | **nyoklūsa** `nyoklū-sa` |
+| LOC (Locative) | **nyoklōl** `nyokl-ol` | **nyoklēl** `nyokl-el` |
+| INS (Instrumental) | **nyoklō** `nyokl-o` | **nyoklūsa** `nyoklū-sa` |
+
+### Verb Conjugation — *to speak* (`sātya` /ˈsaː.tʲa/)
 
 | Person | PRS | PST | FUT |
 |---|---|---|---|
-| 1SG | **slolu** `slol-u` | **slulu** `slol~ABL-u` | **slilu** `slol~ABL-u` |
-| 2SG | **slolok** `slol-ok` | **slulok** `slol~ABL-ok` | **slilok** `slol~ABL-ok` |
-| 3SG | **slol** `slol` | **slul** `slol~ABL` | **slil** `slol~ABL` |
-| 1PL | **slolez** `slol-ez` | **slulez** `slol~ABL-ez` | **slilez** `slol~ABL-ez` |
-| 2PL | **sloles** `slol-es` | **slules** `slol~ABL-es` | **sliles** `slol~ABL-es` |
-| 3PL | **slolet** `slol-et` | **slulet** `slol~ABL-et` | **slilet** `slol~ABL-et` |
+| 1SG | **sātyeg** `sāty-eg` | **sōtyeg** `sātya~ABL-eg` | **sītyeg** `sātya~ABL-eg` |
+| 2SG | **sātyu** `sāty-u` | **sōtyu** `sātya~ABL-u` | **sītyu** `sātya~ABL-u` |
+| 3SG.M | **sātya** `sātya` | **sōtyā** `sātya~ABL-ā` | **sītya** `sātya~ABL` |
+| 3SG.F | **sātya** `sātya` | **sōtyat** `sātya~ABL-t` | **sītya** `sātya~ABL` |
+| 3SG.N | **sātya** `sātya` | **sōtyan** `sātya~ABL-n` | **sītya** `sātya~ABL` |
+| 1PL | **sātyes** `sāty-es` | **sōtyes** `sātya~ABL-es` | **sītyes** `sātya~ABL-es` |
+| 2PL | **sātyer** `sāty-er` | **sōtyer** `sātya~ABL-er` | **sītyer** `sātya~ABL-er` |
+| 3PL | **sātyes** `sāty-es` | **sōtyes** `sātya~ABL-es` | **sītyes** `sātya~ABL-es` |
 
 **Aspect, Mood, Evidentiality & Voice Forms (3SG):**
 
-- **Aspect (PFV):** **slol** `/slol/` (`speak`)
-- **Aspect (IPFV):** **slolga** `/ˈslol.ɡa/` (`speak-IPFV`)
-- **Mood (IMP):** **slolo** `/ˈslo.lo/` (`speak\IMP-PRS.2SG`)
-- **Mood (SBJV):** **slolet** `/ˈslo.let/` (`speak-SBJV`)
-- **Voice (PASS):** **slel** `/slel/` (`speak\PASS`)
+- **Aspect (PFV):** **sātya** `/ˈsaː.tʲa/` (`speak`)
+- **Aspect (IPFV):** **sātyakh** `/ˈsaː.tʲax/` (`speak-IPFV`)
+- **Mood (IMP):** **sāty** `/saːtʲ/` (`speak\IMP-PRS.2SG`)
+- **Mood (SBJV):** **sātyez** `/ˈsaː.tʲez/` (`speak-SBJV`)
+- **Voice (PASS):** **sūtya** `/ˈsuː.tʲa/` (`speak\PASS`)
 
 ### Derivational Morphology & Word-Formation Examples
 
 | Operator | Meaning | Affix | Examples from Generated Lexicon |
 |---|---|---|---|
-| `agent` (AGT) | One who performs the verb (like -er / -or) | `-dich`, `-che` | *dine* (`drokar`) → **drokardyich** *dinner* (`drokar-dich`); *let* (`gir`) → **girche** *letter* (`gir-che`) |
-| `undergoer` (PAT) | One who undergoes or receives the verb (like -ee) | `ka-` | *state* (`loksāmazh`) → **kaloksāmazh** *statement* (`ka-loksāmazh`); *employ* (`statri`) → **kastatri** *employee* (`ka-statri`) |
-| `instrument` (INS.N) | Tool or means for performing the verb | `si-`, `gi-` | *inform* (`nūtyōn`) → **ginūtyōn** *information* (`gi-nūtyōn`); *govern* (`khus`) → **sikhus** *government* (`si-khus`) |
-| `location` (LOC.N) | Place associated with action or entity (like -ery / -dom) | `-le` | *locate* (`gūnyik`) → **gūnyikle** *location* (`gūnyik-le`); *deliver* (`bena`) → **benale** *delivery* (`bena-le`) |
-| `result` (RES) | Result or product of an action | `-lan` | *judge* (`nar`) → **narelan** *judgment* (`nar-lan`); *translate* (`kreikhen`) → **kreikhenlan** *translation* (`kreikhen-lan`) |
-| `action` (NMLZ) | Action or event nominalization (like -tion / -ment) | `-raz`, `-im` | *go* (`sol`) → **soleraz** *going* (`sol-raz`); *think* (`nan`) → **nanyim** *thought* (`nan-im`) |
-| `quality` (QUAL) | Abstract quality from adjective (like -ness / -ity) | `-lu`, `-azh` | *timely* (`limō`) → **limōlu** *time* (`limō-lu`); *worldly* (`glesul`) → **glesulu** *world* (`glesul-lu`) |
-| `state` (STAT) | State, office, or condition (like -hood / -ship) | `-tuz` | *act* (`drin`) → **drintuz** *action* (`drin-tuz`); *relation* (`nūweim`) → **nūweituz** *relationship* (`nūweim-tuz`) |
-| `pertainym` (REL) | Relational adjective (like -al / -ic: sun -> solar) | `-ag`, `-ib` | *nation* (`luslak`) → **luslakag** *national* (`luslak-ag`); *law* (`lus`) → **lusag** *legal* (`lus-ag`) |
-| `characterized_by` (PROP) | Characterized by / full of (like -ful / -y) | `-yokh`, `-sa` | *care* (`īnu`) → **īnusa** *careful* (`īnu-sa`); *wonder* (`negālu`) → **negālusa** *wonderful* (`negālu-sa`) |
-| `privative` (PRIV) | Absence or negation (like un- / -less) | `-la` | *possible* (`noipās`) → **noipāsla** *impossible* (`noipās-la`); *end* (`laz`) → **lazela** *endless* (`laz-la`) |
-| `causative` (CAUS) | Cause to become / verbalizer (like -ize / -en) | `-nyos` | *hold* (`slanyo`) → **slanyonyos** *use* (`slanyo-nyos`); *shut* (`drech`) → **drechenyos** *close* (`drech-nyos`) |
-| `verbalize` (VBLZ) | Derive verb from noun | `-mo` | *tale* (`klaklyit`) → **klaklyitemo** *tell* (`klaklyit-mo`); *belief* (`zaitya`) → **zaityamo** *believe* (`zaitya-mo`) |
-| `collective` (COLL) | Group, set, or grove of entities | `-du` | *humans* (`glenān`) → **glenāndu** *people* (`glenān-du`); *school* (`moyun`) → **moyundu** *staff* (`moyun-du`) |
-| `adverbial` (ADVZ) | Manner adverb from adjective (like -ly) | `-pe` | *real* (`linye`) → **linyepe** *really* (`linye-pe`); *actual* (`poil`) → **poilpe** *actually* (`poil-pe`) |
-| `part_of` (PART) | Component or part derived from whole | `-mozh` | *tent* (`renēl`) → **renēlmozh** *guy* (`renēl-mozh`); *meal* (`ber`) → **bermozh** *course* (`ber-mozh`) |
-| `material` (MAT) | Substance or material relation | `-lit` | *cloth* (`khaz`) → **khazelyit** *pick* (`khaz-lit`); *apply* (`nairi`) → **nairilyit** *application* (`nairi-lit`) |
+| `agent` (AGT) | One who performs the verb (like -er / -or) | `-li`, `-u` | *dine* (`prikre`) → **prikreu** *dinner* (`prikre-u`); *long* (`kas`) → **kaslyi** *longer* (`kas-li`) |
+| `undergoer` (PAT) | One who undergoes or receives the verb (like -ee) | `-kiz`, `-op` | *state* (`sunyihe`) → **sunyiheop** *statement* (`sunyihe-op`); *employ* (`bisrul`) → **bisrulchiz** *employee* (`bisrul-kiz`) |
+| `instrument` (INS.N) | Tool or means for performing the verb | `-hu`, `-az` | *inform* (`nēz`) → **nēzehu** *information* (`nēz-hu`); *govern* (`nūp`) → **nūpehu** *government* (`nūp-hu`) |
+| `location` (LOC.N) | Place associated with action or entity (like -ery / -dom) | `-gi`, `-do` | *locate* (`kityīm`) → **kityīmezhi** *location* (`kityīm-gi`); *deliver* (`nyeshau`) → **nyeshaudo** *delivery* (`nyeshau-do`) |
+| `result` (RES) | Result or product of an action | `-nez`, `-a` | *organize* (`nadrob`) → **nadrobenez** *organization* (`nadrob-nez`); *combine* (`sauplōt`) → **sauplōtenez** *combination* (`sauplōt-nez`) |
+| `action` (NMLZ) | Action or event nominalization (like -tion / -ment) | `-ge`, `-mi` | *go* (`ten`) → **tenege** *going* (`ten-ge`); *think* (`kīmol`) → **kīmolge** *thought* (`kīmol-ge`) |
+| `quality` (QUAL) | Abstract quality from adjective (like -ness / -ity) | `-he`, `-chu` | *timely* (`kapaiz`) → **kapaizehe** *time* (`kapaiz-he`); *homey* (`sunato`) → **sunatochu** *home* (`sunato-chu`) |
+| `state` (STAT) | State, office, or condition (like -hood / -ship) | `-ha`, `-ozh` | *act* (`nat`) → **natozh** *action* (`nat-ozh`); *friend* (`snān`) → **snāneha** *friendship* (`snān-ha`) |
+| `pertainym` (REL) | Relational adjective (like -al / -ic: sun -> solar) | `-ni`, `-pe` | *person* (`skūd`) → **skūdenyi** *personal* (`skūd-ni`); *nation* (`gulyī`) → **gulyīnyi** *national* (`gulyī-ni`) |
+| `characterized_by` (PROP) | Characterized by / full of (like -ful / -y) | `-lit`, `-o` | *care* (`lom`) → **lonlyit** *careful* (`lom-lit`); *wonder* (`nemichu`) → **nemichuo** *wonderful* (`nemichu-o`) |
+| `privative` (PRIV) | Absence or negation (like un- / -less) | `ash-` | *warm* (`srainro`) → **ashesainro** *cool* (`ash-srainro`); *loud* (`tespā`) → **ashtespā** *quiet* (`ash-tespā`) |
+| `causative` (CAUS) | Cause to become / verbalizer (like -ize / -en) | `-nya` | *hold* (`snab`) → **snabenya** *use* (`snab-nya`); *fall* (`mushilten`) → **mushiltenya** *fell* (`mushilten-nya`) |
+| `verbalize` (VBLZ) | Derive verb from noun | `-nas` | *tale* (`kuslu`) → **kuslunas** *tell* (`kuslu-nas`); *belief* (`nāzhō`) → **nāzhōnas** *believe* (`nāzhō-nas`) |
+| `diminutive` (DIM) | Small, young, or endearing (like -let / -ling) | `-ur`, `-nyu` | *ship* (`tile`) → **tileur** *boat* (`tile-ur`); *sword* (`nyum`) → **nyumur** *knife* (`nyum-ur`) |
+| `augmentative` (AUG) | Large, intense, or mighty (like Italian -one / Spanish -azo) | `-nuny` | *speak* (`sātya`) → **sātyanuny** *shout* (`sātya-nuny`); *person* (`skūd`) → **skūdenuny** *giant* (`skūd-nuny`) |
+| `collective` (COLL) | Group, set, or grove of entities | `-bug` | *mankind* (`luntoi`) → **luntoibug** *people* (`luntoi-bug`); *people* (`luntoibug`) → **luntoibubug** *someone* (`luntoibug-bug`) |
+| `adverbial` (ADVZ) | Manner adverb from adjective (like -ly) | `-nu`, `-e` | *actual* (`ashpulnye`) → **ashpulnyē** *actually* (`ashpulnye-e`); *probable* (`nyoinelyit`) → **nyoinelyinu** *probably* (`nyoinelyit-nu`) |
+| `part_of` (PART) | Component or part derived from whole | `-ho` | *tent* (`yōmi`) → **yōmiho** *guy* (`yōmi-ho`); *beast* (`nudos`) → **nudoseho** *face* (`nudos-ho`) |
+| `material` (MAT) | Substance or material relation | `-nep` | *cloth* (`laum`) → **laumenep** *pick* (`laum-nep`); *apply* (`desno`) → **desnonep** *application* (`desno-nep`) |
 
 ## 4. Syntax & Word Order
 
-- **Clause Template:** `Subject + Object + Verb  |  Adpositional Phrase: Prep + NP`
+- **Clause Template:** `Subject + Object + Verb + Pragmatic Topic/Focus Fronting  |  Adpositional Phrase: Prep + NP` (Variation: `topic_focus_fronting`)
 - **Noun Phrase Template:** `Dem + Num + NOUN + Gen + Adj + RelClause`
 - **Compound Order:** `Modifier + Head` | **Negation:** `preverbal_particle` (`gre`) | **Polar Question:** `particle_initial` (`kle`)
-- **Copula:** `overt` | **Possession:** `head` | **Pro-Drop:** `True` | **Adjective Agreement:** `case_number_gender`
+- **Copula:** `overt` | **Possession:** `head` (Alienable split: `False`) | **Pro-Drop:** `True` | **Adjective Agreement:** `case_number_gender`
 - **Discourse & Complex Syntax:** Subordination `nominalized_clause` | Comparative `locational_ablative` (WALS 121A) | Topic/Focus `none` | Split Ergativity `none` | External Sandhi `vowel_elision`
 - **Numeral Base:** `decimal` | **WALS/Dryer Harmonicity:** `40.0/100`
 
 ### Numerals
 
-**zero** = *sno* (`zero`), **one** = *slo* (`one`), **two** = *shi* (`two`), **three** = *bu* (`three`), **four** = *zhe* (`four`), **five** = *su* (`five`), **six** = *bli* (`six`), **seven** = *de* (`seven`), **eight** = *glu* (`eight`), **nine** = *e* (`nine`), **ten** = *go* (`ten`), **eleven** = *goslo* (`ten+one`), **twelve** = *goshi* (`ten+two`), **twenty** = *shigo* (`two+ten`), **hundred** = *lechi* (`hundred`), **thousand** = *dizil* (`thousand`)
+**zero** = *za* (`zero`), **one** = *le* (`one`), **two** = *nu* (`two`), **three** = *spu* (`three`), **four** = *ku* (`four`), **five** = *ni* (`five`), **six** = *te* (`six`), **seven** = *ski* (`seven`), **eight** = *dye* (`eight`), **nine** = *bi* (`nine`), **ten** = *lu* (`ten`), **eleven** = *lule* (`ten+one`), **twelve** = *lunu* (`ten+two`), **twenty** = *nulu* (`two+ten`), **hundred** = *una* (`hundred`), **thousand** = *lozhoi* (`thousand`)
 
 ## 5. Example Sentences & *The North Wind and the Sun* (Leipzig Glosses)
 
 ### 1. Greeting
-- **Orthography:** **Lyu, klada! Naulde!**
-- **IPA:** `/lʲu ˈkla.da | ˈnaul.de/`
-- **Morphemes:** `lyu klada naulde`
+- **Orthography:** **Bli, snān! Grelsōm!**
+- **IPA:** `/bli snaːn | ˈɡrel.soːm/`
+- **Morphemes:** `bli snān grelsōm`
 - **Gloss:** `hello friend peace`
 - **English:** “Hello, friend! Peace!”
 
 ### 2. Basic Transitive & Adjectives
-- **Orthography:** **Redēm wige maupe lane unaulga.**
-- **IPA:** `/ˈre.deːm ˈwi.ɡe ˈmau.pe ˈla.ne u.ˈnaul.ɡa/`
-- **Morphemes:** `redēm wige maup-e lan-e unaul-ga`
-- **Gloss:** `wolf white deer-ACC.SG swift-ACC.SG see-IPFV`
+- **Orthography:** **Blal turin don mulegakh predekha.**
+- **IPA:** `/blal ˈtu.rin don ˈmu.le.ɡax ˈpre.de.xa/`
+- **Morphemes:** `blal tur-in don mule-ga-kh pred-ekh-a`
+- **Gloss:** `wolf white-F deer swift-N-ACC.SG see-IPFV-PRS.3SG.F`
 - **English:** “The white wolf sees the fast deer.”
 
 ### 3. Past Tense, Plural & Locative
-- **Orthography:** **Zimedyichen mezhīsol zhanek lotenek zameg.**
-- **IPA:** `/zi.ˈme.dʲi.t͡ʃen me.ˈʒiː.sol ˈʒa.nek ˈlo.te.nek ˈza.meɡ/`
-- **Morphemes:** `zimedyich-en mezhīs-ol zhan-ek loten-ek zim~ABL-eg`
-- **Gloss:** `builder-NOM.PL mountain-LOC.SG tower-ACC.SG tall-ACC.SG build\PST.3PL`
+- **Orthography:** **Elkelyo nyoklōl skoshil soglolalyil alkē.**
+- **IPA:** `/ˈel.ke.lʲo ˈnʲo.kloːl ˈsko.ʃil so.ˈɡlo.la.lʲil ˈal.keː/`
+- **Morphemes:** `elkely-o nyokl-ol skosh-il soglol-al-il elke~ABL-ē`
+- **Gloss:** `builder-NOM.PL mountain-LOC.SG tower-ACC.SG tall-M-ACC.SG build\PST.3PL`
 - **English:** “The builders built a tall tower on the mountain.”
 
 ### 4. Possession & Instrumental
-- **Orthography:** **Kādyich ma prekhoi slinepo riso nulek reskega.**
-- **IPA:** `/ˈkaː.dʲit͡ʃ ma ˈpre.xoi ˈsli.ne.po ˈri.so ˈnu.lek ˈre.ske.ɡa/`
-- **Morphemes:** `kādyich ma prekhoi slinep-o ris-o nul-ek reske-ga`
-- **Gloss:** `warrior GEN king sword-INS.SG sharp-INS.SG gate-ACC.SG guard-IPFV`
+- **Orthography:** **Pinlyi ma speima nyumi prandyalyi līdeinyil ploshekh.**
+- **IPA:** `/ˈpin.lʲi ma ˈspei.ma ˈnʲu.mi ˈpran.dʲa.lʲi liː.ˈdei.ɲil ˈplo.ʃex/`
+- **Morphemes:** `pinlyi ma speima nyum-i prandy-al-i līdein-il plosh-ekh`
+- **Gloss:** `warrior GEN king sword-INS.SG sharp-M-INS.SG gate-ACC.SG guard-IPFV`
 - **English:** “The king's warrior guards the gate with a sharp sword.”
 
 ### 5. Future Tense & Dative/Recipient
-- **Orthography:** **Giresrē klahalechi chīsek nyiu.**
-- **IPA:** `/ˈɡi.re.sreː kla.ˈha.le.t͡ʃi ˈt͡ʃiː.sek ˈɲi.u/`
-- **Morphemes:** `giresr-ē klahal-ek-i chīs-ek nye~ABL-u`
-- **Gloss:** `teacher-DAT.SG book-ACC.SG-1SG.POSS old-ACC.SG give\FUT.1SG`
+- **Orthography:** **Spumaze poimor tōlgaik snion.**
+- **IPA:** `/ˈspu.ma.ze ˈpoi.mor ˈtoːl.ɡa.ik ˈsni.on/`
+- **Morphemes:** `spumaz-e poimo-r tōl-ga-ik sna~ABL-on`
+- **Gloss:** `teacher-DAT.SG book-1SG.POSS old-N-ACC.SG give\FUT.1SG`
 - **English:** “I will give my old book to the teacher.”
 
 ### 6. Negation & Clusivity
-- **Orthography:** **Dīsul gre blinsheire.**
-- **IPA:** `/ˈdiː.sul ɡre blin.ˈʃei.re/`
-- **Morphemes:** `dīs-ul gre blinsheir-e`
+- **Orthography:** **Mokun gre nyosūn.**
+- **IPA:** `/ˈmo.kun ɡre ˈnʲo.suːn/`
+- **Morphemes:** `moku-n gre nyosū-n`
 - **Gloss:** `shadow-ACC.PL NEG fear-PRS.1PL`
 - **English:** “We do not fear the shadows.”
 
 ### 7. Polar Question
-- **Orthography:** **Kle sri nekek ma min konok?**
-- **IPA:** `/kle sri ˈne.kek ma min ˈko.nok/`
-- **Morphemes:** `kle sri nek-ek ma min kan~ABL-ok`
-- **Gloss:** `Q 2SG song-ACC.SG GEN bird hear\PST.2SG`
+- **Orthography:** **Kle lyi srekāg ma khach manzi?**
+- **IPA:** `/kle lʲi ˈsre.kaːɡ ma xat͡ʃ ˈman.zi/`
+- **Morphemes:** `kle lyi srekāg ma khach men~ABL-zi`
+- **Gloss:** `Q 2SG song GEN bird hear\PST.2SG`
 - **English:** “Did you hear the bird's song?”
 
 ### 8. Copula & Demonstrative
-- **Orthography:** **Ya tōnyi silap zo.**
-- **IPA:** `/ja ˈtoː.ɲi ˈsi.lap zo/`
-- **Morphemes:** `ya tōnyi silap zo`
-- **Gloss:** `THIS water cold be`
+- **Orthography:** **Ein drin slailo hi.**
+- **IPA:** `/ˈe.in drin ˈslai.lo hi/`
+- **Morphemes:** `e-in drin slailo hi`
+- **Gloss:** `THIS-F water cold be`
 - **English:** “This water is cold.”
 
 ### 9. Numerals & Adverbs
-- **Orthography:** **Bu tukhedyichen nyi stīkhek lunūsek tyamarpe mōslegaeg.**
-- **IPA:** `/bu tu.ˈxe.dʲi.t͡ʃen ɲi ˈstiː.xek lu.ˈnuː.sek tʲa.ˈmar.pe moː.ˈsle.ɡa.eɡ/`
-- **Morphemes:** `bu tukhedyich-en nyi stīkh-ek lunūs-ek tyamarpe māsle~ABL-ga-eg`
-- **Gloss:** `three traveler-NOM.PL THROUGH forest-ACC.SG dark-ACC.SG silently walk\PST.3PL-IPFV`
+- **Orthography:** **Spuin raunlyo nyi sinyik lenyīnyik kraubenu sōblekhe.**
+- **IPA:** `/ˈspu.in ˈraun.lʲo ɲi ˈsi.ɲik le.ˈɲiː.ɲik ˈkrau.be.nu ˈsoː.ble.xe/`
+- **Morphemes:** `spu-in raunly-o nyi siny-ik len-in-ik kraubenu sāble~ABL-kh-e`
+- **Gloss:** `three-F traveler-NOM.PL THROUGH forest-ACC.SG dark-F-ACC.SG silently walk\PST.3PL-IPFV`
 - **English:** “Three travelers walked silently through the dark forest.”
 
 ### 10. Narrative Past
-- **Orthography:** **Nadyich lomol medyil nōbil onaul.**
-- **IPA:** `/ˈna.dʲit͡ʃ ˈlo.mol ˈme.dʲil ˈnoː.bil ˈo.naul/`
-- **Morphemes:** `nadyich lom-ol med-il nōb-il unaul~ABL`
-- **Gloss:** `hunter river-LOC.SG gold-ACC.SG ancient-ACC.SG find\PST.3SG`
+- **Orthography:** **Nusem ūnyimes char lidyaigakh zōnet.**
+- **IPA:** `/ˈnu.sem ˈuː.ɲi.mes t͡ʃar li.ˈdʲai.ɡax ˈzoː.net/`
+- **Morphemes:** `nusem ūnyim-es char lidyai-ga-kh zān~ABL-et`
+- **Gloss:** `hunter river-LOC.SG gold ancient-N-ACC.SG find\PST.3SG.F`
 - **English:** “The hunter found ancient gold in the river.”
 
 ### 11. Imperative Mood
-- **Orthography:** **Slelek slolo!**
-- **IPA:** `/ˈsle.lek ˈslo.lo/`
-- **Morphemes:** `slel-ek slol~SUB-ok`
-- **Gloss:** `truth-ACC.SG speak\IMP-PRS.2SG`
+- **Orthography:** **Drak sāty!**
+- **IPA:** `/drak saːtʲ/`
+- **Morphemes:** `drak sāty~SUB-u`
+- **Gloss:** `truth speak\IMP-PRS.2SG`
 - **English:** “Speak the truth!”
 
 ### 12. Voice (PASS)
-- **Orthography:** **Snar rīl kros nyikhāmedyichek nyukhām.**
-- **IPA:** `/snar riːl kros ɲi.xaː.ˈme.dʲi.t͡ʃek ˈɲu.xaːm/`
-- **Morphemes:** `snar rīl kros nyikhāmedyich-ek nyikhām~ABL~ABL`
-- **Gloss:** `story new BY writer-ACC.SG write\PASS\PST.3SG`
+- **Orthography:** **Stēch smeilyin ket guplau gaplat.**
+- **IPA:** `/steːt͡ʃ ˈsmei.lʲin ket ˈɡup.la.u ˈɡap.lat/`
+- **Morphemes:** `stēch smeil-in ket guplau gupla~ABL~ABL-t`
+- **Gloss:** `story new-F BY writer write\PASS\PST.3SG.F`
 - **English:** “The new story was written by the writer.”
 
 ### 13. Relative Clause
-- **Orthography:** **Ishadek l'yomega yenyes.**
-- **IPA:** `/ˈi.ʃa.dek lu ˈjo.me.ɡa ˈje.ɲes/`
-- **Morphemes:** `ishad-ek lu yom-ga yeny-es`
+- **Orthography:** **Aumik lu bedekh leseg.**
+- **IPA:** `/ˈau.mik lu ˈbe.dex ˈle.seɡ/`
+- **Morphemes:** `aum-ik lu bed-ekh les-eg`
 - **Gloss:** `star-ACC.SG REL shine-IPFV love-PRS.1SG`
 - **English:** “I love the star that shines.”
 
 ### 14. Proverb
-- **Orthography:** **Nyil rēmin nauldyil roinoga.**
-- **IPA:** `/ɲil ˈreː.min ˈnaul.dʲil ˈroi.no.ɡa/`
-- **Morphemes:** `nyil rēm-in nauld-il roino-ga`
-- **Gloss:** `wisdom heart-DAT.SG peace-ACC.SG bring-IPFV`
+- **Orthography:** **Dyol maureilo grelsōm shurekha.**
+- **IPA:** `/dʲol mau.ˈrei.lo ˈɡrel.soːm ˈʃu.re.xa/`
+- **Morphemes:** `dyol maureil-o grelsōm shure-kh-a`
+- **Gloss:** `wisdom heart-DAT.SG peace bring-IPFV-PRS.3SG.N`
 - **English:** “Wisdom brings peace to the heart.”
 
 ### 15. Fable (1/5): North Wind & Sun
-- **Orthography:** **Zon mūla sautek nyōlga.**
-- **IPA:** `/zon ˈmuː.la ˈsau.tek ˈnʲoːl.ɡa/`
-- **Morphemes:** `zon mūla saut-ek nyāl~ABL-ga`
-- **Gloss:** `wind north sun-ACC.SG fight\PST.3SG-IPFV`
+- **Orthography:** **Ban ashpigrasal ledyil klūlyomekha.**
+- **IPA:** `/ban aʃ.ˈpi.ɡra.sal ˈle.dʲil kluː.ˈlʲo.me.xa/`
+- **Morphemes:** `ban ashpigras-al led-il klōlyom~ABL-ekh-a`
+- **Gloss:** `wind north-M sun-ACC.SG fight\PST.3SG.M-IPFV`
 - **English:** “The North Wind and the Sun disputed (fought) over strength.”
 
 ### 16. Fable (2/5): North Wind & Sun
-- **Orthography:** **Tukhedyich nanyol mōslega.**
-- **IPA:** `/ˈtu.xe.dʲit͡ʃ ˈna.ɲol ˈmoː.sle.ɡa/`
-- **Morphemes:** `tukhedyich nany-ol māsle~ABL-ga`
-- **Gloss:** `traveler road-LOC.SG walk\PST.3SG-IPFV`
+- **Orthography:** **Raunlyi robol sōblekhet.**
+- **IPA:** `/ˈraun.lʲi ˈro.bol ˈsoː.ble.xet/`
+- **Morphemes:** `raunlyi rob-ol sāble~ABL-kh-et`
+- **Gloss:** `traveler road-LOC.SG walk\PST.3SG.F-IPFV`
 - **English:** “A traveler walked along the road.”
 
 ### 17. Fable (3/5): North Wind & Sun
-- **Orthography:** **Zon eishunlyi gloshi ohaud.**
-- **IPA:** `/zon ei.ˈʃun.lʲi ˈɡlo.ʃi ˈo.haud/`
-- **Morphemes:** `zon eishunl-i glosh-i uhaud~ABL`
-- **Gloss:** `wind strength-INS.SG great-INS.SG blow\PST.3SG`
+- **Orthography:** **Ban manyocho kidanlyigao sora.**
+- **IPA:** `/ban ˈma.ɲo.t͡ʃo ki.dan.ˈlʲi.ɡa.o ˈso.ra/`
+- **Morphemes:** `ban manyoch-o kidanlyit-ga-o sare~ABL-a`
+- **Gloss:** `wind strength-INS.SG great-N-INS.SG blow\PST.3SG.M`
 - **English:** “The Wind blew with great strength.”
 
 ### 18. Fable (4/5): North Wind & Sun
-- **Orthography:** **Saut so dyadek yum.**
-- **IPA:** `/saut so ˈdʲa.dek jum/`
-- **Morphemes:** `saut so dyad-ek yom~ABL`
-- **Gloss:** `sun FROM sky-ACC.SG shine\PST.3SG`
+- **Orthography:** **Led so neimil bada.**
+- **IPA:** `/led so ˈnei.mil ˈba.da/`
+- **Morphemes:** `led so neim-il bed~ABL-a`
+- **Gloss:** `sun FROM sky-ACC.SG shine\PST.3SG.M`
 - **English:** “The Sun shone warmly from the sky.”
 
 ### 19. Fable (5/5): North Wind & Sun
-- **Orthography:** **Saut snal loibūle plakh.**
-- **IPA:** `/saut snal loi.ˈbuː.le plax/`
-- **Morphemes:** `saut snal loibūl-e plikh~ABL`
-- **Gloss:** `sun warm victory-ACC.SG win\PST.3SG`
+- **Orthography:** **Led srainral sunaihik tānyanya.**
+- **IPA:** `/led ˈsrain.ral su.ˈnai.hik ˈtaː.nʲa.ɲa/`
+- **Morphemes:** `led srainr-al sunaih-ik tīnyany~ABL-a`
+- **Gloss:** `sun warm-M victory-ACC.SG win\PST.3SG.M`
 - **English:** “The warm Sun won the contest.”
 
 ### 20. Comparative (Locational Ablative)
-- **Orthography:** **Saut so zonek snal zo.**
-- **IPA:** `/saut so ˈzo.nek snal zo/`
-- **Morphemes:** `saut so zon-ek snal zo`
+- **Orthography:** **Led so banyil srainro hi.**
+- **IPA:** `/led so ˈba.ɲil ˈsrain.ro hi/`
+- **Morphemes:** `led so ban-il srainro hi`
 - **Gloss:** `sun FROM wind-ACC.SG warm be`
 - **English:** “The sun is warmer than the wind.”
 
 ### 21. Complement Clause (Nominalized Clause)
-- **Orthography:** **Redēmen prekhe unaulerazul letes.**
-- **IPA:** `/re.ˈdeː.men ˈpre.xe u.nau.ˈle.ra.zul ˈle.tes/`
-- **Morphemes:** `redēm-en prekh-e unaul-raz-ul let-es`
+- **Orthography:** **Blalek speimil predegeul naizeg.**
+- **IPA:** `/ˈbla.lek ˈspei.mil pre.ˈde.ɡe.ul ˈnai.zeɡ/`
+- **Morphemes:** `blal-ek speim-il pred-ge-ul naiz-eg`
 - **Gloss:** `wolf-GEN.SG king-ACC.SG see-NMLZ-ACC know-PRS.1SG`
 - **English:** “I know that the wolf saw the king.”
 
 ### 22. Conditional (Nominalized Clause)
-- **Orthography:** **Zon uhaudet ne tukhedyich nūlenle blunsheir.**
-- **IPA:** `/zon u.ˈhau.det ne ˈtu.xe.dʲit͡ʃ nuː.ˈlen.le ˈblun.ʃeir/`
-- **Morphemes:** `zon uhaud-et ne tukhedyich nūlenl-e blinsheir~ABL`
-- **Gloss:** `wind blow-SBJV IF traveler storm-ACC.SG fear\FUT.3SG`
+- **Orthography:** **Ban saraez ne, raunlyi nokhoinehil nyisū.**
+- **IPA:** `/ban ˈsa.ra.ez ne ˈraun.lʲi no.ˈxoi.ne.hil ˈnʲi.suː/`
+- **Morphemes:** `ban sar-a-ez ne raunlyi nokhoineh-il nyosū~ABL`
+- **Gloss:** `wind blow-PRS.3SG.M-SBJV IF traveler storm-ACC.SG fear\FUT.3SG.F`
 - **English:** “If the wind blows, the traveler will fear the storm.”
 
 ### 23. Clause Chaining / Serial (Nominalized Clause)
-- **Orthography:** **Nadyich slinepek mak ko nadyich redēmek dōno.**
-- **IPA:** `/ˈna.dʲit͡ʃ ˈsli.ne.pek mak ko ˈna.dʲit͡ʃ re.ˈdeː.mek ˈdoː.no/`
-- **Morphemes:** `nadyich slinep-ek mek~ABL ko nadyich redēm-ek dāno~ABL`
-- **Gloss:** `hunter sword-ACC.SG take\PST.3SG AND hunter wolf-ACC.SG strike\PST.3SG`
+- **Orthography:** **Nusem nyumil lorot ko nusem blalyik gauset.**
+- **IPA:** `/ˈnu.sem ˈnʲu.mil ˈlo.rot ko ˈnu.sem ˈbla.lʲik ˈɡau.set/`
+- **Morphemes:** `nusem nyum-il luro~ABL-t ko nusem blal-ik gois~ABL-et`
+- **Gloss:** `hunter sword-ACC.SG take\PST.3SG.F AND hunter wolf-ACC.SG strike\PST.3SG.F`
 - **English:** “The hunter took a sword and struck the wolf.”
 
 ### 24. Contrastive Topic & Focus
-- **Orthography:** **Zon nokāpe ohaud, e saut plakh.**
-- **IPA:** `/zon no.ˈkaː.pe ˈo.haud e saut plax/`
-- **Morphemes:** `zon nokāpe uhaud~ABL e saut plikh~ABL`
-- **Gloss:** `wind strongly blow\PST.3SG BUT sun win\PST.3SG`
+- **Orthography:** **Ban pēlnu sora, e led tānyanya.**
+- **IPA:** `/ban ˈpeːl.nu ˈso.ra e led ˈtaː.nʲa.ɲa/`
+- **Morphemes:** `ban pēlnu sare~ABL-a e led tīnyany~ABL-a`
+- **Gloss:** `wind strongly blow\PST.3SG.M BUT sun win\PST.3SG.M`
 - **English:** “As for the wind, it blew strongly, but the sun won.”
 
 ## 6. Lexicon Analytics & Semantic Word Families
 
-- **Total Words:** 10,000 | **Unique Forms:** 9,831 | **Atomic Roots:** 6,961 (69.6%)
-- **Origin Breakdown:** `root`: 6,961, `derived`: 2,228, `compound`: 590, `colexified`: 110, `converted`: 59, `reduplicated`: 31, `grammatical`: 21
-- **Zipf's Law of Abbreviation Check (Length vs Frequency Rank):** Rank 1-100: `3.34` chars (`1.3` syl) → Rank 101-500: `5.21` chars (`1.78` syl) → Rank 501-2000: `5.66` chars (`2.03` syl) → Rank 2001-5000: `6.21` chars (`2.27` syl) → Rank 5001-10000: `6.39` chars (`2.37` syl)
+- **Total Words:** 10,000 | **Unique Forms:** 9,801 | **Atomic Roots:** 6,847 (68.5%)
+- **Origin Breakdown:** `root`: 6,847, `derived`: 2,237, `compound`: 661, `colexified`: 113, `converted`: 85, `reduplicated`: 36, `grammatical`: 21
+- **Zipf's Law of Abbreviation Check (Length vs Frequency Rank):** Rank 1-100: `3.3` chars (`1.27` syl) → Rank 101-500: `5.26` chars (`1.9` syl) → Rank 501-2000: `5.78` chars (`2.11` syl) → Rank 2001-5000: `6.18` chars (`2.31` syl) → Rank 5001-10000: `6.37` chars (`2.4` syl)
+- **Conceptual Metaphor Profile:** `pastoral_steppe` (Pastoral & Steppe (Horse, Herd, Grass, Wind & Open Sky)) · Seat of Emotion: `heart` · Time Orientation: `future_ahead`
+- **Cultural Metaphor Coinages:** *brave* = **skunemaureil** (`iron+heart`); *joy* = **lisuled** (`grass+sun`); *leader* = **tyimilpul** (`herd+head`); *journey* = **nūkralerob** (`horse+road`); *pride* = **kaspul** (`high+head`); *destiny* = **neimazozho** (`sky+path`); *hope* = **lisubalyol** (`grass+rain`); *yesterday* = **shuhim** (`behind+day`)
+- **Cross-Linguistic Compounds (Urban 2012):** *island* = **wālkop** (`sea+land`); *autumn* = **taimushilten** (`leaf+fall`); *dawn* = **naplar** (`morning+eye`); *frost* = **granyenyore** (`night+snow`); *midnight* = **granyesaur** (`night+belly`); *rainbow* = **neimatukh** (`sky+snake`); *tear* = **larmīg** (`eye+drop`); *wrist* = **plahōpān** (`hand+neck`)
+- **Diminutive & Augmentative Links:** *boat* = **tileur** (`ship-DIM`); *knife* = **nyumur** (`sword-DIM`); *ember* = **goswēyur** (`flame-DIM`); *shout* = **sātyanuny** (`speak-AUG`); *trail* = **zozhonyu** (`path-DIM`); *whisper* = **nuwētur** (`voice-DIM`); *lamb* = **swichinenyu** (`sheep-DIM`); *calf* = **nāzur** (`cow-DIM`)
+- **Polarity-Flipped Antonyms:** *quiet* = **ashtespā** (`PRIV-loud`); *short* = **ashesoglol** (`PRIV-tall`); *cruel* = **ashesunē** (`PRIV-kind`); *cool* = **ashesainro** (`PRIV-warm`); *asleep* = **asheshīle** (`PRIV-awake`)
 
 ### Sample Semantic Families (Subtrees of the CLICS³ + WordNet Graph)
 
-- **Root `slog`** (*line*, `/sloɡ/`) — 18 words:
-  - **medeslog** *track* (`N`, `compound:taxonomic_compound`, `mede+slog` = `gold+line`)
-  - **dakhesog** *bloodline* (`N`, `compound:compound`, `dakh+slog` = `blood+line`)
-  - **medesloraz** *tracking* (`N`, `derived:action`, `medeslog-raz` = `track-NMLZ`)
-  - **banaslog** *guideline* (`N`, `compound:compound`, `bana+slog` = `guide+line`)
-  - **lumuslog** *airline* (`N`, `compound:compound`, `lumus+slog` = `air+line`)
-  - **slogeraz** *lining* (`N`, `derived:action`, `slog-raz` = `line-NMLZ`)
-  - **wimīslog** *pipeline* (`N`, `compound:compound`, `wimīs+slog` = `pipe+line`)
-  - **medeslodyich** *tracker* (`N`, `derived:agent`, `medeslog-dich` = `track-AGT`)
-- **Root `sol`** (*go*, `/sol/`) — 14 words:
-  - **soleraz** *going* (`N`, `derived:action`, `sol-raz` = `go-NMLZ`)
-  - **mezhīsol** *pass* (`V`, `compound:taxonomic_compound`, `mezhīs+sol` = `mountain+go`)
-  - **klagesol** *taxi* (`V`, `compound:taxonomic_compound`, `klag+sol` = `deep+go`)
-  - **mezhīsoraz** *passing* (`N`, `derived:action`, `mezhīsol-raz` = `pass-NMLZ`)
-  - **nunyīsol** *chatter* (`V`, `compound:taxonomic_compound`, `nunyī+sol` = `bright+go`)
-  - **nunyīsoraz** *chattering* (`N`, `derived:action`, `nunyīsol-raz` = `chatter-NMLZ`)
-  - **lamasol** *lance* (`V`, `compound:taxonomic_compound`, `lama+sol` = `iron+go`)
-  - **mezhīsolyim** *passage* (`N`, `derived:action`, `mezhīsol-im` = `pass-NMLZ`)
-- **Root `krailyi`** (*man*, `/ˈkrai.lʲi/`) — 13 words:
-  - **smoipakrailyi** *policeman* (`N`, `compound:compound`, `smoipa+krailyi` = `police+man`)
-  - **teimakailyi** *businessman* (`N`, `compound:compound`, `teimazh+krailyi` = `business+man`)
-  - **khīlekrailyi** *salesman* (`N`, `compound:compound`, `khīle+krailyi` = `sales+man`)
-  - **meitekailyi** *cameraman* (`N`, `compound:compound`, `meit+krailyi` = `camera+man`)
-  - **sīkhakailyi** *fireman* (`N`, `compound:compound`, `sīkhag+krailyi` = `fire+man`)
-  - **lonekailyi** *doorman* (`N`, `compound:compound`, `lon+krailyi` = `door+man`)
-  - **traimekailyi** *postman* (`N`, `compound:compound`, `traim+krailyi` = `post+man`)
-  - **holkailyi** *councilman* (`N`, `compound:compound`, `hol+krailyi` = `council+man`)
-- **Root `nemēr`** (*place*, `/ˈne.meːr/`) — 13 words:
-  - **prekhoinemēr** *kingdom* (`N`, `compound:compound`, `prekhoi+nemēr` = `king+place`)
-  - **peminemēr** *neighborhood* (`N`, `compound:compound`, `pemin+nemēr` = `neighbor+place`)
-  - **nemērelyit** *zone* (`N`, `derived:hyponym`, `nemēr-lit` = `place-MAT`)
-  - **nemērish** *tomb* (`N`, `derived:hyponym`, `nemēr-ish` = `place-DIM`)
-  - **nemērmozh** *heights* (`N`, `derived:hyponym`, `nemēr-mozh` = `place-PART`)
-  - **medenemēr** *polls* (`N`, `compound:taxonomic_compound`, `mede+nemēr` = `gold+place`)
-  - **linemēr** *workplace* (`N`, `compound:compound`, `lin+nemēr` = `work+place`)
-  - **sīkhanemēr** *fireplace* (`N`, `compound:compound`, `sīkhag+nemēr` = `fire+place`)
-- **Root `limō`** (*timely*, `/ˈli.moː/`) — 13 words:
-  - **blaitlyimōlu** *lifetime* (`N`, `compound:compound`, `blait+limōlu` = `life+time`)
-  - **saulyimōlu** *meantime* (`N`, `compound:compound`, `sau+limōlu` = `mean+time`)
-  - **manlyimōlu** *bedtime* (`N`, `compound:compound`, `man+limōlu` = `bed+time`)
-  - **gilyimōlu** *timer* (`N`, `derived:instrument`, `gi-limōlu` = `INS.N-time`)
-  - **sautlyimōlu** *daytime* (`N`, `compound:compound`, `saut+limōlu` = `day+time`)
-  - **limō** *timely* (`ADJ`, `root:atomic_root`, `limō` = `timely`)
-  - **malyimōlu** *nighttime* (`N`, `compound:compound`, `ma+limōlu` = `night+time`)
-  - **elyimōlu** *springtime* (`N`, `compound:compound`, `e+limōlu` = `spring+time`)
-- **Root `grīshe`** (*light*, `/ˈɡriː.ʃe/`) — 12 words:
-  - **grīshela** *heavy* (`ADJ`, `derived:antonym`, `grīshe-la` = `light-PRIV`)
-  - **grīsheazh** *weight* (`N`, `derived:quality`, `grīshe-azh` = `light-QUAL`)
-  - **srarzhīshe** *moonlight* (`V`, `compound:compound`, `srar+grīshe` = `moon+light`)
-  - **ishazhīshe** *starlight* (`N`, `compound:compound`, `ishad+grīshe` = `star+light`)
-  - **sautezhīshe** *sunlight* (`N`, `compound:compound`, `saut+grīshe` = `sun+light`)
-  - **grīshe** *burning* (`N`, `colexified:colexification`, `grīshe` = `light(COLEX)`)
-  - **grīshelape** *heavily* (`ADV`, `derived:adverbial`, `grīshela-pe` = `heavy-ADVZ`)
-  - **grīshedyich** *lighter* (`N`, `derived:agent`, `grīshe-dich` = `light-AGT`)
-- **Root `laubi`** (*land*, `/ˈlau.bi/`) — 11 words:
-  - **tōnyilaubi** *island* (`N`, `compound:compound`, `tōnyi+laubi` = `water+land`)
-  - **pleplaubi** *woodland* (`N`, `compound:compound`, `plep+laubi` = `wood+land`)
-  - **klagelaubi** *empire* (`N`, `compound:taxonomic_compound`, `klag+laubi` = `deep+land`)
-  - **laubīm** *landing* (`N`, `derived:action`, `laubi-im` = `land-NMLZ`)
-  - **lamalaubi** *turf* (`N`, `compound:taxonomic_compound`, `lama+laubi` = `iron+land`)
-  - **piglalaubi** *mainland* (`N`, `compound:compound`, `pigla+laubi` = `main+land`)
-  - **snonlaubi** *highland* (`ADJ`, `compound:compound`, `snon+laubi` = `high+land`)
-  - **negālaubi** *wonderland* (`N`, `compound:compound`, `negā+laubi` = `wonder+land`)
-- **Root `benam`** (*house*, `/ˈbe.nam/`) — 10 words:
-  - **benam** *house* (`N`, `root:atomic_root`, `benam` = `house`)
-  - **benamozh** *study* (`N`, `derived:part_of`, `benam-mozh` = `house-PART`)
-  - **benamodyich** *student* (`N`, `derived:agent`, `benamozh-dich` = `study-AGT`)
-  - **rinebenam** *warehouse* (`V`, `compound:compound`, `rin+benam` = `store+house`)
-  - **benamag** *domestic* (`ADJ`, `derived:pertainym`, `benam-ag` = `home-REL`)
-  - **benanraz** *housing* (`N`, `derived:action`, `benam-raz` = `house-NMLZ`)
-  - **tūskobenam** *courthouse* (`N`, `compound:compound`, `tūsko+benam` = `court+house`)
-  - **benanlyit** *bungalow* (`N`, `derived:hyponym`, `benam-lit` = `house-MAT`)
+- **Root `ten`** (*go*, `/ten/`) — 17 words:
+  - **ten** *come* (`V`, `colexified:colexification`, `ten` = `go(COLEX)`)
+  - **tenege** *going* (`N`, `derived:action`, `ten-ge` = `go-NMLZ`)
+  - **tenemi** *coming* (`N`, `derived:action`, `ten-mi` = `come-NMLZ`)
+  - **mushilten** *fall* (`V`, `compound:taxonomic_compound`, `mushil+ten` = `black+go`)
+  - **mushiltenya** *fell* (`V`, `derived:causative`, `mushilten-nya` = `fall-CAUS`)
+  - **taimushilten** *autumn* (`N`, `compound:urban_compound`, `tai+mushilten` = `leaf+fall`)
+  - **skuneten** *pink* (`V`, `compound:taxonomic_compound`, `skune+ten` = `iron+go`)
+  - **nyomushilten** *snowfall* (`N`, `compound:compound`, `nyo+mushilten` = `snow+fall`)
+- **Root `snokh`** (*light*, `/snox/`) — 17 words:
+  - **snokh** *clear* (`V`, `colexified:colexification`, `snokh` = `light(COLEX)`)
+  - **ashesokh** *heavy* (`ADJ`, `derived:antonym`, `ash-snokh` = `PRIV-light`)
+  - **ashesohe** *weight* (`N`, `derived:quality`, `ashesokh-he` = `heavy-QUAL`)
+  - **snokhe** *clearly* (`ADV`, `derived:adverbial`, `snokh-e` = `clear-ADVZ`)
+  - **himesokh** *daylight* (`N`, `compound:compound`, `him+snokh` = `day+light`)
+  - **aitesnokh** *moonlight* (`V`, `compound:compound`, `aite+snokh` = `moon+light`)
+  - **aumasnokh** *starlight* (`N`, `compound:compound`, `auma+snokh` = `star+light`)
+  - **ledesokh** *sunlight* (`N`, `compound:compound`, `led+snokh` = `sun+light`)
+- **Root `kapaiz`** (*timely*, `/ˈka.paiz/`) — 15 words:
+  - **shukapai** *past* (`N`, `compound:metaphor:pastoral_steppe`, `shu+kapai` = `behind+time`)
+  - **likapai** *future* (`ADJ`, `compound:metaphor:pastoral_steppe`, `li+kapai` = `front+time`)
+  - **rēkapai** *spring* (`V`, `compound:urban_compound`, `rē+kapai` = `flower+time`)
+  - **nyokapai** *winter* (`V`, `compound:urban_compound`, `nyo+kapai` = `snow+time`)
+  - **loikapai** *lifetime* (`N`, `compound:compound`, `loi+kapai` = `life+time`)
+  - **gilkapai** *bedtime* (`N`, `compound:compound`, `gil+kapai` = `bed+time`)
+  - **himekapai** *daytime* (`N`, `compound:compound`, `him+kapai` = `day+time`)
+  - **pōkapai** *lunchtime* (`N`, `compound:compound`, `pō+kapai` = `lunch+time`)
+- **Root `nom`** (*line*, `/nom/`) — 14 words:
+  - **kisronom** *bloodline* (`N`, `compound:compound`, `kisro+nom` = `blood+line`)
+  - **drabenom** *guideline* (`N`, `compound:compound`, `drab+nom` = `guide+line`)
+  - **sarunom** *deadline* (`N`, `compound:compound`, `sarun+nom` = `dead+line`)
+  - **dimanom** *airline* (`N`, `compound:compound`, `dima+nom` = `air+line`)
+  - **turanom** *horizon* (`N`, `compound:taxonomic_compound`, `tura+nom` = `white+line`)
+  - **nomi** *lining* (`N`, `derived:action`, `nom-mi` = `line-NMLZ`)
+  - **likhukhenom** *pipeline* (`N`, `compound:compound`, `likhukh+nom` = `pipe+line`)
+  - **blīkhīmenom** *queue* (`N`, `compound:taxonomic_compound`, `blīkhīm+nom` = `plain+line`)
+- **Root `dil`** (*side*, `/dil/`) — 14 words:
+  - **dil** *side* (`N`, `root:atomic_root`, `dil` = `side`)
+  - **dil** *half* (`ADJ`, `colexified:colexification`, `dil` = `side(COLEX)`)
+  - **kanyedyil** *outside* (`ADJ`, `compound:compound`, `kany+dil` = `out+side`)
+  - **blochidyil** *upside* (`N`, `compound:compound`, `blochi+dil` = `up+side`)
+  - **zeiwīdyil** *countryside* (`N`, `compound:compound`, `zeiwī+dil` = `country+side`)
+  - **dilyit** *partial* (`ADJ`, `derived:semantic_near`, `dil-lit` = `half-PROP`)
+  - **ūnyimedyil** *riverside* (`N`, `compound:compound`, `ūnyim+dil` = `river+side`)
+  - **gildyil** *bedside* (`N`, `compound:compound`, `gil+dil` = `bed+side`)
+- **Root `not`** (*house*, `/not/`) — 13 words:
+  - **not** *family* (`N`, `colexified:colexification`, `not` = `house(COLEX)`)
+  - **noteho** *study* (`N`, `derived:part_of`, `not-ho` = `house-PART`)
+  - **notehou** *student* (`N`, `derived:agent`, `noteho-u` = `study-AGT`)
+  - **notehomi** *studying* (`N`, `derived:action`, `noteho-mi` = `study-NMLZ`)
+  - **notur** *cabin* (`N`, `derived:diminutive`, `not-ur` = `house-DIM`)
+  - **līdenot** *warehouse* (`V`, `compound:compound`, `līd+not` = `store+house`)
+  - **notege** *housing* (`N`, `derived:action`, `not-ge` = `house-NMLZ`)
+  - **lisunot** *cottage* (`N`, `compound:taxonomic_compound`, `lisu+not` = `grass+house`)
+- **Root `tizaun`** (*man*, `/ˈti.zaun/`) — 12 words:
+  - **smunētyizaun** *gentleman* (`N`, `compound:compound`, `smunē+tizaun` = `gentle+man`)
+  - **nosutyizaun** *policeman* (`N`, `compound:compound`, `nosu+tizaun` = `police+man`)
+  - **sachintyizaun** *salesman* (`N`, `compound:compound`, `sachin+tizaun` = `sales+man`)
+  - **alsotyizaun** *fireman* (`N`, `compound:compound`, `also+tizaun` = `fire+man`)
+  - **bondutyizaun** *doorman* (`N`, `compound:compound`, `bondu+tizaun` = `door+man`)
+  - **nidyīrtyizaun** *councilman* (`N`, `compound:compound`, `nidyīr+tizaun` = `council+man`)
+  - **kasetyizaun** *watchman* (`N`, `compound:compound`, `kase+tizaun` = `watch+man`)
+  - **kinshītyizaun** *gunman* (`N`, `compound:compound`, `kinshī+tizaun` = `gun+man`)
+- **Root `pul`** (*head*, `/pul/`) — 11 words:
+  - **pulho** *brain* (`N`, `derived:part_of`, `pul-ho` = `head-PART`)
+  - **tyimilpul** *leader* (`N`, `compound:metaphor:pastoral_steppe`, `tyimil+pul` = `herd+head`)
+  - **ashpul** *tail* (`N`, `derived:antonym`, `ash-pul` = `PRIV-head`)
+  - **pulge** *heading* (`N`, `derived:action`, `pul-ge` = `head-NMLZ`)
+  - **kaspul** *pride* (`N`, `compound:metaphor:pastoral_steppe`, `kas+pul` = `high+head`)
+  - **nuropul** *baldhead* (`N`, `compound:compound`, `nuro+pul` = `bald+head`)
+  - **tyimilpulha** *leadership* (`N`, `derived:state`, `tyimilpul-ha` = `leader-STAT`)
+  - **ashpulho** *dock* (`N`, `derived:part_of`, `ashpul-ho` = `tail-PART`)
 
 ### Core Swadesh Vocabulary Sample (First 60 Entries)
 
 | English | Word | IPA | POS | Origin | Etymology / Morphemes |
 |---|---|---|---|---|---|
-| I | **nyu** | `/ɲu/` | PRON | grammatical | `nyu` (1SG) |
-| you | **sri** | `/sri/` | PRON | grammatical | `sri` (2SG) |
-| he | **khu** | `/xu/` | PRON | grammatical | `khu` (3SG) |
-| she | **u** | `/u/` | PRON | grammatical | `u` (3SG) |
-| it | **nu** | `/nu/` | PRON | grammatical | `nu` (3SG) |
-| we | **ni** | `/ni/` | PRON | grammatical | `ni` (1PL) |
-| they | **ti** | `/ti/` | PRON | grammatical | `ti` (3PL) |
-| this | **ya** | `/ja/` | DET | root | `ya` (this) |
-| that | **he** | `/he/` | DET | root | `he` (that) |
-| who | **sni** | `/sni/` | PRON | root | `sni` (who) |
-| what | **nya** | `/nʲa/` | PRON | root | `nya` (what) |
-| all | **ma** | `/ma/` | DET | root | `ma` (all) |
-| some | **le** | `/le/` | DET | root | `le` (some) |
-| every | **ne** | `/ne/` | DET | root | `ne` (every) |
-| no | **di** | `/di/` | DET | root | `di` (no) |
-| yes | **ba** | `/ba/` | INTJ | root | `ba` (yes) |
-| and | **tye** | `/tʲe/` | CONJ | root | `tye` (and) |
+| I | **u** | `/u/` | PRON | grammatical | `u` (1SG) |
+| you | **lyi** | `/lʲi/` | PRON | grammatical | `lyi` (2SG) |
+| he | **ga** | `/ɡa/` | PRON | grammatical | `ga` (3SG.M) |
+| she | **bre** | `/bre/` | PRON | grammatical | `bre` (3SG.F) |
+| it | **i** | `/i/` | PRON | grammatical | `i` (3SG.N) |
+| we | **to** | `/to/` | PRON | grammatical | `to` (1PL) |
+| they | **zi** | `/zi/` | PRON | grammatical | `zi` (3PL) |
+| this | **e** | `/e/` | DET | root | `e` (this) |
+| that | **sna** | `/sna/` | DET | root | `sna` (that) |
+| who | **sli** | `/sli/` | PRON | root | `sli` (who) |
+| what | **wa** | `/wa/` | PRON | root | `wa` (what) |
+| all | **li** | `/li/` | DET | root | `li` (all) |
+| some | **smo** | `/smo/` | DET | root | `smo` (some) |
+| every | **mo** | `/mo/` | DET | root | `mo` (every) |
+| no | **mi** | `/mi/` | DET | root | `mi` (no) |
+| yes | **odu** | `/ˈo.du/` | INTJ | root | `odu` (yes) |
+| and | **pli** | `/pli/` | CONJ | root | `pli` (and) |
 | or | **khi** | `/xi/` | CONJ | root | `khi` (or) |
-| but | **mi** | `/mi/` | CONJ | root | `mi` (but) |
-| if | **shu** | `/ʃu/` | CONJ | root | `shu` (if) |
-| because | **lu** | `/lu/` | CONJ | root | `lu` (because) |
-| while | **me** | `/me/` | CONJ | root | `me` (while) |
-| before | **ra** | `/ra/` | ADP | root | `ra` (before) |
-| after | **gru** | `/ɡru/` | ADP | root | `gru` (after) |
+| but | **di** | `/di/` | CONJ | root | `di` (but) |
+| if | **dyo** | `/dʲo/` | CONJ | root | `dyo` (if) |
+| because | **po** | `/po/` | CONJ | root | `po` (because) |
+| while | **we** | `/we/` | CONJ | root | `we` (while) |
+| before | **sla** | `/sla/` | ADP | root | `sla` (before) |
+| after | **gla** | `/ɡla/` | ADP | root | `gla` (after) |
 | in | **ke** | `/ke/` | ADP | grammatical | `ke` (IN) |
 | on | **o** | `/o/` | ADP | grammatical | `o` (ON) |
-| at | **ble** | `/ble/` | ADP | root | `ble` (at) |
+| at | **kro** | `/kro/` | ADP | root | `kro` (at) |
 | to | **la** | `/la/` | ADP | grammatical | `la` (TO) |
 | from | **so** | `/so/` | ADP | grammatical | `so` (FROM) |
 | with | **na** | `/na/` | ADP | grammatical | `na` (WITH) |
 | without | **du** | `/du/` | ADP | grammatical | `du` (WITHOUT) |
 | under | **a** | `/a/` | ADP | grammatical | `a` (UNDER) |
-| above | **sa** | `/sa/` | ADP | root | `sa` (above) |
-| between | **ku** | `/ku/` | ADP | root | `ku` (between) |
+| above | **nye** | `/nʲe/` | ADP | root | `nye` (above) |
+| between | **zhe** | `/ʒe/` | ADP | root | `zhe` (between) |
 | through | **nyi** | `/ɲi/` | ADP | grammatical | `nyi` (THROUGH) |
 | near | **no** | `/no/` | ADP | grammatical | `no` (NEAR) |
-| behind | **dye** | `/dʲe/` | ADP | root | `dye` (behind) |
-| beside | **pa** | `/pa/` | ADP | root | `pa` (beside) |
-| against | **ri** | `/ri/` | ADP | root | `ri` (against) |
+| behind | **shu** | `/ʃu/` | ADP | root | `shu` (behind) |
+| beside | **dya** | `/dʲa/` | ADP | root | `dya` (beside) |
+| against | **se** | `/se/` | ADP | root | `se` (against) |
 | about | **i** | `/i/` | ADP | grammatical | `i` (ABOUT) |
 | for | **lo** | `/lo/` | ADP | grammatical | `lo` (FOR) |
 | of | **cho** | `/t͡ʃo/` | ADP | grammatical | `cho` (OF) |
-| zero | **sno** | `/sno/` | NUM | root | `sno` (zero) |
-| one | **slo** | `/slo/` | NUM | root | `slo` (one) |
-| two | **shi** | `/ʃi/` | NUM | root | `shi` (two) |
-| three | **bu** | `/bu/` | NUM | root | `bu` (three) |
-| four | **zhe** | `/ʒe/` | NUM | root | `zhe` (four) |
-| five | **su** | `/su/` | NUM | root | `su` (five) |
-| six | **bli** | `/bli/` | NUM | root | `bli` (six) |
-| seven | **de** | `/de/` | NUM | root | `de` (seven) |
-| eight | **glu** | `/ɡlu/` | NUM | root | `glu` (eight) |
-| nine | **e** | `/e/` | NUM | root | `e` (nine) |
-| ten | **go** | `/ɡo/` | NUM | root | `go` (ten) |
-| eleven | **goslo** | `/ˈɡo.slo/` | NUM | compound | `go+slo` (ten+one) |
-| twelve | **goshi** | `/ˈɡo.ʃi/` | NUM | compound | `go+shi` (ten+two) |
-| twenty | **shigo** | `/ˈʃi.ɡo/` | NUM | compound | `shi+go` (two+ten) |
-| hundred | **lechi** | `/ˈle.t͡ʃi/` | NUM | root | `lechi` (hundred) |
-| thousand | **dizil** | `/ˈdi.zil/` | NUM | root | `dizil` (thousand) |
-| hello | **lyu** | `/lʲu/` | INTJ | root | `lyu` (hello) |
-| farewell | **swe** | `/swe/` | INTJ | root | `swe` (farewell) |
+| zero | **za** | `/za/` | NUM | root | `za` (zero) |
+| one | **le** | `/le/` | NUM | root | `le` (one) |
+| two | **nu** | `/nu/` | NUM | root | `nu` (two) |
+| three | **spu** | `/spu/` | NUM | root | `spu` (three) |
+| four | **ku** | `/ku/` | NUM | root | `ku` (four) |
+| five | **ni** | `/ni/` | NUM | root | `ni` (five) |
+| six | **te** | `/te/` | NUM | root | `te` (six) |
+| seven | **ski** | `/ski/` | NUM | root | `ski` (seven) |
+| eight | **dye** | `/dʲe/` | NUM | root | `dye` (eight) |
+| nine | **bi** | `/bi/` | NUM | root | `bi` (nine) |
+| ten | **lu** | `/lu/` | NUM | root | `lu` (ten) |
+| eleven | **lule** | `/ˈlu.le/` | NUM | compound | `lu+le` (ten+one) |
+| twelve | **lunu** | `/ˈlu.nu/` | NUM | compound | `lu+nu` (ten+two) |
+| twenty | **nulu** | `/ˈnu.lu/` | NUM | compound | `nu+lu` (two+ten) |
+| hundred | **una** | `/ˈu.na/` | NUM | root | `una` (hundred) |
+| thousand | **lozhoi** | `/ˈlo.ʒoi/` | NUM | root | `lozhoi` (thousand) |
+| hello | **bli** | `/bli/` | INTJ | root | `bli` (hello) |
+| farewell | **smi** | `/smi/` | INTJ | root | `smi` (farewell) |
 
 ## 7. Concise Language Configuration (`config.yaml`)
 
@@ -498,9 +521,13 @@ morphology:
   - LOC
   - INS
   definiteness: none
+  article_agreement: invariant
+  stem_allomorphy: true
   declension_classes: 3
   alignment: nominative_accusative
   verb_agreement: subject_only
+  gendered_pronouns: true
+  verb_gender_agreement: past_only
   clusivity: false
   tense_system: past_pres_fut
   aspect_system: pfv_ipfv
@@ -516,6 +543,7 @@ morphology:
   conversion_rate: 0.1
 syntax:
   word_order: SOV
+  word_order_variation: topic_focus_fronting
   adpositions: prepositions
   genitive_order: NG
   adjective_order: NA
@@ -539,6 +567,8 @@ syntax:
 lexicon:
   vocab_size: 10000
   max_derivation_depth: 2
-  target_root_ratio: auto
+  target_root_ratio: 0.36
   use_semantic_graph: true
+  metaphor_profile: pastoral_steppe
+  polarity_flip_rate: 0.43
 ```

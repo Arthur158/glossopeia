@@ -33,6 +33,7 @@ class GeneratedLanguage:
     examples: list[dict[str, Any]]
     paradigms: dict[str, Any]
     generation_ms: int
+    endonym_phonetic: str = ""
 
     def typological_badges(self) -> list[str]:
         m = self.morphology.resolved_config
@@ -63,6 +64,9 @@ class GeneratedLanguage:
                     "tone_shift": "Tone-Infl.",
                     "subtractive": "Subtractive",
                     "broken_plural": "Broken-PL",
+                    "infix": "Infix",
+                    "circumfix": "Circumfix",
+                    "partial_reduplication": "Partial-Redup",
                 }
                 badges.append(" + ".join(short_names.get(x, x) for x in core_muts[:2]))
         if m.evidentiality != "none":
@@ -75,6 +79,7 @@ class GeneratedLanguage:
         return {
             "name": self.name,
             "endonym_ipa": self.endonym_ipa,
+            "endonym_phonetic": self.endonym_phonetic or f"[{self.endonym_ipa.strip('/')}]",
             "slug": self.slug,
             "seed": self.seed,
             "generation_ms": self.generation_ms,
@@ -212,20 +217,46 @@ def _build_paradigms(
     """Build complete readable grammatical paradigm tables for the Language Summary."""
     # 1. Sample Noun Declension Table (all Cases × Numbers across Declension Classes!)
     noun_samples = []
-    sample_glosses = ["star", "wolf", "mountain", "water", "king", "tree", "river", "sword", "forest", "shadow", "heart", "stone"]
+    sample_glosses = ["star", "wolf", "mountain", "water", "king", "queen", "tree", "river", "sword", "forest", "shadow", "heart", "stone", "mother", "father"]
     chosen_nouns = [lexicon.by_id[g] for g in sample_glosses if g in lexicon.by_id and lexicon.by_id[g].pos == "N"]
     n_decl = int(morph.resolved_config.declension_classes)
-    # Pick one representative evocative core noun per declension class!
-    by_dcls: dict[int, Lexeme] = {}
-    for lex in chosen_nouns:
-        if lex.decl_class not in by_dcls:
-            by_dcls[lex.decl_class] = lex
-    for lex in lexicon.entries:
-        if len(by_dcls) >= n_decl:
-            break
-        if lex.pos == "N" and lex.origin == "root" and lex.rank > 80 and lex.decl_class not in by_dcls:
-            by_dcls[lex.decl_class] = lex
-    rep_nouns = [by_dcls[c] for c in sorted(by_dcls)] or chosen_nouns[:1]
+    # Pick representative evocative nouns covering distinct genders (M/F/N) and declension classes!
+    rep_nouns: list[Lexeme] = []
+    if morph.genders:
+        seen_g: set[str] = set()
+        seen_cls: set[int] = set()
+        target_n = min(3, len(morph.genders))
+        # Pass 1: maximize BOTH distinct genders AND distinct declension classes (e.g. M/Cls1, F/Cls2, N/Cls3!)
+        for pool in (chosen_nouns, [lx for lx in lexicon.entries if lx.pos == "N" and lx.origin == "root"]):
+            for lex in pool:
+                if lex.gender and lex.gender not in seen_g and (len(seen_cls) >= n_decl or lex.decl_class not in seen_cls):
+                    seen_g.add(lex.gender)
+                    seen_cls.add(lex.decl_class)
+                    rep_nouns.append(lex)
+                if len(rep_nouns) >= target_n:
+                    break
+            if len(rep_nouns) >= target_n:
+                break
+        # Pass 2: fill any remaining unseen gender regardless of declension class
+        if len(rep_nouns) < target_n:
+            for lex in [*chosen_nouns, *(lx for lx in lexicon.entries if lx.pos == "N" and lx.origin == "root")]:
+                if lex.gender and lex.gender not in seen_g:
+                    seen_g.add(lex.gender)
+                    rep_nouns.append(lex)
+                if len(rep_nouns) >= target_n:
+                    break
+    if not rep_nouns or (not morph.genders and n_decl > 1):
+        by_dcls: dict[int, Lexeme] = {n.decl_class: n for n in rep_nouns}
+        for lex in chosen_nouns:
+            if lex.decl_class not in by_dcls:
+                by_dcls[lex.decl_class] = lex
+        for lex in lexicon.entries:
+            if len(by_dcls) >= n_decl:
+                break
+            if lex.pos == "N" and lex.origin == "root" and lex.rank > 80 and lex.decl_class not in by_dcls:
+                by_dcls[lex.decl_class] = lex
+        rep_nouns = [by_dcls[c] for c in sorted(by_dcls)] or chosen_nouns[:1]
+    rep_nouns.sort(key=lambda x: x.decl_class)
 
     for n_lex in rep_nouns:
         rows = []
@@ -239,7 +270,7 @@ def _build_paradigms(
                     number=num, definite=False,
                     decl_class=n_lex.decl_class, gender=n_lex.gender,
                 )
-                row_cells[num] = {"ortho": inf["ortho"], "ipa": inf["ipa"], "seg": inf["segmented"]}
+                row_cells[num] = {"ortho": inf["ortho"], "ipa": inf["ipa"], "phonetic_ipa": inf.get("phonetic_ipa", ""), "seg": inf["segmented"]}
             rows.append({
                 "case": cs,
                 "case_name": CASE_FULL_NAMES.get(cs, "Uninflected Stem"),
@@ -271,35 +302,46 @@ def _build_paradigms(
                 aspect=(morph.aspects[0] if morph.aspects else ""),
                 mood="IND", conj_class=verb_lex.conj_class,
             )
-            cells[tn] = {"ortho": inf["ortho"], "ipa": inf["ipa"], "seg": inf["segmented"]}
+            cells[tn] = {"ortho": inf["ortho"], "ipa": inf["ipa"], "phonetic_ipa": inf.get("phonetic_ipa", ""), "seg": inf["segmented"]}
         conj_rows.append({"person": prs, "forms": cells})
 
     # TAME / Evidentiality / Voice showcase on 3SG of the same verb
     tame_showcase = []
     for asp in morph.aspects:
         inf = morph.inflect_verb(verb_lex.syllables, verb_lex.gloss, subject="3SG", aspect=asp)
-        tame_showcase.append({"category": "Aspect", "label": asp, "ortho": inf["ortho"], "ipa": inf["ipa"], "gloss": inf["gloss"]})
+        tame_showcase.append({"category": "Aspect", "label": asp, "ortho": inf["ortho"], "ipa": inf["ipa"], "phonetic_ipa": inf.get("phonetic_ipa", ""), "gloss": inf["gloss"]})
     for md in morph.moods:
         if md != "IND":
             inf = morph.inflect_verb(verb_lex.syllables, verb_lex.gloss, subject="2SG" if md == "IMP" else "3SG", mood=md)
-            tame_showcase.append({"category": "Mood", "label": md, "ortho": inf["ortho"], "ipa": inf["ipa"], "gloss": inf["gloss"]})
+            tame_showcase.append({"category": "Mood", "label": md, "ortho": inf["ortho"], "ipa": inf["ipa"], "phonetic_ipa": inf.get("phonetic_ipa", ""), "gloss": inf["gloss"]})
     for ev in morph.evidentials:
         inf = morph.inflect_verb(verb_lex.syllables, verb_lex.gloss, subject="3SG", tense="PST", evidential=ev)
-        tame_showcase.append({"category": "Evidential", "label": ev, "ortho": inf["ortho"], "ipa": inf["ipa"], "gloss": inf["gloss"]})
+        tame_showcase.append({"category": "Evidential", "label": ev, "ortho": inf["ortho"], "ipa": inf["ipa"], "phonetic_ipa": inf.get("phonetic_ipa", ""), "gloss": inf["gloss"]})
     for vc in morph.voices:
         if vc != "ACT":
-            inf = morph.inflect_verb(verb_lex.syllables, verb_lex.gloss, subject="3SG", voice=vc)
-            tame_showcase.append({"category": "Voice", "label": vc, "ortho": inf["ortho"], "ipa": inf["ipa"], "gloss": inf["gloss"]})
+            subj_v = "3PL" if vc == "RECP" else "3SG"
+            inf = morph.inflect_verb(verb_lex.syllables, verb_lex.gloss, subject=subj_v, voice=vc)
+            tame_showcase.append({"category": "Voice", "label": vc, "ortho": inf["ortho"], "ipa": inf["ipa"], "phonetic_ipa": inf.get("phonetic_ipa", ""), "seg": inf["segmented"], "gloss": inf["gloss"]})
 
-    # 3. Personal Pronoun Table (across first 4 cases)
+    # 3. Personal Pronoun Table (across first 4 cases, honoring suppletive OBL/GEN forms!)
     pron_cases = morph.cases[:4] if morph.cases else ["BASE"]
     pron_rows = []
     for prs in morph.persons:
         stem = morph.pronoun_stems[prs]
         cells = {}
         for cs in pron_cases:
-            inf = morph.inflect_noun(stem, prs, case=(cs if morph.cases else "NOM"), number="SG")
-            cells[cs] = {"ortho": inf["ortho"], "ipa": inf["ipa"]}
+            eff_c = cs if morph.cases else "NOM"
+            if eff_c == "GEN" and (prs, "GEN") in morph.suppletive_pronouns:
+                s_p = morph.suppletive_pronouns[(prs, "GEN")]
+                o_p, ipa_p = morph.phonotactics.render_word(s_p)
+                cells[cs] = {"ortho": o_p, "ipa": ipa_p, "phonetic_ipa": morph.phonotactics.render_phonetic(s_p)}
+            elif eff_c not in ("NOM", "ABS", "INT", "DIR") and (prs, "OBL") in morph.suppletive_pronouns:
+                s_p = morph.suppletive_pronouns[(prs, "OBL")]
+                o_p, ipa_p = morph.phonotactics.render_word(s_p)
+                cells[cs] = {"ortho": o_p, "ipa": ipa_p, "phonetic_ipa": morph.phonotactics.render_phonetic(s_p)}
+            else:
+                inf = morph.inflect_noun(stem, prs, case=eff_c, number="SG", skip_article=True)
+                cells[cs] = {"ortho": inf["ortho"], "ipa": inf["ipa"], "phonetic_ipa": inf.get("phonetic_ipa", "")}
         poss_af = morph.possessive_affixes.get(prs)
         pron_rows.append({
             "person": prs,
@@ -337,7 +379,10 @@ def _build_paradigms(
                 "gloss": op_gloss,
                 "description": op_desc,
                 "affixes": [
-                    ("-" + af.ortho if af.position == "suffix" else af.ortho + "-")
+                    (
+                        af.ortho if af.position in ("infix", "circumfix", "reduplication", "mutation")
+                        else ("-" + af.ortho if af.position == "suffix" else af.ortho + "-")
+                    )
                     for af in morph.derivational_affixes.get(op_key, [])
                 ],
                 "samples": samples,
@@ -457,7 +502,7 @@ def generate_language(config: LanguageConfig | dict[str, Any] | None = None) -> 
         phonotactics=phonotactics.resolved_config,
         morphology=morphology.resolved_config,
         syntax=syntax.resolved_config,
-        lexicon=cfg.lexicon.model_copy(deep=True),
+        lexicon=lexicon.resolved_config or cfg.lexicon.model_copy(deep=True),
     )
 
     realizer = ClauseRealizer(syntax, lexicon.lookup_map())
@@ -465,9 +510,11 @@ def generate_language(config: LanguageConfig | dict[str, Any] | None = None) -> 
     paradigms = _build_paradigms(phonotactics, morphology, syntax, lexicon)
 
     elapsed_ms = int((time.perf_counter() - t0) * 1000)
+    endo_phonetic = phonotactics.apply_allophony_to_ipa_phrase(endo_ipa)
     return GeneratedLanguage(
         name=lang_name,
         endonym_ipa=endo_ipa,
+        endonym_phonetic=endo_phonetic,
         slug=_slugify(f"{lang_name}-{cfg.seed}"),
         seed=cfg.seed,
         resolved_config=resolved,

@@ -1,7 +1,7 @@
 # Shu‘usi `/ˈʃu.ʕu.si/`
 
 > **Typological Profile:** VSO · Templatic · Nominative-Accusative · 3 Cases · 30C / 3V · Internal Mutation · Broken-PL + Ablaut
-> **Seed:** `42` | **Aesthetic:** `carved_guttural` | **Vocabulary:** `10,000` words (`782` multi-word semantic families)
+> **Seed:** `42` | **Aesthetic:** `carved_guttural` | **Vocabulary:** `10,000` words (`794` multi-word semantic families)
 
 ## 1. Phonology & Segment Inventory
 
@@ -41,387 +41,406 @@
 
 - **Type:** `templatic` | **Inflection Strategy:** `internal_mutation` (Stem Modification Rate: `75%`) | **Affix Position:** `mixed` | **Locus:** `double` | **Alignment:** `nominative_accusative`
 - **Active Stem-Modification Mechanisms:** **Broken Plurals & Vocalic Transfixes** (*McCarthy & Prince (1990)*); **Vocalic Ablaut (Apophony)** (*Haspelmath & Sims (2010); Bickel & Nichols (2007)*); **Thematic Vowel Replacement** (*Aronoff (1994); Stump (2001)*)
-- **Nominal:** Number `SG, DU, PL` · Gender/Classes `M, F` · Cases (3): `NOM, ACC, GEN` · Definiteness `affixal_def`
-- **Verbal (Bybee Relevance Order):** Agreement `subject_only` · Clusivity `False` · Tense `tenseless` · Aspect `PFV, IPFV` · Mood `IND, IMP, SBJV` · Evidentiality `none` · Voice `ACT, PASS, CAUS`
+- **Nominal:** Number `SG, DU, PL` · Gender/Classes `M, F` · Cases (3): `NOM, ACC, GEN` · Definiteness `affixal_def_prefix` (Agreement: `invariant`) · V/C Stem Allomorphy `False`
+- **Irregular / Suppletive Plurals:** *person* → **mās**, *man* → **pa‘**, *woman* → **buq**, *child* → **lang**
+- **Suppletive Comparatives (Bobaljik 2012):** *good* → **dal** / **musi**, *bad* → **paz** / **waiya**, *big* → **kim** / **tīkhiḥ**, *small* → **hun** / **lāni**
+- **Verbal (Bybee Relevance Order):** Agreement `subject_only` · Gendered 3SG Pronouns `True` · Verb Gender Agreement `third_person` · Clusivity `False` · Tense `tenseless` · Aspect `PFV, IPFV` · Mood `IND, IMP, SBJV` · Evidentiality `none` · Voice `ACT, PASS, CAUS`
+- **Paradigm Syncretism (Baerman et al. 2005):** Verbal 3SG.F = 2SG syncretism (Arabic taktubu pattern)
 
-### Noun Declension — *star* (`tiġnga`, Class 1, F)
+### Noun Declension — *star* (`ṭirka`, Class 1, F)
 
 | Case | SG | DU | PL |
 |---|---|---|---|
-| NOM (Nominative) | **tiġngi** `tiġng-i` | **taġāngi** `tiġnga~BRK-i` | **tuġūngi** `tiġnga~BRK-i` |
-| ACC (Accusative) | **tiġngā** `tiġng-ā` | **taġānga** `tiġnga~BRK-a` | **tuġūnga** `tiġnga~BRK-a` |
-| GEN (Genitive) | **tiġngu** `tiġng-u` | **taġāngu** `tiġnga~BRK-u` | **tuġūngu** `tiġnga~BRK-u` |
+| NOM (Nominative) | **ṭirki** `ṭirk-i` | **ṭarāki** `ṭirka~BRK-i` | **ṭurūki** `ṭirka~BRK-i` |
+| ACC (Accusative) | **ṭirkā** `ṭirk-ā` | **ṭarāka** `ṭirka~BRK-a` | **ṭurūka** `ṭirka~BRK-a` |
+| GEN (Genitive) | **ṭirku** `ṭirk-u` | **ṭarāku** `ṭirka~BRK-u` | **ṭurūku** `ṭirka~BRK-u` |
 
-### Verb Conjugation — *to speak* (`lasas` /ˈla.sas/)
+### Noun Declension — *king* (`bivka`, Class 1, M)
+
+| Case | SG | DU | PL |
+|---|---|---|---|
+| NOM (Nominative) | **bivki** `bivk-i` | **bavāki** `bivka~BRK-i` | **buvūki** `bivka~BRK-i` |
+| ACC (Accusative) | **bivkā** `bivk-ā` | **bavāka** `bivka~BRK-a` | **buvūka** `bivka~BRK-a` |
+| GEN (Genitive) | **bivku** `bivk-u` | **bavāku** `bivka~BRK-u` | **buvūku** `bivka~BRK-u` |
+
+### Verb Conjugation — *to speak* (`langak` /ˈla.ŋak/)
 
 | Person | BASE |
 |---|---|
-| 1SG | **lasasas** `lasas-as` |
-| 2SG | **lasasaf** `lasas-af` |
-| 3SG | **lasas** `lasas` |
-| 1PL | **lasasu** `lasas-u` |
-| 2PL | **lasasaḥ** `lasas-aḥ` |
-| 3PL | **lasasa** `lasas-a` |
+| 1SG | **langakal** `langak-al` |
+| 2SG | **langakama** `langak-ma` |
+| 3SG.M | **langak** `langak` |
+| 3SG.F | **langakama** `langak-ma` |
+| 1PL | **langaki** `langak-i` |
+| 2PL | **langakik** `langak-ik` |
+| 3PL | **langakit** `langak-it` |
 
 **Aspect, Mood, Evidentiality & Voice Forms (3SG):**
 
-- **Aspect (PFV):** **lasas** `/ˈla.sas/` (`speak`)
-- **Aspect (IPFV):** **lasus** `/ˈla.sus/` (`speak\IPFV`)
-- **Mood (IMP):** **lasasangaf** `/la.ˈsa.sa.ŋaf/` (`speak-IMP-2SG`)
-- **Mood (SBJV):** **lasaslu** `/la.ˈsas.lu/` (`speak-SBJV`)
-- **Voice (PASS):** **lusis** `/ˈlu.sis/` (`speak\PASS`)
-- **Voice (CAUS):** **lasasikh** `/ˈla.sa.siχ/` (`speak-CAUS`)
+- **Aspect (PFV):** **langak** `/ˈla.ŋak/` (`speak`)
+- **Aspect (IPFV):** **languk** `/ˈla.ŋuk/` (`speak\IPFV`)
+- **Mood (IMP):** **langakama** `/la.ˈŋa.ka.ma/` (`speak-IMP-2SG`)
+- **Mood (SBJV):** **ulangak** `/ˈu.la.ŋak/` (`SBJV-speak`)
+- **Voice (PASS):** **lungik** `/ˈlu.ŋik/` (`speak\PASS`)
+- **Voice (CAUS):** **langakaba** `/la.ˈŋa.ka.ba/` (`speak-CAUS`)
 
 ### Derivational Morphology & Word-Formation Examples
 
 | Operator | Meaning | Affix | Examples from Generated Lexicon |
 |---|---|---|---|
-| `agent` (AGT) | One who performs the verb (like -er / -or) | `ngu-`, `pu-` | *dine* (`shazath`) → **shāzith** *dinner* (`√sh-z-th [C1āC2iC3]`); *let* (`ta‘ang`) → **tā‘ing** *letter* (`√t-‘-ng [C1āC2iC3]`) |
-| `undergoer` (PAT) | One who undergoes or receives the verb (like -ee) | `na-` | *state* (`fuġūng`) → **mafġūng** *statement* (`√f-ġ-ng [maC1C2ūC3]`); *employ* (`langaq`) → **malngūq** *employee* (`√l-ng-q [maC1C2ūC3]`) |
-| `instrument` (INS.N) | Tool or means for performing the verb | `-nukh`, `-li` | *inform* (`qangav`) → **miqngāv** *information* (`√q-ng-v [miC1C2āC3]`); *govern* (`ngashad`) → **mingshād** *government* (`√ng-sh-d [miC1C2āC3]`) |
-| `location` (LOC.N) | Place associated with action or entity (like -ery / -dom) | `-bal` | *locate* (`ḍayath`) → **maḍyath** *location* (`√ḍ-y-th [maC1C2aC3]`); *deliver* (`varat`) → **mavrat** *delivery* (`√v-r-t [maC1C2aC3]`) |
-| `result` (RES) | Result or product of an action | `nath-` | *translate* (`khanadahīng`) → **khināp** *translation* (`√ [C1iC2āC3]`); *accept* (`qamar`) → **qimār** *acceptance* (`√q-m-r [C1iC2āC3]`) |
-| `action` (NMLZ) | Action or event nominalization (like -tion / -ment) | `-suf`, `-u` | *go* (`vatham`) → **tavthīm** *going* (`√v-th-m [taC1C2īC3]`); *think* (`zavat`) → **tazvīt** *thought* (`√z-v-t [taC1C2īC3]`) |
-| `quality` (QUAL) | Abstract quality from adjective (like -ness / -ity) | `-ḥu`, `-ma` | *timely* (`sakīb`) → **sukūb** *time* (`√s-k-b [C1uC2ūC3]`); *homey* (`ḥakhīwa`) → **ḥukhūwa** *home* (`√ḥ-kh-w [C1uC2ūC3]`) |
-| `state` (STAT) | State, office, or condition (like -hood / -ship) | `ta-` | *friend* (`sivta`) → **suvātan** *friendship* (`√s-v-t [C1uC2āC3an]`); *exist* (`ġangas`) → **ġungāsan** *existence* (`√ġ-ng-s [C1uC2āC3an]`) |
-| `pertainym` (REL) | Relational adjective (like -al / -ic: sun -> solar) | `-ku`, `-fu` | *person* (`ngiṭa`) → **ngayī** *personal* (`√ng-ḍ-ṭ [C1aC2C3ī]`); *law* (`ngikḥa`) → **ngakī** *legal* (`√ng-k-ḥ [C1aC2C3ī]`) |
-| `characterized_by` (PROP) | Characterized by / full of (like -ful / -y) | `kif-`, `bi-` | *care* (`yakang`) → **yakūng** *careful* (`√y-k-ng [C1aC2ūC3]`); *wonder* (`didhqa`) → **dadhūq** *wonderful* (`√d-dh-q [C1aC2ūC3]`) |
-| `privative` (PRIV) | Absence or negation (like un- / -less) | `ak-` | *possible* (`dasīṣa`) → **mudsi** *impossible* (`√d-s-ṣ [muC1C2iC3]`); *fear* (`nadhal`) → **akanadhal** *fearless* (`ak-nadhal`) |
-| `causative` (CAUS) | Cause to become / verbalizer (like -ize / -en) | `zid-` | *hold* (`mapar`) → **ampar** *use* (`√m-p-r [aC1C2aC3]`); *shut* (`mushnil`) → **ashnal** *close* (`√sh-n-l [aC1C2aC3]`) |
-| `verbalize` (VBLZ) | Derive verb from noun | `shi-` | *tale* (`tila`) → **tawal** *tell* (`√t-w-l [C1aC2aC3]`); *belief* (`khirya`) → **kharaya** *believe* (`√kh-r-y [C1aC2aC3]`) |
-| `collective` (COLL) | Group, set, or grove of entities | `ngi-` | *mankind* (`dibka`) → **adbāk** *people* (`√d-b-k [aC1C2āC3]`); *people* (`adbāk`) → **ngiadbāk** *someone* (`ngi-adbāk`) |
-| `adverbial` (ADVZ) | Manner adverb from adjective (like -ly) | `in-` | *real* (`banīsh`) → **banashan** *really* (`√b-n-sh [C1aC2aC3an]`); *actual* (`muṭġish`) → **ṭaġashan** *actually* (`√ṭ-ġ-sh [C1aC2aC3an]`) |
-| `part_of` (PART) | Component or part derived from whole | `shi‘-` | *tent* (`kiġsa`) → **kaġas** *guy* (`√k-ġ-s [C1aC2aC3]`); *key* (`sitka`) → **sitāk** *bit* (`√s-t-k [C1iC2āC3]`) |
-| `material` (MAT) | Substance or material relation | `ni-` | *cloth* (`kilāwa`) → **nikilāwa** *pick* (`ni-kilāwa`); *apply* (`zidamapar`) → **mipār** *application* (`√ [C1iC2āC3]`) |
+| `agent` (AGT) | One who performs the verb (like -er / -or) | `-kagh`, `-agh` | *dine* (`sa‘aḥ`) → **sā‘iḥ** *dinner* (`√s-‘-ḥ [C1āC2iC3]`); *long* (`zadīp`) → **zādip** *longer* (`√z-d-p [C1āC2iC3]`) |
+| `undergoer` (PAT) | One who undergoes or receives the verb (like -ee) | `du-`, `im-` | *locate* (`dalakipda`) → **madlūn** *location* (`√ [maC1C2ūC3]`); *state* (`ḍipya`) → **maḍpū** *statement* (`√ḍ-p-y [maC1C2ūC3]`) |
+| `instrument` (INS.N) | Tool or means for performing the verb | `-ka`, `-ri` | *inform* (`lapaġ`) → **milpāġ** *information* (`√l-p-ġ [miC1C2āC3]`); *teach* (`ghakas`) → **mighkās** *teacher* (`√gh-k-s [miC1C2āC3]`) |
+| `location` (LOC.N) | Place associated with action or entity (like -ery / -dom) | `-shiq`, `-ir` | *deliver* (`ngalakipda`) → **manlad** *delivery* (`√ [maC1C2aC3]`); *recover* (`killa`) → **maklal** *recovery* (`√k-l-l [maC1C2aC3]`) |
+| `result` (RES) | Result or product of an action | `kung-`, `nga-` | *create* (`arkap`) → **rikāp** *creation* (`√r-k-p [C1iC2āC3]`); *agree* (`pangash`) → **pingāsh** *agreement* (`√p-ng-sh [C1iC2āC3]`) |
+| `action` (NMLZ) | Action or event nominalization (like -tion / -ment) | `-yi`, `-pi` | *go* (`kahat`) → **takhīt** *going* (`√k-h-t [taC1C2īC3]`); *think* (`thakhat`) → **tathkhīt** *thought* (`√th-kh-t [taC1C2īC3]`) |
+| `quality` (QUAL) | Abstract quality from adjective (like -ness / -ity) | `haq-`, `a-` | *timely* (`ranīl`) → **runūl** *time* (`√r-n-l [C1uC2ūC3]`); *homey* (`mafarīk`) → **furūk** *home* (`√ [C1uC2ūC3]`) |
+| `state` (STAT) | State, office, or condition (like -hood / -ship) | `thaz-`, `ik-` | *act* (`pakan`) → **pukānan** *action* (`√p-k-n [C1uC2āC3an]`); *neighbor* (`yasarzanīk`) → **yusāran** *neighborhood* (`√ [C1uC2āC3an]`) |
+| `pertainym` (REL) | Relational adjective (like -al / -ic: sun -> solar) | `pu-`, `nu-` | *person* (`wirra`) → **warī** *personal* (`√w-r-r [C1aC2C3ī]`); *nation* (`fithta`) → **fathī** *national* (`√f-th-t [C1aC2C3ī]`) |
+| `characterized_by` (PROP) | Characterized by / full of (like -ful / -y) | `ma-`, `ha-` | *care* (`taghap`) → **taghūp** *careful* (`√t-gh-p [C1aC2ūC3]`); *wonder* (`dhuhūr`) → **dhahūr** *wonderful* (`√dh-h-r [C1aC2ūC3]`) |
+| `privative` (PRIV) | Absence or negation (like un- / -less) | `-ish` | *warm* (`famīḍa`) → **mufmi** *cool* (`√f-m-ḍ [muC1C2iC3]`); *loud* (`shaġīl`) → **mushġil** *quiet* (`√sh-ġ-l [muC1C2iC3]`) |
+| `causative` (CAUS) | Cause to become / verbalizer (like -ize / -en) | `-za` | *hold* (`ngasan`) → **ansan** *use* (`√ng-s-n [aC1C2aC3]`); *shut* (`mubṭi`) → **abṭa** *close* (`√b-ṭ-h [aC1C2aC3]`) |
+| `verbalize` (VBLZ) | Derive verb from noun | `-zung` | *belief* (`thipba`) → **thapab** *believe* (`√th-p-b [C1aC2aC3]`); *drift* (`taṣaha`) → **taṣahazung** *drive* (`taṣaha-zung`) |
+| `diminutive` (DIM) | Small, young, or endearing (like -let / -ling) | `-ku`, `-wu` | *ship* (`tasan`) → **tusani** *boat* (`√t-s-n [C1uC2aC3i]`); *sword* (`wikḍa`) → **wukaḍi** *knife* (`√w-k-ḍ [C1uC2aC3i]`) |
+| `augmentative` (AUG) | Large, intense, or mighty (like Italian -one / Spanish -azo) | `-nif` | *speak* (`langak`) → **langngāk** *shout* (`√l-ng-k [C1aC2C2āC3]`); *person* (`wirra`) → **warrār** *giant* (`√w-r-r [C1aC2C2āC3]`) |
+| `collective` (COLL) | Group, set, or grove of entities | `-zu` | *mankind* (`kibḍa`) → **akbā** *people* (`√k-b-ḍ [aC1C2āC3]`); *school* (`dilya`) → **adlā** *staff* (`√d-l-y [aC1C2āC3]`) |
+| `adverbial` (ADVZ) | Manner adverb from adjective (like -ly) | `ti-`, `si-` | *real* (`qamīb`) → **qamaban** *really* (`√q-m-b [C1aC2aC3an]`); *actual* (`muqling`) → **qalangan** *actually* (`√q-l-ng [C1aC2aC3an]`) |
+| `part_of` (PART) | Component or part derived from whole | `nav-` | *tent* (`ḥilnga`) → **ḥalang** *guy* (`√ḥ-l-ng [C1aC2aC3]`); *key* (`shithka`) → **shithāk** *bit* (`√sh-th-k [C1iC2āC3]`) |
+| `material` (MAT) | Substance or material relation | `ni-` | *meat* (`zitma`) → **zitām** *protein* (`√z-t-m [C1iC2āC3]`); *suspend* (`kafash`) → **kifāsh** *suspension* (`√k-f-sh [C1iC2āC3]`) |
 
 ## 4. Syntax & Word Order
 
-- **Clause Template:** `Verb + Subject + Object  |  Adpositional Phrase: Prep + NP`
+- **Clause Template:** `Main VSO / Subordinate SVO  |  Adpositional Phrase: Prep + NP` (Variation: `main_subordinate_split`)
 - **Noun Phrase Template:** `Dem + Num + NOUN + Gen + Adj + RelClause`
 - **Compound Order:** `Head + Modifier` | **Negation:** `preverbal_particle` (`ya`) | **Polar Question:** `particle_final` (`khu`)
-- **Copula:** `zero_present` | **Possession:** `head` | **Pro-Drop:** `True` | **Adjective Agreement:** `gender_number`
+- **Copula:** `zero_present` | **Possession:** `head` (Alienable split: `False`) | **Pro-Drop:** `True` | **Adjective Agreement:** `gender_number`
 - **Discourse & Complex Syntax:** Subordination `complementizer` | Comparative `locational_ablative` (WALS 121A) | Topic/Focus `focus_particle` | Split Ergativity `none` | External Sandhi `none`
 - **Numeral Base:** `decimal` | **WALS/Dryer Harmonicity:** `100.0/100`
 
 ### Numerals
 
-**zero** = *ḍa* (`zero`), **one** = *ṣu* (`one`), **two** = *fi* (`two`), **three** = *bu* (`three`), **four** = *fa* (`four`), **five** = *nu* (`five`), **six** = *li* (`six`), **seven** = *da* (`seven`), **eight** = *ġu* (`eight`), **nine** = *wa* (`nine`), **ten** = *ha* (`ten`), **eleven** = *haṣu* (`ten+one`), **twelve** = *hafi* (`ten+two`), **twenty** = *fiha* (`two+ten`), **hundred** = *nula* (`hundred`), **thousand** = *sima* (`thousand`)
+**zero** = *na* (`zero`), **one** = *khi* (`one`), **two** = *qu* (`two`), **three** = *wa* (`three`), **four** = *thu* (`four`), **five** = *ru* (`five`), **six** = *lu* (`six`), **seven** = *tha* (`seven`), **eight** = *da* (`eight`), **nine** = *ṣa* (`nine`), **ten** = *ri* (`ten`), **eleven** = *rikhi* (`ten+one`), **twelve** = *riqu* (`ten+two`), **twenty** = *quri* (`two+ten`), **hundred** = *apa* (`hundred`), **thousand** = *kāshū* (`thousand`)
 
 ## 5. Example Sentences & *The North Wind and the Sun* (Leipzig Glosses)
 
 ### 1. Greeting
-- **Orthography:** **Ku, sivta! Finya!**
-- **IPA:** `/ku ˈsiv.ta | ˈfin.ja/`
-- **Morphemes:** `ku sivta finya`
+- **Orthography:** **Ḥi, liġra! Nginsa!**
+- **IPA:** `/ħi ˈliɢ.ra | ˈŋin.sa/`
+- **Morphemes:** `ḥi liġra nginsa`
 - **Gloss:** `hello friend peace`
 - **English:** “Hello, friend! Peace!”
 
 ### 2. Basic Transitive & Adjectives
-- **Orthography:** **Basun amirki hasīn a‘ivvā bi‘sha.**
-- **IPA:** `/ˈba.sun a.ˈmir.ki ˈha.siːn a.ˈʕiv.vaː ˈbiʕ.ʃa/`
-- **Morphemes:** `basan~BRK a-mirk-i hasīn a-‘ivv-ā bi‘sha`
-- **Gloss:** `see\IPFV DEF-wolf-NOM white DEF-deer-ACC swift`
+- **Orthography:** **Khapunama idiri ḍasībuti irislā himmuti.**
+- **IPA:** `/χa.ˈpu.na.ma ˈi.di.ri dˤa.ˈsiː.bu.ti i.ˈris.laː ˈhim.mu.ti/`
+- **Morphemes:** `khapan~BRK-ma i-dir-i ḍasīb-ut-i i-risl-ā himm-ut-i`
+- **Gloss:** `see\IPFV-3SG.F DEF-wolf-NOM white-F-NOM DEF-deer-ACC swift-F-NOM`
 - **English:** “The white wolf sees the fast deer.”
 
 ### 3. Past Tense, Plural & Locative
-- **Orthography:** **Na‘aṭā anu‘ūṭi rivnā natīr kha animā.**
-- **IPA:** `/ˈna.ʕa.tˤaː a.nu.ˈʕuː.tˤi ˈriv.naː ˈna.tiːr χa ˈa.ni.maː/`
-- **Morphemes:** `na‘aṭ-ā a-nā‘iṭa~BRK-i rivn-ā natīr kha a-nim-ā`
-- **Gloss:** `build-3PL DEF-builder\PL-NOM tower-ACC tall ON DEF-mountain-ACC`
+- **Orthography:** **Ṭabakit iṭubūki miḥā qamīkhuti kha iqintā.**
+- **IPA:** `/ˈtˤa.ba.kit i.tˤu.ˈbuː.ki ˈmi.ħaː qa.ˈmiː.χu.ti χa i.ˈqin.taː/`
+- **Morphemes:** `ṭabak-it i-ṭābik~BRK-i miḥ-ā qamīkh-ut-i kha i-qint-ā`
+- **Gloss:** `build-3PL DEF-builder\PL-NOM tower-ACC tall-F-NOM ON DEF-mountain-ACC`
 - **English:** “The builders built a tall tower on the mountain.”
 
 ### 4. Possession & Instrumental
-- **Orthography:** **Ṭaṣul afādiri nu ngila alipdhā shu qintā tazīgh.**
-- **IPA:** `/ˈtˤa.sˤul a.ˈfaː.di.ri nu ˈŋi.la a.ˈlip.ðaː ʃu ˈqin.taː ˈta.ziːʁ/`
-- **Morphemes:** `ṭaṣal~BRK a-fādir-i nu ngila a-lipdh-ā shu qint-ā tazīgh`
-- **Gloss:** `guard\IPFV DEF-warrior-NOM GEN king DEF-gate-ACC WITH sword-ACC sharp`
+- **Orthography:** **Ranguma iyāġiṭi nu bivka ihithsā shu wikḍā bangīshuti.**
+- **IPA:** `/ˈra.ŋu.ma i.ˈjaː.ɢi.tˤi nu ˈbiv.ka i.ˈhiθ.saː ʃu ˈwik.dˤaː ba.ˈŋiː.ʃu.ti/`
+- **Morphemes:** `rangam~BRK-ma i-yāġiṭ-i nu bivka i-hiths-ā shu wikḍ-ā bangīsh-ut-i`
+- **Gloss:** `guard\IPFV-3SG.F DEF-warrior-NOM GEN king DEF-gate-ACC WITH sword-ACC sharp-F-NOM`
 - **English:** “The king's warrior guards the gate with a sharp sword.”
 
 ### 5. Future Tense & Dative/Recipient
-- **Orthography:** **Bās kiġāyil ngamīt qa abākira.**
-- **IPA:** `/baːs ki.ˈɢaː.jil ˈŋa.miːt qa a.ˈbaː.ki.ra/`
-- **Morphemes:** `ba-as kiġ-ā-il ngamīt qa a-bākir-a`
-- **Gloss:** `give-1SG book-ACC-1SG.POSS old TO DEF-teacher-ACC`
+- **Orthography:** **Mal ngikhrāng nangīzuti qa imighkāsa.**
+- **IPA:** `/mal ˈŋiχ.raːŋ na.ˈŋiː.zu.ti qa i.miʁ.ˈkaː.sa/`
+- **Morphemes:** `ma-l ngikhr-ā-ng nangīz-ut-i qa i-mighkās-a`
+- **Gloss:** `give-1SG book-ACC-1SG.POSS old-F-NOM TO DEF-teacher-ACC`
 - **English:** “I will give my old book to the teacher.”
 
 ### 6. Negation & Clusivity
-- **Orthography:** **Ya nadhalu adulūfa.**
-- **IPA:** `/ja ˈna.ða.lu a.du.ˈluː.fa/`
-- **Morphemes:** `ya nadhal-u a-dilfa~BRK-a`
+- **Orthography:** **Ya ṭarahi idulūla.**
+- **IPA:** `/ja ˈtˤa.ra.hi i.du.ˈluː.la/`
+- **Morphemes:** `ya ṭarah-i i-dila~BRK-a`
 - **Gloss:** `NEG fear-1PL DEF-shadow\PL-ACC`
 - **English:** “We do not fear the shadows.”
 
 ### 7. Polar Question
-- **Orthography:** **Ġanashaf ai aġisṭā nu shighwa khu?**
-- **IPA:** `/ˈɢa.na.ʃaf ˈa.i a.ˈɢis.tˤaː nu ˈʃiʁ.wa χu/`
-- **Morphemes:** `ġanash-af a-i a-ġisṭ-ā nu shighwa khu`
+- **Orthography:** **Ḥalakama fai ingimā nu ghipa khu?**
+- **IPA:** `/ħa.ˈla.ka.ma ˈfa.i ˈi.ŋi.maː nu ˈʁi.pa χu/`
+- **Morphemes:** `ḥalak-ma fa-i i-ngim-ā nu ghipa khu`
 - **Gloss:** `hear-2SG 2SG-NOM DEF-song-ACC GEN bird Q`
 - **English:** “Did you hear the bird's song?”
 
 ### 8. Copula & Demonstrative
-- **Orthography:** **Zathīm pu angitdi.**
-- **IPA:** `/ˈza.θiːm pu a.ˈŋit.di/`
-- **Morphemes:** `zathīm pu a-ngitd-i`
-- **Gloss:** `cold THIS DEF-water-NOM`
+- **Orthography:** **Fazīng kūti kivġi.**
+- **IPA:** `/ˈfa.ziːŋ ˈkuː.ti ˈkiv.ɢi/`
+- **Morphemes:** `fazīng ku-ut-i kivġ-i`
+- **Gloss:** `cold THIS-F-NOM water-NOM`
 - **English:** “This water is cold.”
 
 ### 9. Numerals & Adverbs
-- **Orthography:** **Ngadhula ḥakangan bu kudūqi i akitḍā ṭavīd.**
-- **IPA:** `/ˈŋa.ðu.la ˈħa.ka.ŋan bu ku.ˈduː.qi i a.ˈkit.dˤaː ˈtˤa.viːd/`
-- **Morphemes:** `ngadhal~BRK-a ḥakangan bu kidqa~BRK-i i a-kitḍ-ā ṭavīd`
-- **Gloss:** `walk\IPFV-3PL silently three traveler\PL-NOM THROUGH DEF-forest-ACC dark`
+- **Orthography:** **Ngabudhit dafangan wai muṭūqi i iqibā ṭasīṣuti.**
+- **IPA:** `/ˈŋa.bu.ðit ˈda.fa.ŋan ˈwa.i mu.ˈtˤuː.qi i ˈi.qi.baː tˤa.ˈsiː.sˤu.ti/`
+- **Morphemes:** `ngabadh~BRK-it dafangan wa-i māṭiq~BRK-i i i-qib-ā ṭasīṣ-ut-i`
+- **Gloss:** `walk\IPFV-3PL silently three-NOM traveler\PL-NOM THROUGH DEF-forest-ACC dark-F-NOM`
 - **English:** “Three travelers walked silently through the dark forest.”
 
 ### 10. Narrative Past
-- **Orthography:** **Ngakak adhāyimi nishyā satīn u angirhā.**
-- **IPA:** `/ˈŋa.kak a.ˈðaː.ji.mi ˈniʃ.jaː ˈsa.tiːn u a.ˈŋir.haː/`
-- **Morphemes:** `ngakak a-dhāyim-i nishy-ā satīn u a-ngirh-ā`
-- **Gloss:** `find DEF-hunter-NOM gold-ACC ancient IN DEF-river-ACC`
+- **Orthography:** **Dalan ilāzidi yikā ngalīmuti u isifā.**
+- **IPA:** `/ˈda.lan i.ˈlaː.zi.di ˈji.kaː ŋa.ˈliː.mu.ti u ˈi.si.faː/`
+- **Morphemes:** `dalan i-lāzid-i yik-ā ngalīm-ut-i u i-sif-ā`
+- **Gloss:** `find DEF-hunter-NOM gold-ACC ancient-F-NOM IN DEF-river-ACC`
 - **English:** “The hunter found ancient gold in the river.”
 
 ### 11. Imperative Mood
-- **Orthography:** **Lasasangaf aṭiḥdā!**
-- **IPA:** `/la.ˈsa.sa.ŋaf a.ˈtˤiħ.daː/`
-- **Morphemes:** `lasas-ang-af a-ṭiḥd-ā`
+- **Orthography:** **Langakama iġidbā!**
+- **IPA:** `/la.ˈŋa.ka.ma i.ˈɢid.baː/`
+- **Morphemes:** `langak-a-ma i-ġidb-ā`
 - **Gloss:** `speak-IMP-2SG DEF-truth-ACC`
 - **English:** “Speak the truth!”
 
 ### 12. Voice (PASS)
-- **Orthography:** **Hurish akilkhi lakīz lirwa ahārisha.**
-- **IPA:** `/ˈhu.riʃ a.ˈkil.χi ˈla.kiːz ˈlir.wa a.ˈhaː.ri.ʃa/`
-- **Morphemes:** `harash~BRK a-kilkh-i lakīz lirwa a-hārish-a`
-- **Gloss:** `write\PASS DEF-story-NOM new BY DEF-writer-ACC`
+- **Orthography:** **Ḍusipama iyikti shayīṭuti minha iḍāsipa.**
+- **IPA:** `/dˤu.ˈsi.pa.ma i.ˈjik.ti ʃa.ˈjiː.tˤu.ti ˈmin.ha i.ˈdˤaː.si.pa/`
+- **Morphemes:** `ḍasap~BRK-ma i-yikt-i shayīṭ-ut-i minha i-ḍāsip-a`
+- **Gloss:** `write\PASS-3SG.F DEF-story-NOM new-F-NOM BY DEF-writer-ACC`
 - **English:** “The new story was written by the writer.”
 
 ### 13. Relative Clause
-- **Orthography:** **Laġathas atiġngā ka fanguv.**
-- **IPA:** `/ˈla.ɢa.θas a.ˈtiɢ.ŋaː ka ˈfa.ŋuv/`
-- **Morphemes:** `laġath-as a-tiġng-ā ka fangav~BRK`
+- **Orthography:** **Salaral iṭirkā ka hasush.**
+- **IPA:** `/ˈsa.la.ral i.ˈtˤir.kaː ka ˈha.suʃ/`
+- **Morphemes:** `salar-al i-ṭirk-ā ka hasash~BRK`
 - **Gloss:** `love-1SG DEF-star-ACC REL shine\IPFV`
 - **English:** “I love the star that shines.”
 
 ### 14. Proverb
-- **Orthography:** **Pathun pingngi finyā qa afinnā.**
-- **IPA:** `/ˈpa.θun ˈpiŋ.ŋi ˈfin.jaː qa a.ˈfin.naː/`
-- **Morphemes:** `pathan~BRK pingng-i finy-ā qa a-finn-ā`
-- **Gloss:** `bring\IPFV wisdom-NOM peace-ACC TO DEF-heart-ACC`
+- **Orthography:** **Sakubama hibyi nginsā qa iwizbā.**
+- **IPA:** `/sa.ˈku.ba.ma ˈhib.ji ˈŋin.saː qa i.ˈwiz.baː/`
+- **Morphemes:** `sakab~BRK-ma hiby-i ngins-ā qa i-wizb-ā`
+- **Gloss:** `bring\IPFV-3SG.F wisdom-NOM peace-ACC TO DEF-heart-ACC`
 - **English:** “Wisdom brings peace to the heart.”
 
 ### 15. Fable (1/5): North Wind & Sun
-- **Orthography:** **Dakhuḍa adirḥi tikha abikyā.**
-- **IPA:** `/ˈda.χu.dˤa a.ˈdir.ħi ˈtik.ha a.ˈbik.jaː/`
-- **Morphemes:** `dakhaḍa~BRK a-dirḥ-i tikha a-biky-ā`
-- **Gloss:** `fight\IPFV DEF-wind-NOM north DEF-sun-ACC`
+- **Orthography:** **Shanunama isirki kifnuti ikilnā.**
+- **IPA:** `/ʃa.ˈnu.na.ma i.ˈsir.ki ˈkif.nu.ti i.ˈkil.naː/`
+- **Morphemes:** `shanan~BRK-ma i-sirk-i kifn-ut-i i-kiln-ā`
+- **Gloss:** `fight\IPFV-3SG.F DEF-wind-NOM north-F-NOM DEF-sun-ACC`
 - **English:** “The North Wind and the Sun disputed (fought) over strength.”
 
 ### 16. Fable (2/5): North Wind & Sun
-- **Orthography:** **Ngadhul kidqi kha ayibpā.**
-- **IPA:** `/ˈŋa.ðul ˈkid.qi χa a.ˈjib.paː/`
-- **Morphemes:** `ngadhal~BRK kidq-i kha a-yibp-ā`
+- **Orthography:** **Ngabudh māṭiqi kha inipngā.**
+- **IPA:** `/ˈŋa.buð ˈmaː.tˤi.qi χa i.ˈnip.ŋaː/`
+- **Morphemes:** `ngabadh~BRK māṭiq-i kha i-nipng-ā`
 - **Gloss:** `walk\IPFV traveler-NOM ON DEF-road-ACC`
 - **English:** “A traveler walked along the road.”
 
 ### 17. Fable (3/5): North Wind & Sun
-- **Orthography:** **Harang adirḥi shu nughūdha bisatīng.**
-- **IPA:** `/ˈha.raŋ a.ˈdir.ħi ʃu nu.ˈʁuː.ða ˈbi.sa.tiːŋ/`
-- **Morphemes:** `harang a-dirḥ-i shu nughūdh-a bisatīng`
-- **Gloss:** `blow DEF-wind-NOM WITH strength-ACC great`
+- **Orthography:** **Zapasma isirki shu sunūḥa ma‘ahīsuti.**
+- **IPA:** `/za.ˈpas.ma i.ˈsir.ki ʃu su.ˈnuː.ħa ma.ʕa.ˈhiː.su.ti/`
+- **Morphemes:** `zapas-ma i-sirk-i shu sunūḥ-a ma‘ahīs-ut-i`
+- **Gloss:** `blow-3SG.F DEF-wind-NOM WITH strength-ACC great-F-NOM`
 - **English:** “The Wind blew with great strength.”
 
 ### 18. Fable (4/5): North Wind & Sun
-- **Orthography:** **Fangav abikyi a ahabama.**
-- **IPA:** `/ˈfa.ŋav a.ˈbik.ji a a.ˈha.ba.ma/`
-- **Morphemes:** `fangav a-biky-i a a-habam-a`
-- **Gloss:** `shine DEF-sun-NOM FROM DEF-sky-ACC`
+- **Orthography:** **Hasashma ikilni a ibashanga.**
+- **IPA:** `/ha.ˈsaʃ.ma i.ˈkil.ni a i.ˈba.ʃa.ŋa/`
+- **Morphemes:** `hasash-ma i-kiln-i a i-bashang-a`
+- **Gloss:** `shine-3SG.F DEF-sun-NOM FROM DEF-sky-ACC`
 - **English:** “The Sun shone warmly from the sky.”
 
 ### 19. Fable (5/5): North Wind & Sun
-- **Orthography:** **Bakaḍa abikyi nakīk aṣukūra.**
-- **IPA:** `/ˈba.ka.dˤa a.ˈbik.ji ˈna.kiːk a.sˤu.ˈkuː.ra/`
-- **Morphemes:** `bakaḍa a-biky-i nakīk a-ṣukūr-a`
-- **Gloss:** `win DEF-sun-NOM warm DEF-victory-ACC`
+- **Orthography:** **Ḍaqadama ikilni famīḍuti ikhungūba.**
+- **IPA:** `/dˤa.ˈqa.da.ma i.ˈkil.ni fa.ˈmiː.dˤu.ti i.χu.ˈŋuː.ba/`
+- **Morphemes:** `ḍaqad-ma i-kiln-i famīḍ-ut-i i-khungūb-a`
+- **Gloss:** `win-3SG.F DEF-sun-NOM warm-F-NOM DEF-victory-ACC`
 - **English:** “The warm Sun won the contest.”
 
 ### 20. Comparative (Locational Ablative)
-- **Orthography:** **Abikyi nakīk a adirḥā.**
-- **IPA:** `/a.ˈbik.ji ˈna.kiːk a a.ˈdir.ħaː/`
-- **Morphemes:** `a-biky-i nakīk a a-dirḥ-ā`
+- **Orthography:** **Ikilni famīḍa a isirkā.**
+- **IPA:** `/i.ˈkil.ni fa.ˈmiː.dˤa a i.ˈsir.kaː/`
+- **Morphemes:** `i-kiln-i famīḍa a i-sirk-ā`
 - **Gloss:** `DEF-sun-NOM warm FROM DEF-wind-ACC`
 - **English:** “The sun is warmer than the wind.”
 
 ### 21. Complement Clause (Complementizer)
-- **Orthography:** **Kamaṭas mi ka amirki angilā.**
-- **IPA:** `/ˈka.ma.tˤas mi ka a.ˈmir.ki ˈa.ŋi.laː/`
-- **Morphemes:** `kamaṭ-as mi ka a-mirk-i a-ngil-ā`
-- **Gloss:** `know-1SG COMP see DEF-wolf-NOM DEF-king-ACC`
+- **Orthography:** **Kahanal mi idiri ima ibivkā.**
+- **IPA:** `/ˈka.ha.nal mi ˈi.di.ri ˈi.ma i.ˈbiv.kaː/`
+- **Morphemes:** `kahan-al mi i-dir-i i-ma i-bivk-ā`
+- **Gloss:** `know-1SG COMP DEF-wolf-NOM see-3SG.F DEF-king-ACC`
 - **English:** “I know that the wolf saw the king.”
 
 ### 22. Conditional (Complementizer)
-- **Orthography:** **Ta harangalu adirḥi nadhal akidqi adaraḥa.**
-- **IPA:** `/ta ha.ˈra.ŋa.lu a.ˈdir.ħi ˈna.ðal a.ˈkid.qi a.ˈda.ra.ħa/`
-- **Morphemes:** `ta harang-lu a-dirḥ-i nadhal a-kidq-i a-daraḥ-a`
-- **Gloss:** `IF blow-SBJV DEF-wind-NOM fear DEF-traveler-NOM DEF-storm-ACC`
+- **Orthography:** **Ta isirki uzapasma, ṭaraha imāṭiqi imuthūnga.**
+- **IPA:** `/ta i.ˈsir.ki u.za.ˈpas.ma ˈtˤa.ra.ha i.ˈmaː.tˤi.qi i.mu.ˈθuː.ŋa/`
+- **Morphemes:** `ta i-sirk-i u-zapas-ma ṭaraha i-māṭiq-i i-muthūng-a`
+- **Gloss:** `IF DEF-wind-NOM SBJV-blow-3SG.F fear DEF-traveler-NOM DEF-storm-ACC`
 - **English:** “If the wind blows, the traveler will fear the storm.”
 
 ### 23. Clause Chaining / Serial (Complementizer)
-- **Orthography:** **Thafad adhāyimi qintā yu mafak adhāyimi amirkā.**
-- **IPA:** `/ˈθa.fad a.ˈðaː.ji.mi ˈqin.taː ju ˈma.fak a.ˈðaː.ji.mi a.ˈmir.kaː/`
-- **Morphemes:** `thafad a-dhāyim-i qint-ā yu mafak a-dhāyim-i a-mirk-ā`
+- **Orthography:** **Savash ilāzidi wikḍā yu shangap ilāzidi idirā.**
+- **IPA:** `/ˈsa.vaʃ i.ˈlaː.zi.di ˈwik.dˤaː ju ˈʃa.ŋap i.ˈlaː.zi.di ˈi.di.raː/`
+- **Morphemes:** `savash i-lāzid-i wikḍ-ā yu shangap i-lāzid-i i-dir-ā`
 - **Gloss:** `take DEF-hunter-NOM sword-ACC AND strike DEF-hunter-NOM DEF-wolf-ACC`
 - **English:** “The hunter took a sword and struck the wolf.”
 
 ### 24. Contrastive Topic & Focus
-- **Orthography:** **Harang kamaqan adirḥi, vi bakaḍa qu abikyi.**
-- **IPA:** `/ˈha.raŋ ˈka.ma.qan a.ˈdir.ħi vi ˈba.ka.dˤa qu a.ˈbik.ji/`
-- **Morphemes:** `harang kamaqan a-dirḥ-i vi bakaḍa qu a-biky-i`
-- **Gloss:** `blow strongly DEF-wind-NOM BUT win FOC DEF-sun-NOM`
+- **Orthography:** **Zapasma ṣanapan isirki, vi ḍaqadama qu ikilni.**
+- **IPA:** `/za.ˈpas.ma ˈsˤa.na.pan i.ˈsir.ki vi dˤa.ˈqa.da.ma qu i.ˈkil.ni/`
+- **Morphemes:** `zapas-ma ṣanapan i-sirk-i vi ḍaqad-ma qu i-kiln-i`
+- **Gloss:** `blow-3SG.F strongly DEF-wind-NOM BUT win-3SG.F FOC DEF-sun-NOM`
 - **English:** “As for the wind, it blew strongly, but the sun won.”
 
 ## 6. Lexicon Analytics & Semantic Word Families
 
-- **Total Words:** 10,000 | **Unique Forms:** 9,869 | **Atomic Roots:** 6,492 (64.9%)
-- **Origin Breakdown:** `root`: 6,492, `templatic`: 2,277, `compound`: 582, `derived`: 473, `colexified`: 92, `converted`: 34, `reduplicated`: 29, `grammatical`: 21
-- **Zipf's Law of Abbreviation Check (Length vs Frequency Rank):** Rank 1-100: `3.42` chars (`1.45` syl) → Rank 101-500: `5.74` chars (`2.15` syl) → Rank 501-2000: `5.99` chars (`2.26` syl) → Rank 2001-5000: `6.06` chars (`2.31` syl) → Rank 5001-10000: `6.14` chars (`2.32` syl)
+- **Total Words:** 10,000 | **Unique Forms:** 9,880 | **Atomic Roots:** 6,410 (64.1%)
+- **Origin Breakdown:** `root`: 6,410, `templatic`: 2,295, `compound`: 619, `derived`: 508, `colexified`: 80, `converted`: 36, `reduplicated`: 31, `grammatical`: 21
+- **Zipf's Law of Abbreviation Check (Length vs Frequency Rank):** Rank 1-100: `3.48` chars (`1.46` syl) → Rank 101-500: `5.67` chars (`2.14` syl) → Rank 501-2000: `5.99` chars (`2.28` syl) → Rank 2001-5000: `6.05` chars (`2.29` syl) → Rank 5001-10000: `6.16` chars (`2.34` syl)
+- **Conceptual Metaphor Profile:** `pastoral_steppe` (Pastoral & Steppe (Horse, Herd, Grass, Wind & Open Sky)) · Seat of Emotion: `heart` · Time Orientation: `future_ahead`
+- **Cultural Metaphor Coinages:** *brave* = **wizbakipda** (`heart+iron`); *joy* = **kilnayaṭath** (`sun+grass`); *leader* = **nihamaḍa** (`head+herd`); *journey* = **nipngakisna** (`road+horse`); *destiny* = **qidvabashang** (`path+sky`); *hope* = **fipkhayaṭath** (`rain+grass`); *yesterday* = **viġtaṣu** (`day+behind`); *anger* = **ṣapamuthūng** (`fire+storm`)
+- **Cross-Linguistic Compounds (Urban 2012):** *island* = **hirṭalissa** (`land+sea`); *autumn* = **wanafaha** (`fall+leaf`); *dawn* = **vikkaziqfa** (`eye+morning`); *frost* = **kidhngakiba** (`snow+night`); *midnight* = **‘idzakiba** (`belly+night`); *rainbow* = **ḍikzabashang** (`snake+sky`); *tear* = **ḥamavikka** (`drop+eye`); *wrist* = **ngirzaniġpa** (`neck+hand`)
+- **Diminutive & Augmentative Links:** *boat* = **tusani** (`ship.DIM`); *knife* = **wukaḍi** (`sword.DIM`); *ember* = **bukadi** (`flame.DIM`); *shout* = **langngāk** (`speak.AUG`); *trail* = **qiqidva** (`RED~path`); *whisper* = **pushaṣi** (`voice.DIM`); *lamb* = **nushati** (`sheep.DIM`); *calf* = **qusashi** (`cow.DIM`)
+- **Polarity-Flipped Antonyms:** *big* = **mafīghish** (`small-PRIV`); *quiet* = **mushġil** (`loud.PRIV`); *short* = **muqmikh** (`tall.PRIV`); *cruel* = **mukpim** (`kind.PRIV`); *cool* = **mufmi** (`warm.PRIV`); *asleep* = **murpim** (`awake.PRIV`)
 
 ### Sample Semantic Families (Subtrees of the CLICS³ + WordNet Graph)
 
-- **Root `qadan`** (*place*, `/ˈqa.dan/`) — 23 words:
-  - **qidān** *country* (`N`, `templatic:colex_templatic`, `√q-d-n [C1iC2āC3]` = `place.RESULT`)
-  - **qadan** *land* (`N`, `colexified:colexification`, `qadan` = `place(COLEX)`)
-  - **qaḥukhūwa** *homeland* (`N`, `compound:compound`, `qa+ḥukhūwa` = `land+home`)
-  - **qadangila** *kingdom* (`N`, `compound:compound`, `qadan+ngila` = `place+king`)
-  - **qadantithma** *woodland* (`N`, `compound:compound`, `qadan+tithma` = `land+wood`)
-  - **shi‘aqidān** *estate* (`N`, `derived:part_of`, `shi‘-qidān` = `PART-country`)
-  - **qifaṣīwa** *centre* (`N`, `compound:taxonomic_compound`, `qi+faṣīwa` = `country+small`)
-  - **qadakaqam** *neighborhood* (`N`, `compound:compound`, `qadan+kaqam` = `place+neighbor`)
-- **Root `sakīb`** (*timely*, `/ˈsa.kiːb/`) — 18 words:
-  - **sukūdhusūf** *lifetime* (`N`, `compound:compound`, `sukūb+dhusūf` = `time+life`)
-  - **sukūngabīs** *meantime* (`N`, `compound:compound`, `sukūb+ngabīs` = `time+mean`)
-  - **sukūbinza** *overtime* (`N`, `compound:compound`, `sukūb+binza` = `time+over`)
-  - **sukūshila** *bedtime* (`N`, `compound:compound`, `sukūb+shila` = `time+bed`)
-  - **miskāb** *timer* (`N`, `templatic:instrument`, `√s-k-b [miC1C2āC3]` = `time.INS.N`)
-  - **sukūmilṭa** *daytime* (`N`, `compound:compound`, `sukūb+milṭa` = `time+day`)
-  - **sukūngabak** *lunchtime* (`N`, `compound:compound`, `sukūb+ngabak` = `time+lunch`)
-  - **sukūnangad** *showtime* (`N`, `compound:compound`, `sukūb+nangad` = `time+show`)
-- **Root `yanawa`** (*keep*, `/ˈja.na.wa/`) — 17 words:
-  - **muyni** *break* (`V`, `templatic:antonym`, `√y-n-w [muC1C2iC3]` = `keep.PRIV`)
-  - **yanīwa** *broken* (`ADJ`, `templatic:colex_templatic`, `√y-n-w [C1aC2īC3]` = `break.ADJ`)
-  - **taynī** *keeping* (`N`, `templatic:action`, `√y-n-w [taC1C2īC3]` = `keep.NMLZ`)
-  - **yanazathīm** *survive* (`V`, `compound:taxonomic_compound`, `yana+zathīm` = `keep+cold`)
-  - **ayna** *bust* (`V`, `templatic:causative`, `√y-n-w [aC1C2aC3]` = `break.CAUS`)
-  - **amuyni** *repair* (`V`, `derived:antonym`, `ak-muyni` = `PRIV-break`)
-  - **yunāwān** *survival* (`N`, `templatic:state`, `√ [C1uC2āC3an]` = `survive.STAT`)
-  - **muyvikra** *burst* (`V`, `compound:taxonomic_compound`, `muy+vikra` = `break+iron`)
-- **Root `ravīṭa`** (*light*, `/ra.ˈviː.tˤa/`) — 16 words:
-  - **ravīṭa** *clear* (`V`, `colexified:colexification`, `ravīṭa` = `light(COLEX)`)
-  - **ravaṭa** *burn* (`V`, `templatic:colex_templatic`, `√r-v-ṭ [C1aC2aC3]` = `light.VERB`)
-  - **ruvūṭa** *weight* (`N`, `templatic:quality`, `√r-v-ṭ [C1uC2ūC3]` = `light.QUAL`)
-  - **ravaṭān** *clearly* (`ADV`, `templatic:adverbial`, `√r-v-ṭ [C1aC2aC3an]` = `clear.ADVZ`)
-  - **ravīmilṭa** *daylight* (`N`, `compound:compound`, `ravī+milṭa` = `light+day`)
-  - **ravībikya** *moonlight* (`V`, `compound:compound`, `ravī+bikya` = `light+moon`)
-  - **ravītiġnga** *starlight* (`N`, `compound:compound`, `ravī+tiġnga` = `light+star`)
-  - **mirvā** *lighter* (`N`, `templatic:instrument`, `√r-v-ṭ [miC1C2āC3]` = `light.INS.N`)
-- **Root `kaban`** (*work*, `/ˈka.ban/`) — 15 words:
-  - **kibān** *service* (`N`, `templatic:hyponym`, `√k-b-n [C1iC2āC3]` = `work.RES`)
-  - **kabakitḍa** *lab* (`N`, `compound:taxonomic_compound`, `kaban+kitḍa` = `work+forest`)
-  - **kababikya** *separate* (`V`, `compound:taxonomic_compound`, `kaban+bikya` = `work+sun`)
-  - **kaḥukhūwa** *homework* (`N`, `compound:compound`, `ka+ḥukhūwa` = `work+home`)
-  - **kābin** *worker* (`N`, `templatic:agent`, `√k-b-n [C1āC2iC3]` = `work.AGT`)
-  - **kabanthilna** *paperwork* (`N`, `compound:compound`, `kaban+thilna` = `work+paper`)
-  - **nikaban** *laboratory* (`N`, `derived:hyponym`, `ni-kaban` = `MAT-work`)
-  - **takbīn** *occupation* (`N`, `templatic:action`, `√ [taC1C2īC3]` = `occupy.NMLZ`)
-- **Root `‘iqka`** (*line*, `/ˈʕiq.ka/`) — 15 words:
-  - **‘iqāk** *track* (`N`, `templatic:hyponym`, `√‘-q-k [C1iC2āC3]` = `line.RES`)
-  - **‘iqkatipda** *bloodline* (`N`, `compound:compound`, `‘iqka+tipda` = `line+blood`)
-  - **ta‘qīk** *tracking* (`N`, `templatic:action`, `√‘-q-k [taC1C2īC3]` = `track.NMLZ`)
-  - **‘iqlada** *guideline* (`N`, `compound:compound`, `‘iq+lada` = `line+guide`)
-  - **‘iqkasatīl** *deadline* (`N`, `compound:compound`, `‘iqka+satīl` = `line+dead`)
-  - **ni‘iqka** *horizon* (`N`, `derived:hyponym`, `ni-‘iqka` = `MAT-line`)
-  - **‘iqkau** *lining* (`N`, `derived:action`, `‘iqka-u` = `line-NMLZ`)
-  - **‘āqik** *tracker* (`N`, `templatic:agent`, `√‘-q-k [C1āC2iC3]` = `track.AGT`)
-- **Root `vatham`** (*go*, `/ˈva.θam/`) — 14 words:
-  - **muvthim** *come* (`V`, `templatic:antonym`, `√v-th-m [muC1C2iC3]` = `go.PRIV`)
-  - **tavthīm** *going* (`N`, `templatic:action`, `√v-th-m [taC1C2īC3]` = `go.NMLZ`)
-  - **vatham** *leave* (`V`, `colexified:colexification`, `vatham` = `go(COLEX)`)
-  - **vathadapīp** *pass* (`V`, `compound:taxonomic_compound`, `vatham+dapīp` = `go+wild`)
-  - **vathabikya** *request* (`V`, `compound:taxonomic_compound`, `vatha+bikya` = `pass+sun`)
-  - **vathanima** *bleep* (`V`, `compound:taxonomic_compound`, `vatham+nima` = `go+mountain`)
-  - **vithām** *approach* (`N`, `templatic:colex_templatic`, `√v-th-m [C1iC2āC3]` = `come.RESULT`)
-  - **muvthim** *arrive* (`V`, `colexified:colexification`, `muvthim` = `come(COLEX)`)
-- **Root `wirma`** (*head*, `/ˈwir.ma/`) — 14 words:
-  - **wirām** *brain* (`N`, `templatic:part_of`, `√w-r-m [C1iC2āC3]` = `head.RES`)
-  - **muwrim** *tail* (`N`, `templatic:antonym`, `√w-r-m [muC1C2iC3]` = `head.PRIV`)
-  - **shi‘awirma** *temple* (`N`, `derived:part_of`, `shi‘-wirma` = `PART-head`)
-  - **tawrīm** *heading* (`N`, `templatic:action`, `√w-r-m [taC1C2īC3]` = `head.NMLZ`)
-  - **wirmawabīḥ** *secretary* (`N`, `compound:taxonomic_compound`, `wirma+wabīḥ` = `head+big`)
-  - **waram** *tip* (`V`, `templatic:colex_templatic`, `√w-r-m [C1aC2aC3]` = `head.VERB`)
-  - **wirṭaṣīḍa** *baldhead* (`N`, `compound:compound`, `wir+ṭaṣīḍa` = `head+bald`)
-  - **akawirma** *rear* (`V`, `derived:antonym`, `ak-wirma` = `PRIV-head`)
+- **Root `shikpa`** (*line*, `/ˈʃik.pa/`) — 20 words:
+  - **shikāp** *track* (`N`, `templatic:hyponym`, `√sh-k-p [C1iC2āC3]` = `line.RES`)
+  - **shikpamit‘a** *bloodline* (`N`, `compound:compound`, `shikpa+mit‘a` = `line+blood`)
+  - **tashkīp** *tracking* (`N`, `templatic:action`, `√sh-k-p [taC1C2īC3]` = `track.NMLZ`)
+  - **shikpa** *stroke* (`N`, `colexified:colexification`, `shikpa` = `line(COLEX)`)
+  - **shikpawaḥal** *guideline* (`N`, `compound:compound`, `shikpa+waḥal` = `line+guide`)
+  - **shikparaḥīl** *deadline* (`N`, `compound:compound`, `shikpa+raḥīl` = `line+dead`)
+  - **shikparudhūs** *airline* (`N`, `compound:compound`, `shikpa+rudhūs` = `line+air`)
+  - **shikpazanīk** *horizon* (`N`, `compound:taxonomic_compound`, `shikpa+zanīk` = `line+wild`)
+- **Root `sharīng`** (*light*, `/ˈʃa.riːŋ/`) — 17 words:
+  - **sharīng** *clear* (`V`, `colexified:colexification`, `sharīng` = `light(COLEX)`)
+  - **shirāng** *ray* (`N`, `templatic:hyponym`, `√sh-r-ng [C1iC2āC3]` = `light.RES`)
+  - **sharangan** *clearly* (`ADV`, `templatic:adverbial`, `√sh-r-ng [C1aC2aC3an]` = `clear.ADVZ`)
+  - **sharīviġta** *daylight* (`N`, `compound:compound`, `sharīng+viġta` = `light+day`)
+  - **sharīvakan** *moonlight* (`V`, `compound:compound`, `sharīng+vakan` = `light+moon`)
+  - **mishrāng** *lighter* (`N`, `templatic:instrument`, `√sh-r-ng [miC1C2āC3]` = `light.INS.N`)
+  - **sharang** *approve* (`V`, `templatic:hyponym`, `√sh-r-ng [C1aC2aC3]` = `clear.V`)
+  - **tashrīng** *clearing* (`N`, `templatic:action`, `√sh-r-ng [taC1C2īC3]` = `clear.NMLZ`)
+- **Root `‘ahīs`** (*good*, `/ˈʕa.hiːs/`) — 15 words:
+  - **ma‘ahīs** *great* (`ADJ`, `derived:semantic_near`, `ma-‘ahīs` = `PROP-good`)
+  - **mu‘his** *evil* (`ADJ`, `templatic:antonym`, `√‘-h-s [muC1C2iC3]` = `good.PRIV`)
+  - **‘ahas** *correct* (`V`, `templatic:colex_templatic`, `√‘-h-s [C1aC2aC3]` = `good.VERB`)
+  - **‘ihās** *product* (`N`, `templatic:hyponym`, `√‘-h-s [C1iC2āC3]` = `good.RES`)
+  - **‘uhūs** *goodness* (`N`, `templatic:quality`, `√‘-h-s [C1uC2ūC3]` = `good.QUAL`)
+  - **‘ihās** *produce* (`V`, `converted:conversion:verbalize`, `‘ihās·Ø` = `product.V`)
+  - **mu‘his** *severe* (`ADJ`, `colexified:colexification`, `mu‘his` = `evil(COLEX)`)
+  - **‘ahasan** *greatly* (`ADV`, `templatic:adverbial`, `√ [C1aC2aC3an]` = `great.ADVZ`)
+- **Root `bira`** (*house*, `/ˈbi.ra/`) — 14 words:
+  - **bira** *room* (`N`, `colexified:colexification`, `bira` = `house(COLEX)`)
+  - **baṭar** *check* (`V`, `templatic:hyponym`, `√ [C1aC2aC3]` = `study.V`)
+  - **biṭār** *floor* (`N`, `templatic:part_of`, `√b-ṭ-r [C1iC2āC3]` = `room.RES`)
+  - **navabira** *study* (`N`, `derived:part_of`, `nav-bira` = `PART-house`)
+  - **bāṭir** *student* (`N`, `templatic:agent`, `√ [C1āC2iC3]` = `study.AGT`)
+  - **birakira** *bathroom* (`N`, `compound:compound`, `bira+kira` = `room+bath`)
+  - **navakipda** *compare* (`V`, `compound:taxonomic_compound`, `nava+kipda` = `study+iron`)
+  - **buṭari** *cabin* (`N`, `templatic:diminutive`, `√b-ṭ-r [C1uC2aC3i]` = `house.DIM`)
+- **Root `niġpa`** (*hand*, `/ˈniɢ.pa/`) — 14 words:
+  - **niġāp** *ball* (`N`, `templatic:part_of`, `√n-ġ-p [C1iC2āC3]` = `hand.RES`)
+  - **naġap** *finger* (`V`, `templatic:part_of`, `√n-ġ-p [C1aC2aC3]` = `hand.V`)
+  - **niġāprimpa** *football* (`N`, `compound:compound`, `niġāp+rimpa` = `ball+foot`)
+  - **niġāngirār** *baseball* (`N`, `compound:compound`, `niġāp+ngirār` = `ball+base`)
+  - **navaniġpa** *palm* (`N`, `derived:part_of`, `nav-niġpa` = `PART-hand`)
+  - **niġāzidka** *basketball* (`N`, `compound:compound`, `niġāp+zidka` = `ball+basket`)
+  - **naġī** *manual* (`ADJ`, `templatic:pertainym`, `√n-ġ-p [C1aC2C3ī]` = `hand.REL`)
+  - **niġpayaṭath** *fist* (`N`, `compound:taxonomic_compound`, `niġpa+yaṭath` = `hand+grass`)
+- **Root `hirṭa`** (*land*, `/ˈhir.tˤa/`) — 14 words:
+  - **hirṭalissa** *island* (`N`, `compound:urban_compound`, `hirṭa+lissa` = `land+sea`)
+  - **hirṭafurūk** *homeland* (`N`, `compound:compound`, `hirṭa+furūk` = `land+home`)
+  - **hirṭaghifta** *woodland* (`N`, `compound:compound`, `hirṭa+ghifta` = `land+wood`)
+  - **hirshuhūwa** *desert* (`V`, `compound:urban_compound`, `hir+shuhūwa` = `land+sand`)
+  - **hirṭakabīgh** *empire* (`N`, `compound:taxonomic_compound`, `hirṭa+kabīgh` = `land+black`)
+  - **tahrī** *landing* (`N`, `templatic:action`, `√h-r-ṭ [taC1C2īC3]` = `land.NMLZ`)
+  - **hirṭanafīp** *lowland* (`ADJ`, `compound:compound`, `hirṭa+nafīp` = `land+low`)
+  - **hirāṭa** *turf* (`N`, `templatic:hyponym`, `√h-r-ṭ [C1iC2āC3]` = `land.RES`)
+- **Root `sipnga`** (*man*, `/ˈsip.ŋa/`) — 13 words:
+  - **simakapīm** *gentleman* (`N`, `compound:compound`, `sip+makapīm` = `man+gentle`)
+  - **sipngashipta** *chairman* (`V`, `compound:compound`, `sipnga+shipta` = `man+chair`)
+  - **sipngaludūs** *businessman* (`N`, `compound:compound`, `sipnga+ludūs` = `man+business`)
+  - **sipngangighḍa** *salesman* (`N`, `compound:compound`, `sipnga+ngighḍa` = `man+sales`)
+  - **sipnganinsa** *cameraman* (`N`, `compound:compound`, `sipnga+ninsa` = `man+camera`)
+  - **sipngaṣapab** *fireman* (`N`, `compound:compound`, `sipnga+ṣapab` = `man+fire`)
+  - **sipngaghafat** *postman* (`N`, `compound:compound`, `sipnga+ghafat` = `man+post`)
+  - **sipngaḍivva** *councilman* (`N`, `compound:compound`, `sipnga+ḍivva` = `man+council`)
+- **Root `nidsha`** (*head*, `/ˈnid.ʃa/`) — 13 words:
+  - **nidāsh** *brain* (`N`, `templatic:part_of`, `√n-d-sh [C1iC2āC3]` = `head.RES`)
+  - **nihamaḍa** *leader* (`N`, `compound:metaphor:pastoral_steppe`, `nid+hamaḍa` = `head+herd`)
+  - **navanidsha** *temple* (`N`, `derived:part_of`, `nav-nidsha` = `PART-head`)
+  - **nidshahadīd** *title* (`N`, `compound:taxonomic_compound`, `nidsha+hadīd` = `head+high`)
+  - **tandīsh** *heading* (`N`, `templatic:action`, `√n-d-sh [taC1C2īC3]` = `head.NMLZ`)
+  - **nidshaḍamīd** *baldhead* (`N`, `compound:compound`, `nidsha+ḍamīd` = `head+bald`)
+  - **nidsha** *skull* (`N`, `colexified:colexification`, `nidsha` = `head(COLEX)`)
+  - **nudāshan** *leadership* (`N`, `templatic:state`, `√ [C1uC2āC3an]` = `leader.STAT`)
 
 ### Core Swadesh Vocabulary Sample (First 60 Entries)
 
 | English | Word | IPA | POS | Origin | Etymology / Morphemes |
 |---|---|---|---|---|---|
-| I | **mi** | `/mi/` | PRON | grammatical | `mi` (1SG) |
-| you | **a** | `/a/` | PRON | grammatical | `a` (2SG) |
-| he | **i** | `/i/` | PRON | grammatical | `i` (3SG) |
-| she | **u** | `/u/` | PRON | grammatical | `u` (3SG) |
-| it | **mu** | `/mu/` | PRON | grammatical | `mu` (3SG) |
-| we | **ni** | `/ni/` | PRON | grammatical | `ni` (1PL) |
-| they | **ti** | `/ti/` | PRON | grammatical | `ti` (3PL) |
-| this | **pu** | `/pu/` | DET | root | `pu` (this) |
-| that | **ru** | `/ru/` | DET | root | `ru` (that) |
-| who | **hi** | `/hi/` | PRON | root | `hi` (who) |
-| what | **ṭa** | `/tˤa/` | PRON | root | `ṭa` (what) |
-| all | **za** | `/za/` | DET | root | `za` (all) |
-| some | **shi** | `/ʃi/` | DET | root | `shi` (some) |
-| every | **sa** | `/sa/` | DET | root | `sa` (every) |
-| no | **na** | `/na/` | DET | root | `na` (no) |
-| yes | **ġuna** | `/ˈɢu.na/` | INTJ | root | `ġuna` (yes) |
-| and | **si** | `/si/` | CONJ | root | `si` (and) |
-| or | **lu** | `/lu/` | CONJ | root | `lu` (or) |
-| but | **pi** | `/pi/` | CONJ | root | `pi` (but) |
-| if | **‘i** | `/ʕi/` | CONJ | root | `‘i` (if) |
-| because | **ka** | `/ka/` | CONJ | root | `ka` (because) |
-| while | **qi** | `/qi/` | CONJ | root | `qi` (while) |
-| before | **ki** | `/ki/` | ADP | root | `ki` (before) |
-| after | **ṭi** | `/tˤi/` | ADP | root | `ṭi` (after) |
+| I | **su** | `/su/` | PRON | grammatical | `su` (1SG) |
+| you | **fa** | `/fa/` | PRON | grammatical | `fa` (2SG) |
+| he | **fi** | `/fi/` | PRON | grammatical | `fi` (3SG.M) |
+| she | **i** | `/i/` | PRON | grammatical | `i` (3SG.F) |
+| it | **fi** | `/fi/` | PRON | grammatical | `fi` (3SG.M) |
+| we | **u** | `/u/` | PRON | grammatical | `u` (1PL) |
+| they | **mi** | `/mi/` | PRON | grammatical | `mi` (3PL) |
+| this | **ku** | `/ku/` | DET | root | `ku` (this) |
+| that | **shi** | `/ʃi/` | DET | root | `shi` (that) |
+| who | **ha** | `/ha/` | PRON | root | `ha` (who) |
+| what | **dha** | `/ða/` | PRON | root | `dha` (what) |
+| all | **bi** | `/bi/` | DET | root | `bi` (all) |
+| some | **ba** | `/ba/` | DET | root | `ba` (some) |
+| every | **ki** | `/ki/` | DET | root | `ki` (every) |
+| no | **si** | `/si/` | DET | root | `si` (no) |
+| yes | **iki** | `/ˈi.ki/` | INTJ | root | `iki` (yes) |
+| and | **ka** | `/ka/` | CONJ | root | `ka` (and) |
+| or | **pu** | `/pu/` | CONJ | root | `pu` (or) |
+| but | **ṣi** | `/sˤi/` | CONJ | root | `ṣi` (but) |
+| if | **la** | `/la/` | CONJ | root | `la` (if) |
+| because | **ġi** | `/ɢi/` | CONJ | root | `ġi` (because) |
+| while | **nu** | `/nu/` | CONJ | root | `nu` (while) |
+| before | **ḥa** | `/ħa/` | ADP | root | `ḥa` (before) |
+| after | **zi** | `/zi/` | ADP | root | `zi` (after) |
 | in | **u** | `/u/` | ADP | grammatical | `u` (IN) |
 | on | **kha** | `/χa/` | ADP | grammatical | `kha` (ON) |
-| at | **thi** | `/θi/` | ADP | root | `thi` (at) |
+| at | **ḍi** | `/dˤi/` | ADP | root | `ḍi` (at) |
 | to | **qa** | `/qa/` | ADP | grammatical | `qa` (TO) |
 | from | **a** | `/a/` | ADP | grammatical | `a` (FROM) |
 | with | **shu** | `/ʃu/` | ADP | grammatical | `shu` (WITH) |
 | without | **tu** | `/tu/` | ADP | grammatical | `tu` (WITHOUT) |
 | under | **su** | `/su/` | ADP | grammatical | `su` (UNDER) |
-| above | **ghi** | `/ʁi/` | ADP | root | `ghi` (above) |
-| between | **pa** | `/pa/` | ADP | root | `pa` (between) |
+| above | **pa** | `/pa/` | ADP | root | `pa` (above) |
+| between | **ra** | `/ra/` | ADP | root | `ra` (between) |
 | through | **i** | `/i/` | ADP | grammatical | `i` (THROUGH) |
 | near | **ma** | `/ma/` | ADP | grammatical | `ma` (NEAR) |
-| behind | **ta** | `/ta/` | ADP | root | `ta` (behind) |
-| beside | **va** | `/va/` | ADP | root | `va` (beside) |
-| against | **hu** | `/hu/` | ADP | root | `hu` (against) |
+| behind | **ṣu** | `/sˤu/` | ADP | root | `ṣu` (behind) |
+| beside | **sha** | `/ʃa/` | ADP | root | `sha` (beside) |
+| against | **ti** | `/ti/` | ADP | root | `ti` (against) |
 | about | **du** | `/du/` | ADP | grammatical | `du` (ABOUT) |
 | for | **mu** | `/mu/` | ADP | grammatical | `mu` (FOR) |
 | of | **ni** | `/ni/` | ADP | grammatical | `ni` (OF) |
-| zero | **ḍa** | `/dˤa/` | NUM | root | `ḍa` (zero) |
-| one | **ṣu** | `/sˤu/` | NUM | root | `ṣu` (one) |
-| two | **fi** | `/fi/` | NUM | root | `fi` (two) |
-| three | **bu** | `/bu/` | NUM | root | `bu` (three) |
-| four | **fa** | `/fa/` | NUM | root | `fa` (four) |
-| five | **nu** | `/nu/` | NUM | root | `nu` (five) |
-| six | **li** | `/li/` | NUM | root | `li` (six) |
-| seven | **da** | `/da/` | NUM | root | `da` (seven) |
-| eight | **ġu** | `/ɢu/` | NUM | root | `ġu` (eight) |
-| nine | **wa** | `/wa/` | NUM | root | `wa` (nine) |
-| ten | **ha** | `/ha/` | NUM | root | `ha` (ten) |
-| eleven | **haṣu** | `/ˈha.sˤu/` | NUM | compound | `ha+ṣu` (ten+one) |
-| twelve | **hafi** | `/ˈha.fi/` | NUM | compound | `ha+fi` (ten+two) |
-| twenty | **fiha** | `/ˈfi.ha/` | NUM | compound | `fi+ha` (two+ten) |
-| hundred | **nula** | `/ˈnu.la/` | NUM | root | `nula` (hundred) |
-| thousand | **sima** | `/ˈsi.ma/` | NUM | root | `sima` (thousand) |
-| hello | **ku** | `/ku/` | INTJ | root | `ku` (hello) |
-| farewell | **riqa** | `/ˈri.qa/` | INTJ | root | `riqa` (farewell) |
+| zero | **na** | `/na/` | NUM | root | `na` (zero) |
+| one | **khi** | `/χi/` | NUM | root | `khi` (one) |
+| two | **qu** | `/qu/` | NUM | root | `qu` (two) |
+| three | **wa** | `/wa/` | NUM | root | `wa` (three) |
+| four | **thu** | `/θu/` | NUM | root | `thu` (four) |
+| five | **ru** | `/ru/` | NUM | root | `ru` (five) |
+| six | **lu** | `/lu/` | NUM | root | `lu` (six) |
+| seven | **tha** | `/θa/` | NUM | root | `tha` (seven) |
+| eight | **da** | `/da/` | NUM | root | `da` (eight) |
+| nine | **ṣa** | `/sˤa/` | NUM | root | `ṣa` (nine) |
+| ten | **ri** | `/ri/` | NUM | root | `ri` (ten) |
+| eleven | **rikhi** | `/ˈri.χi/` | NUM | compound | `ri+khi` (ten+one) |
+| twelve | **riqu** | `/ˈri.qu/` | NUM | compound | `ri+qu` (ten+two) |
+| twenty | **quri** | `/ˈqu.ri/` | NUM | compound | `qu+ri` (two+ten) |
+| hundred | **apa** | `/ˈa.pa/` | NUM | root | `apa` (hundred) |
+| thousand | **kāshū** | `/ˈkaː.ʃuː/` | NUM | root | `kāshū` (thousand) |
+| hello | **ḥi** | `/ħi/` | INTJ | root | `ḥi` (hello) |
+| farewell | **sa** | `/sa/` | INTJ | root | `sa` (farewell) |
 
 ## 7. Concise Language Configuration (`config.yaml`)
 
@@ -481,10 +500,14 @@ morphology:
   - NOM
   - ACC
   - GEN
-  definiteness: affixal_def
+  definiteness: affixal_def_prefix
+  article_agreement: invariant
+  stem_allomorphy: false
   declension_classes: 1
   alignment: nominative_accusative
   verb_agreement: subject_only
+  gendered_pronouns: true
+  verb_gender_agreement: third_person
   clusivity: false
   tense_system: none
   aspect_system: pfv_ipfv
@@ -500,6 +523,7 @@ morphology:
   conversion_rate: 0.05
 syntax:
   word_order: VSO
+  word_order_variation: main_subordinate_split
   adpositions: prepositions
   genitive_order: NG
   adjective_order: NA
@@ -523,6 +547,8 @@ syntax:
 lexicon:
   vocab_size: 10000
   max_derivation_depth: 2
-  target_root_ratio: auto
+  target_root_ratio: 0.28
   use_semantic_graph: true
+  metaphor_profile: pastoral_steppe
+  polarity_flip_rate: 0.43
 ```

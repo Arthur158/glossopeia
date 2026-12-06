@@ -33,6 +33,110 @@ function toast(msg) {
   t._timer = setTimeout(() => t.classList.remove("show"), 2600);
 }
 
+// ---------------------------------------------------------------------------
+// Playable IPA Audio Engine (Client Cache + Single Active Player + Delegated Click)
+// ---------------------------------------------------------------------------
+const ipaAudio = {
+  currentAudio: null,
+  currentBtn: null,
+  blobCache: new Map(),
+};
+
+function stopCurrentIPA() {
+  if (ipaAudio.currentAudio) {
+    try { ipaAudio.currentAudio.pause(); } catch (_) {}
+    ipaAudio.currentAudio = null;
+  }
+  if (ipaAudio.currentBtn) {
+    ipaAudio.currentBtn.classList.remove("speaking");
+    ipaAudio.currentBtn = null;
+  }
+}
+
+async function playIPA(ipa, btnEl = null) {
+  const cleaned = String(ipa || "").trim();
+  if (!cleaned) return;
+  // Clicking the currently speaking button toggles stop
+  if (btnEl && ipaAudio.currentBtn === btnEl && ipaAudio.currentAudio && !ipaAudio.currentAudio.paused) {
+    stopCurrentIPA();
+    return;
+  }
+  stopCurrentIPA();
+
+  const voice = $("audioVoice")?.value || "neural_elvish_f";
+  const rate = Number($("audioRate")?.value || 145);
+  const cacheKey = `${voice}|${rate}|${cleaned}`;
+
+  if (btnEl) {
+    btnEl.classList.add("speaking");
+    ipaAudio.currentBtn = btnEl;
+  }
+
+  try {
+    let url = ipaAudio.blobCache.get(cacheKey);
+    if (!url) {
+      const res = await fetch("/api/ipa/speak", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ipa: cleaned, voice, rate, pitch: 50 }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const blob = await res.blob();
+      url = URL.createObjectURL(blob);
+      if (ipaAudio.blobCache.size > 180) {
+        const firstK = ipaAudio.blobCache.keys().next().value;
+        URL.revokeObjectURL(ipaAudio.blobCache.get(firstK));
+        ipaAudio.blobCache.delete(firstK);
+      }
+      ipaAudio.blobCache.set(cacheKey, url);
+    }
+    const audio = new Audio(url);
+    ipaAudio.currentAudio = audio;
+    audio.addEventListener("ended", () => {
+      if (ipaAudio.currentAudio === audio) stopCurrentIPA();
+    });
+    audio.addEventListener("error", () => {
+      if (ipaAudio.currentAudio === audio) stopCurrentIPA();
+    });
+    await audio.play();
+  } catch (err) {
+    stopCurrentIPA();
+    toast("Audio playback error: " + err.message);
+  }
+}
+
+function ipaBtn(ipa, small = true, label = "") {
+  if (!ipa) return "";
+  const cls = small ? "ipa-play-btn ipa-play-sm" : "ipa-play-btn";
+  return `<button type="button" class="${cls}" data-speak-ipa="${esc(ipa)}" title="Play surface IPA: ${esc(ipa)}">🔊${label ? ` ${esc(label)}` : ""}</button>`;
+}
+
+function speakTarget(phonemic, phonetic) {
+  return (phonetic && String(phonetic).trim()) ? phonetic : (phonemic || "");
+}
+
+function ipaDiffers(phonemic, phonetic) {
+  if (!phonemic || !phonetic) return false;
+  const a = String(phonemic).trim().replace(/^[/[]|[/\]]$/g, "");
+  const b = String(phonetic).trim().replace(/^[/[]|[/\]]$/g, "");
+  return Boolean(b && a !== b);
+}
+
+function formatIpaPair(phonemic, phonetic) {
+  if (!phonemic && !phonetic) return "";
+  if (ipaDiffers(phonemic, phonetic)) {
+    return `<span class="ipa" title="Underlying phonemic">${esc(phonemic)}</span><span class="ipa-arrow">→</span><span class="ipa-surface" title="Surface phonetic (allophonic)">${esc(phonetic)}</span>`;
+  }
+  return `<span class="ipa">${esc(phonemic || phonetic)}</span>`;
+}
+
+document.addEventListener("click", (ev) => {
+  const trigger = ev.target.closest("[data-speak-ipa]");
+  if (!trigger) return;
+  ev.stopPropagation();
+  playIPA(trigger.dataset.speakIpa, trigger);
+});
+
 function parseBoolOrAuto(val) {
   if (val === "true") return true;
   if (val === "false") return false;
@@ -86,6 +190,8 @@ function readConfigFromForm() {
       orthography: $("pt_orthography").value,
       intervocalic_lenition: parseBoolOrAuto($("pt_intervocalic_lenition").value),
       palatalization: parseBoolOrAuto($("pt_palatalization").value),
+      allophony_depth: $("pt_allophony_depth").value,
+      positional_asymmetry: $("pt_positional_asymmetry").value,
     },
     morphology: {
       morph_type: $("m_morph_type").value,
@@ -101,7 +207,11 @@ function readConfigFromForm() {
       number_system: $("m_number_system").value,
       gender_system: $("m_gender_system").value,
       definiteness: $("m_definiteness").value,
+      article_agreement: $("m_article_agreement").value,
+      stem_allomorphy: parseBoolOrAuto($("m_stem_allomorphy").value),
       verb_agreement: $("m_verb_agreement").value,
+      gendered_pronouns: parseBoolOrAuto($("m_gendered_pronouns").value),
+      verb_gender_agreement: $("m_verb_gender_agreement").value,
       tense_system: $("m_tense_system").value,
       aspect_system: $("m_aspect_system").value,
       evidentiality: $("m_evidentiality").value,
@@ -111,6 +221,13 @@ function readConfigFromForm() {
     },
     syntax: {
       word_order: $("s_word_order").value,
+      word_order_variation: $("s_word_order_variation").value,
+      periphrastic_auxiliaries: $("s_periphrastic_auxiliaries").value,
+      ditransitive_alignment: $("s_ditransitive_alignment").value,
+      predicative_possession: $("s_predicative_possession").value,
+      differential_object_marking: $("s_differential_object_marking").value,
+      quirky_dative_subjects: parseBoolOrAuto($("s_quirky_dative_subjects").value),
+      numeral_classifiers: $("s_numeral_classifiers").value,
       adpositions: $("s_adpositions").value,
       genitive_order: $("s_genitive_order").value,
       adjective_order: $("s_adjective_order").value,
@@ -130,6 +247,8 @@ function readConfigFromForm() {
       vocab_size: Math.max(500, Math.min(10000, Number($("cfg_vocab_size").value) || 10000)),
       max_derivation_depth: Number($("l_max_derivation_depth").value) || 2,
       target_root_ratio: parseFloatOrAuto($("l_target_root_ratio").value),
+      metaphor_profile: $("l_metaphor_profile").value,
+      polarity_flip_rate: parseFloatOrAuto($("l_polarity_flip_rate").value),
       use_semantic_graph: $("l_use_semantic_graph").checked,
     },
   };
@@ -191,6 +310,8 @@ function populateFormFromResolvedConfig(cfg) {
   setSel("pt_orthography", pt.orthography);
   setSel("pt_intervocalic_lenition", pt.intervocalic_lenition);
   setSel("pt_palatalization", pt.palatalization);
+  setSel("pt_allophony_depth", pt.allophony_depth);
+  setSel("pt_positional_asymmetry", pt.positional_asymmetry);
 
   const m = cfg.morphology || {};
   setSel("m_morph_type", m.morph_type);
@@ -222,7 +343,11 @@ function populateFormFromResolvedConfig(cfg) {
   setSel("m_number_system", m.number_system);
   setSel("m_gender_system", m.gender_system);
   setSel("m_definiteness", m.definiteness);
+  setSel("m_article_agreement", m.article_agreement);
+  setSel("m_stem_allomorphy", m.stem_allomorphy);
   setSel("m_verb_agreement", m.verb_agreement);
+  setSel("m_gendered_pronouns", m.gendered_pronouns);
+  setSel("m_verb_gender_agreement", m.verb_gender_agreement);
   setSel("m_tense_system", m.tense_system);
   setSel("m_aspect_system", m.aspect_system);
   setSel("m_evidentiality", m.evidentiality);
@@ -232,6 +357,13 @@ function populateFormFromResolvedConfig(cfg) {
 
   const s = cfg.syntax || {};
   setSel("s_word_order", s.word_order);
+  setSel("s_word_order_variation", s.word_order_variation);
+  setSel("s_periphrastic_auxiliaries", s.periphrastic_auxiliaries);
+  setSel("s_ditransitive_alignment", s.ditransitive_alignment);
+  setSel("s_predicative_possession", s.predicative_possession);
+  setSel("s_differential_object_marking", s.differential_object_marking);
+  setSel("s_quirky_dative_subjects", s.quirky_dative_subjects);
+  setSel("s_numeral_classifiers", s.numeral_classifiers);
   setSel("s_adpositions", s.adpositions);
   setSel("s_genitive_order", s.genitive_order);
   setSel("s_adjective_order", s.adjective_order);
@@ -250,6 +382,20 @@ function populateFormFromResolvedConfig(cfg) {
   const l = cfg.lexicon || {};
   setSel("l_max_derivation_depth", l.max_derivation_depth);
   setSel("l_target_root_ratio", l.target_root_ratio);
+  setSel("l_metaphor_profile", l.metaphor_profile);
+  if (l.polarity_flip_rate !== undefined && l.polarity_flip_rate !== "auto") {
+    const selPol = $("l_polarity_flip_rate");
+    const target = Number(l.polarity_flip_rate);
+    const opts = [...selPol.options].filter((o) => o.value !== "auto");
+    let best = opts[0], bestDiff = Infinity;
+    for (const o of opts) {
+      const diff = Math.abs(Number(o.value) - target);
+      if (diff < bestDiff) { bestDiff = diff; best = o; }
+    }
+    if (best) selPol.value = best.value;
+  } else {
+    setSel("l_polarity_flip_rate", "auto");
+  }
   $("l_use_semantic_graph").checked = l.use_semantic_graph !== false;
 }
 
@@ -289,7 +435,13 @@ async function generateFromPayload(payload, syncForm = false) {
 
 function renderLanguage(d) {
   $("headerLangName").textContent = d.name;
-  $("headerLangIpa").textContent = d.endonym_ipa;
+  $("headerLangIpa").innerHTML = formatIpaPair(d.endonym_ipa, d.endonym_phonetic);
+  const playEndo = $("btnPlayEndonym");
+  const endoSpeak = speakTarget(d.endonym_ipa, d.endonym_phonetic);
+  if (playEndo && endoSpeak) {
+    playEndo.dataset.speakIpa = endoSpeak;
+    playEndo.style.display = "";
+  }
   $("headerGenTime").textContent = `seed ${d.seed} · ${d.generation_ms} ms`;
 
   // Export links
@@ -313,6 +465,7 @@ function renderLanguage(d) {
   renderSummaryTab(d);
   renderPhrasesTab(d);
   renderAnalyticsAndFamilyChips(d);
+  if (typeof refreshCompareSelectors === "function") refreshCompareSelectors();
 }
 
 function renderSummaryTab(d) {
@@ -366,7 +519,7 @@ function renderSummaryTab(d) {
     cHtml += `<tr><td><strong>${esc(mn.replace("_"," "))}</strong></td>`;
     for (const pl of activePlaces) {
       const segs = ph.consonants.filter((c) => c.manner === mn && c.place === pl);
-      cHtml += `<td>${segs.map((c) => `<span class="phoneme-cell"><span class="p-ipa">${esc(c.ipa)}</span><span class="p-orth">⟨${esc(c.ortho)}⟩</span></span>`).join("") || '<span style="color:#4a556c">—</span>'}</td>`;
+      cHtml += `<td>${segs.map((c) => `<span class="phoneme-cell playable" data-speak-ipa="/${esc(c.ipa)}a/" title="Click to hear /${esc(c.ipa)}a/"><span class="p-ipa">${esc(c.ipa)}</span><span class="p-orth">⟨${esc(c.ortho)}⟩</span></span>`).join("") || '<span style="color:#4a556c">—</span>'}</td>`;
     }
     cHtml += `</tr>`;
   }
@@ -383,7 +536,7 @@ function renderSummaryTab(d) {
     vHtml += `<tr><td><strong>${esc(h.replace("_","-"))}</strong></td>`;
     for (const bk of backsOrder) {
       const segs = rowVs.filter((v) => v.backness === bk);
-      vHtml += `<td>${segs.map((v) => `<span class="phoneme-cell"><span class="p-ipa">${esc(v.ipa)}</span><span class="p-orth">⟨${esc(v.ortho)}⟩</span></span>`).join("") || '<span style="color:#4a556c">—</span>'}</td>`;
+      vHtml += `<td>${segs.map((v) => `<span class="phoneme-cell playable" data-speak-ipa="/${esc(v.ipa)}/" title="Click to hear /${esc(v.ipa)}/"><span class="p-ipa">${esc(v.ipa)}</span><span class="p-orth">⟨${esc(v.ortho)}⟩</span></span>`).join("") || '<span style="color:#4a556c">—</span>'}</td>`;
     }
     vHtml += `</tr>`;
   }
@@ -409,18 +562,118 @@ function renderSummaryTab(d) {
     </table>
   `;
 
+  // 2b. Surface Allophony (/Phonemic/ -> [Phonetic]) & Positional Asymmetries
+  const alloRules = pt.allophonic_rules || [];
+  const pp = pt.positional_profile || {};
+  const alloBadge = $("allophonyBadge");
+  if (alloBadge) {
+    alloBadge.textContent = `${alloRules.length} allophonic rule${alloRules.length === 1 ? "" : "s"} · ${pp.asymmetry_level || pt.positional_asymmetry || "moderate"} positional asymmetry`;
+  }
+  const alloWrap = $("allophonyWrap");
+  if (alloWrap) {
+    const posEx = pp.examples || {};
+    const renderPosExamples = (arr) =>
+      arr?.length
+        ? `<div style="margin-top:6px;">${arr.map((e) => `<span class="allo-ex-pill"><strong>${esc(e.word)}</strong> ${formatIpaPair(e.phonemic, e.phonetic)} ${ipaBtn(speakTarget(e.phonemic, e.phonetic))}</span>`).join("")}</div>`
+        : "";
+
+    let posHtml = `
+      <div class="pos-asym-grid">
+        <div class="pos-asym-box">
+          <div class="pos-asym-title">Word-Initial Edge (#_)</div>
+          <div><strong>${pp.initial_onset_count ?? pt.num_valid_onsets}</strong> legal onsets</div>
+          ${pp.initial_only_clusters?.length ? `<div style="margin-top:4px;">Initial-only appendices: <span class="ipa">${pp.initial_only_clusters.map((c) => `#${esc(c)}-`).join(", ")}</span></div>` : `<div style="margin-top:4px;color:var(--muted);">No initial-only appendices</div>`}
+          ${pp.initial_bans?.length ? `<div style="margin-top:3px;">Bans: ${pp.initial_bans.map((b) => `<span class="badge">${esc(b)}</span>`).join(" ")}</div>` : ""}
+          ${renderPosExamples(posEx.initial_only_clusters)}
+        </div>
+        <div class="pos-asym-box">
+          <div class="pos-asym-title">Word-Medial Interior (V_V / C.C)</div>
+          <div><strong>${pp.medial_onset_count ?? pt.num_valid_onsets}</strong> onsets · <strong>${pp.medial_coda_count ?? pt.num_valid_codas}</strong> codas</div>
+          <div style="margin-top:4px;color:var(--muted);">Pure SSP onsets; lighter sonorant-biased medial codas keep syllable contacts fluid.</div>
+          ${renderPosExamples(posEx.medial_only_ng)}
+        </div>
+        <div class="pos-asym-box">
+          <div class="pos-asym-title">Word-Final Edge (_#)</div>
+          <div><strong>${pp.final_coda_count ?? pt.num_valid_codas}</strong> legal codas · <code>${esc(pp.final_coda_style || pt.coda_restriction)}</code></div>
+          ${pp.final_only_clusters?.length ? `<div style="margin-top:4px;">Final-only clusters: <span class="ipa">${pp.final_only_clusters.slice(0, 10).map((c) => `-${esc(c)}#`).join(", ")}</span></div>` : ""}
+          ${pp.final_bans?.length ? `<div style="margin-top:3px;">Bans: ${pp.final_bans.map((b) => `<span class="badge">${esc(b)}</span>`).join(" ")}</div>` : ""}
+          ${renderPosExamples(posEx.final_only_clusters)}
+        </div>
+      </div>
+    `;
+
+    let rulesHtml = "";
+    if (alloRules.length) {
+      rulesHtml = `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Allophonic Rule</th><th>Formal Notation</th><th>Environment &amp; Parallels</th><th>Live Lexicon Realizations (🔊 plays [surface])</th></tr></thead>
+            <tbody>
+              ${alloRules.map((r) => `
+                <tr>
+                  <td>
+                    <strong>${esc(r.name)}</strong>
+                    ${r.cross_word ? `<br/><span class="badge badge-teal" style="margin-top:3px;">+ connected speech</span>` : ""}
+                  </td>
+                  <td><code class="ipa-surface">${esc(r.notation)}</code></td>
+                  <td style="font-size:12px;">
+                    ${esc(r.environment)}
+                    <div style="color:var(--muted);font-size:11px;margin-top:2px;">Parallels: ${esc(r.parallels)}</div>
+                  </td>
+                  <td>
+                    ${(r.examples || []).length
+                      ? r.examples.map((e) => `
+                          <div class="allo-ex-pill">
+                            <strong>${esc(e.word)}</strong>
+                            <span style="color:var(--muted);">‘${esc(e.gloss)}’</span>
+                            ${formatIpaPair(e.phonemic, e.phonetic)}
+                            ${ipaBtn(speakTarget(e.phonemic, e.phonetic))}
+                          </div>
+                        `).join("")
+                      : `<span style="color:var(--muted);font-size:11.5px;">Active on inflected / connected forms</span>`
+                    }
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    } else {
+      rulesHtml = `<p style="color:var(--muted);font-size:12.5px;margin:0;">Surface allophony is set to <strong>none</strong> — surface <code>[...]</code> realizations match underlying <code>/.../</code> phonemes 1-to-1.</p>`;
+    }
+    alloWrap.innerHTML = posHtml + rulesHtml;
+  }
+
   // Syntax
+  const pcEntries = Object.entries(s.prep_article_contractions || {});
+  const pcRow = pcEntries.length
+    ? `<tr><td><strong>Prep+DEF Fusion</strong></td><td>${pcEntries.slice(0, 6).map(([k, v]) => `<span class="badge">${esc(k)} → <strong>${esc(v)}</strong></span>`).join(" ")}</td></tr>`
+    : "";
+  const auxEntries = Object.entries(s.auxiliaries || {});
+  const nfEntries = Object.entries(s.nonfinite_forms || {});
+  const auxRow = (s.periphrastic_auxiliaries && s.periphrastic_auxiliaries !== "none" && auxEntries.length)
+    ? `<tr><td><strong>Auxiliaries &amp; Brace</strong></td><td><span class="badge badge-teal">${esc(s.periphrastic_auxiliaries)}</span> (${esc(s.auxiliary_order)})<br/>` +
+      auxEntries.map(([k, v]) => `<span class="badge">${esc(k)}: <strong>${esc(v)}</strong></span>`).join(" ") +
+      (nfEntries.length ? `<br/><span style="font-size:11.5px;color:var(--muted);">Non-finite: ${nfEntries.map(([k, v]) => `${esc(k.toUpperCase())} <code>${esc(v)}</code>`).join(" · ")}</span>` : "") +
+      `</td></tr>`
+    : "";
   $("syntaxWrap").innerHTML = `
     <table>
-      <tr><td><strong>Clause Order</strong></td><td><code>${esc(s.clause_template)}</code></td></tr>
+      <tr><td><strong>Clause Order</strong></td><td><code>${esc(s.clause_template)}</code> ${s.word_order_variation && s.word_order_variation !== "none" ? `<span class="badge badge-accent">${esc(s.word_order_variation)}</span>` : ""}</td></tr>
+      ${auxRow}
       <tr><td><strong>NP Template</strong></td><td><code>${esc(s.np_template)}</code></td></tr>
       <tr><td><strong>Compounds</strong></td><td>${esc(s.compound_order)}</td></tr>
       <tr><td><strong>Negation</strong></td><td>${esc(s.negation_strategy)} (<span class="word-em">${esc(s.negation_form)}</span>)</td></tr>
       <tr><td><strong>Polar Question</strong></td><td>${esc(s.polar_question)} (<span class="word-em">${esc(s.question_form)}</span>)</td></tr>
-      <tr><td><strong>Copula &amp; Poss.</strong></td><td>Copula: ${esc(s.copula_strategy)} · Poss: ${esc(s.possession_marking)} ${s.alienable_distinction ? "(±alienable)" : ""}</td></tr>
+      <tr><td><strong>Copula &amp; Poss.</strong></td><td>Copula: ${esc(s.copula_strategy)} · Poss: ${esc(s.possession_marking)} ${s.alienable_distinction ? `(±alienable${s.alienable_poss_marker ? `, POSS.AL <code>${esc(s.alienable_poss_marker)}</code>` : ""})` : ""}</td></tr>
       <tr><td><strong>Agreement &amp; Pro-Drop</strong></td><td>Adj agr: ${esc(s.adjective_agreement)} · Pro-drop: ${s.pro_drop ? "yes" : "no"}</td></tr>
       <tr><td><strong>Discourse &amp; Subord.</strong></td><td><strong>${esc(s.subordination_strategy || "complementizer")}</strong> · Comp: ${esc(s.comparative_strategy || "particle_standard")} · Info: ${esc(s.topic_focus_marking || "none")}</td></tr>
       <tr><td><strong>Split Erg. &amp; Sandhi</strong></td><td>Split-ERG: ${esc(s.split_ergativity || "none")} · External Sandhi: <strong>${esc(s.external_sandhi || "none")}</strong></td></tr>
+      <tr><td><strong>Ditrans. &amp; “Have”</strong></td><td>Ditransitive (105A): <strong>${esc(s.ditransitive_alignment || "indirective_dative")}</strong> · “Have” (117A): <strong>${esc(s.predicative_possession || "have_verb")}</strong> · Exist: <span class="word-em">${esc(s.existential_verb || "")}</span>${s.indefinite_subj ? ` · “One”: <span class="word-em">${esc(s.indefinite_subj)}</span>` : ""}</td></tr>
+      <tr><td><strong>DOM &amp; Quirky DAT</strong></td><td>DOM: <strong>${esc(s.differential_object_marking || "none")}</strong>${s.dom_marker ? ` (<code>${esc(s.dom_marker)}</code>)` : ""} · Quirky Dative Subjects: <strong>${s.quirky_dative_subjects ? "yes (Experiencer DAT)" : "no"}</strong></td></tr>
+      <tr><td><strong>Classifiers (55A)</strong></td><td><strong>${esc(s.numeral_classifiers || "none")}</strong>${s.classifier_inventory && Object.keys(s.classifier_inventory).length ? ` — ${Object.entries(s.classifier_inventory).map(([k, v]) => `<span class="badge">${esc(k)}: <strong>${esc(v)}</strong></span>`).join(" ")}` : ""}</td></tr>
+      ${pcRow}
       <tr><td><strong>Numeral Base</strong></td><td><strong>${esc(s.numeral_base)}</strong></td></tr>
     </table>
     <ul class="diag-list">${(s.harmony_notes || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
@@ -433,6 +686,27 @@ function renderSummaryTab(d) {
         ${m.stem_mutation_rules.map((r) => `<span class="badge badge-accent" title="${esc(r.desc)} (${esc(r.citation)})">${esc(r.name)}</span>`).join("")}
       </div>`
     : "";
+  const defParEntries = Object.entries(m.definite_paradigm || {});
+  const defParHtml = defParEntries.length
+    ? `<div style="margin-top:6px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+        <span style="font-size:11.5px; color:var(--muted); font-weight:600;">Agreeing Definite Forms:</span>
+        ${defParEntries.slice(0, 12).map(([k, v]) => `<span class="badge">${esc(k)}: <strong>${esc(v)}</strong></span>`).join("")}
+      </div>`
+    : "";
+  const irregPlEntries = Object.entries(m.irregular_plurals || {});
+  const supCompEntries = Object.entries(m.suppletive_comparatives || {});
+  const supHtml = (irregPlEntries.length || supCompEntries.length)
+    ? `<div style="margin-top:6px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:12px; color:var(--muted);">
+        ${irregPlEntries.length ? `<span><strong>Irregular Plurals:</strong> ${irregPlEntries.map(([k, v]) => `<em>${esc(k)}</em>→<span class="word-em">${esc(v)}</span>`).join(", ")}</span>` : ""}
+        ${supCompEntries.length ? `<span><strong>Suppletive Degrees:</strong> ${supCompEntries.map(([k, v]) => `<em>${esc(k)}</em>→<span class="word-em">${esc(v.comp || "")}/${esc(v.sup || "")}</span>`).join(", ")}</span>` : ""}
+      </div>`
+    : "";
+  const syncHtml = (m.syncretism_notes || []).length
+    ? `<div style="margin-top:6px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+        <span style="font-size:11.5px; color:var(--muted); font-weight:600;">Syncretism:</span>
+        ${m.syncretism_notes.map((n) => `<span class="badge">${esc(n)}</span>`).join("")}
+      </div>`
+    : "";
   $("morphMetaWrap").innerHTML = `
     <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:12.5px;">
       <span><strong>Type:</strong> ${esc(m.morph_type)}</span>
@@ -441,40 +715,62 @@ function renderSummaryTab(d) {
       <span><strong>Locus:</strong> ${esc(m.locus_of_marking)}</span>
       <span><strong>Alignment:</strong> ${esc(m.alignment)}</span>
       <span><strong>Genders:</strong> ${m.genders?.length ? esc(m.genders.join(", ")) : "none"}</span>
-      <span><strong>Definiteness:</strong> ${esc(m.definiteness)} ${m.definite_marker ? `(${esc(m.definite_marker)})` : ""}</span>
-      <span><strong>Verb Agreement:</strong> ${esc(m.verb_agreement)} ${m.clusivity ? "(+Clusivity)" : ""}</span>
+      <span><strong>Definiteness:</strong> ${esc(m.definiteness)} ${m.definite_marker ? `(${esc(m.definite_marker)})` : ""} · <em>${esc(m.article_agreement || "invariant")}</em></span>
+      <span><strong>V/C Allomorphy:</strong> ${m.stem_allomorphy ? "yes" : "no"}</span>
+      <span><strong>Verb Agreement:</strong> ${esc(m.verb_agreement)} · Gender: <em>${esc(m.verb_gender_agreement || "none")}</em> ${m.clusivity ? "(+Clusivity)" : ""}</span>
+      <span><strong>3SG Pronouns:</strong> ${m.gendered_pronouns ? "gendered (he/she/it)" : "neutral (3SG)"}</span>
       <span><strong>Evidentiality:</strong> ${m.evidentials?.length ? esc(m.evidentials.join(", ")) : "none"}</span>
     </div>
     ${mutRulesHtml}
+    ${defParHtml}
+    ${supHtml}
+    ${syncHtml}
   `;
 
-  // Noun Declension
-  const nd = d.paradigms.noun_declensions?.[0];
-  if (nd) {
-    let html = `<p style="margin:0 0 6px;font-size:12.5px;color:var(--muted);"><em>${esc(nd.gloss)}</em> (<span class="word-em">${esc(nd.stem_ortho)}</span> <span class="ipa">${esc(nd.stem_ipa)}</span>${nd.gender ? `, ${esc(nd.gender)}` : ""})</p>`;
-    html += `<table><thead><tr><th>Case</th>${nd.numbers.map((n) => `<th>${esc(n)}</th>`).join("")}</tr></thead><tbody>`;
-    for (const r of nd.rows) {
-      html += `<tr><td><strong>${esc(r.case)}</strong> <span style="color:var(--muted);font-size:11px;">${esc(r.case_name)}</span></td>`;
-      for (const n of nd.numbers) {
-        const cell = r.forms[n];
-        html += `<td><span class="word-em">${esc(cell.ortho)}</span><br/><span class="seg-txt">${esc(cell.seg)}</span></td>`;
+  // Noun Declension (with gender/class switcher chips when multiple genders/classes exist!)
+  const ndList = d.paradigms.noun_declensions || [];
+  if (ndList.length) {
+    const renderOneDecl = (idx) => {
+      const nd = ndList[idx] || ndList[0];
+      const chips = ndList.length > 1
+        ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">` +
+          ndList.map((item, i) => `<button class="chip ${i === idx ? "active" : ""}" data-ndidx="${i}">${esc(item.gloss)}${item.gender ? ` (${esc(item.gender)})` : ` (Class ${item.decl_class})`}</button>`).join("") +
+          `</div>`
+        : "";
+      let html = chips;
+      html += `<p style="margin:0 0 6px;font-size:12.5px;color:var(--muted);"><em>${esc(nd.gloss)}</em> (<span class="word-em">${esc(nd.stem_ortho)}</span> <span class="ipa">${esc(nd.stem_ipa)}</span>${nd.gender ? `, <strong>${esc(nd.gender)}</strong>` : ""}, Class ${nd.decl_class})</p>`;
+      html += `<table><thead><tr><th>Case</th>${nd.numbers.map((n) => `<th>${esc(n)}</th>`).join("")}</tr></thead><tbody>`;
+      for (const r of nd.rows) {
+        html += `<tr><td><strong>${esc(r.case)}</strong> <span style="color:var(--muted);font-size:11px;">${esc(r.case_name)}</span></td>`;
+        for (const n of nd.numbers) {
+          const cell = r.forms[n];
+          const surf = speakTarget(cell.ipa, cell.phonetic_ipa);
+          const surfNote = ipaDiffers(cell.ipa, cell.phonetic_ipa) ? ` <span class="ipa-surface" style="font-size:11px;">${esc(cell.phonetic_ipa)}</span>` : "";
+          html += `<td><span class="word-em">${esc(cell.ortho)}</span> ${ipaBtn(surf)}<br/><span class="seg-txt">${esc(cell.seg)}</span>${surfNote}</td>`;
+        }
+        html += `</tr>`;
       }
-      html += `</tr>`;
-    }
-    html += `</tbody></table>`;
-    $("nounDeclWrap").innerHTML = html;
+      html += `</tbody></table>`;
+      $("nounDeclWrap").innerHTML = html;
+      $("nounDeclWrap").querySelectorAll("button[data-ndidx]").forEach((btn) => {
+        btn.addEventListener("click", () => renderOneDecl(Number(btn.dataset.ndidx)));
+      });
+    };
+    renderOneDecl(0);
   }
 
   // Verb Conjugation
   const vc = d.paradigms.verb_conjugation;
   if (vc) {
-    let html = `<p style="margin:0 0 6px;font-size:12.5px;color:var(--muted);"><em>to ${esc(vc.gloss)}</em> (<span class="word-em">${esc(vc.stem_ortho)}</span> <span class="ipa">${esc(vc.stem_ipa)}</span>)</p>`;
+    let html = `<p style="margin:0 0 6px;font-size:12.5px;color:var(--muted);"><em>to ${esc(vc.gloss)}</em> (<span class="word-em">${esc(vc.stem_ortho)}</span> <span class="ipa">${esc(vc.stem_ipa)}</span> ${ipaBtn(vc.stem_ipa)})</p>`;
     html += `<table><thead><tr><th>Person</th>${vc.tenses.map((t) => `<th>${esc(t)}</th>`).join("")}</tr></thead><tbody>`;
     for (const r of vc.rows) {
       html += `<tr><td><strong>${esc(r.person)}</strong></td>`;
       for (const t of vc.tenses) {
         const cell = r.forms[t];
-        html += `<td><span class="word-em">${esc(cell.ortho)}</span><br/><span class="seg-txt">${esc(cell.seg)}</span></td>`;
+        const surf = speakTarget(cell.ipa, cell.phonetic_ipa);
+        const surfNote = ipaDiffers(cell.ipa, cell.phonetic_ipa) ? ` <span class="ipa-surface" style="font-size:11px;">${esc(cell.phonetic_ipa)}</span>` : "";
+        html += `<td><span class="word-em">${esc(cell.ortho)}</span> ${ipaBtn(surf)}<br/><span class="seg-txt">${esc(cell.seg)}</span>${surfNote}</td>`;
       }
       html += `</tr>`;
     }
@@ -483,7 +779,7 @@ function renderSummaryTab(d) {
 
     if (vc.tame_showcase?.length) {
       $("tameShowcaseWrap").innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px;">` +
-        vc.tame_showcase.map((x) => `<span class="badge"><strong>${esc(x.label)}</strong>: ${esc(x.ortho)} <span class="gloss-txt">(${esc(x.gloss)})</span></span>`).join("") +
+        vc.tame_showcase.map((x) => `<span class="badge"><strong>${esc(x.label)}</strong>: ${esc(x.ortho)} <span class="gloss-txt">(${esc(x.gloss)})</span> ${ipaBtn(speakTarget(x.ipa, x.phonetic_ipa))}</span>`).join("") +
         `</div>`;
     } else {
       $("tameShowcaseWrap").innerHTML = "";
@@ -497,12 +793,56 @@ function renderSummaryTab(d) {
     for (const r of pr.rows) {
       html += `<tr><td><strong>${esc(r.person)}</strong></td>`;
       for (const c of pr.cases) {
-        html += `<td><span class="word-em">${esc(r.cases[c].ortho)}</span> <span class="ipa">${esc(r.cases[c].ipa)}</span></td>`;
+        const pc = r.cases[c];
+        html += `<td><span class="word-em">${esc(pc.ortho)}</span> ${formatIpaPair(pc.ipa, pc.phonetic_ipa)} ${ipaBtn(speakTarget(pc.ipa, pc.phonetic_ipa))}</td>`;
       }
       html += `<td><code>${esc(r.possessive_affix)}</code></td></tr>`;
     }
     html += `</tbody></table>`;
     $("pronounTableWrap").innerHTML = html;
+  }
+
+  // Valency-Changing Verb Morphology & Derived Verb Families
+  const valWrap = $("valencyWrap");
+  if (valWrap) {
+    const vOps = m.valency_operators || [];
+    const vExs = a.valency_examples || [];
+    const tameByVoice = Object.fromEntries((vc?.tame_showcase || []).filter((x) => x.category === "Voice").map((x) => [x.label, x]));
+    if (!vOps.length) {
+      valWrap.innerHTML = `<p style="color:var(--muted);font-size:12.5px;margin:0;">Active-only voice system (<code>active_only</code>) — valency changes are expressed analytically or lexically.</p>`;
+    } else {
+      const opRows = vOps.map((op) => {
+        const conj = tameByVoice[op.code];
+        const conjHtml = conj
+          ? `<span class="word-em">${esc(conj.ortho)}</span> <span class="gloss-txt">(${esc(conj.gloss)})</span> ${ipaBtn(speakTarget(conj.ipa, conj.phonetic_ipa))}`
+          : "—";
+        const lexHits = vExs.filter((x) => x.voice === op.code).slice(0, 3);
+        const lexHtml = lexHits.length
+          ? lexHits.map((x) => `<div class="allo-ex-pill"><em>${esc(x.base)}</em> (${esc(x.base_ortho)}) → <strong>${esc(x.ortho)}</strong> <em>${esc(x.gloss)}</em> <span class="gloss-txt">[${esc(x.morpheme_gloss)}]</span> ${ipaBtn(speakTarget(x.ipa, x.phonetic_ipa))}</div>`).join("")
+          : `<span style="color:var(--muted);font-size:11.5px;">Productive in clauses &amp; Composer</span>`;
+        return `
+          <tr>
+            <td><span class="badge ${op.delta === "+1" ? "badge-accent" : "badge-teal"}">${esc(op.code)} (${esc(op.delta)})</span><br/><strong style="font-size:12px;">${esc(op.name)}</strong></td>
+            <td><code>${esc(op.marker)}</code></td>
+            <td style="font-size:12px;color:var(--muted);">${esc(op.role_shift)}</td>
+            <td>${conjHtml}</td>
+            <td>${lexHtml}</td>
+          </tr>
+        `;
+      }).join("");
+      valWrap.innerHTML = `
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+          <strong>Haspelmath (1993) Orientation:</strong> <span class="badge">${esc(m.valency_orientation || "causative_dominant")}</span>
+          · <strong>Voice System:</strong> <code>${esc(m.voice_system)}</code> (${vOps.length} valency operators · ${vExs.length} lexicalized verb families)
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Operator</th><th>Marker</th><th>Argument / Case Shift</th><th>On ‘${esc(vc?.gloss || "verb")}’</th><th>Derived Verb Families in Lexicon</th></tr></thead>
+            <tbody>${opRows}</tbody>
+          </table>
+        </div>
+      `;
+    }
   }
 
   // Derivations
@@ -524,6 +864,38 @@ function renderSummaryTab(d) {
     (d.paradigms.colexifications || []).map((c) => `<tr><td><span class="word-em">${esc(c.word_ortho)}</span></td><td><span class="ipa">${esc(c.ipa)}</span></td><td><em>${esc(c.concept_a)}</em> ↔ <em>${esc(c.concept_b)}</em></td></tr>`).join("") +
     `</tbody></table>`;
 
+  // Conceptual Metaphors, Competing Compounds, Size/Intensity & Polarity Flips
+  const semWrap = $("semanticLinksWrap");
+  if (semWrap) {
+    const pillList = (items, emptyTxt) =>
+      items?.length
+        ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">` +
+          items.map((x) => `<span class="badge"><em>${esc(x.gloss)}</em> = <strong>${esc(x.ortho)}</strong> <span class="gloss-txt">(${esc(x.morpheme_gloss)})</span>${x.inverted ? ' <span style="color:var(--accent);">⇄</span>' : ""}</span>`).join("") +
+          `</div>`
+        : `<span style="font-size:12px;color:var(--muted);">${esc(emptyTxt)}</span>`;
+    semWrap.innerHTML = `
+      <div style="font-size:12.5px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:10px;">
+        <span><strong>Metaphor Profile:</strong> <span class="badge badge-accent">${esc(a.metaphor_profile || "auto")}</span> ${esc(a.metaphor_label || "")}</span>
+        <span><strong>Seat of Emotion:</strong> <code>${esc(a.seat_of_emotion || "heart")}</code></span>
+        <span><strong>Time Orientation:</strong> <code>${esc(a.time_orientation || "future_ahead")}</code></span>
+      </div>
+      <div class="two-col">
+        <div>
+          <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;">Cultural Metaphors</div>
+          ${pillList(a.metaphor_examples, "none")}
+          <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:10px;">Diminutive &amp; Augmentative Links</div>
+          ${pillList(a.size_intensity_examples, "none")}
+        </div>
+        <div>
+          <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;">Cross-Linguistic Compounds (Urban 2012)</div>
+          ${pillList(a.competing_compound_examples, "none")}
+          <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:10px;">Polarity-Flipped Antonyms (⇄ = inverted pole)</div>
+          ${pillList(a.polarity_examples, "none")}
+        </div>
+      </div>
+    `;
+  }
+
   // Numerals
   const nums = d.paradigms.numerals;
   $("numeralWrap").innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:8px;">` +
@@ -532,11 +904,15 @@ function renderSummaryTab(d) {
 }
 
 function renderExampleCard(ex) {
+  const surf = speakTarget(ex.ipa, ex.phonetic_ipa);
   return `
     <div class="example-card">
-      <div class="example-cat">${esc(ex.category)}</div>
+      <div class="example-cat" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <span>${esc(ex.category)}</span>
+        ${ipaBtn(surf, false, "Listen")}
+      </div>
       <div class="example-ortho">${esc(ex.ortho)}</div>
-      <div class="example-ipa">${esc(ex.ipa)}</div>
+      <div class="example-ipa">${formatIpaPair(ex.ipa, ex.phonetic_ipa)}</div>
       <div class="example-seg">${esc(ex.segmented)}</div>
       <div class="example-gloss">${esc(ex.gloss)}</div>
       <div class="example-eng">“${esc(ex.english)}”</div>
@@ -592,7 +968,9 @@ async function translateCurrentPassage() {
     }
     const prof = d.discourse_profile || {};
     if (meta) {
-      meta.innerHTML = `<strong>${esc(prof.word_order || "")}</strong> · Subord: <code>${esc(prof.subordination || "")}</code> · Comp: <code>${esc(prof.comparative || "")}</code>` +
+      meta.innerHTML = `<strong>${esc(prof.word_order || "")}</strong>` +
+        (prof.word_order_variation && prof.word_order_variation !== "none" ? ` · <code>${esc(prof.word_order_variation)}</code>` : "") +
+        ` · Subord: <code>${esc(prof.subordination || "")}</code> · Comp: <code>${esc(prof.comparative || "")}</code>` +
         (prof.split_ergativity && prof.split_ergativity !== "none" ? ` · Split-ERG: <code>${esc(prof.split_ergativity)}</code>` : "") +
         (prof.external_sandhi && prof.external_sandhi !== "none" ? ` · Sandhi: <code>${esc(prof.external_sandhi)}</code>` : "");
     }
@@ -603,15 +981,24 @@ async function translateCurrentPassage() {
       category: s.structure || s.category || "Clause",
       ortho: s.ortho,
       ipa: s.ipa,
+      phonetic_ipa: s.phonetic_ipa,
       segmented: s.segmented,
       gloss: s.gloss,
       english: s.english,
     })).join("");
+    const fullPlay = speakTarget(d.full_ipa, d.full_phonetic_ipa);
+    const fullSurfRow = ipaDiffers(d.full_ipa, d.full_phonetic_ipa)
+      ? `<div class="ipa-surface" style="margin-top:2px; font-size:12px;">${esc(d.full_phonetic_ipa)}</div>`
+      : "";
     out.innerHTML = `
       <div style="padding:12px 14px; border-radius:9px; border:1px solid rgba(224,176,92,.35); background:rgba(224,176,92,.06); margin-bottom:12px;">
-        <div style="font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); font-weight:700; margin-bottom:4px;">Full Translated Passage (${esc(state.summary?.name || "")})</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+          <div style="font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); font-weight:700;">Full Translated Passage (${esc(state.summary?.name || "")})</div>
+          ${ipaBtn(fullPlay, false, "Play Passage")}
+        </div>
         <div style="font-size:17px; font-weight:600; color:#f4f7ff; line-height:1.55;">${esc(d.full_ortho)}</div>
         <div class="ipa" style="margin-top:4px; font-size:12px; opacity:.85;">${esc(d.full_ipa)}</div>
+        ${fullSurfRow}
         ${oovNote}
       </div>
       <div class="examples-grid">${sentsHtml}</div>
@@ -647,7 +1034,7 @@ async function loadDictionary(page = 1) {
       <td style="color:var(--muted);">${w.rank}</td>
       <td><strong>${esc(w.gloss)}</strong></td>
       <td><span class="word-em">${esc(w.ortho)}</span></td>
-      <td><span class="ipa">${esc(w.ipa)}</span></td>
+      <td>${formatIpaPair(w.ipa, w.phonetic_ipa)} ${ipaBtn(speakTarget(w.ipa, w.phonetic_ipa))}</td>
       <td><code>${esc(w.pos)}</code></td>
       <td><span class="origin-pill origin-${esc(w.origin)}">${esc(w.origin)}</span></td>
       <td><span class="seg-txt">${esc(w.segmented)}</span> <span class="gloss-txt">(${esc(w.morpheme_gloss)})</span></td>
@@ -671,7 +1058,7 @@ async function openWordModal(wordId) {
   if (!res.ok) return;
   const w = await res.json();
   $("wmWord").textContent = `${w.ortho} — "${w.gloss}"`;
-  $("wmIpa").textContent = w.ipa;
+  $("wmIpa").innerHTML = `${formatIpaPair(w.ipa, w.phonetic_ipa)} ${ipaBtn(speakTarget(w.ipa, w.phonetic_ipa), false, "Listen")}`;
 
   let html = `
     <p style="margin-top:0;color:var(--muted);">${esc(w.def)}</p>
@@ -691,7 +1078,7 @@ async function openWordModal(wordId) {
 
   if (w.inflections?.length) {
     html += `<h3>Inflected Forms</h3><table style="margin-bottom:12px;"><thead><tr><th>Category</th><th>Form 1</th><th>Form 2</th><th>IPA</th></tr></thead><tbody>` +
-      w.inflections.map((inf) => `<tr><td><strong>${esc(inf.label)}</strong></td><td><span class="word-em">${esc(inf.sg)}</span></td><td>${esc(inf.pl)}</td><td><span class="ipa">${esc(inf.ipa)}</span></td></tr>`).join("") +
+      w.inflections.map((inf) => `<tr><td><strong>${esc(inf.label)}</strong></td><td><span class="word-em">${esc(inf.sg)}</span></td><td>${esc(inf.pl)}</td><td>${formatIpaPair(inf.ipa, inf.phonetic_ipa)} ${ipaBtn(speakTarget(inf.ipa, inf.phonetic_ipa))}</td></tr>`).join("") +
       `</tbody></table>`;
   }
 
@@ -861,6 +1248,8 @@ async function refreshSavedLibrary() {
   const res = await fetch("/api/saved");
   const data = await res.json();
   const list = data.saved || [];
+  state.savedLanguages = list;
+  if (typeof refreshCompareSelectors === "function") refreshCompareSelectors();
   $("savedCountBadge").textContent = `${list.length} saved`;
   if (!list.length) {
     $("savedGrid").innerHTML = `<p style="color:var(--muted);">No saved languages yet. Click <strong>💾 Save Language</strong> in the top bar to save any generated language pack!</p>`;
@@ -917,6 +1306,10 @@ async function refreshSavedLibrary() {
 function switchMainTab(tabName) {
   document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
   document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
+  if (tabName === "compare") {
+    refreshCompareSelectors();
+    if (!state.compareData) runComparison();
+  }
 }
 
 async function init() {
@@ -1017,6 +1410,7 @@ async function init() {
   $("btnCompose").addEventListener("click", async () => {
     if (!state.langId) return;
     const payload = {
+      clause_type: $("cmp_clause_type")?.value || "standard",
       verb: $("cmp_verb").value,
       subject_type: $("cmp_subj_type").value,
       subject_value: $("cmp_subj_val").value,
@@ -1027,6 +1421,7 @@ async function init() {
       object_adj: $("cmp_obj_adj").value,
       object_num: "SG",
       object_def: true,
+      recipient_value: $("cmp_recip_val")?.value || "",
       oblique_adp: $("cmp_obl_adp").value,
       oblique_noun: $("cmp_obl_noun").value,
       tense: $("cmp_tense").value,
@@ -1034,6 +1429,7 @@ async function init() {
       mood: $("cmp_mood").value,
       evidential: $("cmp_evid").value,
       voice: $("cmp_voice").value,
+      modal: $("cmp_modal")?.value || "",
       negated: $("cmp_neg").checked,
       question: $("cmp_q").checked,
     };
@@ -1052,8 +1448,9 @@ async function init() {
     if (e.target === $("wordModal")) $("wordModal").classList.remove("open");
   });
 
-  // Wire Family Tree controls
+  // Wire Family Tree & Side-by-Side Comparison controls
   wireFamilyControls();
+  wireCompareControls();
 
   // Initial generation + saved lists + sound laws + sample passages
   await Promise.all([
@@ -1299,6 +1696,7 @@ function renderFamilyTreeWorkspace() {
   renderParallelSentences(fam.parallel_sentences);
   renderCognateTable(fam.cognate_table);
   renderSimilarityMatrix(fam.similarity_matrix);
+  if (typeof refreshCompareSelectors === "function") refreshCompareSelectors();
 }
 
 function renderPhylogeneticSvg(fam) {
@@ -1429,7 +1827,7 @@ function renderSelectedNodeInspector(fam) {
   const nd = fam.nodes.find((n) => n.node_id === state.selectedNodeId) || fam.nodes[0];
   if (!nd) return;
 
-  $("selNodeTitle").textContent = `${nd.name} ${nd.endonym_ipa}`;
+  $("selNodeTitle").innerHTML = `${esc(nd.name)} <span class="ipa">${esc(nd.endonym_ipa)}</span> ${ipaBtn(nd.endonym_ipa)}`;
   $("selNodeYear").textContent = nd.parent_id ? `Year +${nd.total_centuries * 100} (${nd.branch_label})` : "Year 0 (Proto-Language)";
   $("evoParentLabel").textContent = `${nd.name} (Yr ${nd.total_centuries * 100})`;
   $("selNodeBadges").innerHTML = (nd.badges || []).map((b) => `<span class="badge">${esc(b)}</span>`).join("");
@@ -1512,7 +1910,7 @@ function renderCognateTable(ct) {
     for (const c of cols) {
       const cell = r.cells[c.node_id];
       if (!cell) { html += `<td>—</td>`; continue; }
-      html += `<td title="${esc(cell.relation)} (${esc(cell.status)})"><span class="cog-${esc(cell.status)}">${esc(cell.ortho)}</span><br/><span class="ipa" style="font-size:10.5px;">${esc(cell.ipa)}</span></td>`;
+      html += `<td title="${esc(cell.relation)} (${esc(cell.status)})"><span class="cog-${esc(cell.status)}">${esc(cell.ortho)}</span> ${ipaBtn(cell.ipa)}<br/><span class="ipa" style="font-size:10.5px;">${esc(cell.ipa)}</span></td>`;
     }
     html += `</tr>`;
   }
@@ -1541,6 +1939,7 @@ function wireFamilyControls() {
   $("btnSpawnDaughter").addEventListener("click", () => evolveDaughterFromSelected());
   $("btnQuickBranch3").addEventListener("click", () => quickSplit3Daughters());
   $("btnOpenNodeWorkbench").addEventListener("click", () => openSelectedNodeInWorkbench());
+  $("btnCompareNodeSideBySide").addEventListener("click", () => compareSelectedFamilyNode());
   $("btnPruneNode").addEventListener("click", () => pruneSelectedNode());
   $("btnSaveFamily").addEventListener("click", () => saveActiveFamily());
   $("btnEvoRandSeed").addEventListener("click", () => {
@@ -1557,6 +1956,540 @@ function wireFamilyControls() {
       const q = $("cogSearchInput").value.trim();
       const res = await fetch(`/api/family/${encodeURIComponent(state.family.family_id)}/cognates?q=${encodeURIComponent(q)}&limit=60`);
       if (res.ok) renderCognateTable(await res.json());
+    }, 180);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Side-by-Side Language Comparison (Family Sisters, Proto vs Daughter, Any 2)
+// ---------------------------------------------------------------------------
+
+function encodeCompareSpec(spec) {
+  return JSON.stringify(spec);
+}
+
+function parseCompareSpec(val) {
+  try {
+    return JSON.parse(val);
+  } catch (_) {
+    return null;
+  }
+}
+
+function refreshCompareSelectors(forceValA = null, forceValB = null) {
+  const selA = $("cmpSelectA");
+  const selB = $("cmpSelectB");
+  if (!selA || !selB) return;
+
+  const prevA = forceValA || selA.value;
+  const prevB = forceValB || selB.value;
+
+  const groups = [];
+  const flatOpts = [];
+
+  if (state.family?.nodes?.length) {
+    const fOpts = state.family.nodes.map((n) => {
+      const val = encodeCompareSpec({ kind: "family_node", family_id: state.family.family_id, id: n.node_id });
+      const label = `${n.name} — ${n.branch_label || "Proto"} (Yr ${n.total_centuries * 100})`;
+      flatOpts.push(val);
+      return `<option value="${esc(val)}">${esc(label)}</option>`;
+    });
+    groups.push(`<optgroup label="🌳 Family Tree: ${esc(state.family.family_name)}">${fOpts.join("")}</optgroup>`);
+  }
+
+  if (state.langId && state.summary) {
+    const val = encodeCompareSpec({ kind: "active", id: state.langId, family_id: "" });
+    flatOpts.push(val);
+    groups.push(`<optgroup label="⚡ Active Workbench"><option value="${esc(val)}">${esc(state.summary.name)} (Active · seed ${esc(state.summary.seed)})</option></optgroup>`);
+  }
+
+  const saved = state.savedLanguages || [];
+  if (saved.length) {
+    const sOpts = saved.map((s) => {
+      const val = encodeCompareSpec({ kind: "saved", id: s.slug, family_id: "" });
+      flatOpts.push(val);
+      return `<option value="${esc(val)}">${esc(s.name)} (${esc(s.slug)})</option>`;
+    });
+    groups.push(`<optgroup label="💾 Saved Languages">${sOpts.join("")}</optgroup>`);
+  }
+
+  const html = groups.join("");
+  selA.innerHTML = html;
+  selB.innerHTML = html;
+
+  // Preserve selections if still valid; otherwise default smartly to Proto vs First Daughter (or first 2 distinct options!)
+  if (prevA && flatOpts.includes(prevA)) {
+    selA.value = prevA;
+  } else if (flatOpts.length >= 1) {
+    selA.value = flatOpts[0];
+  }
+
+  if (prevB && flatOpts.includes(prevB)) {
+    selB.value = prevB;
+  } else if (flatOpts.length >= 2) {
+    selB.value = flatOpts[1];
+  } else if (flatOpts.length === 1) {
+    selB.value = flatOpts[0];
+  }
+
+  const quickBtn = $("btnCmpQuickFamily");
+  if (quickBtn) {
+    const famNodes = state.family?.nodes?.length || 0;
+    quickBtn.style.display = (state.family && famNodes < 2) ? "" : "none";
+  }
+}
+
+function compareSelectedFamilyNode() {
+  if (!state.family?.nodes?.length) return;
+  const nd = state.family.nodes.find((n) => n.node_id === state.selectedNodeId) || state.family.nodes[0];
+  const famId = state.family.family_id;
+  let idA = nd.parent_id || state.family.root_node_id;
+  let idB = nd.node_id;
+  if (idA === idB && state.family.nodes.length >= 2) {
+    idB = state.family.nodes[1].node_id;
+  }
+  const valA = encodeCompareSpec({ kind: "family_node", family_id: famId, id: idA });
+  const valB = encodeCompareSpec({ kind: "family_node", family_id: famId, id: idB });
+  refreshCompareSelectors(valA, valB);
+  switchMainTab("compare");
+  runComparison();
+}
+
+async function runComparison() {
+  const specA = parseCompareSpec($("cmpSelectA")?.value);
+  const specB = parseCompareSpec($("cmpSelectB")?.value);
+  if (!specA || !specB) return;
+
+  const btn = $("btnRunCompare");
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "⏳ Comparing…";
+  }
+  try {
+    const passage = $("cmpTransInput")?.value?.trim() || "";
+    const query = $("cmpLexSearch")?.value?.trim() || "";
+    const res = await fetch("/api/compare", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ source_a: specA, source_b: specB, query, passage }),
+    });
+    const d = await res.json();
+    if (!res.ok) {
+      toast("Compare error: " + (d.detail || "failed"));
+      return;
+    }
+    state.compareData = d;
+    renderComparison(d);
+  } catch (err) {
+    toast("Compare error: " + err.message);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "⚖️ Compare";
+    }
+  }
+}
+
+function renderComparison(d) {
+  $("cmpContentArea").style.display = "block";
+  const la = d.a;
+  const lb = d.b;
+
+  // 1. Family Divergence Banner
+  const banner = $("cmpFamilyBanner");
+  if (d.same_family && d.family_relation) {
+    const fr = d.family_relation;
+    const relTitle = {
+      ancestor_to_descendant: `Direct Evolution: ${la.name} → ${lb.name} (+${fr.total_divergence_centuries * 100} yrs)`,
+      descendant_to_ancestor: `Reverse Evolution: ${lb.name} → ${la.name} (+${fr.total_divergence_centuries * 100} yrs)`,
+      sister_branches: `Sister Branches from ${fr.lca_name} (${fr.total_divergence_centuries * 100} yrs combined divergence)`,
+      same_node: `Same Language Node (${la.name}) — select a daughter or sister branch in Language B!`,
+    }[fr.relation] || fr.relation;
+
+    const lawList = (laws, label) =>
+      laws?.length
+        ? `<div style="margin-top:6px;"><strong>${esc(label)} sound laws:</strong> ${laws.map((r) => `<span class="badge">${esc(r.name)} <code>${esc(r.notation)}</code></span>`).join(" ")}</div>`
+        : "";
+    const gramList = (gs, label) =>
+      gs?.length
+        ? `<div style="margin-top:4px;font-size:11.5px;color:var(--muted);"><strong>${esc(label)} grammar drift:</strong> ${gs.map((g) => esc(g)).join(" · ")}</div>`
+        : "";
+
+    banner.innerHTML = `
+      <div class="cmp-banner">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <strong>🌳 Same Family (${esc(fr.family_name)}): ${esc(relTitle)}</strong>
+          <span class="badge badge-teal">Core Cognate Retention: ${d.cognate_overlap_pct}%</span>
+        </div>
+        ${lawList(fr.laws_a, la.name)}
+        ${lawList(fr.laws_b, lb.name)}
+        ${gramList(fr.grammar_changes_a, la.name)}
+        ${gramList(fr.grammar_changes_b, lb.name)}
+      </div>
+    `;
+    banner.style.display = "block";
+  } else {
+    banner.innerHTML = `
+      <div class="cmp-banner" style="border-color:rgba(224,176,92,.35);background:rgba(224,176,92,.06);">
+        <strong>⚖️ Cross-Family Typological Comparison:</strong> Comparing <strong>${esc(la.name)}</strong> (${esc(la.meta.branch_label || "")}) vs. <strong>${esc(lb.name)}</strong> (${esc(lb.meta.branch_label || "")}).
+        <span style="color:var(--muted);margin-left:6px;">Tip: evolve daughters in the <strong>🌳 Family Tree</strong> tab to compare Proto vs. Daughters or Sister branches side by side!</span>
+      </div>
+    `;
+    banner.style.display = "block";
+  }
+
+  // 2. Side-by-Side Identity Headers
+  const renderSideHeader = (side, tag, cls) => `
+    <div class="cmp-side-card ${cls}">
+      <div class="cmp-side-label">${esc(tag)} · ${esc(side.meta?.branch_label || "")}${side.meta?.total_centuries ? ` · Yr +${side.meta.total_centuries * 100}` : ""}</div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+        <span class="word-em" style="font-size:21px;">${esc(side.name)}</span>
+        <span>${formatIpaPair(side.endonym_ipa, side.endonym_phonetic)}</span>
+        ${ipaBtn(speakTarget(side.endonym_ipa, side.endonym_phonetic), false, "Listen")}
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">
+        ${(side.badges || []).map((b, i) => `<span class="badge ${i < 2 ? "badge-accent" : ""}">${esc(b)}</span>`).join("")}
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:11.8px;color:var(--muted);">
+        <span><strong>PHOIBLE:</strong> ${side.phonology.metrics.coherence_score}/100</span>
+        <span><strong>Bits/syl:</strong> ${side.phonotactics.bits_per_syllable}</span>
+        <span><strong>WALS:</strong> ${side.syntax.wals_harmony_score}/100</span>
+        <span><strong>Mean word:</strong> ${side.lexicon_analytics.mean_chars} ch (${side.lexicon_analytics.mean_syllables} syl)</span>
+      </div>
+    </div>
+  `;
+  $("cmpHeadersWrap").innerHTML = renderSideHeader(la, "Language A", "cmp-side-a") + renderSideHeader(lb, "Language B", "cmp-side-b");
+
+  // 3. Live Parallel Translated Passage
+  if (d.translated_passage) {
+    renderCompareTranslation({ name_a: la.name, name_b: lb.name, ...d.translated_passage });
+  }
+
+  // 4. Side-by-Side Aligned Showcase Sentences
+  const exs = d.aligned_examples || [];
+  $("cmpExCountBadge").textContent = `${exs.length} parallel sentences`;
+  $("cmpExamplesWrap").innerHTML = exs.map((row) => `
+    <div class="cmp-pair-row">
+      <div class="cmp-pair-head">
+        <span><span class="badge">${esc(row.category)}</span> <strong style="margin-left:6px;">“${esc(row.english)}”</strong></span>
+      </div>
+      <div class="cmp-pair-cols">
+        <div class="cmp-pair-cell">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;">
+            <span style="font-size:11px;font-weight:700;color:var(--accent);">${esc(la.name)}</span>
+            ${ipaBtn(speakTarget(row.a.ipa, row.a.phonetic_ipa), true, "A")}
+          </div>
+          <div class="example-ortho" style="font-size:15.5px;">${esc(row.a.ortho)}</div>
+          <div style="margin:2px 0;">${formatIpaPair(row.a.ipa, row.a.phonetic_ipa)}</div>
+          <div class="seg-txt">${esc(row.a.segmented)}</div>
+          <div class="gloss-txt">${esc(row.a.gloss)}</div>
+        </div>
+        <div class="cmp-pair-cell">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;">
+            <span style="font-size:11px;font-weight:700;color:var(--teal);">${esc(lb.name)}</span>
+            ${ipaBtn(speakTarget(row.b.ipa, row.b.phonetic_ipa), true, "B")}
+          </div>
+          <div class="example-ortho" style="font-size:15.5px;">${esc(row.b.ortho)}</div>
+          <div style="margin:2px 0;">${formatIpaPair(row.b.ipa, row.b.phonetic_ipa)}</div>
+          <div class="seg-txt">${esc(row.b.segmented)}</div>
+          <div class="gloss-txt">${esc(row.b.gloss)}</div>
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  // 5. Core Vocabulary & Cognate Table
+  renderCompareLexiconTable(d.lexicon_rows || [], d.cognate_overlap_pct, d.same_family, la.name, lb.name);
+
+  // 6. Phoneme Inventory Diff
+  const pd = d.phoneme_diff || {};
+  const renderPhonPills = (arr, isV) =>
+    arr?.length
+      ? arr.map((p) => `<span class="phoneme-cell playable" data-speak-ipa="/${esc(p.ipa)}${isV ? "" : "a"}/" title="Click to hear /${esc(p.ipa)}${isV ? "" : "a"}/"><span class="p-ipa">${esc(p.ipa)}</span><span class="p-orth">⟨${esc(p.ortho)}⟩</span></span>`).join("")
+      : `<span style="color:var(--muted);font-size:12px;">none</span>`;
+  $("cmpPhonemeDiffWrap").innerHTML = `
+    <div class="cmp-phon-group">
+      <div class="cmp-phon-box">
+        <div class="pos-asym-title" style="color:var(--accent);">Only in ${esc(la.name)} (${(pd.consonants_only_a?.length || 0)}C · ${(pd.vowels_only_a?.length || 0)}V)</div>
+        <div style="margin-bottom:6px;">${renderPhonPills(pd.consonants_only_a, false)}</div>
+        <div>${renderPhonPills(pd.vowels_only_a, true)}</div>
+      </div>
+      <div class="cmp-phon-box">
+        <div class="pos-asym-title" style="color:var(--muted);">Shared Phonemes (${(pd.consonants_shared?.length || 0)}C · ${(pd.vowels_shared?.length || 0)}V)</div>
+        <div style="margin-bottom:6px;">${renderPhonPills(pd.consonants_shared, false)}</div>
+        <div>${renderPhonPills(pd.vowels_shared, true)}</div>
+      </div>
+      <div class="cmp-phon-box">
+        <div class="pos-asym-title" style="color:var(--teal);">Only in ${esc(lb.name)} (${(pd.consonants_only_b?.length || 0)}C · ${(pd.vowels_only_b?.length || 0)}V)</div>
+        <div style="margin-bottom:6px;">${renderPhonPills(pd.consonants_only_b, false)}</div>
+        <div>${renderPhonPills(pd.vowels_only_b, true)}</div>
+      </div>
+    </div>
+  `;
+
+  // 7. Grammar & Typology Diff Table
+  renderCompareGrammarDiff(d);
+
+  // 8. Surface Allophony Rules Side-by-Side
+  const renderAlloCol = (side, cls) => {
+    const rules = side.phonotactics?.allophonic_rules || [];
+    return `
+      <div class="cmp-side-card ${cls}">
+        <div class="cmp-side-label">${esc(side.name)} · ${rules.length} rule${rules.length === 1 ? "" : "s"}</div>
+        ${rules.length
+          ? rules.map((r) => `
+              <div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;">
+                <strong>${esc(r.name)}</strong> <code class="ipa-surface">${esc(r.notation)}</code>
+                ${(r.examples || []).length
+                  ? `<div style="margin-top:3px;">${r.examples.slice(0, 2).map((e) => `<span class="allo-ex-pill"><strong>${esc(e.word)}</strong> ${formatIpaPair(e.phonemic, e.phonetic)} ${ipaBtn(speakTarget(e.phonemic, e.phonetic))}</span>`).join("")}</div>`
+                  : ""}
+              </div>
+            `).join("")
+          : `<p style="color:var(--muted);font-size:12px;margin:4px 0 0;">No surface allophony rules (<code>/X/ = [X]</code>).</p>`
+        }
+      </div>
+    `;
+  };
+  $("cmpAlloDiffWrap").innerHTML = renderAlloCol(la, "cmp-side-a") + renderAlloCol(lb, "cmp-side-b");
+
+  // 9. Side-by-Side Paradigms (Same Noun, Same Verb, Pronouns)
+  const ap = d.aligned_paradigms || {};
+  const renderDeclCol = (nd, langName, cls) => {
+    if (!nd?.rows?.length) return "";
+    let h = `<div class="cmp-side-card ${cls}"><div class="cmp-side-label">${esc(langName)} · Noun ‘${esc(nd.gloss)}’ (${esc(nd.stem_ortho)})</div>`;
+    h += `<div class="table-wrap"><table><thead><tr><th>Case</th>${nd.numbers.map((n) => `<th>${esc(n)}</th>`).join("")}</tr></thead><tbody>`;
+    for (const r of nd.rows) {
+      h += `<tr><td><strong>${esc(r.case)}</strong></td>`;
+      for (const n of nd.numbers) {
+        const c = r.forms[n];
+        const sp = speakTarget(c.ipa, c.phonetic_ipa);
+        h += `<td><span class="word-em">${esc(c.ortho)}</span> ${ipaBtn(sp)}<br/><span class="seg-txt">${esc(c.seg)}</span></td>`;
+      }
+      h += `</tr>`;
+    }
+    return h + `</tbody></table></div></div>`;
+  };
+  const renderConjCol = (vc, langName, cls) => {
+    if (!vc?.rows?.length) return "";
+    let h = `<div class="cmp-side-card ${cls}"><div class="cmp-side-label">${esc(langName)} · Verb ‘to ${esc(vc.gloss)}’ (${esc(vc.stem_ortho)})</div>`;
+    h += `<div class="table-wrap"><table><thead><tr><th>Person</th>${vc.tenses.map((t) => `<th>${esc(t)}</th>`).join("")}</tr></thead><tbody>`;
+    for (const r of vc.rows) {
+      h += `<tr><td><strong>${esc(r.person)}</strong></td>`;
+      for (const t of vc.tenses) {
+        const c = r.forms[t];
+        const sp = speakTarget(c.ipa, c.phonetic_ipa);
+        h += `<td><span class="word-em">${esc(c.ortho)}</span> ${ipaBtn(sp)}<br/><span class="seg-txt">${esc(c.seg)}</span></td>`;
+      }
+      h += `</tr>`;
+    }
+    return h + `</tbody></table></div></div>`;
+  };
+  const renderPronCol = (pr, langName, cls) => {
+    if (!pr?.rows?.length) return "";
+    let h = `<div class="cmp-side-card ${cls}"><div class="cmp-side-label">${esc(langName)} · Personal Pronouns</div>`;
+    h += `<div class="table-wrap"><table><thead><tr><th>Person</th>${pr.cases.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>`;
+    for (const r of pr.rows) {
+      h += `<tr><td><strong>${esc(r.person)}</strong></td>`;
+      for (const c of pr.cases) {
+        const pc = r.cases[c];
+        h += `<td><span class="word-em">${esc(pc.ortho)}</span> ${ipaBtn(speakTarget(pc.ipa, pc.phonetic_ipa))}</td>`;
+      }
+      h += `</tr>`;
+    }
+    return h + `</tbody></table></div></div>`;
+  };
+
+  $("cmpParadigmsWrap").innerHTML = `
+    <h3 style="margin-top:0;">Noun Declension — ‘${esc(ap.noun_gloss || "noun")}’</h3>
+    <div class="cmp-split">${renderDeclCol(ap.noun_a, la.name, "cmp-side-a")}${renderDeclCol(ap.noun_b, lb.name, "cmp-side-b")}</div>
+    <h3>Verb Conjugation — ‘to ${esc(ap.verb_gloss || "verb")}’</h3>
+    <div class="cmp-split">${renderConjCol(ap.verb_a, la.name, "cmp-side-a")}${renderConjCol(ap.verb_b, lb.name, "cmp-side-b")}</div>
+    <h3>Personal Pronouns</h3>
+    <div class="cmp-split">${renderPronCol(ap.pronouns_a, la.name, "cmp-side-a")}${renderPronCol(ap.pronouns_b, lb.name, "cmp-side-b")}</div>
+  `;
+}
+
+function renderCompareGrammarDiff(d) {
+  const onlyDiff = $("cmpOnlyDiffs")?.checked;
+  const rows = d.grammar_diff || [];
+  const changedCount = rows.filter((r) => r.changed).length;
+  $("cmpDiffCountBadge").textContent = `${changedCount} of ${rows.length} features differ`;
+  const shown = onlyDiff ? rows.filter((r) => r.changed) : rows;
+  $("cmpGrammarDiffWrap").innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th style="width:120px;">Layer</th>
+          <th style="width:185px;">Feature</th>
+          <th>${esc(d.a.name)} (A)</th>
+          <th>${esc(d.b.name)} (B)</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${shown.map((r) => `
+          <tr class="${r.changed ? "cmp-diff-row-changed" : ""}">
+            <td><span class="badge">${esc(r.section)}</span></td>
+            <td><strong>${esc(r.label)}</strong></td>
+            <td>${esc(r.a)}</td>
+            <td>${esc(r.b)}</td>
+          </tr>
+        `).join("") || `<tr><td colspan="4" style="color:var(--muted);">No grammatical differences — both sides are identical!</td></tr>`}
+      </tbody>
+    </table>
+  `;
+}
+
+function renderCompareLexiconTable(rows, cogPct, sameFamily, nameA, nameB) {
+  const onlyDiff = $("cmpOnlyDiffs")?.checked;
+  $("cmpCogBadge").textContent = sameFamily
+    ? `${cogPct}% cognate retention (${rows.length} shown)`
+    : `${rows.length} words compared`;
+  const shown = onlyDiff ? rows.filter((r) => !r.same_form) : rows;
+  $("cmpLexWrap").innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>English</th>
+          <th>POS</th>
+          <th>${esc(nameA)} (A)</th>
+          <th>${esc(nameB)} (B)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${shown.map((r) => `
+          <tr class="${!r.same_form ? "cmp-diff-row-changed" : ""}">
+            <td><strong>${esc(r.gloss)}</strong></td>
+            <td><code>${esc(r.pos)}</code></td>
+            <td>
+              <span class="word-em">${esc(r.a.ortho)}</span> ${ipaBtn(speakTarget(r.a.ipa, r.a.phonetic_ipa))}<br/>
+              ${formatIpaPair(r.a.ipa, r.a.phonetic_ipa)}
+              <span class="gloss-txt" style="margin-left:4px;">(${esc(r.a.morpheme_gloss)})</span>
+            </td>
+            <td>
+              <span class="word-em">${esc(r.b.ortho)}</span> ${ipaBtn(speakTarget(r.b.ipa, r.b.phonetic_ipa))}<br/>
+              ${formatIpaPair(r.b.ipa, r.b.phonetic_ipa)}
+              <span class="gloss-txt" style="margin-left:4px;">(${esc(r.b.morpheme_gloss)})</span>
+            </td>
+            <td><span class="cmp-status-pill cmp-st-${esc(r.status)}">${esc(r.status.replace("_", " "))}</span></td>
+          </tr>
+        `).join("") || `<tr><td colspan="5" style="color:var(--muted);">No matching words.</td></tr>`}
+      </tbody>
+    </table>
+  `;
+}
+
+function renderCompareTranslation(tr) {
+  const wrap = $("cmpTransOutput");
+  if (!wrap || !tr?.pairs?.length) return;
+  const fullPlayA = speakTarget(tr.a.full_ipa, tr.a.full_phonetic_ipa);
+  const fullPlayB = speakTarget(tr.b.full_ipa, tr.b.full_phonetic_ipa);
+  wrap.innerHTML = `
+    <div class="cmp-split" style="margin-bottom:10px;">
+      <div class="cmp-side-card cmp-side-a">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <span class="cmp-side-label" style="margin:0;">${esc(tr.name_a)} — Full Passage</span>
+          ${ipaBtn(fullPlayA, false, "Play A")}
+        </div>
+        <div style="font-size:15.5px;font-weight:600;color:#f4f7ff;">${esc(tr.a.full_ortho)}</div>
+        <div class="ipa-surface" style="margin-top:3px;font-size:11.5px;">${esc(tr.a.full_phonetic_ipa || tr.a.full_ipa)}</div>
+      </div>
+      <div class="cmp-side-card cmp-side-b">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <span class="cmp-side-label" style="margin:0;">${esc(tr.name_b)} — Full Passage</span>
+          ${ipaBtn(fullPlayB, false, "Play B")}
+        </div>
+        <div style="font-size:15.5px;font-weight:600;color:#f4f7ff;">${esc(tr.b.full_ortho)}</div>
+        <div class="ipa-surface" style="margin-top:3px;font-size:11.5px;">${esc(tr.b.full_phonetic_ipa || tr.b.full_ipa)}</div>
+      </div>
+    </div>
+    ${tr.pairs.map((p) => `
+      <div class="cmp-pair-row">
+        <div class="cmp-pair-head"><strong>“${esc(p.english)}”</strong></div>
+        <div class="cmp-pair-cols">
+          <div class="cmp-pair-cell">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="word-em">${esc(p.a.ortho)}</span>
+              ${ipaBtn(speakTarget(p.a.ipa, p.a.phonetic_ipa), true, "A")}
+            </div>
+            <div>${formatIpaPair(p.a.ipa, p.a.phonetic_ipa)}</div>
+            <div class="gloss-txt">${esc(p.a.gloss)}</div>
+          </div>
+          <div class="cmp-pair-cell">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="word-em">${esc(p.b.ortho)}</span>
+              ${ipaBtn(speakTarget(p.b.ipa, p.b.phonetic_ipa), true, "B")}
+            </div>
+            <div>${formatIpaPair(p.b.ipa, p.b.phonetic_ipa)}</div>
+            <div class="gloss-txt">${esc(p.b.gloss)}</div>
+          </div>
+        </div>
+      </div>
+    `).join("")}
+  `;
+}
+
+function wireCompareControls() {
+  $("btnRunCompare")?.addEventListener("click", () => runComparison());
+  $("cmpSelectA")?.addEventListener("change", () => runComparison());
+  $("cmpSelectB")?.addEventListener("change", () => runComparison());
+  $("btnCmpSwap")?.addEventListener("click", () => {
+    const a = $("cmpSelectA").value;
+    const b = $("cmpSelectB").value;
+    $("cmpSelectA").value = b;
+    $("cmpSelectB").value = a;
+    runComparison();
+  });
+  $("cmpOnlyDiffs")?.addEventListener("change", () => {
+    if (!state.compareData) return;
+    renderCompareGrammarDiff(state.compareData);
+    renderCompareLexiconTable(
+      state.compareData.lexicon_rows || [],
+      state.compareData.cognate_overlap_pct,
+      state.compareData.same_family,
+      state.compareData.a.name,
+      state.compareData.b.name,
+    );
+  });
+  $("btnCmpQuickFamily")?.addEventListener("click", async () => {
+    await quickSplit3Daughters();
+    if (state.family?.nodes?.length >= 2) {
+      const valA = encodeCompareSpec({ kind: "family_node", family_id: state.family.family_id, id: state.family.nodes[0].node_id });
+      const valB = encodeCompareSpec({ kind: "family_node", family_id: state.family.family_id, id: state.family.nodes[1].node_id });
+      refreshCompareSelectors(valA, valB);
+      runComparison();
+    }
+  });
+  $("btnCmpTranslate")?.addEventListener("click", async () => {
+    const specA = parseCompareSpec($("cmpSelectA")?.value);
+    const specB = parseCompareSpec($("cmpSelectB")?.value);
+    const text = $("cmpTransInput")?.value?.trim();
+    if (!specA || !specB || !text) return;
+    const res = await fetch("/api/compare/translate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ source_a: specA, source_b: specB, text }),
+    });
+    if (res.ok) renderCompareTranslation(await res.json());
+  });
+  $("cmpLexSearch")?.addEventListener("input", () => {
+    clearTimeout(state.cmpLexTimer);
+    state.cmpLexTimer = setTimeout(async () => {
+      const specA = parseCompareSpec($("cmpSelectA")?.value);
+      const specB = parseCompareSpec($("cmpSelectB")?.value);
+      if (!specA || !specB || !state.compareData) return;
+      const q = $("cmpLexSearch").value.trim();
+      const res = await fetch("/api/compare/lexicon", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ source_a: specA, source_b: specB, q, limit: 60 }),
+      });
+      if (res.ok) {
+        const lx = await res.json();
+        state.compareData.lexicon_rows = lx.rows;
+        state.compareData.cognate_overlap_pct = lx.cognate_overlap_pct;
+        renderCompareLexiconTable(lx.rows, lx.cognate_overlap_pct, lx.same_family, state.compareData.a.name, state.compareData.b.name);
+      }
     }, 180);
   });
 }

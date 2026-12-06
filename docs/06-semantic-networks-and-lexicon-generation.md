@@ -71,3 +71,22 @@ After completing the initial 5-layer engine, we conducted **four structured phil
   - Protected primal Swadesh anchors from clumsy taxonomic compounding and guarded against self-compounding (`X + X`) when two compound parts colexify.
   - Updated paradigm showcase selection to decline evocative core nouns (*star, wolf, mountain, king*) and normalized diacritics in saved directory slugs (`Nórë` → `nore-42`).
   - Fixed subtle RNG stream alignment via dedicated `resolve`/`build` sub-streams so saving a resolved `config.yaml` and reloading it reproduces **100.00% bit-identical** 10,000-word lexicons.
+
+---
+
+## 4. Cultural Metaphor Profiles, Competing Compounds & Size/Polarity Links
+
+To ensure that different languages build genuinely distinct **worldviews and etymologies** over the same 10,000-concept space:
+
+1. **Conceptual Metaphor Profiles (`lexicon.metaphor_profile`; Lakoff & Johnson 1980; Sweetser 1990; Sharifian 2008):**
+   - `heart_celestial`: Emotions anchored in `heart` (*anger = heart+flame*, *grief = heart+shadow*); wisdom & destiny in `star/light/sun`.
+   - `maritime`: Seafaring conceptual framing (*leader = hand+ship*, *hope = shore+star*, *trust = anchor+heart*, *fate = tide+sea*).
+   - `pastoral_steppe`: Herding & open-sky framing (*wealth = herd+big*, *leader = head+herd*, *journey = road+horse*, *freedom = wind+plain*).
+   - `mountain_forest`: Alpine & woodland framing (*ancestor = root+old*, *wisdom = root+deep*, *memory = bark+tree*, *shame = cave+dark*).
+   - `liver_earth`: Malay *hati* / Basque-style **liver** as seat of emotion (*fear = liver+cold*, *anger = liver+hot*, *hope = seed+liver*) + **Aymara/Classical-Chinese time-as-space** (*tomorrow = day+behind*, *past = time+front*).
+   - `belly_breath`: Japanese *hara* / Papuan-style **belly** as seat of character (*brave = belly+strong*, *grief = belly+heavy*, *trust = belly+straight*) & `breath/wind` for spirit/thought + `past_ahead` time orientation.
+2. **Competing Cross-Linguistic Compound Recipes (Urban 2012):**
+   - Across 47 cross-linguistically variable concepts, each language chooses among 2–3 attested real-world recipes (e.g., *sun* = atomic root vs. Malay `day+eye`; *rainbow* = `sky+bow` vs. `rain+bridge` vs. `sky+snake`; *pupil* = `eye+child` vs. `eye+seed` vs. `eye+star`; *tear* = `eye+water` vs. `eye+drop`; *comet* = `star+hair` vs. `star+tail`).
+3. **Diminutive / Augmentative Links & Polarity-Flipping Antonyms (`lexicon.polarity_flip_rate`):**
+   - Dedicated `diminutive` (`DIM`) and `augmentative` (`AUG`) derivational operators systematically link size/intensity pairs (*hill = mountain-DIM*, *brook = river-DIM*, *boat = ship-DIM*, *boulder = stone-AUG*, *ocean = sea-AUG*, *gale = wind-AUG*, *palace = house-AUG*, *whisper = voice-DIM*, *shout = speak-AUG*).
+   - For 26 core antonym pairs (*hot/cold*, *big/small*, *bright/dark*, *wide/narrow*, *rich/poor*…), languages vary both *whether* one pole derives via `privative` (`UN-`) and *which pole is basic* (allowing inverted pairs like *hot = UN-cold*, *big = UN-small*, *wide = UN-narrow*).

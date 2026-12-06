@@ -53,10 +53,14 @@ morphology:
   - NOM
   - ACC
   - GEN
-  definiteness: affixal_def
+  definiteness: affixal_def_prefix
+  article_agreement: invariant
+  stem_allomorphy: false
   declension_classes: 1
   alignment: nominative_accusative
   verb_agreement: subject_only
+  gendered_pronouns: true
+  verb_gender_agreement: third_person
   clusivity: false
   tense_system: none
   aspect_system: pfv_ipfv
@@ -72,6 +76,7 @@ morphology:
   conversion_rate: 0.05
 syntax:
   word_order: VSO
+  word_order_variation: main_subordinate_split
   adpositions: prepositions
   genitive_order: NG
   adjective_order: NA
@@ -95,5 +100,7 @@ syntax:
 lexicon:
   vocab_size: 10000
   max_derivation_depth: 2
-  target_root_ratio: auto
+  target_root_ratio: 0.28
   use_semantic_graph: true
+  metaphor_profile: pastoral_steppe
+  polarity_flip_rate: 0.43

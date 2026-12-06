@@ -1,0 +1,100 @@
+name: Fulara
+seed: 96124
+preset: auto
+aesthetic_profile: steppe_harmonic
+phonology:
+  consonant_size: medium_large
+  laryngeal_series: three_way_ejective
+  extra_places:
+  - palatal
+  fricative_richness: rich
+  affricates: sibilant
+  liquids: r_l_pair
+  secondary_articulation: none
+  allow_natural_gaps: true
+  vowel_system: 6_central
+  vowel_length: false
+  vowel_nasality: false
+  diphthongs: rich
+phonotactics:
+  syllable_complexity: complex
+  onset_clusters: sibilant_plus
+  coda_restriction: unrestricted
+  min_sonority_distance: 2
+  hiatus_strategy: glide_epenthesis
+  stress: penultimate
+  tone: none
+  vowel_harmony: front_back
+  nasal_assimilation: true
+  voicing_assimilation: true
+  palatalization: true
+  intervocalic_lenition: true
+  final_devoicing: false
+  unstressed_syncope: false
+  orthography: digraph_practical
+  sound_symbolism: 0.35
+morphology:
+  morph_type: agglutinative
+  inflection_strategy: compact_affixal
+  stem_modification_rate: 0.25
+  stem_mutations:
+  - thematic_replacement
+  - consonant_gradation
+  affix_position: strongly_suffixing
+  locus_of_marking: head
+  fusion_degree: concatenative
+  number_system: sg_pl
+  gender_system: none
+  case_count: 0
+  cases: []
+  definiteness: none
+  article_agreement: invariant
+  stem_allomorphy: false
+  declension_classes: 1
+  alignment: nominative_accusative
+  verb_agreement: polypersonal
+  gendered_pronouns: true
+  verb_gender_agreement: none
+  clusivity: true
+  tense_system: past_pres_fut
+  aspect_system: pfv_ipfv
+  mood_system: ind_imp_sbjv
+  evidentiality: four_way
+  voice_system: rich_valency
+  conjugation_classes: 1
+  irregular_core_verbs: false
+  derivation_rate: 0.56
+  compounding_rate: 0.2
+  colexification_rate: 0.12
+  reduplication_rate: 0.07
+  conversion_rate: 0.05
+syntax:
+  word_order: SVO
+  word_order_variation: topic_focus_fronting
+  adpositions: prepositions
+  genitive_order: NG
+  adjective_order: NA
+  demonstrative_order: NDem
+  numeral_order: NumN
+  relclause_order: NRel
+  auxiliary_order: VAux
+  negation_strategy: postverbal_particle
+  polar_question: particle_final
+  copula_strategy: verbalized_adj
+  possession_marking: head
+  alienable_distinction: false
+  pro_drop: true
+  adjective_agreement: none
+  numeral_base: decimal
+  subordination_strategy: complementizer
+  topic_focus_marking: topic_particle
+  comparative_strategy: exceed_verb
+  split_ergativity: none
+  external_sandhi: initial_mutation
+lexicon:
+  vocab_size: 10000
+  max_derivation_depth: 2
+  target_root_ratio: 0.34
+  use_semantic_graph: true
+  metaphor_profile: liver_earth
+  polarity_flip_rate: 0.3

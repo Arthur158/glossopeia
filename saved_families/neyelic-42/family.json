@@ -70,9 +70,13 @@
             "ALL"
           ],
           "definiteness": "def_article",
+          "article_agreement": "number",
+          "stem_allomorphy": true,
           "declension_classes": 1,
           "alignment": "nominative_accusative",
           "verb_agreement": "subject_only",
+          "gendered_pronouns": false,
+          "verb_gender_agreement": "none",
           "clusivity": true,
           "tense_system": "past_pres_fut",
           "aspect_system": "pfv_ipfv",
@@ -89,6 +93,7 @@
         },
         "syntax": {
           "word_order": "SVO",
+          "word_order_variation": "none",
           "adpositions": "postpositions",
           "genitive_order": "GN",
           "adjective_order": "AN",
@@ -113,8 +118,10 @@
         "lexicon": {
           "vocab_size": 10000,
           "max_derivation_depth": 2,
-          "target_root_ratio": "auto",
-          "use_semantic_graph": true
+          "target_root_ratio": 0.34,
+          "use_semantic_graph": true,
+          "metaphor_profile": "heart_celestial",
+          "polarity_flip_rate": 0.31
         }
       }
     },

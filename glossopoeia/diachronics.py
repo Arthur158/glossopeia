@@ -37,7 +37,7 @@ from .phonology import (
     _build_disambiguated_orthography,
     _evaluate_inventory,
 )
-from .phonotactics import PhonotacticSystem, Syllable, _build_harmony_tables, _is_euphonious_contact
+from .phonotactics import PhonotacticSystem, Syllable, _build_harmony_tables, _is_euphonious_contact, select_allophonic_rules
 from .rng import SeededRNG
 from .syntax import ClauseRealizer, SyntaxSystem
 
@@ -814,6 +814,12 @@ def _rebuild_phonotactics_from_surface(
     c_set = set(daughter_ph.consonant_ipas)
     gl_c = next((c for c in ("j", "w", "h", "r", "ɾ", "l", "n") if c in c_set), daughter_ph.consonants[0].ipa)
 
+    allo_rules = select_allophonic_rules(
+        daughter_ph,
+        pt_cfg,
+        valid_codas,
+        SeededRNG(f"{daughter_ph.aesthetic_profile}:{','.join(applied_rule_ids)}", salt="daughter-allo"),
+    )
     return PhonotacticSystem(
         phonology=daughter_ph,
         resolved_config=pt_cfg,
@@ -832,6 +838,16 @@ def _rebuild_phonotactics_from_surface(
         signature_verb_endings=parent_pt.signature_verb_endings,
         harmony_pairs=vh_pairs,
         neutral_vowels=neutral_v,
+        initial_onsets=valid_onsets,
+        initial_onset_weights=onset_weights,
+        medial_onsets=valid_onsets,
+        medial_onset_weights=onset_weights,
+        medial_codas=valid_codas,
+        medial_coda_weights=coda_weights,
+        final_codas=valid_codas,
+        final_coda_weights=coda_weights,
+        positional_profile=dict(parent_pt.positional_profile),
+        allophonic_rules=allo_rules,
     )
 
 
@@ -846,6 +862,49 @@ def _evolve_affix(af: AffixForm, rules: list[SoundChangeRule], daughter_pt: Phon
         if ev and ev[0].coda:
             return ev[0].coda[-1]
         return None
+
+    if af.position == "reduplication" or af.mode == "partial_reduplication":
+        return AffixForm(
+            syllables=[], position="reduplication", gloss=af.gloss,
+            ortho=af.ortho, ipa=af.ipa, mode="partial_reduplication",
+            mutation_param=af.mutation_param, secondary_param=af.secondary_param,
+        )
+
+    if af.position == "infix" or af.mode == "infix":
+        ev_inf, _ = _apply_rule_chain(af.syllables, rules) if af.syllables else ([], [])
+        o_i, ipa_i = daughter_pt.render_word(ev_inf) if ev_inf else (af.ortho.strip("<>"), af.ipa.strip("/<>"))
+        return AffixForm(
+            syllables=ev_inf, position="infix", gloss=af.gloss,
+            ortho=f"<{o_i}>", ipa=f"/<{ipa_i.strip('/')}>/", mode="infix",
+            mutation_param=ipa_i.strip("/"),
+        )
+
+    if af.position == "circumfix" or af.mode == "circumfix":
+        ev_pre, _ = _apply_rule_chain(af.prefix_syllables, rules) if af.prefix_syllables else ([], [])
+        pre_o, pre_i = daughter_pt.render_word(ev_pre) if ev_pre else ("", "")
+        ev_suf = [s.copy() for s in af.syllables]
+        suf_mode = af.secondary_mode or "concat"
+        suf_param = af.secondary_param
+        if suf_mode == "coda_c" and suf_param:
+            ev_c = _evolve_coda(suf_param)
+            if ev_c:
+                suf_param = ev_c
+                suf_o = daughter_pt.phonology.romanize_segment(ev_c)
+                suf_i = ev_c
+            else:
+                suf_mode, suf_param, suf_o, suf_i = "", "", "", ""
+        elif ev_suf:
+            ev_suf, _ = _apply_rule_chain(ev_suf, rules)
+            suf_o, suf_i_raw = daughter_pt.render_word(ev_suf)
+            suf_i = suf_i_raw.strip("/")
+        else:
+            suf_o, suf_i = "", ""
+        lbl = f"{pre_o}-...-{suf_o}" if suf_o else f"{pre_o}-"
+        return AffixForm(
+            syllables=ev_suf, position="circumfix", gloss=af.gloss,
+            ortho=lbl, ipa=f"/{pre_i.strip('/')}-...-{suf_i}/", mode="circumfix",
+            secondary_mode=suf_mode, secondary_param=suf_param, prefix_syllables=ev_pre,
+        )
 
     # Pure or combo stem mutation (ablaut, umlaut, gradation, initial mutation, tone, length, subtractive, broken_plural)
     if af.position == "mutation":
@@ -1050,6 +1109,18 @@ def evolve_language(
         vg: {tk: _apply_rule_chain(vs, rules)[0] for tk, vs in tmap.items()}
         for vg, tmap in pm.irregular_verbs.items()
     }
+    definite_paradigm = {k: _evolve_affix(v, rules, daughter_pt) for k, v in pm.definite_paradigm.items()}
+    indefinite_paradigm = {k: _evolve_affix(v, rules, daughter_pt) for k, v in pm.indefinite_paradigm.items()}
+    open_stem_allomorphs = {k: _evolve_affix(v, rules, daughter_pt) for k, v in pm.open_stem_allomorphs.items()}
+    suppletive_pronouns = {k: _apply_rule_chain(v, rules)[0] for k, v in pm.suppletive_pronouns.items()}
+    irregular_plurals = {k: _apply_rule_chain(v, rules)[0] for k, v in pm.irregular_plurals.items()}
+    suppletive_comparatives = {
+        ak: {dk: _apply_rule_chain(ds, rules)[0] for dk, ds in dmap.items()}
+        for ak, dmap in pm.suppletive_comparatives.items()
+    }
+    gender_case_overrides = {k: _evolve_affix(v, rules, daughter_pt) for k, v in pm.gender_case_overrides.items()}
+    verb_gender_affixes = {k: _evolve_affix(v, rules, daughter_pt) for k, v in pm.verb_gender_affixes.items()}
+    syncretism_notes = list(pm.syncretism_notes)
 
     # Historical Morphological Cycle: Case Erosion vs. Grammaticalization Renewal!
     if ec.enable_morphosyntactic_drift:
@@ -1097,14 +1168,28 @@ def evolve_language(
 
     # Grammaticalization (Heine & Kuteva 2002 *World Lexicon of Grammaticalization*)
     if ec.enable_grammaticalization:
-        # 1. Definite article grammaticalizes from distal demonstrative "that" (Latin ille → French le / Spanish el!)
-        if m_cfg.definiteness == "none" and "that" in evolved_syls_by_id and rng.bernoulli(0.55):
+        # 1. Definite article grammaticalizes from distal demonstrative "that"
+        #    (Latin ille → French le; Old Norse hinn → Swedish -en; Balkan postposed article!)
+        if m_cfg.definiteness == "none" and "that" in evolved_syls_by_id and rng.bernoulli(0.45):
             dem_s = evolved_syls_by_id["that"][:1]
             o_d, ipa_d = daughter_pt.render_word(dem_s)
-            definite_marker = AffixForm(dem_s, "particle_pre", "DEF", o_d, ipa_d)
-            m_cfg.definiteness = "def_article"
+            art_kind = rng.weighted_choice([
+                ("def_article", 0.45),
+                ("affixal_def_suffix", 0.30),
+                ("def_article_post", 0.15),
+                ("affixal_def_prefix", 0.10),
+            ])
+            pos_map = {
+                "def_article": "particle_pre",
+                "def_article_post": "particle_post",
+                "affixal_def_suffix": "suffix",
+                "affixal_def_prefix": "prefix",
+            }
+            definite_marker = AffixForm(dem_s, pos_map[art_kind], "DEF", o_d, ipa_d)
+            m_cfg.definiteness = art_kind
+            m_cfg.article_agreement = "invariant"
             grammar_changes.append(
-                f"Grammaticalization (Heine & Kuteva 2002): distal demonstrative *that* eroded into definite article `{o_d}`."
+                f"Grammaticalization (Heine & Kuteva 2002): distal demonstrative *that* eroded into definite marker `{o_d}` (`{art_kind}`)."
             )
         # 2. Future tense grammaticalizes from motion/volition verb "go" or "want" (English going to / Balkan volo!)
         if "FUT" not in tenses and ("want" in evolved_syls_by_id or "walk" in evolved_syls_by_id) and rng.bernoulli(0.50):
@@ -1165,6 +1250,16 @@ def evolve_language(
         wf_weights=dict(pm.wf_weights),
         pronoun_stems=pronoun_stems,
         possessive_affixes=possessive_affixes,
+        definite_paradigm=definite_paradigm,
+        indefinite_paradigm=indefinite_paradigm,
+        suppletive_pronouns=suppletive_pronouns,
+        irregular_plurals=irregular_plurals,
+        suppletive_comparatives=suppletive_comparatives,
+        open_stem_allomorphs=open_stem_allomorphs,
+        gender_case_overrides=gender_case_overrides,
+        verb_gender_affixes=verb_gender_affixes,
+        syncretism_notes=syncretism_notes,
+        valency_orientation=pm.valency_orientation,
     )
 
     # -----------------------------------------------------------------------
@@ -1178,19 +1273,62 @@ def evolve_language(
     rel_m = _evolve_affix(ps.relativizer, rules, daughter_pt)
     gen_m = _evolve_affix(ps.genitive_linker, rules, daughter_pt)
     cop_s = _apply_rule_chain(ps.copula_stem, rules)[0]
+    exist_s = _apply_rule_chain(ps.existential_stem or ps.copula_stem, rules)[0]
+    expl_p = _evolve_affix(ps.expletive_pronoun, rules, daughter_pt) if ps.expletive_pronoun else None
+    indf_s = _evolve_affix(ps.indefinite_subj, rules, daughter_pt) if ps.indefinite_subj else None
+    aux_stems_d = {k: _apply_rule_chain(v, rules)[0] for k, v in ps.aux_stems.items()}
+    nonfin_d = {k: _evolve_affix(v, rules, daughter_pt) for k, v in ps.nonfinite_affixes.items()}
     adp_stems = {k: _apply_rule_chain(v, rules)[0] for k, v in ps.adposition_stems.items()}
     circ_post = {k: _apply_rule_chain(v, rules)[0] for k, v in ps.circumposition_post.items()}
     discourse_m = {k: _evolve_affix(v, rules, daughter_pt) for k, v in ps.discourse_markers.items()}
+    alienable_poss_m = _evolve_affix(ps.alienable_poss_marker, rules, daughter_pt) if ps.alienable_poss_marker else None
+    dom_m = _evolve_affix(ps.dom_marker, rules, daughter_pt) if ps.dom_marker else None
+    num_clfs_d = {k: _evolve_affix(v, rules, daughter_pt) for k, v in ps.numeral_classifiers.items()}
+    # Historical DOM renewal (Romance/Hindi pattern): if ACC case eroded while DOM was active,
+    # grammaticalize the dative/allative adposition ("to") as an analytic DOM particle (Spanish personal 'a')!
+    if s_cfg.differential_object_marking != "none" and "ACC" not in cases and dom_m is None and "to" in adp_stems:
+        to_o, to_ipa = daughter_pt.render_word(adp_stems["to"])
+        dom_pos = "particle_post" if s_cfg.word_order in ("SOV", "OVS", "OSV") else "particle_pre"
+        dom_m = AffixForm([s.copy() for s in adp_stems["to"]], dom_pos, "DOM", to_o, to_ipa)
+        grammar_changes.append(
+            f"DOM renewal (Romance personal 'a' cycle): ACC loss grammaticalized `{to_o}` ('to') as Differential Object Marker."
+        )
+    # Re-synthesize prep+article contractions in daughter if prepositional + pre-NP DEF
+    daughter_contractions: dict[tuple[str, str], tuple[str, str]] = {}
+    if s_cfg.adpositions == "prepositions" and definite_marker and definite_marker.position == "particle_pre":
+        d_arts = list({af.ortho: af for af in ([definite_marker] + list(definite_paradigm.values())) if af.syllables}.values())[:4]
+        for adp_k in ("in", "to", "from", "on", "of"):
+            if adp_k not in adp_stems or not adp_stems[adp_k]:
+                continue
+            as0 = adp_stems[adp_k][0]
+            for d_af in d_arts:
+                ds0 = d_af.syllables[0]
+                fused_s: list[Syllable] | None = None
+                if as0.onset and not ds0.onset:
+                    fused_s = [Syllable(onset=list(as0.onset), nucleus=ds0.nucleus, coda=list(ds0.coda), tone=ds0.tone)]
+                elif not as0.coda and ds0.onset and len(ds0.onset) == 1 and [ds0.onset[0]] in daughter_pt.valid_codas:
+                    fused_s = [Syllable(onset=list(as0.onset), nucleus=as0.nucleus, coda=[ds0.onset[0]], tone=as0.tone)]
+                if fused_s:
+                    fo, fipa = daughter_pt.render_word(fused_s)
+                    ao, _ = daughter_pt.render_word(adp_stems[adp_k])
+                    if fo and fo != ao and fo != d_af.ortho and len(fo) <= 5:
+                        daughter_contractions[(adp_k, d_af.ortho)] = (fo, fipa)
 
     if ec.enable_morphosyntactic_drift:
-        # Greenberg Universal 41: when case erodes in SOV/free languages, word order often fixes to SVO!
+        # Greenberg Universal 41: when case erodes in SOV/free languages, word order often fixes to SVO
+        # (often passing through a West-Germanic-style V2 main + conservative SOV subordinate stage!)
         if s_cfg.word_order in ("SOV", "free") and len(cases) <= 2 and centuries >= 6 and rng.bernoulli(0.60):
             old_wo = s_cfg.word_order
             s_cfg.word_order = "SVO"
+            if old_wo == "SOV" and rng.bernoulli(0.45):
+                s_cfg.word_order_variation = "v2_subordinate_sov"
+                wo_desc = "V2 main + conservative SOV subordinate (West Germanic cycle)"
+            else:
+                wo_desc = "SVO"
             if s_cfg.adpositions in ("postpositions", "none"):
                 s_cfg.adpositions = "prepositions"
             grammar_changes.append(
-                f"Syntactic drift (Greenberg Universal 41): loss of core case drove `{old_wo} → SVO` word order."
+                f"Syntactic drift (Greenberg Universal 41): loss of core case drove `{old_wo} → {wo_desc}` word order."
             )
         # Jespersen's (1917) Negation Cycle!
         if centuries >= 5 and rng.bernoulli(0.45):
@@ -1225,6 +1363,15 @@ def evolve_language(
         wals_harmony_score=ps.wals_harmony_score,
         harmony_notes=list(ps.harmony_notes),
         discourse_markers=discourse_m,
+        alienable_poss_marker=alienable_poss_m,
+        prep_article_contractions=daughter_contractions,
+        aux_stems=aux_stems_d,
+        nonfinite_affixes=nonfin_d,
+        existential_stem=exist_s,
+        expletive_pronoun=expl_p,
+        indefinite_subj=indf_s,
+        dom_marker=dom_m,
+        numeral_classifiers=num_clfs_d,
     )
 
     # -----------------------------------------------------------------------
@@ -1427,6 +1574,10 @@ def evolve_language(
         ],
     }
 
+    for lex in daughter_entries:
+        lex.phonetic_ipa = daughter_pt.render_phonetic(lex.syllables)
+    daughter_pt.populate_allophony_examples(daughter_entries)
+
     daughter_lexicon = GeneratedLexicon(entries=daughter_entries, by_id=by_id, families=dict(families), analytics=analytics)
 
     # -----------------------------------------------------------------------
@@ -1466,6 +1617,7 @@ def evolve_language(
     daughter = GeneratedLanguage(
         name=lang_name,
         endonym_ipa=endo_ipa,
+        endonym_phonetic=daughter_pt.apply_allophony_to_ipa_phrase(endo_ipa),
         slug=_slugify(f"{lang_name}-{ec.seed}"),
         seed=ec.seed,
         resolved_config=resolved_cfg,

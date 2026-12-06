@@ -12,6 +12,7 @@ Grounded in:
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -78,9 +79,11 @@ def _is_euphonious_contact(c1_ipa: str, c2_ipa: str) -> bool:
     # Liquid + almost any plain consonant (rt, rd, rk, rg, rm, rn, rs, rv, lt, ld, lk, lm, ln, ls...)
     if c1.manner in ("lateral", "trill", "tap") and c2.manner in ("plosive", "fricative", "nasal", "affricate"):
         return True
-    # Nasal + homorganic stop/affricate/fricative (mp, mb, nt, nd, ŋk, ŋg, ns, nz, mf...)
+    # Nasal + homorganic stop/affricate/fricative (mp, mb, nt, nd, ŋk, ŋg, nk, ng, ns, nz, mf...)
     if c1.manner == "nasal":
-        if c1.ipa == "n" and c2.place in ("alveolar", "dental", "postalveolar"):
+        if c1.ipa == "n" and c2.place in ("alveolar", "dental", "postalveolar", "velar", "uvular"):
+            if c2.place in ("velar", "uvular"):
+                return c2.manner in ("plosive", "fricative")
             return True
         if c1.ipa == "m" and c2.place in ("bilabial", "labiodental") and c2.manner == "plosive":
             return True
@@ -96,6 +99,303 @@ def _is_euphonious_contact(c1_ipa: str, c2_ipa: str) -> bool:
     if c1.manner == "plosive" and not c1.voiced and (c2.manner in ("lateral", "trill", "tap") or c2.ipa == "s"):
         return True
     return False
+
+
+# ---------------------------------------------------------------------------
+# True Surface Allophony Library: Underlying /Phoneme/ -> Surface [Allophone]
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class AllophonicRule:
+    id: str
+    name: str
+    notation: str          # Formal rule notation, e.g. "/p, t, k/ → [pʰ, tʰ, kʰ] / #_V"
+    environment: str       # Plain-English description
+    parallels: str         # Real-world attested parallels
+    cross_word: bool = False  # Fires across word boundaries in connected speech
+
+
+ALLOPHONIC_RULE_CATALOG: dict[str, AllophonicRule] = {
+    "initial_aspiration": AllophonicRule(
+        id="initial_aspiration",
+        name="Word-Initial & Stressed Aspiration",
+        notation="/p, t, k/ → [pʰ, tʰ, kʰ] / {#_, ˈ_}V",
+        environment="Voiceless stops are strongly aspirated in word-initial or stressed-syllable onsets (unless preceded by /s, ʃ/).",
+        parallels="English, German, Irish, Danish",
+        cross_word=False,
+    ),
+    "intervocalic_flapping": AllophonicRule(
+        id="intervocalic_flapping",
+        name="Intervocalic Alveolar Flapping",
+        notation="/t, d/ → [ɾ] / V _ V[-stress]",
+        environment="Alveolar stops /t, d/ soften to a quick tap [ɾ] between vowels in unstressed syllables.",
+        parallels="North American & Australian English, Ulster English",
+        cross_word=True,
+    ),
+    "intervocalic_spirantization": AllophonicRule(
+        id="intervocalic_spirantization",
+        name="Intervocalic Voiced Stop Spirantization",
+        notation="/b, d, ɡ/ → [β, ð, ɣ] / V _ V",
+        environment="Voiced stops /b, d, ɡ/ surface as smooth voiced fricatives [β, ð, ɣ] between vowels (including across words).",
+        parallels="Spanish, Catalan, Basque, Modern Greek",
+        cross_word=True,
+    ),
+    "intervocalic_voicing": AllophonicRule(
+        id="intervocalic_voicing",
+        name="Intervocalic Obstruent Voicing",
+        notation="/p, t, k, s/ → [b, d, ɡ, z] / V _ V",
+        environment="Plain voiceless stops and /s/ passively voice between vowels.",
+        parallels="Korean, Ainu, Western Romance lenition",
+        cross_word=True,
+    ),
+    "nasal_place_assimilation": AllophonicRule(
+        id="nasal_place_assimilation",
+        name="Coda Nasal Place Assimilation",
+        notation="/n/ → [m / ŋ / ɲ / ɴ] / _ C[lab / vel / pal / uvul]",
+        environment="Syllable-final /n/ assimilates to the place of articulation of a following consonant (even across word boundaries).",
+        parallels="Spanish, English, Dutch, Italian, Japanese",
+        cross_word=True,
+    ),
+    "post_nasal_voicing": AllophonicRule(
+        id="post_nasal_voicing",
+        name="Post-Nasal Stop Voicing",
+        notation="/p, t, k/ → [b, d, ɡ] / N _",
+        environment="Voiceless stops voice immediately after a nasal coda (m, n, ŋ).",
+        parallels="Modern Greek, Japanese, Quechua, Swahili",
+        cross_word=True,
+    ),
+    "velar_palatal_fronting": AllophonicRule(
+        id="velar_palatal_fronting",
+        name="Velar Fronting (ich-Laut)",
+        notation="/k, ɡ, x/ → [c, ɟ, ç] / _ V[+front]",
+        environment="Velar consonants advance to palatal [c, ɟ, ç] before front vowels (i, e, y, ø, ɛ, æ).",
+        parallels="German, Modern Greek, Turkish, Icelandic",
+        cross_word=False,
+    ),
+    "alveolar_palatalization": AllophonicRule(
+        id="alveolar_palatalization",
+        name="Alveolar Palatalization before High Front Vowels",
+        notation="/t, d, s, z, n, l/ → [t͡ɕ, d͡ʑ, ɕ, ʒ, ɲ, ʎ] / _ {i, j, y}",
+        environment="Coronal consonants palatalize before high front vowels /i, y/ or glide /j/.",
+        parallels="Japanese, Korean, Polish, Brazilian Portuguese",
+        cross_word=False,
+    ),
+    "dark_l_coda": AllophonicRule(
+        id="dark_l_coda",
+        name="Coda Dark-L Velarization",
+        notation="/l/ → [ɫ] / _ {C, #}",
+        environment="Clear lateral /l/ velarizes to dark [ɫ] in syllable codas and word-finally.",
+        parallels="English, Dutch, Catalan, Portuguese, Russian",
+        cross_word=False,
+    ),
+    "coda_s_aspiration": AllophonicRule(
+        id="coda_s_aspiration",
+        name="Coda /s/ Debuccalization",
+        notation="/s/ → [h] / _ {C, #}",
+        environment="Syllable-final /s/ weakens to breathy [h] before consonants and at word end.",
+        parallels="Andalusian & Caribbean Spanish, Ancient Greek",
+        cross_word=False,
+    ),
+    "coda_r_vocalization": AllophonicRule(
+        id="coda_r_vocalization",
+        name="Coda Rhotic Vocalization",
+        notation="/r, ɾ/ → [ɐ] / V _ {C, #}",
+        environment="Syllable-final rhotics vocalize into a low-central offglide [ɐ] after vowels.",
+        parallels="German, Danish, Non-Rhotic English",
+        cross_word=False,
+    ),
+    "word_final_devoicing": AllophonicRule(
+        id="word_final_devoicing",
+        name="Word-Final Obstruent Devoicing",
+        notation="/b, d, ɡ, v, z, ʒ/ → [p, t, k, f, s, ʃ] / _#",
+        environment="Underlyingly voiced obstruents devoice at the end of a word (reappearing voiced before vowel-initial suffixes).",
+        parallels="Dutch, German, Russian, Polish, Turkish",
+        cross_word=False,
+    ),
+    "unreleased_final_stops": AllophonicRule(
+        id="unreleased_final_stops",
+        name="Unreleased Word-Final Stops",
+        notation="/p, t, k/ → [p̚, t̚, k̚] / _#",
+        environment="Word-final voiceless stops are held without audible burst release.",
+        parallels="Korean, Cantonese, Thai, Vietnamese, English",
+        cross_word=False,
+    ),
+    "regressive_vowel_nasalization": AllophonicRule(
+        id="regressive_vowel_nasalization",
+        name="Pre-Nasal Vowel Nasalization",
+        notation="/V/ → [Ṽ] / _ N$",
+        environment="Oral vowels acquire anticipatory nasalization before a tautosyllabic nasal coda.",
+        parallels="English, Spanish, Korean, Mandarin",
+        cross_word=False,
+    ),
+    "emphatic_uvular_backing": AllophonicRule(
+        id="emphatic_uvular_backing",
+        name="Uvular / Pharyngeal Vowel Retraction",
+        notation="/i, e, a, u/ → [ɪ, ɛ, ɑ, ɔ] / {q, χ, ʁ, ħ, ʕ, Cˤ}",
+        environment="Vowels adjacent to uvular, pharyngeal, or emphatic consonants lower and retract.",
+        parallels="Arabic, Berber, Salish, Northwest Caucasian",
+        cross_word=False,
+    ),
+    "unstressed_vowel_reduction": AllophonicRule(
+        id="unstressed_vowel_reduction",
+        name="Unstressed Vowel Reduction",
+        notation="/a, e, o/ → [ə], /i, u/ → [ɪ, ʊ] / V[-stress, -long]",
+        environment="Short unstressed vowels in weak syllables centralize toward schwa [ə] or lax [ɪ, ʊ].",
+        parallels="English, Dutch, Russian, Catalan, European Portuguese",
+        cross_word=False,
+    ),
+    "high_vowel_devoicing": AllophonicRule(
+        id="high_vowel_devoicing",
+        name="High-Vowel Devoicing",
+        notation="/i, u/ → [i̥, u̥] / C[-voice] _ {C[-voice], #}",
+        environment="Short high vowels /i, u/ whisper/devoice between voiceless obstruents or word-finally after a voiceless consonant.",
+        parallels="Japanese, Québécois French, Andean Spanish",
+        cross_word=False,
+    ),
+    "open_syllable_lengthening": AllophonicRule(
+        id="open_syllable_lengthening",
+        name="Stressed Open-Syllable Half-Lengthening",
+        notation="/V/ → [Vˑ] / ˈ(C) _ .",
+        environment="Stressed vowels in non-final open syllables naturally lengthen slightly.",
+        parallels="Italian, Icelandic, German",
+        cross_word=False,
+    ),
+}
+
+_VOICELESS_OBSTRUENTS = {"p", "t", "k", "q", "c", "ʈ", "pʰ", "tʰ", "kʰ", "f", "θ", "s", "ʃ", "ʂ", "ç", "x", "χ", "ħ", "h", "t͡s", "t͡ʃ", "t͡ɕ", "ɕ"}
+_DEVOICE_ALLO = {"b": "p", "d": "t", "ɡ": "k", "v": "f", "z": "s", "ʒ": "ʃ", "ð": "θ", "ɣ": "x", "d͡ʒ": "t͡ʃ", "d͡z": "t͡s", "d͡ʑ": "t͡ɕ", "ʑ": "ɕ"}
+_POST_NASAL_VOICE = {"p": "b", "t": "d", "k": "ɡ"}
+_SPIRANTIZE_MAP = {"b": "β", "d": "ð", "ɡ": "ɣ"}
+_IV_VOICE_MAP = {"p": "b", "t": "d", "k": "ɡ", "s": "z"}
+_BACK_TRIGGERS = {"q", "χ", "ʁ", "ħ", "ʕ", "tˤ", "dˤ", "sˤ", "qʰ", "qʼ", "qʷ"}
+
+
+def select_allophonic_rules(
+    phonology: PhonologySystem,
+    pt: PhonotacticsConfig,
+    final_codas: list[list[str]],
+    rng: SeededRNG,
+) -> list[AllophonicRule]:
+    """Select a typologically coherent, contrast-respecting set of active surface allophonic rules."""
+    depth = pt.allophony_depth
+    if depth == "none":
+        return []
+    target_n = {"minimal": 2, "moderate": 4, "rich": 6}.get(depth, 4)
+
+    c_set = set(phonology.consonant_ipas)
+    v_set = set(phonology.vowel_ipas)
+    coda_singles = {c[-1] for c in final_codas if c}
+    has_codas = pt.coda_restriction != "none_open" and bool(coda_singles)
+    laryn = phonology.resolved_config.laryngeal_series
+    aesthetic = phonology.aesthetic_profile
+
+    # Weighted candidate pool (rule_id -> weight) strictly filtered by inventory compatibility
+    scored: dict[str, float] = {}
+
+    if "n" in c_set and has_codas:
+        scored["nasal_place_assimilation"] = 3.2 if pt.nasal_assimilation else 1.5
+
+    # Only aspirate plain voiceless stops if the language does NOT already have phonemic aspirates!
+    if ({"p", "t", "k"} & c_set) and laryn not in ("voiceless_aspirated", "three_way", "four_way_breathy"):
+        scored["initial_aspiration"] = 2.6 if pt.stress != "none" else 1.1
+
+    if {"b", "d", "ɡ"} & c_set:
+        if any(c in coda_singles for c in ("b", "d", "ɡ", "v", "z", "ʒ", "d͡ʒ")):
+            scored["word_final_devoicing"] = 3.8 if pt.final_devoicing else 1.3
+        scored["intervocalic_spirantization"] = 2.4 if pt.intervocalic_lenition else 1.1
+    elif {"p", "t", "k"} & c_set:
+        # Languages without voiced stops often voice plain stops intervocalically or post-nasally (Korean/Ainu!)
+        scored["intervocalic_voicing"] = 2.6 if pt.intervocalic_lenition else 1.7
+
+    if {"t", "d"} & c_set and pt.stress != "none":
+        scored["intervocalic_flapping"] = 1.6 if pt.intervocalic_lenition else 1.1
+
+    if {"k", "ɡ", "x"} & c_set and ({"i", "e", "y", "ø", "ɛ", "æ"} & v_set):
+        scored["velar_palatal_fronting"] = 2.4 if pt.palatalization else 1.3
+
+    if ({"t", "s", "n", "l"} & c_set) and ({"i", "y"} & v_set):
+        scored["alveolar_palatalization"] = 2.2 if pt.palatalization else 1.0
+
+    if "l" in c_set and "l" in coda_singles:
+        scored["dark_l_coda"] = 2.0
+
+    if {"p", "t", "k"} & coda_singles:
+        scored["unreleased_final_stops"] = 1.8
+
+    if ({"m", "n", "ŋ"} & coda_singles) and ({"p", "t", "k"} & c_set):
+        scored["post_nasal_voicing"] = 1.4
+
+    if ({"m", "n", "ŋ"} & coda_singles) and not phonology.resolved_config.vowel_nasality:
+        scored["regressive_vowel_nasalization"] = 1.7
+
+    if _BACK_TRIGGERS & c_set:
+        scored["emphatic_uvular_backing"] = 3.4
+
+    if pt.stress not in ("none",) and pt.tone not in ("contour", "three_level"):
+        if aesthetic in ("celtic_fluid", "nordic_crisp", "harsh_guttural") or pt.unstressed_syncope:
+            scored["unstressed_vowel_reduction"] = 2.3
+        else:
+            scored["unstressed_vowel_reduction"] = 0.85
+
+    if ({"i", "u"} & v_set) and (len(_VOICELESS_OBSTRUENTS & c_set) >= 3) and pt.tone in ("none", "pitch_accent"):
+        scored["high_vowel_devoicing"] = 1.8 if pt.syllable_complexity == "simple" else 0.9
+
+    if not phonology.resolved_config.vowel_length and pt.stress not in ("none",) and pt.tone == "none":
+        scored["open_syllable_lengthening"] = 1.4
+
+    if "s" in coda_singles and "h" in c_set:
+        scored["coda_s_aspiration"] = 0.9
+
+    if ({"r", "ɾ"} & coda_singles) and pt.stress != "none":
+        scored["coda_r_vocalization"] = 1.2 if aesthetic in ("celtic_fluid", "nordic_crisp") else 0.7
+
+    # Guarantee explicitly enabled morphophonological flags surface as real allophony
+    picked_ids: list[str] = []
+    if pt.final_devoicing and "word_final_devoicing" in scored:
+        picked_ids.append("word_final_devoicing")
+    if pt.nasal_assimilation and "nasal_place_assimilation" in scored and len(picked_ids) < target_n:
+        picked_ids.append("nasal_place_assimilation")
+    if (_BACK_TRIGGERS & c_set) and "emphatic_uvular_backing" in scored and len(picked_ids) < target_n:
+        picked_ids.append("emphatic_uvular_backing")
+
+    # Mutually exclusive groups so surface forms stay natural & readable
+    iv_group = {"intervocalic_flapping", "intervocalic_spirantization", "intervocalic_voicing"}
+    coda_lenite_group = {"coda_s_aspiration", "coda_r_vocalization"}
+
+    remaining = [k for k in scored if k not in picked_ids]
+    while remaining and len(picked_ids) < target_n:
+        weights = [scored[k] for k in remaining]
+        choice = rng.choices(remaining, weights=weights, k=1)[0]
+        remaining.remove(choice)
+        if choice in iv_group and (iv_group & set(picked_ids)):
+            continue
+        if choice in coda_lenite_group and (coda_lenite_group & set(picked_ids)):
+            continue
+        picked_ids.append(choice)
+
+    # Order rules in natural phonological feeding order
+    natural_order = [
+        "nasal_place_assimilation",
+        "post_nasal_voicing",
+        "velar_palatal_fronting",
+        "alveolar_palatalization",
+        "initial_aspiration",
+        "intervocalic_spirantization",
+        "intervocalic_flapping",
+        "intervocalic_voicing",
+        "dark_l_coda",
+        "coda_s_aspiration",
+        "coda_r_vocalization",
+        "word_final_devoicing",
+        "unreleased_final_stops",
+        "emphatic_uvular_backing",
+        "regressive_vowel_nasalization",
+        "open_syllable_lengthening",
+        "unstressed_vowel_reduction",
+        "high_vowel_devoicing",
+    ]
+    ordered = [ALLOPHONIC_RULE_CATALOG[rid] for rid in natural_order if rid in picked_ids]
+    return ordered
 
 
 @dataclass
@@ -117,6 +417,20 @@ class PhonotacticSystem:
     signature_verb_endings: list[str]
     harmony_pairs: dict[str, dict[str, str]]  # feature_val -> {src_v: harmonized_v}
     neutral_vowels: set[str]
+    # Positional Phonotactic Asymmetries (word-initial vs medial vs word-final pools)
+    initial_onsets: list[list[str]] = field(default_factory=list)
+    initial_onset_weights: list[float] = field(default_factory=list)
+    medial_onsets: list[list[str]] = field(default_factory=list)
+    medial_onset_weights: list[float] = field(default_factory=list)
+    medial_codas: list[list[str]] = field(default_factory=list)
+    medial_coda_weights: list[float] = field(default_factory=list)
+    final_codas: list[list[str]] = field(default_factory=list)
+    final_coda_weights: list[float] = field(default_factory=list)
+    positional_profile: dict[str, Any] = field(default_factory=dict)
+    # True Surface Allophony (/phoneme/ -> [allophone])
+    allophonic_rules: list[AllophonicRule] = field(default_factory=list)
+    allophony_examples: dict[str, list[dict[str, str]]] = field(default_factory=dict)
+    positional_examples: dict[str, list[dict[str, str]]] = field(default_factory=dict)
 
     def sample_syllable(
         self,
@@ -128,7 +442,16 @@ class PhonotacticSystem:
         harmony_class: str | None = None,
         prefer_c_set: set[str] | None = None,
         prefer_v_set: set[str] | None = None,
+        position: str = "medial",  # "initial" | "medial" | "final" | "mono"
     ) -> Syllable:
+        # Position-aware onset pool (word-initial vs medial asymmetry!)
+        if position in ("initial", "mono") and self.initial_onsets:
+            o_pool, o_w = self.initial_onsets, self.initial_onset_weights
+        elif position in ("medial", "final") and self.medial_onsets:
+            o_pool, o_w = self.medial_onsets, self.medial_onset_weights
+        else:
+            o_pool, o_w = self.valid_onsets, self.onset_weights
+
         # Onset selection
         if allow_onsetless and rng.bernoulli(0.24):
             onset: list[str] = []
@@ -136,15 +459,15 @@ class PhonotacticSystem:
             if prefer_c_set and rng.bernoulli(0.45):
                 cands = [
                     (o, w)
-                    for o, w in zip(self.valid_onsets, self.onset_weights)
+                    for o, w in zip(o_pool, o_w)
                     if o and o[0] in prefer_c_set
                 ]
                 if cands:
                     onset = list(rng.choices([x[0] for x in cands], weights=[x[1] for x in cands], k=1)[0])
                 else:
-                    onset = list(rng.choices(self.valid_onsets, weights=self.onset_weights, k=1)[0])
+                    onset = list(rng.choices(o_pool, weights=o_w, k=1)[0])
             else:
-                onset = list(rng.choices(self.valid_onsets, weights=self.onset_weights, k=1)[0])
+                onset = list(rng.choices(o_pool, weights=o_w, k=1)[0])
 
         # Nucleus selection
         nucs = self.valid_nuclei
@@ -176,9 +499,17 @@ class PhonotacticSystem:
                 if alt:
                     nucleus = rng.choice(alt)
 
+        # Position-aware coda pool (word-final vs word-medial asymmetry!)
+        if position in ("final", "mono") and self.final_codas:
+            c_pool, c_w = self.final_codas, self.final_coda_weights
+        elif position in ("initial", "medial") and self.medial_codas:
+            c_pool, c_w = self.medial_codas, self.medial_coda_weights
+        else:
+            c_pool, c_w = self.valid_codas, self.coda_weights
+
         # Coda selection
         coda: list[str] = []
-        if allow_coda and not force_open and not force_light and self.valid_codas:
+        if allow_coda and not force_open and not force_light and c_pool:
             # Probability of closed syllable depends on syllable complexity & coda restriction
             coda_prob = {
                 "none_open": 0.0,
@@ -191,7 +522,7 @@ class PhonotacticSystem:
             if len(onset) >= 2 and ("ː" in nucleus or len(nucleus) == 2):
                 coda_prob *= 0.45
             if rng.bernoulli(coda_prob):
-                coda = list(rng.choices(self.valid_codas, weights=self.coda_weights, k=1)[0])
+                coda = list(rng.choices(c_pool, weights=c_w, k=1)[0])
                 # Avoid identical onset & coda single consonant (OCP/aesthetic anti-stutter like "tat", "kok")
                 if len(onset) == 1 and len(coda) == 1 and onset[0] == coda[0] and rng.bernoulli(0.85):
                     coda = []
@@ -272,6 +603,7 @@ class PhonotacticSystem:
                 and (is_last or rng.bernoulli(0.38))
             )
 
+            pos_tag = "mono" if target_syllables == 1 else ("initial" if is_first else ("final" if is_last else "medial"))
             syl = self.sample_syllable(
                 rng,
                 allow_onsetless=allow_onsetless,
@@ -280,6 +612,7 @@ class PhonotacticSystem:
                 harmony_class=h_class,
                 prefer_c_set=prefer_c if is_first else None,
                 prefer_v_set=prefer_v if is_first else None,
+                position=pos_tag,
             )
 
             # Never put glottal stop /ʔ/ word-initially (keep crisp & medial between vowels!)
@@ -600,8 +933,11 @@ class PhonotacticSystem:
         c_set = set(self.phonology.consonant_ipas)
         cfg = self.resolved_config
 
-        # 1. Nasal place assimilation across syllable boundaries (n + p/b -> m + p/b, n + k/g -> ŋ + k/g)
-        if cfg.nasal_assimilation:
+        # 1. Nasal place assimilation across syllable boundaries
+        # When `nasal_place_assimilation` is handled as surface allophony, preserve underlying /n/
+        # before velars/uvulars so spelling & phonemic /tan.ko/ contrast naturally with surface [taŋ.ko]!
+        has_surface_nasal = any(r.id == "nasal_place_assimilation" for r in self.allophonic_rules)
+        if cfg.nasal_assimilation and not has_surface_nasal:
             for i in range(len(syls) - 1):
                 if syls[i].coda and syls[i + 1].onset:
                     c1 = syls[i].coda[-1]
@@ -674,8 +1010,11 @@ class PhonotacticSystem:
                             syls[i].onset[0] = cand
                             break
 
-        # 5. Final obstruent devoicing (German/Russian/Dutch-like!)
-        if cfg.final_devoicing and syls[-1].coda:
+        # 5. Final obstruent devoicing (only rewrite underlying phonemes if surface allophony is disabled;
+        # when surface allophony handles `word_final_devoicing`, preserve underlying voiced /d, b, ɡ/ in spelling
+        # & phonemic /.../ so plural/suffixed forms re-surface voiced just like Dutch *hond/honden* & German *Rad/Räder*!)
+        has_surface_devoicing = any(r.id == "word_final_devoicing" for r in self.allophonic_rules)
+        if cfg.final_devoicing and not has_surface_devoicing and syls[-1].coda:
             devoice_map = {"b": "p", "d": "t", "ɡ": "k", "v": "f", "z": "s", "ʒ": "ʃ", "ð": "θ", "ɣ": "x", "d͡ʒ": "t͡ʃ", "d͡z": "t͡s"}
             last_c = syls[-1].coda[-1]
             if last_c in devoice_map and devoice_map[last_c] in c_set:
@@ -1183,6 +1522,136 @@ class PhonotacticSystem:
             return syls, True
         return syls, False
 
+    def apply_infix(
+        self,
+        syllables: list[Syllable],
+        infix_syls: list[Syllable],
+    ) -> tuple[list[Syllable], str, bool]:
+        """
+        True Post-Initial-Onset Infixation (Yu 2007; Tagalog *sulat -> s<um>ulat*, *basa -> b<in>asa*):
+        Inserts a VC infix (e.g., `-um-`, `-in-`, `-ar-`) immediately after the stem's initial onset,
+        resyllabifying cleanly (`C1 + V_inf . C_inf + V1...` — preserving CV rhythm even in open-syllable languages!).
+        Returns `(new_syllables, leipzig_segmented_str, changed)`.
+        """
+        if not syllables or not infix_syls:
+            o, _ = self.render_word(syllables)
+            return [s.copy() for s in syllables], o, False
+
+        syls = [s.copy() for s in syllables]
+        inf = infix_syls[0].copy()
+        # Harmonize infix vowel if vowel harmony is active
+        if self.resolved_config.vowel_harmony != "none":
+            hc = self.determine_harmony_class(syls)
+            if hc:
+                inf.nucleus = self.harmonize_nucleus(inf.nucleus, hc)
+
+        inf_v = inf.nucleus
+        inf_c = inf.coda[0] if inf.coda else (inf.onset[0] if inf.onset else "")
+        inf_o = self.phonology.romanize_segment(inf_v) + (self.phonology.romanize_segment(inf_c) if inf_c else "")
+        stem_o, _ = self.render_word(syls)
+        s0 = syls[0]
+
+        if not s0.onset:
+            # Vowel-initial stem: prefixes cleanly just like Tagalog *aral -> um-aral*!
+            pref = [Syllable(onset=[], nucleus=inf_v, coda=[inf_c] if inf_c else [], tone=inf.tone)]
+            joined = self.join_morphemes(pref, syls)
+            return joined, f"{inf_o}-{stem_o}", True
+
+        # Split right after initial onset: [Onset, V_inf, []] + [[C_inf], V_stem, Coda_stem] + rest
+        onset_o = "".join(self.phonology.romanize_segment(c) for c in s0.onset)
+        rest_o = stem_o[len(onset_o):] if stem_o.startswith(onset_o) else stem_o
+        new_s0 = Syllable(onset=list(s0.onset), nucleus=inf_v, coda=[], tone=inf.tone or s0.tone)
+        new_s1 = Syllable(
+            onset=[inf_c] if inf_c else [self.glide_epenthesis_c],
+            nucleus=s0.nucleus,
+            coda=list(s0.coda),
+            tone=s0.tone,
+        )
+        combined = [new_s0, new_s1] + syls[1:]
+        seg = f"{onset_o}<{inf_o}>{rest_o}"
+        return self.apply_phonological_rules(combined), seg, True
+
+    def apply_circumfix(
+        self,
+        syllables: list[Syllable],
+        pre_syls: list[Syllable],
+        suf_syls: list[Syllable],
+        suf_mode: str = "concat",
+        suf_param: str = "",
+    ) -> tuple[list[Syllable], str, str, bool]:
+        """
+        Simultaneous Circumfixation (German *ge-mach-t*, Indonesian *ke-raja-an*, Georgian *me-p'ur-e*):
+        Wraps both sides of a stem in one discontinuous morpheme.
+        Returns `(new_syllables, pre_ortho, suf_ortho, changed)`.
+        """
+        if not syllables or not pre_syls:
+            return [s.copy() for s in syllables], "", "", False
+
+        cur = self.join_morphemes(pre_syls, syllables)
+        pre_o, _ = self.render_word(pre_syls)
+        suf_o = ""
+        if suf_mode == "coda_c" and suf_param:
+            cur, suf_o = self.attach_coda_consonant(cur, suf_param)
+        elif suf_mode == "replace_vowel" and suf_syls:
+            cur, _disp, suf_o = self.attach_replacing_suffix(cur, suf_syls)
+        elif suf_syls:
+            h_suf = [s.copy() for s in suf_syls]
+            if self.resolved_config.vowel_harmony != "none":
+                hc = self.determine_harmony_class(cur)
+                if hc:
+                    for s in h_suf:
+                        s.nucleus = self.harmonize_nucleus(s.nucleus, hc)
+            suf_o, _ = self.render_word(h_suf)
+            cur = self.join_morphemes(cur, suf_syls)
+        return cur, pre_o, suf_o, True
+
+    def apply_partial_reduplication(
+        self,
+        syllables: list[Syllable],
+        pattern: str = "cv_pre",
+        fixed_v: str = "",
+    ) -> tuple[list[Syllable], str, str, bool]:
+        """
+        Cross-Linguistic Partial Reduplication (Rubino WALS Ch. 27; McCarthy & Prince 1995):
+          - `cv_pre`     : Initial C₁V~ copy (Tagalog *ba~basa*, Austronesian)
+          - `cv_fixed_e` : Initial C₁ + fixed vowel (Ancient Greek *le~loipa*, Sanskrit *da~dā-*)
+          - `cvc_pre`    : Heavy C₁VC₂~ prefix copy (Ilokano *kal~kaldíŋ*, Agta)
+          - `vc_suf`     : Final ~VC / ~CV suffixal partial copy (Chamorro / Austronesian *tara~ra*)
+        Returns `(new_syllables, reduplicant_ortho, side ("pre"|"suf"), changed)`.
+        """
+        if not syllables:
+            return [], "", "pre", False
+        syls = [s.copy() for s in syllables]
+
+        if pattern == "vc_suf":
+            last = syls[-1]
+            if last.coda:
+                # Copy final -VC (resyllabified if needed)
+                red = [Syllable(onset=[], nucleus=last.base_vowel(), coda=list(last.coda[:1]), tone=last.tone)]
+            else:
+                # Copy final -CV syllable
+                red = [Syllable(onset=list(last.onset[:1]), nucleus=last.base_vowel(), coda=[], tone=last.tone)]
+            red_o, _ = self.render_word(red)
+            return self.join_morphemes(syls, red), red_o, "suf", True
+
+        s0 = syls[0]
+        red_onset = list(s0.onset[:1])
+        if pattern == "cv_fixed_e":
+            v_set = set(self.phonology.vowel_ipas)
+            fv = fixed_v if (fixed_v and fixed_v in v_set) else next((v for v in ("e", "i", "a", "ə") if v in v_set), s0.base_vowel())
+            red = [Syllable(onset=red_onset, nucleus=fv, coda=[], tone=s0.tone)]
+        elif pattern == "cvc_pre" and self.resolved_config.coda_restriction != "none_open":
+            # Grab first syllable's coda or second syllable's onset consonant as coda if legal
+            cand_c = s0.coda[0] if s0.coda else (syls[1].onset[0] if len(syls) >= 2 and syls[1].onset else "")
+            use_coda = [cand_c] if (cand_c and [cand_c] in self.valid_codas and (not s0.onset or _is_euphonious_contact(cand_c, s0.onset[0]))) else []
+            red = [Syllable(onset=red_onset, nucleus=s0.base_vowel(), coda=use_coda, tone=s0.tone)]
+        else:
+            # Classic Tagalog/Austronesian light C₁V~ prefix reduplication
+            red = [Syllable(onset=red_onset, nucleus=s0.base_vowel(), coda=[], tone=s0.tone)]
+
+        red_o, _ = self.render_word(red)
+        return self.join_morphemes(red, syls), red_o, "pre", True
+
     def extract_consonant_skeleton(self, syllables: list[Syllable]) -> list[str]:
         """Extract up to 3 primary root consonants from any stem for Semitic broken-plural / vocalic inflection."""
         cons: list[str] = []
@@ -1370,6 +1839,440 @@ class PhonotacticSystem:
         ipa = "/" + ".".join(ipa_parts) + "/"
         return ortho, ipa
 
+    # -----------------------------------------------------------------------
+    # Surface Allophony Realization: Underlying /Phonemic/ -> Surface [Phonetic]
+    # -----------------------------------------------------------------------
+
+    def _apply_rule_ids_to_syllables(
+        self,
+        syllables: list[Syllable],
+        rule_ids: list[str],
+        stress_idx: int,
+        prev_word_final_c: str | None = None,
+        prev_word_ends_vowel: bool = False,
+        next_word_init_c: str | None = None,
+        next_word_starts_vowel: bool = False,
+    ) -> list[Syllable]:
+        """Run an ordered list of surface allophonic rules on a word's syllables."""
+        if not syllables or not rule_ids:
+            return [s.copy() for s in syllables]
+
+        syls = [s.copy() for s in syllables]
+        n = len(syls)
+        front_vowels = {"i", "e", "y", "ø", "ɛ", "œ", "æ", "ɪ"}
+        high_front_vowels = {"i", "y", "ɪ"}
+        nasals = {"m", "n", "ŋ", "ɲ", "ɳ", "ɴ"}
+
+        def _assimilate_nasal(nas: str, fol: str) -> str:
+            if nas != "n":
+                return nas
+            c_obj = CONSONANT_DB.get(fol)
+            if not c_obj:
+                return nas
+            if c_obj.place in ("bilabial", "labiodental"):
+                return "m"
+            if c_obj.place == "velar":
+                return "ŋ"
+            if c_obj.place in ("palatal", "postalveolar"):
+                return "ɲ"
+            if c_obj.place == "uvular":
+                return "ɴ"
+            return nas
+
+        for rid in rule_ids:
+            if rid == "nasal_place_assimilation":
+                for i in range(n):
+                    if not syls[i].coda:
+                        continue
+                    # Within a multi-C coda (e.g. -nk -> -ŋk, -np -> -mp)
+                    if len(syls[i].coda) >= 2 and syls[i].coda[0] == "n":
+                        syls[i].coda[0] = _assimilate_nasal("n", syls[i].coda[1])
+                    # Across syllable boundary
+                    if i + 1 < n and syls[i + 1].onset:
+                        syls[i].coda[-1] = _assimilate_nasal(syls[i].coda[-1], syls[i + 1].onset[0])
+                    # Across word boundary in connected speech
+                    elif i == n - 1 and next_word_init_c:
+                        syls[i].coda[-1] = _assimilate_nasal(syls[i].coda[-1], next_word_init_c)
+
+            elif rid == "post_nasal_voicing":
+                for i in range(n):
+                    if syls[i].onset and syls[i].onset[0] in _POST_NASAL_VOICE:
+                        if i > 0 and syls[i - 1].coda and syls[i - 1].coda[-1] in nasals:
+                            syls[i].onset[0] = _POST_NASAL_VOICE[syls[i].onset[0]]
+                        elif i == 0 and prev_word_final_c and prev_word_final_c in nasals:
+                            syls[i].onset[0] = _POST_NASAL_VOICE[syls[i].onset[0]]
+                    if len(syls[i].coda) >= 2 and syls[i].coda[0] in nasals and syls[i].coda[1] in _POST_NASAL_VOICE:
+                        syls[i].coda[1] = _POST_NASAL_VOICE[syls[i].coda[1]]
+
+            elif rid == "velar_palatal_fronting":
+                vel_map = {"k": "c", "ɡ": "ɟ", "x": "ç"}
+                for s in syls:
+                    bv = s.base_vowel()
+                    if bv in front_vowels and s.onset and s.onset[-1] in vel_map:
+                        s.onset[-1] = vel_map[s.onset[-1]]
+
+            elif rid == "alveolar_palatalization":
+                pal_map = {"t": "t͡ɕ", "d": "d͡ʑ", "s": "ɕ", "z": "ʑ", "n": "ɲ", "l": "ʎ"}
+                for s in syls:
+                    bv = s.base_vowel()
+                    if s.onset:
+                        if len(s.onset) >= 2 and s.onset[-1] == "j" and s.onset[-2] in pal_map:
+                            s.onset[-2] = pal_map[s.onset[-2]]
+                        elif bv in high_front_vowels and s.onset[-1] in pal_map:
+                            s.onset[-1] = pal_map[s.onset[-1]]
+
+            elif rid == "initial_aspiration":
+                asp_map = {"p": "pʰ", "t": "tʰ", "k": "kʰ"}
+                for idx, s in enumerate(syls):
+                    # Aspirate in word-initial or stressed onset, NOT after /s, ʃ/ (English spin/star!)
+                    if not s.onset:
+                        continue
+                    if len(s.onset) >= 2 and s.onset[0] in ("s", "ʃ"):
+                        continue
+                    if (idx == 0 or idx == stress_idx) and s.onset[0] in asp_map:
+                        s.onset[0] = asp_map[s.onset[0]]
+
+            elif rid == "intervocalic_spirantization":
+                for idx, s in enumerate(syls):
+                    if len(s.onset) == 1 and s.onset[0] in _SPIRANTIZE_MAP:
+                        intervoc = (idx > 0 and not syls[idx - 1].coda) or (idx == 0 and prev_word_ends_vowel)
+                        if intervoc:
+                            s.onset[0] = _SPIRANTIZE_MAP[s.onset[0]]
+
+            elif rid == "intervocalic_flapping":
+                for idx, s in enumerate(syls):
+                    if len(s.onset) == 1 and s.onset[0] in ("t", "d"):
+                        # Unstressed intervocalic alveolar stop -> flap [ɾ]
+                        if idx > 0 and not syls[idx - 1].coda and idx != stress_idx:
+                            s.onset[0] = "ɾ"
+                # Word-final /t, d/ before vowel-initial next word in connected speech (English "get it" [ɡɛɾɪt]!)
+                if next_word_starts_vowel and len(syls[-1].coda) == 1 and syls[-1].coda[0] in ("t", "d"):
+                    syls[-1].coda[0] = "ɾ"
+
+            elif rid == "intervocalic_voicing":
+                for idx, s in enumerate(syls):
+                    if len(s.onset) == 1 and s.onset[0] in _IV_VOICE_MAP:
+                        intervoc = (idx > 0 and not syls[idx - 1].coda) or (idx == 0 and prev_word_ends_vowel)
+                        if intervoc:
+                            s.onset[0] = _IV_VOICE_MAP[s.onset[0]]
+
+            elif rid == "dark_l_coda":
+                for s in syls:
+                    if s.coda:
+                        s.coda = ["ɫ" if c == "l" else c for c in s.coda]
+
+            elif rid == "coda_s_aspiration":
+                for s in syls:
+                    if s.coda:
+                        s.coda = ["h" if c == "s" else c for c in s.coda]
+
+            elif rid == "coda_r_vocalization":
+                for s in syls:
+                    if s.coda and s.coda[-1] in ("r", "ɾ"):
+                        s.coda[-1] = "ɐ"
+
+            elif rid == "word_final_devoicing":
+                if syls[-1].coda:
+                    # Devoice entire final obstruent cluster if applicable (e.g., -nd -> -nt, -z -> -s)
+                    if syls[-1].coda[-1] in _DEVOICE_ALLO:
+                        syls[-1].coda[-1] = _DEVOICE_ALLO[syls[-1].coda[-1]]
+
+            elif rid == "unreleased_final_stops":
+                if syls[-1].coda and syls[-1].coda[-1] in ("p", "t", "k") and not next_word_starts_vowel:
+                    syls[-1].coda[-1] = syls[-1].coda[-1] + "̚"
+
+            elif rid == "emphatic_uvular_backing":
+                back_v = {"i": "ɪ", "e": "ɛ", "a": "ɑ", "u": "ɔ", "o": "ɔ"}
+                for idx, s in enumerate(syls):
+                    adj = set(s.onset) | set(s.coda)
+                    if idx > 0 and syls[idx - 1].coda:
+                        adj.add(syls[idx - 1].coda[-1])
+                    if idx + 1 < n and syls[idx + 1].onset:
+                        adj.add(syls[idx + 1].onset[0])
+                    if adj & _BACK_TRIGGERS:
+                        bv = s.base_vowel()
+                        if bv in back_v and len(s.nucleus.replace("ː", "").replace("\u0303", "")) == 1:
+                            s.nucleus = back_v[bv] + ("ː" if "ː" in s.nucleus else "") + ("\u0303" if "\u0303" in s.nucleus else "")
+
+            elif rid == "regressive_vowel_nasalization":
+                for s in syls:
+                    if s.coda and s.coda[0] in nasals and "\u0303" not in s.nucleus:
+                        raw = s.nucleus.replace("ː", "")
+                        if len(raw) == 1:
+                            s.nucleus = raw + "\u0303" + ("ː" if "ː" in s.nucleus else "")
+
+            elif rid == "open_syllable_lengthening":
+                if 0 <= stress_idx < n:
+                    st_s = syls[stress_idx]
+                    if not st_s.coda and "ː" not in st_s.nucleus and "ˑ" not in st_s.nucleus and len(st_s.nucleus.replace("\u0303", "")) == 1:
+                        if n >= 2 and stress_idx < n - 1:
+                            st_s.nucleus = st_s.nucleus + "ˑ"
+
+            elif rid == "unstressed_vowel_reduction":
+                if n >= 2 and stress_idx >= 0:
+                    red_map = {"a": "ə", "e": "ə", "o": "ə", "ɛ": "ə", "ɔ": "ə", "æ": "ə", "i": "ɪ", "u": "ʊ"}
+                    for idx, s in enumerate(syls):
+                        if idx == stress_idx or "ː" in s.nucleus or "ˑ" in s.nucleus or "\u0303" in s.nucleus:
+                            continue
+                        raw = s.nucleus
+                        if len(raw) == 1 and raw in red_map:
+                            # Keep word-initial vowel slightly clearer unless 3+ syllables
+                            if idx == 0 and n == 2 and not s.onset:
+                                continue
+                            s.nucleus = red_map[raw]
+
+            elif rid == "high_vowel_devoicing":
+                for idx, s in enumerate(syls):
+                    if idx == stress_idx and n > 1:
+                        continue
+                    if s.nucleus in ("i", "u") and s.onset and s.onset[-1] in _VOICELESS_OBSTRUENTS:
+                        fol_vless = (
+                            (s.coda and s.coda[0] in _VOICELESS_OBSTRUENTS)
+                            or (not s.coda and idx + 1 < n and syls[idx + 1].onset and syls[idx + 1].onset[0] in _VOICELESS_OBSTRUENTS)
+                            or (not s.coda and idx == n - 1 and (not next_word_init_c or next_word_init_c in _VOICELESS_OBSTRUENTS))
+                        )
+                        if fol_vless:
+                            s.nucleus = s.nucleus + "\u0325"  # combining ring below (i̥, u̥)
+
+        return syls
+
+    def _format_syllables_brackets(self, syllables: list[Syllable], stress_idx: int) -> str:
+        parts: list[str] = []
+        for idx, syl in enumerate(syllables):
+            ipa_onset = "".join(syl.onset)
+            ipa_nuc = syl.nucleus
+            if syl.tone and syl.tone in TONE_IPA_MARK:
+                ipa_nuc = ipa_nuc[0] + TONE_IPA_MARK[syl.tone] + ipa_nuc[1:]
+            ipa_coda = "".join(syl.coda)
+            ipa_syl = ipa_onset + ipa_nuc + ipa_coda
+            if idx == stress_idx and len(syllables) > 1:
+                ipa_syl = "ˈ" + ipa_syl
+            parts.append(ipa_syl)
+        return "[" + ".".join(parts) + "]"
+
+    def render_phonetic(self, syllables: list[Syllable]) -> str:
+        """Render the narrow surface phonetic transcription `[...]` applying active allophonic rules."""
+        if not syllables:
+            return "[]"
+        stress_idx = self.stress_index(syllables)
+        rule_ids = [r.id for r in self.allophonic_rules]
+        surf = self._apply_rule_ids_to_syllables(syllables, rule_ids, stress_idx)
+        return self._format_syllables_brackets(surf, stress_idx)
+
+    def _parse_ipa_word_to_syllables(self, word_ipa: str) -> tuple[list[Syllable], int]:
+        """Parse a Glossopoeia phonemic IPA word (e.g. `ˈta.ra` or `/ˈkan.do/`) into `(syllables, stress_idx)`."""
+        raw = word_ipa.strip().strip("/[]")
+        if not raw:
+            return [], -1
+        c_keys = sorted(CONSONANT_DB.keys(), key=len, reverse=True)
+        v_keys = sorted(
+            list(self.phonology.diphthongs)
+            + list(self.phonology.long_vowels)
+            + list(self.phonology.nasal_vowels)
+            + list(VOWEL_DB.keys()),
+            key=len,
+            reverse=True,
+        )
+        tone_rev = {v: k for k, v in TONE_IPA_MARK.items() if v}
+
+        syls: list[Syllable] = []
+        stress_idx = -1
+        for s_idx, chunk in enumerate(raw.split(".")):
+            if not chunk:
+                continue
+            if chunk.startswith("ˈ"):
+                stress_idx = s_idx
+                chunk = chunk[1:]
+            elif chunk.startswith("ˌ"):
+                chunk = chunk[1:]
+            # Extract combining tone mark if present
+            tone = ""
+            clean_chars: list[str] = []
+            for ch in chunk:
+                if ch in tone_rev and not tone:
+                    tone = tone_rev[ch]
+                else:
+                    clean_chars.append(ch)
+            s_str = "".join(clean_chars)
+
+            onset: list[str] = []
+            nucleus = ""
+            coda: list[str] = []
+            i = 0
+            n = len(s_str)
+            seen_vowel = False
+            while i < n:
+                if not seen_vowel:
+                    # Check vowel first
+                    v_hit = next((vk for vk in v_keys if s_str.startswith(vk, i)), None)
+                    if v_hit:
+                        nucleus = v_hit
+                        i += len(v_hit)
+                        seen_vowel = True
+                        continue
+                    c_hit = next((ck for ck in c_keys if s_str.startswith(ck, i)), None)
+                    if c_hit:
+                        onset.append(c_hit)
+                        i += len(c_hit)
+                        continue
+                    onset.append(s_str[i])
+                    i += 1
+                else:
+                    c_hit = next((ck for ck in c_keys if s_str.startswith(ck, i)), None)
+                    if c_hit:
+                        coda.append(c_hit)
+                        i += len(c_hit)
+                        continue
+                    coda.append(s_str[i])
+                    i += 1
+            if not nucleus and onset:
+                # Degenerate consonant-only fragment: keep intact
+                syls.append(Syllable(onset=onset, nucleus="", coda=coda, tone=tone))
+            else:
+                syls.append(Syllable(onset=onset, nucleus=nucleus, coda=coda, tone=tone))
+        if stress_idx == -1 and len(syls) == 1:
+            stress_idx = 0
+        return syls, stress_idx
+
+    def apply_allophony_to_ipa_phrase(self, ipa_phrase: str) -> str:
+        """
+        Convert any phonemic IPA word or full sentence (`/ˈta.ra ˈkan.da./`) into its narrow
+        surface phonetic `[...]` realization, including cross-word connected-speech allophony!
+        """
+        if not ipa_phrase or not ipa_phrase.strip():
+            return "[]"
+        raw = ipa_phrase.strip()
+        # Handle pipe-separated passages cleanly clause by clause
+        if " | " in raw:
+            return " | ".join(self.apply_allophony_to_ipa_phrase(part) for part in raw.split(" | "))
+
+        clean = raw.strip("/[]").strip()
+        if not clean:
+            return "[]"
+        rule_ids = [r.id for r in self.allophonic_rules]
+        if not rule_ids:
+            return f"[{clean}]"
+
+        tokens = clean.split()
+        parsed_words: list[tuple[str, list[Syllable], int, str]] = []
+        for tok in tokens:
+            lead = ""
+            trail = ""
+            core = tok
+            while core and core[0] in ("/", "[", "(", "«"):
+                lead += core[0]
+                core = core[1:]
+            while core and core[-1] in ("/", "]", ".", ",", "!", "?", ";", ":", ")", "»"):
+                trail = core[-1] + trail
+                core = core[:-1]
+            # Keep pure punctuation or hyphens as-is
+            if not core:
+                parsed_words.append((lead, [], -1, trail))
+                continue
+            syls, st_idx = self._parse_ipa_word_to_syllables(core)
+            parsed_words.append(("", syls, st_idx, trail.replace("/", "").replace("]", "")))
+
+        out_tokens: list[str] = []
+        for idx, (lead, syls, st_idx, trail) in enumerate(parsed_words):
+            if not syls:
+                if lead or trail:
+                    out_tokens.append(f"{lead}{trail}")
+                continue
+            # Inspect adjacent word across boundary (only if no hard punctuation pause separates them!)
+            prev_c: str | None = None
+            prev_ends_v = False
+            if idx > 0 and parsed_words[idx - 1][1] and not any(p in parsed_words[idx - 1][3] for p in (".", "!", "?", ",", ";")):
+                p_last = parsed_words[idx - 1][1][-1]
+                if p_last.coda:
+                    prev_c = p_last.coda[-1]
+                elif p_last.nucleus:
+                    prev_ends_v = True
+
+            next_c: str | None = None
+            next_starts_v = False
+            if idx + 1 < len(parsed_words) and parsed_words[idx + 1][1] and not any(p in trail for p in (".", "!", "?", ",", ";")):
+                n_first = parsed_words[idx + 1][1][0]
+                if n_first.onset:
+                    next_c = n_first.onset[0]
+                elif n_first.nucleus:
+                    next_starts_v = True
+
+            surf = self._apply_rule_ids_to_syllables(
+                syls,
+                rule_ids,
+                st_idx,
+                prev_word_final_c=prev_c,
+                prev_word_ends_vowel=prev_ends_v,
+                next_word_init_c=next_c,
+                next_word_starts_vowel=next_starts_v,
+            )
+            w_str = self._format_syllables_brackets(surf, st_idx).strip("[]")
+            out_tokens.append(f"{w_str}{trail}")
+
+        return "[" + " ".join(out_tokens) + "]"
+
+    def populate_allophony_examples(self, lexemes: list[Any], max_per_rule: int = 3) -> None:
+        """Scan the generated lexicon to find crisp real-word examples for every active allophonic rule & positional asymmetry."""
+        self.allophony_examples = {r.id: [] for r in self.allophonic_rules}
+        if not lexemes:
+            return
+
+        # Prioritize short, readable core words first
+        candidates = sorted(lexemes[:1200], key=lambda x: (len(x.syllables), x.rank))
+        all_rids = [r.id for r in self.allophonic_rules]
+        for r in self.allophonic_rules:
+            found: list[dict[str, str]] = []
+            seen_o: set[str] = set()
+            rids_without = [x for x in all_rids if x != r.id]
+            for lex in candidates:
+                if len(found) >= max_per_rule:
+                    break
+                if lex.ortho in seen_o or not lex.syllables:
+                    continue
+                st_idx = self.stress_index(lex.syllables)
+                full_str = lex.phonetic_ipa or self.render_phonetic(lex.syllables)
+                without_syls = self._apply_rule_ids_to_syllables(lex.syllables, rids_without, st_idx)
+                without_str = self._format_syllables_brackets(without_syls, st_idx)
+                if full_str != without_str:
+                    seen_o.add(lex.ortho)
+                    found.append({
+                        "word": lex.ortho,
+                        "gloss": lex.gloss,
+                        "phonemic": lex.ipa,
+                        "phonetic": full_str,
+                    })
+            self.allophony_examples[r.id] = found
+
+        # Positional asymmetry examples from the lexicon
+        pos_ex: dict[str, list[dict[str, str]]] = {
+            "initial_only_clusters": [],
+            "final_only_clusters": [],
+            "medial_only_ng": [],
+        }
+        init_only = set(self.positional_profile.get("initial_only_clusters", []))
+        final_only = set(self.positional_profile.get("final_only_clusters", []))
+        has_init_ng_ban = "*#ŋ" in self.positional_profile.get("initial_bans", [])
+
+        for lex in candidates:
+            if not lex.syllables:
+                continue
+            first_on = "".join(lex.syllables[0].onset)
+            last_co = "".join(lex.syllables[-1].coda)
+            if init_only and first_on in init_only and len(pos_ex["initial_only_clusters"]) < 4:
+                pos_ex["initial_only_clusters"].append({
+                    "word": lex.ortho, "gloss": lex.gloss, "phonemic": lex.ipa, "phonetic": lex.phonetic_ipa,
+                })
+            if final_only and last_co in final_only and len(pos_ex["final_only_clusters"]) < 4:
+                pos_ex["final_only_clusters"].append({
+                    "word": lex.ortho, "gloss": lex.gloss, "phonemic": lex.ipa, "phonetic": lex.phonetic_ipa,
+                })
+            if has_init_ng_ban and len(pos_ex["medial_only_ng"]) < 4:
+                if any("ŋ" in s.onset for s in lex.syllables[1:]) or any("ŋ" in s.coda for s in lex.syllables):
+                    pos_ex["medial_only_ng"].append({
+                        "word": lex.ortho, "gloss": lex.gloss, "phonemic": lex.ipa, "phonetic": lex.phonetic_ipa,
+                    })
+        self.positional_examples = pos_ex
+
     def target_syllables_for_rank(self, rank: int, pos: str, rng: SeededRNG, is_core: bool = False) -> int:
         """
         Nettle (1995) + Zipf (1949) + Piantadosi et al. (2011) Word-Length Calibration:
@@ -1409,8 +2312,8 @@ class PhonotacticSystem:
 
     def to_summary_dict(self) -> dict[str, Any]:
         cfg = self.resolved_config
-        sample_onsets = ["".join(o) for o in self.valid_onsets if len(o) >= 2][:16]
-        sample_codas = ["".join(c) for c in self.valid_codas][:18]
+        sample_onsets = ["".join(o) for o in (self.initial_onsets or self.valid_onsets) if len(o) >= 2][:16]
+        sample_codas = ["".join(c) for c in (self.final_codas or self.valid_codas)][:18]
         return {
             "syllable_complexity": cfg.syllable_complexity,
             "onset_clusters": cfg.onset_clusters,
@@ -1422,6 +2325,8 @@ class PhonotacticSystem:
             "tones": self.tones,
             "vowel_harmony": cfg.vowel_harmony,
             "neutral_vowels": sorted(self.neutral_vowels),
+            "allophony_depth": cfg.allophony_depth,
+            "positional_asymmetry": cfg.positional_asymmetry,
             "rules": {
                 "nasal_assimilation": cfg.nasal_assimilation,
                 "voicing_assimilation": cfg.voicing_assimilation,
@@ -1437,6 +2342,22 @@ class PhonotacticSystem:
             "num_valid_codas": len(self.valid_codas),
             "sample_onset_clusters": sample_onsets,
             "sample_codas": sample_codas,
+            "allophonic_rules": [
+                {
+                    "id": r.id,
+                    "name": r.name,
+                    "notation": r.notation,
+                    "environment": r.environment,
+                    "parallels": r.parallels,
+                    "cross_word": r.cross_word,
+                    "examples": self.allophony_examples.get(r.id, []),
+                }
+                for r in self.allophonic_rules
+            ],
+            "positional_profile": {
+                **self.positional_profile,
+                "examples": self.positional_examples,
+            },
         }
 
 
@@ -1604,25 +2525,52 @@ def generate_phonotactics(
         pt.final_devoicing = rng.bernoulli(0.30)
     if pt.unstressed_syncope == "auto":
         pt.unstressed_syncope = rng.bernoulli(0.28)
+    if pt.allophony_depth == "auto":
+        pt.allophony_depth = rng.weighted_choice({"minimal": 0.16, "moderate": 0.56, "rich": 0.28})
+    if pt.positional_asymmetry == "auto":
+        pt.positional_asymmetry = rng.weighted_choice({
+            "symmetric": 0.14,
+            "moderate": 0.50,
+            "strong": 0.36,
+        })
     if pt.sound_symbolism == "auto":
         pt.sound_symbolism = 0.35
 
     # -----------------------------------------------------------------------
-    # 4. Build SSP-Validated Onsets, Nuclei, Codas & Tones
+    # 4. Build SSP-Validated Onsets, Nuclei, Codas, Positional Asymmetries & Allophony
     # -----------------------------------------------------------------------
     rng = root_rng.fork("build")
     cons = phonology.consonants
+    c_set = set(phonology.consonant_ipas)
     cw = phonology.c_weights
     valid_onsets: list[list[str]] = []
     onset_weights: list[float] = []
 
-    # Single-consonant onsets (skip word-initial /ŋ/ in ~70% of languages, Maddieson WALS 9A!)
-    allow_initial_ng = rng.bernoulli(0.30)
+    # Positional onset tracking:
+    # Word-initial /ŋ/ is banned in ~75% of languages with /ŋ/ (Maddieson WALS 9A: English, German, Mandarin),
+    # while remaining fully legal word-medially!
+    ban_initial_ng = ("ŋ" in c_set) and (pt.positional_asymmetry != "symmetric") and rng.bernoulli(0.78)
+    ban_initial_tap = ("ɾ" in c_set and "r" in c_set) and (pt.positional_asymmetry == "strong")
+
+    initial_onsets: list[list[str]] = []
+    initial_onset_weights: list[float] = []
+    medial_onsets: list[list[str]] = []
+    medial_onset_weights: list[float] = []
+
     for c in cons:
-        if c.ipa == "ŋ" and not allow_initial_ng:
-            continue
+        w_c = cw.get(c.ipa, 1.0)
         valid_onsets.append([c.ipa])
-        onset_weights.append(cw.get(c.ipa, 1.0))
+        onset_weights.append(w_c)
+        medial_onsets.append([c.ipa])
+        medial_onset_weights.append(w_c)
+        if c.ipa == "ŋ" and ban_initial_ng:
+            continue
+        if c.ipa == "ɾ" and ban_initial_tap:
+            continue
+        initial_onsets.append([c.ipa])
+        initial_onset_weights.append(w_c)
+
+    initial_only_clusters: list[str] = []
 
     # Onset Clusters governed by Clements (1990) Sonority Sequencing Principle
     if pt.onset_clusters != "none":
@@ -1648,6 +2596,7 @@ def generate_phonotactics(
                     continue
 
                 ok = False
+                is_s_appendix = False
                 if pt.onset_clusters == "glide_only":
                     ok = c2.ipa in clean_glides and c1.ipa in ("t", "d", "k", "ɡ", "n", "l", "s", "m", "p", "pʰ", "tʰ", "kʰ")
                 elif pt.onset_clusters == "obstruent_liquid":
@@ -1661,6 +2610,8 @@ def generate_phonotactics(
                         ok = True
                     elif c1.ipa == "s" and c2.ipa in ("p", "t", "k", "m", "n", "l", "w"):
                         ok = True
+                        if c2.ipa in ("p", "t", "k"):
+                            is_s_appendix = True
                 elif pt.onset_clusters == "free_ssp":
                     ok = (
                         c1.laryngeal == "plain"
@@ -1671,9 +2622,35 @@ def generate_phonotactics(
                     )
 
                 if ok:
-                    valid_onsets.append([c1.ipa, c2.ipa])
+                    pair = [c1.ipa, c2.ipa]
                     w = math.sqrt(cw.get(c1.ipa, 1.0) * cw.get(c2.ipa, 1.0)) * cluster_scale
+                    valid_onsets.append(pair)
                     onset_weights.append(w)
+                    initial_onsets.append(pair)
+                    initial_onset_weights.append(w)
+                    # Sibilant+stop SSP-violating appendices (sp-, st-, sk-) are restricted to WORD-INITIAL position
+                    # when positional asymmetry is active (classic Germanic/English/Greek/Italian edge asymmetry!)
+                    if is_s_appendix and pt.positional_asymmetry != "symmetric":
+                        initial_only_clusters.append("".join(pair))
+                    else:
+                        medial_onsets.append(pair)
+                        medial_onset_weights.append(w * (0.65 if pt.positional_asymmetry == "strong" else 0.85))
+
+    # Extra Word-Initial-Only Sibilant Appendices (sp-, st-, sk-, ʃp-, ʃt-) in strong asymmetry + complex languages!
+    if pt.positional_asymmetry == "strong" and pt.syllable_complexity in ("complex", "very_complex") and pt.onset_clusters != "none":
+        app_cands = [("s", "p"), ("s", "t"), ("s", "k")]
+        if "ʃ" in c_set:
+            app_cands += [("ʃ", "p"), ("ʃ", "t")]
+        existing_init = {tuple(o) for o in initial_onsets}
+        for c1_i, c2_i in app_cands:
+            if c1_i in c_set and c2_i in c_set and (c1_i, c2_i) not in existing_init:
+                pair = [c1_i, c2_i]
+                w = math.sqrt(cw.get(c1_i, 1.0) * cw.get(c2_i, 1.0)) * 0.24
+                initial_onsets.append(pair)
+                initial_onset_weights.append(w)
+                valid_onsets.append(pair)
+                onset_weights.append(w * 0.5)
+                initial_only_clusters.append(c1_i + c2_i)
 
     # Nuclei (base vowels + long vowels + nasal vowels + diphthongs)
     valid_nuclei: list[str] = []
@@ -1691,9 +2668,22 @@ def generate_phonotactics(
         valid_nuclei.append(d)
         nucleus_weights.append(0.24)
 
-    # Codas governed by coda_restriction & falling-sonority SSP
+    # Codas governed by coda_restriction, falling-sonority SSP & Positional Asymmetry (medial vs word-final!)
     valid_codas: list[list[str]] = []
     coda_weights: list[float] = []
+    medial_codas: list[list[str]] = []
+    medial_coda_weights: list[float] = []
+    final_codas: list[list[str]] = []
+    final_coda_weights: list[float] = []
+    final_only_clusters: list[str] = []
+    final_bans: list[str] = []
+    final_coda_style = "open_only" if pt.coda_restriction == "none_open" else "unrestricted"
+
+    if "h" in c_set:
+        final_bans.append("*h#")
+    if "ʔ" in c_set:
+        final_bans.append("*ʔ#")
+
     if pt.coda_restriction != "none_open":
         single_codas: list[Consonant] = []
         for c in cons:
@@ -1708,23 +2698,66 @@ def generate_phonotactics(
             else:
                 single_codas.append(c)
 
+        # Decide word-final coda asymmetry style
+        coronal_sonorant_final = False
+        extrametrical_final_appendix = False
+        if pt.positional_asymmetry == "strong":
+            if pt.coda_restriction in ("unrestricted", "clusters"):
+                # Either Germanic extrametrical coronal appendix (-st, -nt, -nd, -lt, -rt) OR Spanish/Finnish/Greek coronal-only finals!
+                if pt.syllable_complexity in ("complex", "very_complex"):
+                    extrametrical_final_appendix = True
+                    final_coda_style = "extrametrical_coronal_appendix"
+                else:
+                    coronal_sonorant_final = True
+                    final_coda_style = "coronal_sonorant_only"
+                    final_bans.append("*C[labial/velar]#")
+            elif pt.coda_restriction == "nasals_only":
+                final_coda_style = "neutralized_nasal_only"
+                if "m" in c_set and ("n" in c_set or "ŋ" in c_set):
+                    final_bans.append("*m#")
+            else:
+                final_coda_style = "sonorant_coronal_final"
+        elif pt.positional_asymmetry == "moderate":
+            final_coda_style = "lighter_medial_codas"
+
         for c in single_codas:
-            valid_codas.append([c.ipa])
             w = cw.get(c.ipa, 1.0)
-            # Cross-linguistically, sonorants and coronal /s, t, n, r, l/ dominate codas
             if c.manner in ("nasal", "lateral", "trill", "tap") or c.ipa == "s":
                 w *= 1.55
+            valid_codas.append([c.ipa])
             coda_weights.append(w)
 
-        if pt.coda_restriction == "clusters":
+            # Medial codas favor sonorants & sibilants (cleaner syllable contacts!)
+            if pt.positional_asymmetry == "symmetric" or c.manner in ("nasal", "lateral", "trill", "tap") or c.ipa in ("s", "ʃ", "θ", "x") or len(single_codas) <= 4:
+                medial_codas.append([c.ipa])
+                medial_coda_weights.append(w)
+            else:
+                medial_codas.append([c.ipa])
+                medial_coda_weights.append(w * 0.45)
+
+            # Final codas respect positional final bans (e.g., Spanish/Finnish coronal-only, Japanese *m#)
+            allow_final = True
+            if coronal_sonorant_final and c.place not in ("alveolar", "dental", "postalveolar"):
+                allow_final = False
+            if final_coda_style == "neutralized_nasal_only" and c.ipa == "m" and any(x.ipa in ("n", "ŋ") for x in single_codas):
+                allow_final = False
+            if allow_final:
+                final_codas.append([c.ipa])
+                final_coda_weights.append(w)
+
+        if not final_codas:
+            final_codas = list(valid_codas)
+            final_coda_weights = list(coda_weights)
+
+        if pt.coda_restriction == "clusters" or extrametrical_final_appendix:
             # Falling sonority codas (sonorant -> obstruent, or fricative -> voiceless stop)
+            existing_final = {tuple(x) for x in final_codas}
             for c1 in single_codas:
                 if c1.manner not in ("nasal", "lateral", "trill", "tap", "fricative"):
                     continue
                 for c2 in single_codas:
                     if c1.ipa == c2.ipa or c2.laryngeal != "plain":
                         continue
-                    # Homorganic nasal + stop or liquid + obstruent/nasal
                     ok = False
                     if c1.manner == "nasal" and c2.manner in ("plosive", "fricative") and c1.place == c2.place:
                         ok = True
@@ -1732,9 +2765,20 @@ def generate_phonotactics(
                         ok = True
                     elif c1.ipa == "s" and c2.ipa in ("t", "k", "p"):
                         ok = True
-                    if ok:
-                        valid_codas.append([c1.ipa, c2.ipa])
-                        coda_weights.append(math.sqrt(cw.get(c1.ipa, 1.0) * cw.get(c2.ipa, 1.0)) * 0.25)
+                    if ok and (c1.ipa, c2.ipa) not in existing_final:
+                        pair = [c1.ipa, c2.ipa]
+                        w_cl = math.sqrt(cw.get(c1.ipa, 1.0) * cw.get(c2.ipa, 1.0)) * 0.25
+                        valid_codas.append(pair)
+                        coda_weights.append(w_cl)
+                        final_codas.append(pair)
+                        final_coda_weights.append(w_cl)
+                        existing_final.add((c1.ipa, c2.ipa))
+                        # When positional asymmetry is moderate/strong, 2-C coda clusters appear WORD-FINALLY only!
+                        if pt.positional_asymmetry == "symmetric":
+                            medial_codas.append(pair)
+                            medial_coda_weights.append(w_cl * 0.5)
+                        else:
+                            final_only_clusters.append(c1.ipa + c2.ipa)
 
     # Tones
     tone_map = {
@@ -1765,16 +2809,42 @@ def generate_phonotactics(
     # Epenthetic defaults
     v_set = set(phonology.vowel_ipas)
     epenthetic_vowel = next((v for v in ("ə", "e", "a", "i", "ɨ") if v in v_set), phonology.vowels[0].ipa)
-    c_set = set(phonology.consonant_ipas)
     glide_epenthesis_c = next((c for c in ("j", "w", "h", "r", "l", "n") if c in c_set), phonology.consonants[0].ipa)
 
     # Phonaesthetic characteristic stem endings (creates unmistakable family cohesion!)
-    son_codas = [c[0] for c in valid_codas if len(c) == 1 and CONSONANT_DB[c[0]].manner in ("nasal", "lateral", "trill", "tap")]
+    son_codas = [c[0] for c in final_codas if len(c) == 1 and CONSONANT_DB[c[0]].manner in ("nasal", "lateral", "trill", "tap")]
     v_pool = [v.ipa for v in phonology.vowels if v.ipa in ("a", "e", "i", "o", "u")] or phonology.vowel_ipas
     sig_n = rng.sample(son_codas + v_pool, k=min(3, len(son_codas + v_pool)))
     sig_v = rng.sample(v_pool, k=min(2, len(v_pool)))
 
     harmony_pairs, neutral_vowels = _build_harmony_tables(pt.vowel_harmony, phonology.vowels)
+
+    # 6. Select Active Surface Allophonic Rules (/phoneme/ -> [allophone])
+    allo_rng = root_rng.fork("allophony")
+    allophonic_rules = select_allophonic_rules(phonology, pt, final_codas, allo_rng)
+
+    initial_bans: list[str] = []
+    if ban_initial_ng:
+        initial_bans.append("*#ŋ")
+    if ban_initial_tap:
+        initial_bans.append("*#ɾ")
+
+    positional_profile: dict[str, Any] = {
+        "asymmetry_level": pt.positional_asymmetry,
+        "initial_onset_count": len(initial_onsets),
+        "medial_onset_count": len(medial_onsets),
+        "medial_coda_count": len(medial_codas),
+        "final_coda_count": len(final_codas),
+        "initial_only_clusters": sorted(set(initial_only_clusters))[:12],
+        "final_only_clusters": sorted(set(final_only_clusters))[:14],
+        "initial_bans": initial_bans,
+        "final_bans": final_bans,
+        "final_coda_style": final_coda_style,
+        "sample_initial_onsets": ["".join(o) for o in initial_onsets if len(o) >= 2][:12],
+        "sample_medial_onsets": ["".join(o) for o in medial_onsets if len(o) >= 2][:12],
+        "sample_medial_codas": ["".join(c) for c in medial_codas][:12],
+        "sample_final_codas": ["".join(c) for c in final_codas][:14],
+    }
 
     return PhonotacticSystem(
         phonology=phonology,
@@ -1794,4 +2864,14 @@ def generate_phonotactics(
         signature_verb_endings=sig_v,
         harmony_pairs=harmony_pairs,
         neutral_vowels=neutral_vowels,
+        initial_onsets=initial_onsets,
+        initial_onset_weights=initial_onset_weights,
+        medial_onsets=medial_onsets,
+        medial_onset_weights=medial_onset_weights,
+        medial_codas=medial_codas,
+        medial_coda_weights=medial_coda_weights,
+        final_codas=final_codas,
+        final_coda_weights=final_coda_weights,
+        positional_profile=positional_profile,
+        allophonic_rules=allophonic_rules,
     )
